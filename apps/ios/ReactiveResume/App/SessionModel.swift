@@ -85,7 +85,12 @@ final class SessionModel {
 		user = try? await auth.userInfo()
 	}
 
-	var server: String { state.server ?? targetServer }
+	/// Signed in: the account's server. Otherwise the server picked for the next sign-in, which also serves
+	/// public links and the compatibility check.
+	var server: String {
+		if case .signedIn(let account) = state { return account.server }
+		return targetServer
+	}
 
 	func signIn(present: @escaping BrowserPresenter) async throws(SignInError) {
 		try await auth.signIn(origin: targetServer, present: present)
@@ -105,6 +110,7 @@ final class SessionModel {
 		#if DEBUG
 			if case .signedIn(let account) = state, account.userID.hasPrefix("api-key-") {
 				state = .signedOut(server: account.server)
+				targetServer = account.server
 				library = nil
 				applications = nil
 				drafts = nil
