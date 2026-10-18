@@ -35,7 +35,9 @@ extension APITests {
 			}
 		}
 		#expect(await draft.status == .saving)
-		try await Task.sleep(for: .milliseconds(900))
+		// Wait for the debounced save itself rather than a fixed time, so a loaded host can't outrun it.
+		let deadline = ContinuousClock.now + .seconds(30)
+		while await draft.status != .saved, ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(20)) }
 
 		let puts = StubProtocol.requests.withLock { $0.filter { $0.httpMethod == "PUT" } }
 		#expect(puts.count == 1)
