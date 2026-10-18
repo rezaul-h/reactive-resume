@@ -1,4 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { getStorageService } from "@reactive-resume/api/features/storage";
+import { verifyOAuthToken } from "@reactive-resume/auth/config";
+
+const { selectUser } = vi.hoisted(() => ({ selectUser: vi.fn() }));
+vi.mock("@reactive-resume/db/client", () => ({ db: { select: selectUser } }));
 
 vi.mock("@reactive-resume/auth/config", () => ({
 	auth: {
@@ -16,6 +21,37 @@ beforeEach(() => {
 });
 
 describe("REST boundary", () => {
+	it("exposes Internal storage through its bearer-safe alias while retaining scope, ownership and route guards", async () => {
+		vi.mocked(verifyOAuthToken).mockResolvedValue({ sub: "native-owner", scope: "api:delete" });
+		const deletion = vi.spyOn(getStorageService(), "delete").mockResolvedValue(true);
+		selectUser.mockReturnValue({
+			from: () => ({ where: () => ({ limit: async () => [{ id: "native-owner" }] }) }),
+		});
+		const remove = (filename: string) =>
+			request("/files", {
+				method: "DELETE",
+				headers: { authorization: "Bearer native-token", "Content-Type": "application/json" },
+				body: JSON.stringify({ filename }),
+			});
+		try {
+			expect((await remove("uploads/native-owner/pictures/photo.jpg")).status).toBe(200);
+			const forbidden = await remove("uploads/another-owner/pictures/photo.jpg");
+			expect(forbidden.status).toBe(403);
+			expect(await forbidden.json()).toMatchObject({ defined: true, code: "FORBIDDEN" });
+			vi.mocked(verifyOAuthToken).mockResolvedValue({ sub: "native-owner", scope: "api:read" });
+			const scoped = await remove("uploads/native-owner/pictures/photo.jpg");
+			expect(scoped.status).toBe(403);
+			expect(scoped.headers.get("WWW-Authenticate")).toContain('scope="api:delete"');
+			for (const path of ["/resume/getRoot", "/storage/uploadFile", "/storage/deleteFile"]) {
+				expect(
+					(await request(path, { method: "POST", headers: { authorization: "Bearer native-token" } })).status,
+				).toBe(404);
+			}
+		} finally {
+			deletion.mockRestore();
+			vi.mocked(verifyOAuthToken).mockRejectedValue(new Error("invalid token"));
+		}
+	});
 	it("serves public configuration without authentication and marks it uncacheable", async () => {
 		const response = await request("/flags");
 		expect(response.status).toBe(200);

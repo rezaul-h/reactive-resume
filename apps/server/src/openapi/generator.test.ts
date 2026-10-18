@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { createResumeDataJsonSchema } from "@reactive-resume/schema/resume/json-schema";
+import { createAppSpec } from "./app-spec";
 
 // Spec generation reads procedure contracts without executing authentication. Keep the
 // provider's resource seeding out of this unit test; real OAuth initialization is covered
@@ -69,6 +70,18 @@ function findImpossibleRequestSchemas(spec: GeneratedSpecView) {
 }
 
 describe("generateOpenApiSpec", () => {
+	it("provides native codegen with nullable profile fields and authenticated file operations", async () => {
+		const { spec } = createAppSpec(await generateSpec());
+		expect(spec.openapi).toBe("3.0.3");
+		expect(spec.paths?.["/auth/profile"]?.get?.responses?.["200"]).toHaveProperty(
+			"content.application/json.schema.properties.image",
+			{ type: "string", nullable: true },
+		);
+		expect(spec.paths?.["/files"]?.delete?.security).toEqual([{ apiKey: [] }, { bearerAuth: [] }, { cookieAuth: [] }]);
+		expect(spec.paths).not.toHaveProperty("/resume/getRoot");
+		expect(spec.paths?.["/applications"]?.post?.requestBody).toHaveProperty("content.application/json");
+		expect(spec.paths?.["/files"]?.post?.requestBody).toHaveProperty("content.multipart/form-data");
+	}, 15_000);
 	it("keeps instance homepage resolution out of the public API", async () => {
 		const spec = (await generateSpec()) as GeneratedSpecView;
 		expect(spec.paths).not.toHaveProperty("/resume/getRoot");

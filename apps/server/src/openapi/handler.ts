@@ -7,6 +7,7 @@ import { env } from "@reactive-resume/env/server";
 import { appVersion } from "../app-version";
 import { mergeResponseHeaders } from "../http/headers";
 import { getRequestLocale } from "../rpc/locale";
+import { createAppSpec } from "./app-spec";
 import { generateOpenApiSpec, openAPIRouter } from "./generator";
 
 const openAPIHandler = new OpenAPIHandler(openAPIRouter, {
@@ -35,7 +36,8 @@ export async function handleOpenApiDocument() {
 export async function handleOpenApi(request: Request, trustedClient: string) {
 	const pathname = new URL(request.url).pathname;
 	if (request.method === "GET" && ["/api/openapi/spec.json", "/api/openapi/spec"].includes(pathname)) {
-		return Response.json(await generateOpenApiSpec({ appUrl: env.APP_URL, version: appVersion }));
+		const spec = await generateOpenApiSpec({ appUrl: env.APP_URL, version: appVersion });
+		return Response.json(new URL(request.url).searchParams.get("scope") === "app" ? createAppSpec(spec).spec : spec);
 	}
 
 	const resHeaders = new Headers();

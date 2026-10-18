@@ -1,0 +1,41 @@
+{
+	"schemaMappings": {
+		"NativeJson1bc38bf56a38": "kotlinx.serialization.json.JsonObject",
+		"NativeJsoncbe21f268e29": "kotlinx.serialization.json.JsonObject",
+		"NativeJsonf1c3f3dbf030": "kotlinx.serialization.json.JsonObject",
+		"NativeJsondafd8a50d3a9": "kotlinx.serialization.json.JsonObject",
+		"NativeJson7f620df81afe": "kotlinx.serialization.json.JsonObject",
+		"NativeJsonbd9064d621a3": "kotlinx.serialization.json.JsonObject",
+		"NativeJson077e00b6f745": "kotlinx.serialization.json.JsonObject",
+		"NativeJsonfe63747cffba": "kotlinx.serialization.json.JsonObject",
+		"NativeJson6164246fef3e": "kotlinx.serialization.json.JsonObject",
+		"NativeJson4c4f3003cee6": "kotlinx.serialization.json.JsonObject",
+		"NativeJson5cfc36ca6f59": "kotlinx.serialization.json.JsonObject",
+		"NativeJson70e6c4f5858f": "kotlinx.serialization.json.JsonObject",
+		"NativeJson5f60e8e7ca77": "kotlinx.serialization.json.JsonObject",
+		"NativeJson89c2fb415d52": "kotlinx.serialization.json.JsonObject",
+		"NativeJson38c38ff8f73a": "kotlinx.serialization.json.JsonObject",
+		"JsonValue": "kotlinx.serialization.json.JsonElement",
+		"NativeJsonfb7b887dbf82": "kotlinx.serialization.json.JsonObject",
+		"NativeJson4d11f3e473ed": "kotlinx.serialization.json.JsonObject",
+		"NativeJson0a6c5f034a50": "kotlinx.serialization.json.JsonObject",
+		"NativeJsonbdfb79f3d1a9": "kotlinx.serialization.json.JsonObject",
+		"NativeJson9665d21fc54a": "kotlinx.serialization.json.JsonObject",
+		"NativeJson1f747e811034": "kotlinx.serialization.json.JsonObject",
+		"NativeJson6adcce35c826": "kotlinx.serialization.json.JsonObject",
+		"NativeJsonef51fa41f7e0": "kotlinx.serialization.json.JsonObject",
+		"NativeJson36af6beb4ecb": "kotlinx.serialization.json.JsonObject",
+		"NativeJson7c11ad097e08": "kotlinx.serialization.json.JsonObject",
+		"NativeJson7c448eb94aa8": "kotlinx.serialization.json.JsonObject",
+		"NativeJson2b8cb99d3e22": "kotlinx.serialization.json.JsonObject",
+		"NativeJson7d8b564aef24": "kotlinx.serialization.json.JsonObject",
+		"NativeJson493960dac830": "kotlinx.serialization.json.JsonObject",
+		"NativeJsonde82421d0c49": "kotlinx.serialization.json.JsonObject",
+		"NativeJson56c55c2f0bc0": "kotlinx.serialization.json.JsonObject",
+		"NativeJson207d97bc771a": "kotlinx.serialization.json.JsonObject"
+	},
+	"additionalProperties": {
+		"serializationLibrary": "kotlinx_serialization",
+		"enumPropertyNaming": "UPPERCASE"
+	}
+}
