@@ -8,11 +8,13 @@ import OpenAPIURLSession
 /// generated client: requests go through `AuthMiddleware`.
 public struct DocumentAPI: Sendable {
 	public let origin: String
+	let accountScope: String?
 	let credential: APICredential
 	let transport: URLSessionTransport
 
-	public init(origin: String, credential: APICredential, session: URLSession = .shared) {
+	public init(origin: String, credential: APICredential, session: URLSession = .shared, accountScope: String? = nil) {
 		self.origin = origin
+		self.accountScope = accountScope
 		self.credential = credential
 		transport = URLSessionTransport(configuration: .init(session: session))
 	}
@@ -83,7 +85,7 @@ public struct DocumentAPI: Sendable {
 				requestBody = HTTPBody(try body.data())
 			}
 			let transport = transport
-			let (_, responseBody) = try await AuthMiddleware(credential: credential).intercept(
+			let (_, responseBody) = try await AuthMiddleware(credential: credential, accountScope: accountScope).intercept(
 				request,
 				body: requestBody,
 				baseURL: baseURL,

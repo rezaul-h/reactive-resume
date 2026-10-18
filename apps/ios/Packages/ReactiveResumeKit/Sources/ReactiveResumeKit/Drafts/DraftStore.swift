@@ -22,7 +22,7 @@ public final class DraftStore {
 	@ObservationIgnored private var retryLoop: Task<Void, Never>?
 
 	public init(origin: String, scope: String, credential: APICredential) {
-		api = DocumentAPI(origin: origin, credential: credential)
+		api = DocumentAPI(origin: origin, credential: credential, accountScope: scope)
 		renderer = DocumentRenderer(api: api)
 		cache = try? DraftCache.open(scope: scope)
 		thumbnails = ThumbnailStore(scope: scope)

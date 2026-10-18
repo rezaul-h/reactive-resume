@@ -103,16 +103,6 @@ struct WriteWebsiteFields: View {
 	}
 }
 
-struct WriteImproveButton: View {
-	@State private var show = false
-	var body: some View {
-		Button("Improve", systemImage: "sparkles") { show = true }
-			.alert("Improve is coming next", isPresented: $show) {
-				Button("OK", role: .cancel) {}
-			} message: { Text("AI writing tools will appear here. You can keep editing your text now.") }
-	}
-}
-
 /// System picker draws SF Symbols; saved values remain the web's Phosphor identifiers.
 struct WriteIconFields: View {
 	let field: WriteBinding

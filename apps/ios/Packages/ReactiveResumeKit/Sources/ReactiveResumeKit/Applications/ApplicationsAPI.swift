@@ -5,8 +5,8 @@ import OpenAPIRuntime
 /// Generated client owns routing, serialization, bearer refresh and API errors.
 public actor ApplicationsAPI {
   private let client: Client
-  public init(origin: String, credential: APICredential) throws {
-    client = try Client(origin: origin, credential: credential)
+  public init(origin: String, credential: APICredential, accountScope: String? = nil) throws {
+    client = try Client(origin: origin, credential: credential, accountScope: accountScope)
   }
   private func json<T: Encodable>(_ value: T) throws -> JSONValue {
     let encoder = JSONEncoder()

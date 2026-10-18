@@ -1,0 +1,510 @@
+import ReactiveResumeKit
+import SwiftUI
+
+/// Native forms use the same structured generation and optimistic-workspace contract as web.
+struct ApplicationAIView: View {
+  let application: ApplicationRecord
+  let tab: String
+  @Environment(SessionModel.self) private var session
+  @State private var workspace: JSONValue = .object([:])
+  @State private var saved: [JSONValue] = []
+  @State private var result: JSONValue?
+  @State private var question = ""
+  @State private var answer = ""
+  @State private var answerID: String?
+  @State private var answerFacts: [JSONValue] = []
+  @State private var message = ""
+  @State private var interview = ""
+  @State private var story = ""
+  @State private var stories: [JSONValue] = []
+  @State private var facts: [JSONValue] = []
+  @State private var landed = "mixed"
+  @State private var origin = "simulated"
+  @State private var busy = false
+  @State private var loaded = false
+  @State private var error: String?
+  @State private var selectedChanges: [String: Set<Int>] = [:]
+  @State private var deletion: JSONValue?
+  @State private var submit = false
+  @State private var filter = "all"
+  private var root: String { "/career/workspace/" + DocumentAPI.component(application.id) }
+  private var interviews: [ApplicationEntry] {
+    application.activity.filter { $0.type == "interview" }
+  }
+  private var kind: String {
+    [
+      "Fit": "fit", "Apply": "answers", "Prepare": "briefing", "Practise": "practice",
+      "Debrief": "debrief", "Messages": "reply",
+    ][tab] ?? ""
+  }
+  private var shown: [JSONValue] {
+    saved.filter {
+      tab == "Saved"
+        ? filter == "all" || $0["data"]?["kind"]?.string == filter
+        : $0["data"]?["kind"]?.string == kind
+    }
+  }
+  var body: some View {
+    Form {
+      if !loaded { ProgressView() }
+      if let error {
+        Section {
+          Text(error).foregroundStyle(.red)
+          Button("Reload") { Task { await load() } }
+          AIProviderLink()
+        }
+      }
+      Section {
+        NavigationLink("Ask Coach About This Application") {
+          AgentThreadsView(applicationID: application.id)
+        }
+      }
+      switch tab {
+      case "Fit":
+        Section {
+          Text(
+            "Check your experience against this posting. Review evidence and gaps before applying.")
+          generateButton("Check Fit", task: .object(["task": .string("fit")]))
+        }
+      case "Apply": applyFields
+      case "Prepare":
+        Section {
+          interviewPicker
+          generateButton(
+            "Generate Briefing",
+            task: .object(["task": .string("briefing"), "interviewId": .string(interview)])
+          ).disabled(interview.isEmpty)
+        }
+        Section("Questions to Ask") {
+          TextField("Question", text: $question, axis: .vertical)
+          Button("Save Question") {
+            Task {
+              var rows = workspace["questions"]?.array ?? []
+              rows.append(.object(["text": .string(question), "origin": .string("manual")]))
+              if await save(["questions": .array(rows)]) { question = "" }
+            }
+          }.disabled(question.isEmpty)
+          AIResultView(value: workspace["questions"] ?? .array([]))
+        }
+      case "Practise", "Debrief": practiceFields
+      case "Messages":
+        Section("Message Received") {
+          TextField("Paste a recruiter message or offer", text: $message, axis: .vertical)
+            .lineLimit(5...14)
+          Button("Save Message") { Task { await save(["message": .string(message)]) } }
+          generateButton(
+            "Draft Reply", task: .object(["task": .string("reply"), "message": .string(message)])
+          ).disabled(message.isEmpty)
+        }
+      default:
+        Picker("Saved Kind", selection: $filter) {
+          ForEach(
+            ["all", "fit", "briefing", "practice", "debrief", "answers", "reply", "offer"],
+            id: \.self
+          ) { Text($0.capitalized) }
+        }
+      }
+      if let result {
+        Section("Latest Result") {
+          AIResultView(value: result)
+          if let item = result["item"] { workActions(item) }
+          if tab == "Apply", let generated = result["answer"]?["text"]?.string {
+            Button("Use Suggested Answer") {
+              answer = generated
+              answerFacts = result["answer"]?["factIds"]?.array ?? []
+            }
+          }
+          AIReportButton(source: "career", content: report(result))
+        }
+      }
+      Section(tab == "Saved" ? "Saved Work" : "Previous Results") {
+        if shown.isEmpty { Text("Nothing saved yet.").foregroundStyle(.secondary) }
+        ForEach(Array(shown.enumerated()), id: \.offset) { _, item in
+          savedCard(item)
+        }
+      }
+    }.disabled(busy)
+      .task(id: tab) { await load() }
+      .refreshable { await load() }
+      .confirmationDialog(
+        "Delete saved work?",
+        isPresented: Binding(get: { deletion != nil }, set: { if !$0 { deletion = nil } })
+      ) {
+        Button("Delete", role: .destructive) {
+          if let item = deletion {
+            deletion = nil
+            Task {
+              await perform {
+                _ = try await session.aiAPI?.json(
+                  "DELETE", "/career/saved/" + DocumentAPI.component(item["id"]?.string ?? ""))
+              }
+            }
+          }
+        }
+      }
+      .confirmationDialog("Mark this application as submitted?", isPresented: $submit) {
+        Button("Mark Submitted") {
+          Task {
+            await perform {
+              _ = try await session.aiAPI?.json(
+                "POST", root + "/submit",
+                body: .object([
+                  "answers": workspace["answers"] ?? .array([]),
+                  "expectedAnswers": workspace["answers"] ?? .array([]),
+                ]))
+              await session.applications?.refresh()
+            }
+          }
+        }
+      } message: {
+        Text(
+          "This records your current documents and answers as submitted. It does not send them to an employer."
+        )
+      }
+  }
+  private func savedCard(_ item: JSONValue) -> some View {
+    let data = item["data"] ?? .null
+    let title =
+      item["title"]?.string ?? data["title"]?.string ?? data["kind"]?.string?.capitalized
+      ?? "Saved Work"
+    let share = data["reply"]?.string ?? report(data)
+    return DisclosureGroup(title) {
+      AIResultView(value: data)
+      workActions(item)
+      if data["kind"]?.string == "reply", data["applied"] == .null { replyChanges(item) }
+      ShareLink(item: share) { Label("Copy or Share", systemImage: "square.and.arrow.up") }
+      AIReportButton(source: "career", content: report(data))
+      Button("Delete Saved Item", role: .destructive) { deletion = item }
+    }
+  }
+
+  private func workActions(_ item: JSONValue) -> some View {
+    ApplicationAIWorkActions(
+      data: item["data"] ?? .null, itemID: item["id"]?.string ?? "", workspace: workspace,
+      facts: facts, save: save
+    ) { text in
+      await perform {
+        _ = try await session.aiAPI?.json(
+          "POST", "/career/facts",
+          body: .object([
+            "applicationId": .string(application.id), "text": .string(text),
+            "category": .string("experience"),
+            "source": .object([
+              "kind": .string("debrief"), "id": item["id"] ?? .string(""), "quote": .string(text),
+            ]),
+          ]))
+      }
+    }
+  }
+  private var interviewPicker: some View {
+    Picker("Interview", selection: $interview) {
+      Text("None").tag("")
+      ForEach(interviews) { Text($0.title + " · " + $0.at.formatted()).tag($0.id) }
+    }
+  }
+  private var practiceFields: some View {
+    Section {
+      interviewPicker
+      TextField("Interview Question", text: $question, axis: .vertical)
+      TextField("Your Answer", text: $answer, axis: .vertical).lineLimit(5...14)
+      if tab == "Practise" {
+        Picker("Origin", selection: $origin) {
+          Text("Simulated").tag("simulated")
+          Text("Recalled").tag("recalled")
+        }
+        Picker("Story", selection: $story) {
+          Text("None").tag("")
+          ForEach(Array(stories.enumerated()), id: \.offset) { _, s in
+            Text(s["title"]?.string ?? "Story").tag(s["id"]?.string ?? "")
+          }
+        }
+      } else {
+        Picker("How It Landed", selection: $landed) {
+          Text("Well").tag("well")
+          Text("Mixed").tag("mixed")
+          Text("Not Well").tag("not")
+        }
+      }
+      generateButton(
+        tab == "Practise" ? "Get Practice Feedback" : "Reflect on Answer", task: practiceTask
+      ).disabled(question.isEmpty || answer.count < (tab == "Practise" ? 10 : 1))
+    }
+  }
+  private var practiceTask: JSONValue {
+    var task = JSONValue.object([
+      "task": .string(tab == "Practise" ? "practice" : "debrief"),
+      "interviewId": interview.isEmpty ? .null : .string(interview), "question": .string(question),
+      "answer": .string(answer),
+    ])
+    if tab == "Practise" {
+      task["origin"] = .string(origin)
+      task["mode"] = .string("typed")
+      if !story.isEmpty { task["storyId"] = .string(story) }
+    } else {
+      task["landed"] = .string(landed)
+    }
+    return task
+  }
+  private var applyFields: some View {
+    Group {
+      Section("Application Answers") {
+        ForEach(Array((workspace["answers"]?.array ?? []).enumerated()), id: \.offset) {
+          _, row in
+          VStack(alignment: .leading) {
+            Text(row["question"]?.string ?? "Question").font(.headline)
+            Text(row["answer"]?.string ?? "")
+            Button("Edit Answer") {
+              answerID = row["id"]?.string
+              question = row["question"]?.string ?? ""
+              answer = row["answer"]?.string ?? ""
+              answerFacts = row["factIds"]?.array ?? []
+            }
+            Button("Remove Answer", role: .destructive) {
+              Task {
+                var rows = workspace["answers"]?.array ?? []
+                rows.removeAll { $0["id"] == row["id"] }
+                await save(["answers": .array(rows)])
+              }
+            }
+          }
+        }
+        TextField("Question", text: $question, axis: .vertical)
+        TextField("Your Answer", text: $answer, axis: .vertical).lineLimit(3...10)
+        Button(answerID == nil ? "Save Answer" : "Update Answer") {
+          Task {
+            var rows = workspace["answers"]?.array ?? []
+            let row = JSONValue.object([
+              "id": .string(answerID ?? UUID().uuidString), "question": .string(question),
+              "answer": .string(answer), "factIds": .array(answerFacts),
+            ])
+            if let answerID {
+              guard let index = rows.firstIndex(where: { $0["id"]?.string == answerID }) else {
+                error = "This answer was removed. Reload before saving."
+                return
+              }
+              rows[index] = row
+            } else {
+              rows.append(row)
+            }
+            if await save(["answers": .array(rows)]) {
+              question = ""
+              answer = ""
+              answerID = nil
+              answerFacts = []
+            }
+          }
+        }.disabled(question.isEmpty)
+        if answerID != nil {
+          Button("Cancel Editing Answer") {
+            answerID = nil
+            question = ""
+            answer = ""
+            answerFacts = []
+          }
+        }
+        generateButton(
+          "Improve Answer",
+          task: .object([
+            "task": .string("answer"), "question": .string(question), "answer": .string(answer),
+          ])
+        ).disabled(question.isEmpty)
+      }
+      Section("Submission Checklist") {
+        ForEach(
+          Array(
+            [
+              "Review the selected resume and cover letter in their editors.",
+              "Check every claim, date and result against your experience.",
+              "Review required form answers and remove unsupported claims.",
+              "Submit through the employer's application page yourself.",
+              "Mark the application as applied to keep the versions you sent.",
+            ].enumerated()), id: \.offset
+        ) { index, title in
+          Toggle(
+            title,
+            isOn: Binding(
+              get: { workspace["checklist"]?.array?.contains(.number(Double(index))) == true },
+              set: { checked in
+                Task {
+                  var ticks = workspace["checklist"]?.array ?? []
+                  ticks.removeAll { $0 == .number(Double(index)) }
+                  if checked { ticks.append(.number(Double(index))) }
+                  await save(["checklist": .array(ticks)])
+                }
+              }))
+        }
+        Button("Save Answers Snapshot") {
+          Task { await perform { _ = try await session.aiAPI?.json("POST", root + "/answers") } }
+        }
+        Button("Mark Submitted") { submit = true }
+      }
+    }
+  }
+  private func replyChanges(_ item: JSONValue) -> some View {
+    VStack(alignment: .leading) {
+      ForEach(Array((item["data"]?["changes"]?.array ?? []).enumerated()), id: \.offset) {
+        index, change in
+        Toggle(
+          isOn: Binding(
+            get: { selectedChanges[item["id"]?.string ?? ""]?.contains(index) == true },
+            set: {
+              if $0 {
+                selectedChanges[item["id"]?.string ?? "", default: []].insert(index)
+              } else {
+                selectedChanges[item["id"]?.string ?? "", default: []].remove(index)
+              }
+            })
+        ) { AIResultView(value: change) }
+      }
+      Button("Apply Selected Changes") {
+        Task {
+          await perform {
+            _ = try await session.aiAPI?.json(
+              "POST", "/career/saved/\(DocumentAPI.component(item["id"]?.string ?? ""))/apply",
+              body: .object([
+                "changes": .array(
+                  (selectedChanges[item["id"]?.string ?? ""] ?? []).sorted().map {
+                    .number(Double($0))
+                  })
+              ]))
+            selectedChanges[item["id"]?.string ?? ""] = []
+            await session.applications?.refresh()
+          }
+        }
+      }.disabled(selectedChanges[item["id"]?.string ?? ""]?.isEmpty != false)
+    }
+  }
+  private func generateButton(_ title: String, task: JSONValue) -> some View {
+    Button(title, systemImage: "sparkles") {
+      Task {
+        await perform {
+          result = try await session.aiAPI?.json(
+            "POST", "/career/generate",
+            body: .object([
+              "applicationId": .string(application.id),
+              "locale": .string(Locale.current.identifier.replacingOccurrences(of: "_", with: "-")),
+              "task": task,
+            ]))
+        }
+      }
+    }
+  }
+  private func report(_ value: JSONValue) -> String {
+    String(data: (try? value.data()) ?? Data(), encoding: .utf8) ?? "AI result"
+  }
+  private func load() async {
+    guard let api = session.aiAPI else { return }
+    defer { loaded = true }
+    do {
+      workspace = try await api.json("GET", root)
+      saved =
+        try await api.json(
+          "GET", "/career/saved?applicationId=" + DocumentAPI.component(application.id)
+        ).array ?? []
+      stories =
+        try await api.json(
+          "GET", "/career/stories?applicationId=" + DocumentAPI.component(application.id)
+        ).array ?? []
+      facts =
+        try await api.json(
+          "GET", "/career/facts?applicationId=" + DocumentAPI.component(application.id)
+        ).array ?? []
+      if message.isEmpty { message = workspace["message"]?.string ?? "" }
+      error = nil
+    } catch { self.error = AIErrorText.describe(error) }
+  }
+  @discardableResult private func save(_ values: [String: JSONValue]) async -> Bool {
+    var body = values
+    body["expected"] = .object(
+      Dictionary(uniqueKeysWithValues: values.keys.map { ($0, workspace[$0] ?? .null) }))
+    return await perform { _ = try await session.aiAPI?.json("PATCH", root, body: .object(body)) }
+  }
+  @discardableResult private func perform(_ operation: () async throws -> Void) async -> Bool {
+    guard !busy else { return false }
+    busy = true
+    error = nil
+    defer { busy = false }
+    do {
+      try await operation()
+      await load()
+      return true
+    } catch {
+      self.error = AIErrorText.describe(error)
+      return false
+    }
+  }
+}
+
+private struct ApplicationAIWorkActions: View {
+  let data: JSONValue
+  let itemID: String
+  let workspace: JSONValue
+  let facts: [JSONValue]
+  let save: ([String: JSONValue]) async -> Bool
+  let remember: (String) async -> Bool
+  @State private var remembered = false
+  var body: some View {
+    switch data["kind"]?.string {
+    case "fit":
+      ForEach(Array((data["requirements"]?.array ?? []).enumerated()), id: \.offset) {
+        _, requirement in
+        if let text = requirement["text"]?.string {
+          Picker(
+            "Evidence: " + text,
+            selection: Binding(
+              get: { workspace["evidence"]?[text]?.string ?? "" },
+              set: { id in
+                Task {
+                  var evidence = workspace["evidence"] ?? .object([:])
+                  evidence[text] = id.isEmpty ? nil : .string(id)
+                  _ = await save(["evidence": evidence])
+                }
+              })
+          ) {
+            Text("No Linked Fact").tag("")
+            ForEach(Array(facts.enumerated()), id: \.offset) { _, fact in
+              Text(fact["text"]?.string ?? "Fact").tag(fact["id"]?.string ?? "")
+            }
+          }
+        }
+      }
+      if let ask = data["ask"]?["text"]?.string {
+        Button("Save Suggested Question") {
+          Task {
+            var questions = workspace["questions"]?.array ?? []
+            if !questions.contains(where: { $0["text"]?.string == ask }) {
+              questions.append(.object(["text": .string(ask), "origin": .string("From Fit")]))
+              _ = await save(["questions": .array(questions)])
+            }
+          }
+        }
+      }
+    case "briefing":
+      ForEach(Array((data["plan"]?.array ?? []).enumerated()), id: \.offset) { index, row in
+        let key = "plan:" + itemID
+        Toggle(
+          (row["title"]?.string ?? "Preparation") + " · " + String(Int(row["minutes"]?.number ?? 0))
+            + " min",
+          isOn: Binding(
+            get: { workspace["ticks"]?[key]?.array?.contains(.string(String(index))) == true },
+            set: { on in
+              Task {
+                var ticks = workspace["ticks"] ?? .object([:])
+                var values = ticks[key]?.array ?? []
+                values.removeAll { $0 == .string(String(index)) }
+                if on { values.append(.string(String(index))) }
+                ticks[key] = .array(values)
+                _ = await save(["ticks": ticks])
+              }
+            }))
+      }
+    case "debrief":
+      if let text = data["remember"]?.string {
+        Button(remembered ? "Saved to Career Knowledge" : "Remember for This Application") {
+          Task { remembered = await remember(text) }
+        }.disabled(remembered)
+      }
+    default: EmptyView()
+    }
+  }
+}

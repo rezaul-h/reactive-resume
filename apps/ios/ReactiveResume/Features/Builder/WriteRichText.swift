@@ -12,6 +12,8 @@ struct WriteRichText: View {
 	@State private var lastSaved: String?
 	@State private var error: String?
 	@State private var revision = 0
+	@Environment(SessionModel.self) private var session
+	@State private var improve = false
 
 	private var html: String { field.value?.string ?? "" }
 	var body: some View {
@@ -29,8 +31,11 @@ struct WriteRichText: View {
 				}
 			} else { ProgressView("Loading text…") }
 			if let error { Label(error, systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(.red) }
-			if improves { WriteImproveButton() }
+			if improves { Button("Improve", systemImage: "sparkles") { improve = true }.disabled(loaded?.isEditable != true || field.draft.isLocked) }
 		} header: { Text(LocalizedStringKey(title)) }
+		.sheet(isPresented: $improve) {
+			if let renderer = session.drafts?.renderer { ImproveSheet(field: field, renderer: renderer) }
+		}
 		.task(id: html) {
 			guard html != lastSaved else { return }
 			revision += 1

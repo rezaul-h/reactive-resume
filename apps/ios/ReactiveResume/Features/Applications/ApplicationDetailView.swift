@@ -37,11 +37,7 @@ struct ApplicationDetailView: View {
           case "Notes": notesView(app)
           case "Documents": ApplicationDocumentsView(store: store, application: app)
           default:
-            ContentUnavailableView {
-              Label("\(tab) Is Coming Next", systemImage: "sparkles")
-            } description: {
-              Text("Your application is ready. AI workspace tools arrive in the next wave.")
-            }
+            ApplicationAIView(application: app, tab: tab).id(id + tab)
           }
         }
         .navigationTitle(app.company)

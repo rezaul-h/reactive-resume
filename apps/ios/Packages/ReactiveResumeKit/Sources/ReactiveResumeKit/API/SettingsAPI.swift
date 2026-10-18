@@ -14,8 +14,8 @@ public enum SettingsResource: String, Sendable {
 public actor SettingsAPI {
   private let client: Client
   private var reads: [SettingsResource: Data] = [:]
-  public init(origin: String, credential: APICredential) throws {
-    client = try Client(origin: origin, credential: credential)
+  public init(origin: String, credential: APICredential, accountScope: String? = nil) throws {
+    client = try Client(origin: origin, credential: credential, accountScope: accountScope)
 
   }
   public func cached(_ resource: SettingsResource) -> Data? { reads[resource] }

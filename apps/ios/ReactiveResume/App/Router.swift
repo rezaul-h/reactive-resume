@@ -16,6 +16,7 @@ enum Route: Hashable {
 	/// The builder for a resume or letter; `name` shows while it loads.
 	case document(kind: DocumentSummary.Kind, id: String, name: String)
 	case trash
+	case agentThread(id: String)
 	case profile
 	case preferences
 	case licences

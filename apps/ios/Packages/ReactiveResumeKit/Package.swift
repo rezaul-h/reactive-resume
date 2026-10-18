@@ -19,6 +19,7 @@ let package = Package(
 		.library(name: "ReactiveResumeKit", targets: ["ReactiveResumeKit"]),
 	],
 	dependencies: [
+		.package(url: "https://github.com/gonzalezreal/swift-markdown-ui", exact: "2.4.1"),
 		.package(url: "https://github.com/scinfu/SwiftSoup", exact: "2.14.3"),
 		// Pinned exactly: the versions API-N1 verified against the committed spec.
 		.package(url: "https://github.com/apple/swift-openapi-generator", exact: "1.14.1"),
@@ -33,6 +34,7 @@ let package = Package(
 			name: "ReactiveResumeKit",
 			dependencies: [
 				.product(name: "SwiftSoup", package: "SwiftSoup"),
+				.product(name: "MarkdownUI", package: "swift-markdown-ui"),
 				.product(name: "OpenAPIRuntime", package: "swift-openapi-runtime"),
 				.product(name: "OpenAPIURLSession", package: "swift-openapi-urlsession"),
 				.product(name: "HTTPTypes", package: "swift-http-types"),
@@ -42,7 +44,7 @@ let package = Package(
 			plugins: [.plugin(name: "OpenAPIGenerator", package: "swift-openapi-generator")]
 		),
 		.binaryTarget(name: "NativeCore", path: nativeCore),
-		.testTarget(name: "ReactiveResumeKitTests", dependencies: ["ReactiveResumeKit"]),
+		.testTarget(name: "ReactiveResumeKitTests", dependencies: ["ReactiveResumeKit"], resources: [.copy("Fixtures")]),
 	],
 	swiftLanguageModes: [.v6]
 )

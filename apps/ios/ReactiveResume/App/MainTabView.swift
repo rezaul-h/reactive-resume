@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MainTabView: View {
 	@Environment(Router.self) private var router
+	@Environment(SessionModel.self) private var session
 	/// Shared by document cards (zoom sources) and the builder destination in every tab's stack.
 	@Namespace private var zoom
 
@@ -24,12 +25,14 @@ struct MainTabView: View {
 				TabStack(path: $router.search) { SearchView() }
 			}
 		}
+		.id(session.accountScope)
 		.environment(\.zoomNamespace, zoom)
 		.tabViewStyle(.sidebarAdaptable)
 		// iPad: start in the sidebar, which lists every tab; the top tab bar has room for only two or three of them.
 		.defaultAdaptableTabBarPlacement(.sidebar)
 		.tabBarMinimizeBehavior(.onScrollDown)
 		.onAppear { router.openPending() }
+		.modifier(AIConsentPresenter())
 	}
 }
 
@@ -63,6 +66,7 @@ private struct TabStack<Root: View>: View {
 					BuilderView(kind: kind, id: id, name: name)
 						.navigationTransition(.zoom(sourceID: "\(kind.rawValue):\(id)", in: zoom ?? fallbackZoom))
 				case .trash: TrashView()
+				case let .agentThread(id): AgentThreadDestination(id: id)
 				case .profile: ProfileView()
 				case .preferences: PreferencesView()
 				case .licences: LicencesView()

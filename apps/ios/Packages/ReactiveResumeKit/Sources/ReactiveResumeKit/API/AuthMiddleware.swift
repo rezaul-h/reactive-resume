@@ -20,6 +20,7 @@ public enum APICredential: Sendable {
 /// handle one error type whatever the operation declares.
 struct AuthMiddleware: ClientMiddleware {
 	let credential: APICredential
+	var accountScope: String? = nil
 
 	/// Bodies are collected so a refreshed request can be sent again. App requests are JSON or a single upload.
 	static let maxBodyBytes = 50 * 1024 * 1024
@@ -45,7 +46,16 @@ struct AuthMiddleware: ClientMiddleware {
 		let request = localized
 		let bodyData: Data? = if let body { try await Data(collecting: body, upTo: Self.maxBodyBytes) } else { nil }
 
+		var approvedScope: AIConsent.Permit?
+		if AIConsent.requiresConsent(method: request.method.rawValue, path: request.path ?? "", body: bodyData) {
+			let origin = baseURL.absoluteString.replacingOccurrences(of: "/api/openapi", with: "")
+			approvedScope = try await AIConsent.shared.authorize(origin: origin, path: request.path ?? "", body: bodyData, api: DocumentAPI(origin: origin, credential: credential, accountScope: accountScope))
+		}
+
+		let consentScope = approvedScope
 		@Sendable func send(_ request: HTTPTypes.HTTPRequest) async throws -> Attempt {
+			if let consentScope { try await AIConsent.shared.check(permit: consentScope) }
+			try Task.checkCancellation()
 			let (response, responseBody) = try await next(request, bodyData.map { HTTPBody($0) }, baseURL)
 			guard response.status.kind != .successful else {
 				return Attempt(response: response, body: responseBody, errorBody: nil)
@@ -86,13 +96,13 @@ struct AuthMiddleware: ClientMiddleware {
 
 extension Client {
 	/// The generated client for `origin`'s OpenAPI surface (`<origin>/api/openapi`).
-	init(origin: String, credential: APICredential, session: URLSession = .shared) throws {
+	init(origin: String, credential: APICredential, session: URLSession = .shared, accountScope: String? = nil) throws {
 		guard let url = URL(string: origin + "/api/openapi") else { throw APIError.invalidResponse }
 		self.init(
 			serverURL: url,
 			configuration: Configuration(dateTranscoder: .iso8601WithFractionalSeconds),
 			transport: URLSessionTransport(configuration: .init(session: session)),
-			middlewares: [ExplicitNullMiddleware(), AuthMiddleware(credential: credential)]
+			middlewares: [ExplicitNullMiddleware(), AuthMiddleware(credential: credential, accountScope: accountScope)]
 		)
 	}
 }

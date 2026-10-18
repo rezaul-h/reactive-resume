@@ -5,12 +5,13 @@ import SwiftUI
 /// The builder's panels. The web has Write, Design and Check modes plus Page on phones; Share, History and Export
 /// are its bar actions.
 enum BuilderPanel: String, CaseIterable, Identifiable {
-	case write, page, design, check, share, history, export
+	case write, page, design, check, share, history, export, assistant
 
 	var id: Self { self }
 
 	var title: LocalizedStringKey {
 		switch self {
+		case .assistant: "Assistant"
 		case .write: "Write"
 		case .page: "Page"
 		case .design: "Design"
@@ -23,6 +24,7 @@ enum BuilderPanel: String, CaseIterable, Identifiable {
 
 	var systemImage: String {
 		switch self {
+		case .assistant: "sparkles"
 		case .write: "square.and.pencil"
 		case .page: "doc.richtext"
 		case .design: "paintpalette"
@@ -40,7 +42,7 @@ enum BuilderPanel: String, CaseIterable, Identifiable {
 
 	/// The "More Panels" menu; letters have no public link.
 	static func more(_ kind: DocumentAPI.Kind) -> [BuilderPanel] {
-		kind == .resume ? [.share, .history, .export] : [.history, .export]
+		kind == .resume ? [.assistant, .share, .history, .export] : [.assistant, .history, .export]
 	}
 }
 
@@ -145,6 +147,8 @@ private struct BuilderContent: View {
 
 	@ViewBuilder private func panelView(_ panel: BuilderPanel) -> some View {
 		switch panel {
+		case .assistant:
+			AgentThreadsView(draft: draft, renderer: drafts.renderer)
 		case .write:
 			if draft.kind == .resume {
 				BasicsForm(draft: draft, focusRequest: writeFocus)

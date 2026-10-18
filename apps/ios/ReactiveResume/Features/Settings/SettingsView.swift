@@ -39,6 +39,10 @@ struct SettingsView: View {
 				Text("These open your account settings on \(ServerConfig.displayHost(session.server)) in a browser sheet. You may need to sign in there.")
 			}
 
+			Section("AI Safety") {
+				NavigationLink("Safety & Blocked Authors") { SafetySettingsView() }
+			}
+
 			Section("About") {
 				LabeledContent("Version", value: AppInfo.version)
 				NavigationLink(value: Route.licences) { Text("Licences") }

@@ -16,7 +16,7 @@ struct CheckPanel: View {
 	@State private var issues: [CheckIssue] = []
 	@State private var failure: String?
 
-	enum Tab: Hashable { case issues, match, parser }
+	enum Tab: Hashable { case issues, match, parser, writing }
 
 	var body: some View {
 		Form {
@@ -32,12 +32,14 @@ struct CheckPanel: View {
 					Text("Issues \(issues.count)").tag(Tab.issues)
 					Text("Job Match").tag(Tab.match)
 					Text("Parser").tag(Tab.parser)
+					Text("Writing").tag(Tab.writing)
 				}
 				.pickerStyle(.segmented)
 			}
 			switch tab {
 			case .issues: if let report { IssuesView(draft: draft, report: report, issues: issues) }
 			case .match: JobMatchView(draft: draft, renderer: renderer)
+			case .writing: WritingReviewSection(draft: draft, renderer: renderer)
 			case .parser: ParserView(preview: preview, renderer: renderer, issues: issues)
 			}
 		}

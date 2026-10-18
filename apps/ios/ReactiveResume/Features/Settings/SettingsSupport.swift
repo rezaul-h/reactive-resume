@@ -13,12 +13,12 @@ import SwiftUI
     scope = next
     #if DEBUG
       if let key = ProcessInfo.processInfo.environment["RR_DEBUG_API_KEY"] {
-        api = try? SettingsAPI(origin: session.server, credential: .apiKey(key))
+        api = try? SettingsAPI(origin: session.server, credential: .apiKey(key), accountScope: session.accountScope)
       } else {
-        api = try? SettingsAPI(origin: session.server, credential: .session(session.auth))
+        api = try? SettingsAPI(origin: session.server, credential: .session(session.auth), accountScope: session.accountScope)
       }
     #else
-      api = try? SettingsAPI(origin: session.server, credential: .session(session.auth))
+      api = try? SettingsAPI(origin: session.server, credential: .session(session.auth), accountScope: session.accountScope)
     #endif
   }
 }

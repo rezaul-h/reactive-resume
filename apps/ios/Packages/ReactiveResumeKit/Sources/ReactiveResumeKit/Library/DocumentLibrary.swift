@@ -39,7 +39,7 @@ public final class DocumentLibrary {
 
 	public init(origin: String, scope: String, credential: APICredential) throws {
 		self.origin = origin
-		client = try Client(origin: origin, credential: credential)
+		client = try Client(origin: origin, credential: credential, accountScope: scope)
 		cache = try? LibraryCache.open(scope: scope)
 	}
 

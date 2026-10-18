@@ -26,7 +26,7 @@ public struct ApplicationNoteDraft: Codable, Sendable {
   private var started = false
   public init(origin: String, scope: String, credential: APICredential) throws {
     self.scope = scope
-    api = try ApplicationsAPI(origin: origin, credential: credential)
+    api = try ApplicationsAPI(origin: origin, credential: credential, accountScope: scope)
     cacheTask = Task.detached { try ApplicationsCache.open(scope: scope) }
   }
   public func start() async {

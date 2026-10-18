@@ -51,6 +51,7 @@ final class SessionModel {
 				await loadUser()
 			} else {
 				await applications?.deactivate()
+				AIConsent.shared.connect(scope: nil)
 				user = nil
 				library = nil
 				applications = nil
@@ -63,6 +64,7 @@ final class SessionModel {
 	private func openLibrary(_ account: Account, credential: APICredential) {
 		guard libraryScope != account.scope else { return }
 		libraryScope = account.scope
+		AIConsent.shared.connect(scope: account.scope)
 		library = try? DocumentLibrary(origin: account.server, scope: account.scope, credential: credential)
 		applications = try? ApplicationsStore(origin: account.server, scope: account.scope, credential: credential)
 		drafts = DraftStore(origin: account.server, scope: account.scope, credential: credential)
@@ -85,6 +87,7 @@ final class SessionModel {
 
 	/// Signs out and deletes the account's cached documents.
 	func signOut(keepDrafts: Bool = false) async {
+		AIConsent.shared.connect(scope: nil)
 		let scope = libraryScope
 		await applications?.deactivate()
 		#if DEBUG

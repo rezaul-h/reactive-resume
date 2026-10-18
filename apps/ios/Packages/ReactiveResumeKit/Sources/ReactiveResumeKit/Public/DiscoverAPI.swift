@@ -58,27 +58,23 @@ public protocol PublicSafetyActions: Sendable {
   func isBlocked(username: String) async -> Bool
 }
 
-public actor LocalPublicSafetyActions: PublicSafetyActions {
-  private let api: DocumentAPI
-  private let key: String
+/// Public-viewer safety backed by the shared Safety layer: the same blocked-authors list Settings manages, and the
+/// same private report queue as every AI surface.
+public struct LocalPublicSafetyActions: PublicSafetyActions {
+  private let reports: SafetyAPI
+  private let scope: String
   public init(api: DocumentAPI, scope: String) {
-    self.api = api
-    key = "publicBlockedAuthors." + scope
+    reports = SafetyAPI(api: api)
+    self.scope = scope
   }
-  public func isBlocked(username: String) -> Bool {
-    (UserDefaults.standard.stringArray(forKey: key) ?? []).contains(username.lowercased())
+  public func isBlocked(username: String) async -> Bool {
+    await MainActor.run { SharedAuthorBlock.contains(username, scope: scope) }
   }
-  public func block(username: String) {
-    var blocked = Set(UserDefaults.standard.stringArray(forKey: key) ?? [])
-    blocked.insert(username.lowercased())
-    UserDefaults.standard.set(Array(blocked), forKey: key)
+  public func block(username: String) async {
+    await MainActor.run { SharedAuthorBlock.set(username, blocked: true, scope: scope) }
   }
   public func report(url: URL, reason: String, note: String) async throws {
-    _ = try await api.json(
-      "POST", "/ai/content-reports",
-      body: .object([
-        "source": .string("public-resume"), "reason": .string(reason),
-        "content": .string(url.absoluteString), "note": .string(note),
-      ]))
+    _ = try await reports.report(
+      source: "public-resume", reason: reason, content: url.absoluteString, note: note)
   }
 }

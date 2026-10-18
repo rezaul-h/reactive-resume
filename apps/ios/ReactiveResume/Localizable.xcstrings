@@ -74,8 +74,24 @@
         }
       }
     },
+    "%lld" : {
+
+    },
     "%lld Selected" : {
 
+    },
+    "%lld found" : {
+
+    },
+    "%lld found, %lld unreadable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld found, %2$lld unreadable"
+          }
+        }
+      }
     },
     "%lld of %lld" : {
       "localizations" : {
@@ -87,22 +103,138 @@
         }
       }
     },
+    "%lld of %lld checks pass." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld checks pass."
+          }
+        }
+      }
+    },
+    "%lld of %lld posting terms appear" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld posting terms appear"
+          }
+        }
+      }
+    },
+    "%lld to review" : {
+
+    },
+    "2 Hours Before" : {
+
+    },
+    "24 Hours Before" : {
+
+    },
+    "AI Provider" : {
+
+    },
+    "AI Providers" : {
+
+    },
+    "AI Safety" : {
+
+    },
+    "AI reviews clarity and phrasing. It is not part of the readability score. Check every suggestion against your experience before accepting." : {
+
+    },
     "API Keys" : {
 
     },
     "About" : {
 
     },
+    "Accept" : {
+
+    },
+    "Account Data" : {
+
+    },
+    "Add Fact" : {
+
+    },
+    "Add Story" : {
+
+    },
     "Add Tag" : {
+
+    },
+    "Add a Result" : {
+
+    },
+    "Add to Skills" : {
+
+    },
+    "Additional Details (Optional)" : {
 
     },
     "All" : {
 
     },
+    "Allow Scheduled Sharing" : {
+
+    },
+    "Allow This Operation" : {
+
+    },
+    "Already Covered" : {
+
+    },
+    "Answer in Your Own Words" : {
+
+    },
+    "Application" : {
+
+    },
+    "Application Answers" : {
+
+    },
     "Applications" : {
 
     },
+    "Apply Selected Changes" : {
+
+    },
+    "Ask Before Saving" : {
+
+    },
+    "Ask Coach About This Application" : {
+
+    },
+    "Ask your coach or assistant. Choose the context you want to share." : {
+
+    },
+    "Assistant" : {
+
+    },
+    "Attach File" : {
+
+    },
+    "Base Pay Difference" : {
+
+    },
     "Basics" : {
+
+    },
+    "Block" : {
+
+    },
+    "Block Shared Author" : {
+
+    },
+    "Block this shared author?" : {
+
+    },
+    "Blocked Shared Authors" : {
+
+    },
+    "Blocking hides all shared resumes at this username on this device, for this account and server. It is not a server-wide ban. A changed username is a new address." : {
 
     },
     "Body" : {
@@ -114,7 +246,22 @@
     "Cancel" : {
 
     },
+    "Cancel Editing Answer" : {
+
+    },
     "Career" : {
+
+    },
+    "Career Knowledge" : {
+
+    },
+    "Career Memory" : {
+
+    },
+    "Career Preferences" : {
+
+    },
+    "Category" : {
 
     },
     "Changes to “%@” were saved on another device. Your edits are still on this device. Choose which version to keep." : {
@@ -123,7 +270,28 @@
     "Check" : {
 
     },
+    "Check Views" : {
+
+    },
+    "Check that every fact is accurate before accepting." : {
+
+    },
+    "Check your experience against this posting. Review evidence and gaps before applying." : {
+
+    },
     "Checking %@…" : {
+
+    },
+    "Checks by Category" : {
+
+    },
+    "Choose Interview" : {
+
+    },
+    "Choose a tested AI provider in Settings → AI Providers, then try again." : {
+
+    },
+    "Choose a tested provider in Settings." : {
 
     },
     "Choose another Reactive Resume server" : {
@@ -132,19 +300,43 @@
     "Choose your theme, language and defaults here in a later update." : {
 
     },
+    "Clear" : {
+
+    },
     "Clear Filters" : {
 
     },
     "Clear Search and Filters" : {
 
     },
+    "Close" : {
+
+    },
+    "Coach" : {
+
+    },
     "Coming next. Until then, use the web app for this." : {
+
+    },
+    "Comparison" : {
+
+    },
+    "Connected Apps & MCP" : {
+
+    },
+    "Content or Public Resume URL" : {
 
     },
     "Continue as Guest" : {
 
     },
     "Continue in Browser" : {
+
+    },
+    "Conversation Name" : {
+
+    },
+    "Conversation Unavailable" : {
 
     },
     "Copy Public Link" : {
@@ -159,13 +351,22 @@
     "Copy for a Job…" : {
 
     },
+    "Copy or Share" : {
+
+    },
     "Couldn't Open This Document" : {
 
     },
     "Couldn't Show the Page" : {
 
     },
+    "Couldn't load text. Original content is preserved." : {
+
+    },
     "Couldn't reach the server. Your edits are still on this device. Try again." : {
+
+    },
+    "Couldn't save this formatting. Your text remains here; remove unsupported formatting and try again." : {
 
     },
     "Couldn’t Load Documents" : {
@@ -192,6 +393,21 @@
     "Created" : {
 
     },
+    "Currency" : {
+
+    },
+    "Data Sharing" : {
+
+    },
+    "Data sharing cancelled. No new AI request was sent." : {
+
+    },
+    "Dates" : {
+
+    },
+    "Delete" : {
+
+    },
     "Delete Account" : {
 
     },
@@ -199,6 +415,21 @@
 
     },
     "Delete Now…" : {
+
+    },
+    "Delete Saved Item" : {
+
+    },
+    "Delete Schedule" : {
+
+    },
+    "Delete saved work?" : {
+
+    },
+    "Delete this conversation?" : {
+
+    },
+    "Delete this schedule?" : {
 
     },
     "Delete “%@” now?" : {
@@ -213,16 +444,43 @@
     "Design" : {
 
     },
+    "Destination" : {
+
+    },
+    "Different currencies, pay periods or unknown pay cannot be compared without guessing." : {
+
+    },
+    "Discard" : {
+
+    },
     "Discard your edits on this device and load the saved version." : {
 
     },
     "Discard your edits on this device?" : {
 
     },
+    "Document" : {
+
+    },
     "Documents" : {
 
     },
+    "Don't Share" : {
+
+    },
     "Done" : {
+
+    },
+    "Draft Letter" : {
+
+    },
+    "Draft with AI" : {
+
+    },
+    "Drafting…" : {
+
+    },
+    "Drafts use the linked resume and application posting. Review all facts before keeping text." : {
 
     },
     "Duplicate" : {
@@ -231,10 +489,25 @@
     "Duplicated" : {
 
     },
+    "Edit Answer" : {
+
+    },
+    "Edit Preferences" : {
+
+    },
+    "Edit this field on the web" : {
+
+    },
     "Edit your name, username, picture and locale here in a later update." : {
 
     },
     "Email" : {
+
+    },
+    "Email Results" : {
+
+    },
+    "Enabled" : {
 
     },
     "Enter an address like resume.example.org." : {
@@ -243,7 +516,22 @@
     "Enter the address you open Reactive Resume at in a browser. The app checks that the server allows app sign-in." : {
 
     },
+    "Every %lld Days" : {
+
+    },
+    "Exclude" : {
+
+    },
     "Export" : {
+
+    },
+    "Extracted from the PDF on the page · reading order" : {
+
+    },
+    "Fact" : {
+
+    },
+    "Facts" : {
 
     },
     "Filter" : {
@@ -255,7 +543,16 @@
     "Fit Page" : {
 
     },
+    "Follow-up" : {
+
+    },
     "For" : {
+
+    },
+    "For this visit only. Nothing is uploaded: the match runs on this device." : {
+
+    },
+    "Forget" : {
 
     },
     "Full Name" : {
@@ -264,10 +561,25 @@
     "Go" : {
 
     },
+    "Hard for software to read" : {
+
+    },
     "Headline" : {
 
     },
+    "Hidden: %@" : {
+
+    },
     "History" : {
+
+    },
+    "How It Landed" : {
+
+    },
+    "If web access is used, links and search terms also go to the configured web search service and the sites being read." : {
+
+    },
+    "Ignore" : {
 
     },
     "Import a Resume" : {
@@ -277,6 +589,37 @@
 
     },
     "Importing %@…" : {
+
+    },
+    "Improve" : {
+
+    },
+    "Improve with Request" : {
+
+    },
+    "Include" : {
+
+    },
+    "Interview" : {
+
+    },
+    "Interview Preparation" : {
+
+    },
+    "Interview Question" : {
+
+    },
+    "Issue %lld: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Issue %1$lld: %2$@"
+          }
+        }
+      }
+    },
+    "Issues %lld" : {
 
     },
     "It will be deleted for good and can’t be restored." : {
@@ -294,13 +637,34 @@
     "Job" : {
 
     },
+    "Job Match" : {
+
+    },
+    "Job Posting" : {
+
+    },
+    "Keep" : {
+
+    },
+    "Keep Draft" : {
+
+    },
     "Keep Mine" : {
 
     },
     "Keep in Trash" : {
 
     },
+    "Kind" : {
+
+    },
     "Last Edited" : {
+
+    },
+    "Latest Result" : {
+
+    },
+    "Lead Time" : {
 
     },
     "Legacy Word files aren’t supported. Open the file in Word and save it as .docx first." : {
@@ -327,7 +691,22 @@
     "Linked Accounts" : {
 
     },
+    "Linked Application" : {
+
+    },
+    "Links" : {
+
+    },
+    "Live · updates as you edit" : {
+
+    },
+    "Loading text…" : {
+
+    },
     "Location" : {
+
+    },
+    "Locations (comma separated)" : {
 
     },
     "Lock" : {
@@ -339,16 +718,49 @@
     "Locked" : {
 
     },
+    "Make It Shorter" : {
+
+    },
     "Make Private" : {
 
     },
     "Make Public" : {
 
     },
+    "Mark Submitted" : {
+
+    },
+    "Mark this application as submitted?" : {
+
+    },
     "Markdown" : {
 
     },
+    "Maximum Office Days (0–5, optional)" : {
+
+    },
+    "Message" : {
+
+    },
+    "Message Received" : {
+
+    },
+    "Minimum Base Pay (optional)" : {
+
+    },
+    "Mixed" : {
+
+    },
     "More Panels" : {
+
+    },
+    "More Personal" : {
+
+    },
+    "Morning Of" : {
+
+    },
+    "Mostly readable" : {
 
     },
     "Move to Trash" : {
@@ -370,6 +782,9 @@
     "New" : {
 
     },
+    "New Conversation" : {
+
+    },
     "New Cover Letter" : {
 
     },
@@ -385,10 +800,22 @@
     "Next Page" : {
 
     },
+    "No" : {
+
+    },
     "No Applications Yet" : {
 
     },
+    "No Conversations" : {
+
+    },
     "No Documents Yet" : {
+
+    },
+    "No Linked Fact" : {
+
+    },
+    "No Offers Yet" : {
 
     },
     "No Reactive Resume server answered at this address." : {
@@ -400,7 +827,25 @@
     "No applications yet. Add one in Applications first." : {
 
     },
+    "No blocked authors." : {
+
+    },
     "No job yet" : {
+
+    },
+    "No terms stood out in this posting." : {
+
+    },
+    "None" : {
+
+    },
+    "Not True for Me, Hide It" : {
+
+    },
+    "Not Well" : {
+
+    },
+    "Not in Your Resume · Add Only If True" : {
 
     },
     "Not saved" : {
@@ -409,10 +854,25 @@
     "Nothing Matches These Filters" : {
 
     },
+    "Nothing saved yet." : {
+
+    },
+    "Nothing to fix. Every check passes." : {
+
+    },
+    "Notice Weeks (0–52, optional)" : {
+
+    },
+    "Off" : {
+
+    },
     "Offline" : {
 
     },
     "Offline · saved on this device" : {
+
+    },
+    "Once" : {
 
     },
     "Open" : {
@@ -431,6 +891,18 @@
 
     },
     "Opens the editor on your name. Nothing else to fill in first." : {
+
+    },
+    "Opportunity Discovery" : {
+
+    },
+    "Origin" : {
+
+    },
+    "Original HTML" : {
+
+    },
+    "Original formatting is preserved. Your PDF still includes this content." : {
 
     },
     "PDF" : {
@@ -455,13 +927,37 @@
     "Panel" : {
 
     },
+    "Paragraph or Bullet" : {
+
+    },
+    "Parser" : {
+
+    },
+    "Passage" : {
+
+    },
     "Passkeys" : {
 
     },
     "Password" : {
 
     },
+    "Paste a job posting…" : {
+
+    },
+    "Paste a recruiter message or offer" : {
+
+    },
+    "Paste an offer into an application's Messages tab." : {
+
+    },
+    "Pay Period" : {
+
+    },
     "Phone" : {
+
+    },
+    "Plan What to Ask" : {
 
     },
     "Preferences" : {
@@ -473,7 +969,13 @@
     "Previous Page" : {
 
     },
+    "Previous Results" : {
+
+    },
     "Profile" : {
+
+    },
+    "Provider retention and use follow its privacy policy. Declining prevents this operation and leaves other app features available." : {
 
     },
     "Public" : {
@@ -485,19 +987,91 @@
     "Public resumes open here in a later update." : {
 
     },
+    "Question" : {
+
+    },
+    "Questions to Ask" : {
+
+    },
     "Reactive Resume" : {
+
+    },
+    "Readability score: %lld out of 100" : {
 
     },
     "Reading Word files needs an AI provider. Set one up on the web in Settings, or import a PDF or JSON file instead." : {
 
     },
+    "Reading the PDF…" : {
+
+    },
+    "Reading the posting…" : {
+
+    },
+    "Reads cleanly" : {
+
+    },
     "Ready for sign-in" : {
+
+    },
+    "Reason" : {
+
+    },
+    "Reasoning" : {
+
+    },
+    "Recalled" : {
 
     },
     "Redo" : {
 
     },
+    "Refresh Transcript" : {
+
+    },
+    "Reject" : {
+
+    },
+    "Reload" : {
+
+    },
+    "Remember for This Application" : {
+
+    },
+    "Remove" : {
+
+    },
+    "Remove Answer" : {
+
+    },
+    "Remove Included Offers (%lld)" : {
+
+    },
+    "Remove this career knowledge?" : {
+
+    },
     "Rename" : {
+
+    },
+    "Replace Passage" : {
+
+    },
+    "Reply interrupted. Resume or refresh the transcript; do not resend the message." : {
+
+    },
+    "Replying…" : {
+
+    },
+    "Report AI Content" : {
+
+    },
+    "Report Public Resume" : {
+
+    },
+    "Report received" : {
+
+    },
+    "Reports are private. They go to the operator of your selected server for review, not to other users. Include only content needed to review the problem." : {
 
     },
     "Restore" : {
@@ -515,13 +1089,49 @@
     "Retry Saving" : {
 
     },
+    "Review Writing" : {
+
+    },
+    "Run At" : {
+
+    },
+    "Safety" : {
+
+    },
+    "Safety & Blocked Authors" : {
+
+    },
     "Sample resume" : {
 
     },
     "Save" : {
 
     },
+    "Save Answer" : {
+
+    },
+    "Save Answers Snapshot" : {
+
+    },
+    "Save Automatically" : {
+
+    },
+    "Save Message" : {
+
+    },
+    "Save Question" : {
+
+    },
+    "Save Schedule" : {
+
+    },
+    "Save Suggested Question" : {
+
+    },
     "Save a Copy" : {
+
+    },
+    "Save accomplishments, experience and skills for your coach." : {
 
     },
     "Save your version over theirs." : {
@@ -533,13 +1143,37 @@
     "Saved" : {
 
     },
+    "Saved Kind" : {
+
+    },
+    "Saved Work" : {
+
+    },
+    "Saved to Career Knowledge" : {
+
+    },
     "Saving…" : {
+
+    },
+    "Schedule" : {
+
+    },
+    "Schedules run on your server and can share data repeatedly while enabled. This does not enable push notifications or device reminders." : {
+
+    },
+    "Score" : {
 
     },
     "Search" : {
 
     },
+    "Search Query" : {
+
+    },
     "Search covers titles, tags and linked applications." : {
+
+    },
+    "Sections" : {
 
     },
     "Security & Sign-In" : {
@@ -557,7 +1191,19 @@
     "Self-Hosted Server" : {
 
     },
+    "Send" : {
+
+    },
+    "Send Answer" : {
+
+    },
+    "Send Private Report" : {
+
+    },
     "Server" : {
+
+    },
+    "Server Default" : {
 
     },
     "Server: %@" : {
@@ -569,7 +1215,28 @@
     "Share" : {
 
     },
+    "Share Across Applications" : {
+
+    },
+    "Share Context" : {
+
+    },
+    "Share with AI?" : {
+
+    },
+    "Shared Author Blocked" : {
+
+    },
     "Sharing" : {
+
+    },
+    "Shorter" : {
+
+    },
+    "Show %lld Ignored Issues Again" : {
+
+    },
+    "Show Hidden Terms Again" : {
 
     },
     "Shows the tags they all share. Tags you add go on every document; tags you remove come off every one. Locked documents are left as they are." : {
@@ -590,6 +1257,9 @@
     "Signed Out" : {
 
     },
+    "Simulated" : {
+
+    },
     "Sort By" : {
 
     },
@@ -602,13 +1272,43 @@
     "Start From" : {
 
     },
+    "Start a Conversation" : {
+
+    },
     "Start from one you have and link the application." : {
+
+    },
+    "Start with a question about your career or document." : {
+
+    },
+    "Stop" : {
+
+    },
+    "Stories" : {
+
+    },
+    "Story" : {
+
+    },
+    "Stronger Verb" : {
+
+    },
+    "Submission Checklist" : {
+
+    },
+    "Suggestion" : {
 
     },
     "Suggestions" : {
 
     },
+    "Summary" : {
+
+    },
     "Tags" : {
+
+    },
+    "Tags (comma separated)" : {
 
     },
     "Tags for %lld Documents" : {
@@ -626,6 +1326,18 @@
     "Take Theirs" : {
 
     },
+    "Target Roles (comma separated)" : {
+
+    },
+    "Text layer ✓ · 1 column" : {
+
+    },
+    "Text layer ✓ · 2 columns" : {
+
+    },
+    "The checks couldn't run. Edit anything to try again." : {
+
+    },
     "The connection was interrupted. Try again." : {
 
     },
@@ -636,6 +1348,15 @@
 
     },
     "The official server" : {
+
+    },
+    "The page's PDF couldn't be read. Edit anything to render it again." : {
+
+    },
+    "The posting from the application this resume was made for. The match runs on this device." : {
+
+    },
+    "The score counts how reliably software reads your resume. It doesn't predict whether you'll be shortlisted." : {
 
     },
     "The server couldn’t complete the request. Try again." : {
@@ -653,16 +1374,31 @@
     "These open your account settings on %@ in a browser sheet. You may need to sign in there." : {
 
     },
+    "This PDF has no text layer, so a parser reads nothing from it." : {
+
+    },
     "This document is locked. Unlock it before keeping your edits here, or save a copy." : {
 
     },
+    "This enables recurring processing while the schedule is on, using your server's selected providers. Turn the schedule off to stop future runs. Email delivery is separately optional." : {
+
+    },
     "This file type can’t be imported. Use a PDF, Word, Reactive Resume or JSON Resume file, or a LinkedIn export (.zip)." : {
+
+    },
+    "This hides every shared resume at this username on this device, scoped to your account and server. It does not ban the author or send a report." : {
 
     },
     "This letter changed elsewhere" : {
 
     },
     "This letter is locked and cannot be updated." : {
+
+    },
+    "This passage changed. Ask for a fresh suggestion." : {
+
+    },
+    "This records your current documents and answers as submitted. It does not send them to an employer." : {
 
     },
     "This resume changed elsewhere" : {
@@ -678,6 +1414,9 @@
 
     },
     "This server’s sign-in settings point to a different address." : {
+
+    },
+    "Timezone" : {
 
     },
     "Titles, tags and applications" : {
@@ -704,6 +1443,15 @@
     "Type" : {
 
     },
+    "Unblock" : {
+
+    },
+    "Unblock Shared Author" : {
+
+    },
+    "Unblock this shared author?" : {
+
+    },
     "Undo" : {
 
     },
@@ -719,6 +1467,12 @@
     "Untitled resume" : {
 
     },
+    "Update" : {
+
+    },
+    "Update Answer" : {
+
+    },
     "Updated %lld of %lld. Locked documents, and letters for public links, were skipped." : {
       "localizations" : {
         "en" : {
@@ -729,19 +1483,52 @@
         }
       }
     },
+    "Uploading…" : {
+
+    },
     "Use Server" : {
+
+    },
+    "Use Suggested Answer" : {
 
     },
     "Version" : {
 
     },
+    "Web Access" : {
+
+    },
+    "Web Search" : {
+
+    },
     "Website" : {
+
+    },
+    "Well" : {
 
     },
     "Word (DOCX)" : {
 
     },
+    "Working…" : {
+
+    },
     "Write" : {
+
+    },
+    "Writing" : {
+
+    },
+    "Writing Review" : {
+
+    },
+    "Yes" : {
+
+    },
+    "You" : {
+
+    },
+    "You answered: %@" : {
 
     },
     "You don’t have a resume to copy yet. Import or create a resume first, then return to copy it for this job." : {
@@ -750,13 +1537,28 @@
     "Your Account" : {
 
     },
+    "Your Answer" : {
+
+    },
     "Your Career Workspace" : {
+
+    },
+    "Your Data & Tools" : {
+
+    },
+    "Your Request" : {
 
     },
     "Your changes on this device will be replaced by the saved version." : {
 
     },
     "Your coach, knowledge and offers will appear here." : {
+
+    },
+    "Your letter changed. Keep your edits or generate a fresh draft." : {
+
+    },
+    "Your request and relevant resume, letter, posting, application, career knowledge, conversation history and attachments can contain personal information. This operation sends data through your server to this provider, according to the feature and context you selected." : {
 
     },
     "Your resumes and cover letters will appear here." : {
@@ -795,8 +1597,33 @@
     "^[%lld document](inflect: true) updated" : {
 
     },
+    "bullet {n}" : {
+
+    },
+    "issue %lld" : {
+
+    },
+    "not found" : {
+
+    },
+    "not scored" : {
+
+    },
+    "paragraph {n}" : {
+
+    },
     "resume.example.org" : {
 
+    },
+    "“%@” appears %lld× in the posting. If it's part of your experience, add it where it belongs." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "“%1$@” appears %2$lld× in the posting. If it's part of your experience, add it where it belongs."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

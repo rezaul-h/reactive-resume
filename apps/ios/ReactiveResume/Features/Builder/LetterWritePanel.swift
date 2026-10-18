@@ -34,6 +34,7 @@ struct LetterWritePanel: View {
 			}
 			LetterFromSection(draft: draft, library: library, disabled: disabled, change: change)
 			LetterBodySections(draft: draft, renderer: renderer, structured: structured)
+			LetterDraftSection(draft: draft, renderer: renderer)
 			LetterLengthSection(html: letter["content"]?.string ?? "")
 			LetterDesignNote(letter: letter, openDesign: openDesign)
 		}
