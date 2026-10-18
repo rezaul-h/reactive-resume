@@ -1,0 +1,4 @@
+[submodule "packages/native-core/rust/harfbuzz"]
+	path = packages/native-core/rust/harfbuzz
+	url = https://github.com/harfbuzz/harfbuzz
+	shallow = true

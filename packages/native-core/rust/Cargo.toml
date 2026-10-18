@@ -12,7 +12,6 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 forme-pdf = "=0.28.0"
 serde_json = "1"
 base64 = "0.22"
-harfbuzz-sys = { version = "=0.8.0", default-features = false, features = ["bundled"] }
 rquickjs = { version = "=0.14.0", features = ["array-buffer"] }
 url = "2"
 

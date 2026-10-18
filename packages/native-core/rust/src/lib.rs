@@ -3,7 +3,6 @@
 //! and JNI (`jni_bridge`).
 
 use base64::Engine as _;
-use harfbuzz_sys as hb;
 use rquickjs::{
     function::Opt, prelude::Func, promise::PromiseState, qjs, Context, Ctx, Exception, Function, Module, Object,
     Persistent, Promise, Runtime, TypedArray, Value,
@@ -204,12 +203,38 @@ fn parse_url<'js>(ctx: Ctx<'js>, input: String, base: Opt<String>) -> rquickjs::
     Ok(parts.into_value())
 }
 
-extern "C" {
-    fn hb_subset_input_create_or_fail() -> *mut std::ffi::c_void;
-    fn hb_subset_input_destroy(input: *mut std::ffi::c_void);
-    fn hb_subset_input_unicode_set(input: *mut std::ffi::c_void) -> *mut hb::hb_set_t;
-    fn hb_subset_input_set(input: *mut std::ffi::c_void, set_type: u32) -> *mut hb::hb_set_t;
-    fn hb_subset_or_fail(face: *mut hb::hb_face_t, input: *const std::ffi::c_void) -> *mut hb::hb_face_t;
+/// The HarfBuzz calls `subset_font` makes (built in build.rs).
+mod hb {
+    use std::ffi::{c_char, c_uint, c_void};
+    pub enum Blob {}
+    pub enum Face {}
+    pub enum Set {}
+    pub enum SubsetInput {}
+    pub const MEMORY_MODE_DUPLICATE: c_uint = 0;
+    pub const SUBSET_SETS_LAYOUT_FEATURE_TAG: c_uint = 6;
+    extern "C" {
+        pub fn hb_blob_create(
+            data: *const c_char,
+            length: c_uint,
+            mode: c_uint,
+            user_data: *mut c_void,
+            destroy: Option<unsafe extern "C" fn(*mut c_void)>,
+        ) -> *mut Blob;
+        pub fn hb_blob_destroy(blob: *mut Blob);
+        pub fn hb_blob_get_data(blob: *mut Blob, length: *mut c_uint) -> *const c_char;
+        pub fn hb_face_create(blob: *mut Blob, index: c_uint) -> *mut Face;
+        pub fn hb_face_destroy(face: *mut Face);
+        pub fn hb_face_get_glyph_count(face: *const Face) -> c_uint;
+        pub fn hb_face_reference_blob(face: *mut Face) -> *mut Blob;
+        pub fn hb_set_add(set: *mut Set, codepoint: u32);
+        pub fn hb_set_clear(set: *mut Set);
+        pub fn hb_set_invert(set: *mut Set);
+        pub fn hb_subset_input_create_or_fail() -> *mut SubsetInput;
+        pub fn hb_subset_input_destroy(input: *mut SubsetInput);
+        pub fn hb_subset_input_set(input: *mut SubsetInput, set_type: c_uint) -> *mut Set;
+        pub fn hb_subset_input_unicode_set(input: *mut SubsetInput) -> *mut Set;
+        pub fn hb_subset_or_fail(face: *mut Face, input: *const SubsetInput) -> *mut Face;
+    }
 }
 
 /// The font with only the glyphs `text` needs, keeping every layout feature (as the web's harfbuzzjs preparer).
@@ -222,7 +247,7 @@ pub fn subset_font(font: &[u8], text: &str) -> Result<Vec<u8>, String> {
         let blob = hb::hb_blob_create(
             font.as_ptr().cast(),
             font.len() as u32,
-            hb::HB_MEMORY_MODE_DUPLICATE,
+            hb::MEMORY_MODE_DUPLICATE,
             ptr::null_mut(),
             None,
         );
@@ -232,20 +257,20 @@ pub fn subset_font(font: &[u8], text: &str) -> Result<Vec<u8>, String> {
             hb::hb_face_destroy(face);
             return Err("Invalid font".into());
         }
-        let input = hb_subset_input_create_or_fail();
+        let input = hb::hb_subset_input_create_or_fail();
         if input.is_null() {
             hb::hb_face_destroy(face);
             return Err("Cannot allocate font subset input".into());
         }
-        let features = hb_subset_input_set(input, 6); // HB_SUBSET_SETS_LAYOUT_FEATURE_TAG: keep every feature.
+        let features = hb::hb_subset_input_set(input, hb::SUBSET_SETS_LAYOUT_FEATURE_TAG); // Keep every feature.
         hb::hb_set_clear(features);
         hb::hb_set_invert(features);
-        let unicodes = hb_subset_input_unicode_set(input);
+        let unicodes = hb::hb_subset_input_unicode_set(input);
         for ch in text.chars() {
             hb::hb_set_add(unicodes, ch as u32);
         }
-        let subset = hb_subset_or_fail(face, input);
-        hb_subset_input_destroy(input);
+        let subset = hb::hb_subset_or_fail(face, input);
+        hb::hb_subset_input_destroy(input);
         hb::hb_face_destroy(face);
         if subset.is_null() {
             return Err("HarfBuzz could not subset font".into());

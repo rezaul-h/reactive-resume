@@ -99,17 +99,22 @@ for (const crate of crates) {
 		parts.push("## QuickJS-ng (bundled by rquickjs-sys)", "Licence: MIT.");
 		await appendFile(directory, "quickjs/LICENSE");
 	}
-	if (crate.name === "harfbuzz-sys") {
-		const versionHeader = await readFile(join(directory, "harfbuzz/src/hb-version.h"), "utf8");
-		const version = versionHeader.match(/#define HB_VERSION_STRING "([^"]+)"/)?.[1];
-		if (!version) throw new Error("Cannot determine bundled HarfBuzz version");
-		parts.push(
-			`## HarfBuzz ${version} (bundled by harfbuzz-sys)`,
-			"Licence: Old-MIT. Includes the bundled Microsoft USE notice.",
-		);
-		await appendFile(directory, "harfbuzz/COPYING");
-		await appendFile(directory, "harfbuzz/src/ms-use/COPYING");
-	}
+}
+
+// HarfBuzz is built from the rust/harfbuzz submodule (build.rs), not a crate.
+{
+	const directory = join(packageRoot, "rust/harfbuzz");
+	const version = (await readFile(join(directory, "src/hb-version.h"), "utf8")).match(
+		/#define HB_VERSION_STRING "([^"]+)"/,
+	)?.[1];
+	if (!version) throw new Error("Cannot determine the HarfBuzz version: run `git submodule update --init`");
+	parts.push(
+		`## HarfBuzz ${version}`,
+		"Licence: Old-MIT. Includes the bundled Microsoft USE notice.",
+		"Source: https://github.com/harfbuzz/harfbuzz",
+	);
+	await appendFile(directory, "COPYING");
+	await appendFile(directory, "src/ms-use/COPYING");
 }
 
 // pdf.js's legacy build inlines core-js polyfills; its licence is MIT with the copyright the bundle records.

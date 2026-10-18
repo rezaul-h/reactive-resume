@@ -6,26 +6,37 @@ fn main() {
     println!("cargo:rerun-if-changed=build.rs");
 }
 
-/// HarfBuzz's subsetter, which harfbuzz-sys doesn't build.
+/// HarfBuzz's subsetter, built as the web's harfbuzzjs builds `harfbuzz-subset.wasm` (same HarfBuzz commit, from the
+/// `harfbuzz` submodule, and the same configuration), so subsets match the web byte for byte. To upgrade, check out
+/// the commit harfbuzzjs's own `harfbuzz` submodule pins for the version packages/pdf depends on.
 fn harfbuzz_subset() {
-    let include = std::env::var("DEP_HARFBUZZ_INCLUDE").expect("bundled HarfBuzz include path");
-    let mut build = cc::Build::new();
-    build.cpp(true).std("c++11").warnings(false).include(&include);
-    for file in [
-        "hb-subset.cc",
-        "hb-subset-input.cc",
-        "hb-subset-plan.cc",
-        "hb-subset-cff-common.cc",
-        "hb-subset-cff1.cc",
-        "hb-subset-cff2.cc",
-        "hb-subset-instancer-iup.cc",
-        "hb-subset-instancer-solver.cc",
-        "hb-subset-repacker.cc",
-        "graph/gsubgpos-context.cc",
-    ] {
-        build.file(std::path::Path::new(&include).join(file));
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let amalgamation = root.join("harfbuzz/src/harfbuzz-subset.cc");
+    if !amalgamation.exists() {
+        let status = std::process::Command::new("git")
+            .args(["submodule", "update", "--init", "--depth", "1", "harfbuzz"])
+            .current_dir(root)
+            .status();
+        assert!(
+            matches!(status, Ok(status) if status.success()) && amalgamation.exists(),
+            "HarfBuzz sources are missing: run `git submodule update --init packages/native-core/rust/harfbuzz`"
+        );
     }
-    build.define("HAVE_PTHREAD", "1").compile("harfbuzz_subset");
+    cc::Build::new()
+        .cpp(true)
+        .std("c++11")
+        .warnings(false)
+        .file(&amalgamation)
+        .include(root)
+        // harfbuzzjs's Makefile: COMMON_CXXFLAGS and HARFBUZZ_SUBSET_CXXFLAGS.
+        .define("HB_TINY", None)
+        .define("HB_USE_INTERNAL_QSORT", None)
+        .define("HB_EXPERIMENTAL_API", None)
+        .define("HB_CONFIG_OVERRIDE_H", "\"hb-config-override.h\"")
+        .define("HAVE_PTHREAD", "1")
+        .compile("harfbuzz_subset");
+    println!("cargo:rerun-if-changed=hb-config-override.h");
+    println!("cargo:rerun-if-changed=harfbuzz/src");
 }
 
 /// Compiles dist/core.js (from `pnpm --filter @reactive-resume/native-core build`) to little-endian QuickJS
