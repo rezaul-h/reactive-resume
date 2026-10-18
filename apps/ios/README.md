@@ -1,0 +1,80 @@
+# Reactive Resume for iOS
+
+Native SwiftUI app for iPhone and iPad. iOS 26.0+, Swift 6 language mode with complete strict concurrency, Swift Package Manager only, no third-party packages yet.
+
+## Build, run, test
+
+Requires Xcode 26 or later (the iOS 26 SDK).
+
+```sh
+# Logic tests (host, no simulator)
+cd apps/ios/Packages/ReactiveResumeKit && swift test
+
+# App build for a simulator (no signing needed)
+xcodebuild -project apps/ios/ReactiveResume.xcodeproj -scheme ReactiveResume \
+  -destination 'platform=iOS Simulator,name=iPhone 17' build
+
+# What CI runs (.github/workflows/ios.yml): the scheme's test action runs the ReactiveResumeKit tests on the simulator
+xcodebuild build test -project apps/ios/ReactiveResume.xcodeproj -scheme ReactiveResume \
+  -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGNING_ALLOWED=NO
+
+# Install and launch on a booted simulator
+xcrun simctl install booted <DerivedData>/Build/Products/Debug-iphonesimulator/ReactiveResume.app
+xcrun simctl launch booted me.rxresu
+```
+
+DEBUG-only launch argument: `-demo-account` shows the signed-in shell with a fake account and makes no network calls (used for screenshots). It is compiled out of Release builds.
+
+Deep links on the simulator: `xcrun simctl openurl booted me.rxresu://someuser/someslug` (custom scheme) or `https://rxresu.me/someuser/someslug` (Universal Link; Safari offers "Open in Reactive Resume").
+
+Local dev server: DEBUG builds accept `http://localhost` / `http://127.0.0.1` servers. Sign-in then uses the `me.rxresu:/auth/native-callback` redirect, which the server only registers with `FLAG_ALLOW_UNSAFE_OAUTH_REDIRECT_URI=true`.
+
+## Structure
+
+```
+ReactiveResume.xcodeproj    Synchronized folder group: adding a file never edits project.pbxproj.
+ReactiveResume/             App target (UI only)
+  App/                      Entry point, session model, router, tab shell, keyboard commands
+  Features/Auth             Sign-in, server picker
+  Features/Documents        Documents tab
+  Features/Applications     Applications tab
+  Features/Career           Career tab
+  Features/Settings         Settings tab (web rows open the server's settings pages)
+  Features/Public           Public resume viewer (from /{username}/{slug} links)
+  Shared/                   Search tab, browser session helpers
+  Assets.xcassets           AppIcon (light + dark), AccentColor, AppLogo
+  Localizable.xcstrings     String Catalog (English source); InfoPlist.xcstrings for the app name
+Packages/ReactiveResumeKit/ Non-UI logic, unit-tested with `swift test`
+  Auth/                     OAuth 2.1 + PKCE + DCR, Keychain store, session actor (single-flight refresh)
+  Server/                   Server origins, discovery, flags
+  DeepLink/                 Link parsing
+  HTTP/                     Request helpers and the transport seam
+  (API/, NativeCore/)       Later: generated OpenAPI client, native-core binding
+```
+
+Identity: bundle ID `me.rxresu`, team `654ASRW868`, associated domains `applinks:rxresu.me` and `webcredentials:rxresu.me`, custom scheme `me.rxresu`.
+
+## Auth
+
+- OAuth 2.1 authorization code + PKCE (S256) in `ASWebAuthenticationSession` (SwiftUI `webAuthenticationSession`), shared browser session.
+- Discovery from `/.well-known/oauth-authorization-server`; the server must list `offline_access` and a registration endpoint, and the issuer and every endpoint must be on the chosen origin.
+- Dynamic client registration once per origin; `client_id` cached in the Keychain and forgotten on `invalid_client`.
+- Redirect `https://rxresu.me/auth/native-callback` for every https server (only the app's associated domain can complete an https callback). `resource=<origin>` on authorize, token and refresh.
+- Callback checks: `state`, RFC 9207 `iss`, no repeated or fragment protocol parameters.
+- Keychain service `me.rxresu.auth`: `server` (current origin), `client.<origin>`, `account.<origin>` (user id + tokens), `refreshing.<origin>` (marker while a refresh is out; a lost answer expires the session instead of replaying a rotated token).
+- Single-flight refresh; a 401 refreshes once and retries, a second 401 ends the session (`expired`).
+- Guest: when `allowGuestLogin` is on, "Continue as Guest" opens the same browser sign-in, whose page creates the guest account.
+
+## Design language
+
+Condensed from the coordinator's iOS design note. When it and the HIG disagree, follow the HIG.
+
+- **System first.** Stock SwiftUI controls only; the system draws Liquid Glass for bars, tab bar, sheets, menus and toolbars. Custom glass (`glassEffect`, `.buttonStyle(.glass)`) only for floating builder/preview controls. No WebView screens, no custom chrome, no blur-material fakes.
+- **Content is the brand.** No custom fonts. Colors only through the accent (`AccentColor`: `#2563EB` light, `#60A5FA` dark, set once with `.tint`) and semantic colors.
+- **Type and symbols.** SF Pro text styles only, `.monospacedDigit()` for counts and dates. SF Symbols, hierarchical rendering by default, symbol effects for state changes.
+- **Spacing and shape.** System defaults; custom spacing on 4 pt multiples. Continuous corners; document thumbnails 12 pt with a hairline separator stroke.
+- **Structure.** Root `TabView`: Documents, Applications, Career, Settings, plus `Tab(role: .search)`; `.tabBarMinimizeBehavior(.onScrollDown)`; `.tabViewStyle(.sidebarAdaptable)` on iPad. Each tab has its own `NavigationStack` with a typed `[Route]` path. Large titles on tab roots, inline below. iPad: `NavigationSplitView` in Documents and Applications; builder with `.inspector`. Sheets with `[.medium, .large]` detents.
+- **Motion.** Zoom transitions from cards into the builder and thumbnails into the preview; `matchedGeometryEffect` for in-screen morphs; system springs (`.smooth`, `.snappy`, `.bouncy`). Haptics only: `.success` on save/export, `.selection` on reorder/picker, `.impact(.light)` on drag start. Respect Reduce Motion and Reduce Transparency.
+- **States.** Loading: `ProgressView` only for a first load without cache; skeletons with `.redacted`. Empty: `ContentUnavailableView` with symbol, title, description, primary button. Errors: `ContentUnavailableView` + Retry for full-screen failures, inline `Label` for field errors, no alerts for recoverable network errors. Offline: small `wifi.slash` label, cached content stays readable. `.searchable` with scopes, `.refreshable` on server lists.
+- **Lists and forms.** Documents: `LazyVGrid` of paper thumbnails (adaptive, min 150 pt) with context menus. Applications: `List` by stage on iPhone, board on iPad, swipe actions. Settings and editors: `Form`, `LabeledContent`, `Toggle`, menu `Picker`, compact `DatePicker`.
+- **Accessibility.** Dynamic Type to AX5 (no fixed text heights; switch rows to stacks at accessibility sizes). VoiceOver labels on every icon-only button. Leading/trailing only (RTL). iPad keyboard: ⌘1–⌘4 tabs, ⌘F search, ⌘, settings, ⌘N/⌘S/⌘E/⌘W as features land. Check light and dark.

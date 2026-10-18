@@ -1,0 +1,201 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "API Keys": {
+
+    },
+    "About": {
+
+    },
+    "Applications": {
+
+    },
+    "Cancel": {
+
+    },
+    "Career": {
+
+    },
+    "Checking %@…": {
+
+    },
+    "Choose another Reactive Resume server": {
+
+    },
+    "Choose your theme, language and defaults here in a later update.": {
+
+    },
+    "Continue as Guest": {
+
+    },
+    "Continue in Browser": {
+
+    },
+    "Couldn’t reach the server. Check your connection and try again.": {
+
+    },
+    "Delete Account": {
+
+    },
+    "Documents": {
+
+    },
+    "Edit your name, username, picture and locale here in a later update.": {
+
+    },
+    "Email": {
+
+    },
+    "Enter an address like resume.example.org.": {
+
+    },
+    "Enter the address you open Reactive Resume at in a browser. The app checks that the server allows app sign-in.": {
+
+    },
+    "Find documents, applications and conversations.": {
+
+    },
+    "Go": {
+
+    },
+    "Licences": {
+
+    },
+    "Linked Accounts": {
+
+    },
+    "New sign-ups are turned off on this server. You can still sign in with an existing account.": {
+
+    },
+    "No Applications Yet": {
+
+    },
+    "No Documents Yet": {
+
+    },
+    "No Reactive Resume server answered at this address.": {
+
+    },
+    "Open in Browser": {
+
+    },
+    "Open-source licences for the components in this app will be listed here.": {
+
+    },
+    "Opens in a browser sheet": {
+
+    },
+    "Passkeys": {
+
+    },
+    "Password": {
+
+    },
+    "Preferences": {
+
+    },
+    "Profile": {
+
+    },
+    "Public Resume": {
+
+    },
+    "Public resumes open here in a later update.": {
+
+    },
+    "Reactive Resume": {
+
+    },
+    "Ready for sign-in": {
+
+    },
+    "Search": {
+
+    },
+    "Security & Sign-In": {
+
+    },
+    "Selected": {
+
+    },
+    "Self-Hosted Server": {
+
+    },
+    "Server": {
+
+    },
+    "Server: %@": {
+
+    },
+    "Settings": {
+
+    },
+    "Sign Out": {
+
+    },
+    "Sign in or create an account in the browser. You come back here when you’re done.": {
+
+    },
+    "Sign out of Reactive Resume?": {
+
+    },
+    "Sign-in was declined in the browser.": {
+
+    },
+    "The official server": {
+
+    },
+    "The server didn’t accept the sign-in. Try again.": {
+
+    },
+    "The sign-in response couldn’t be verified. Try again.": {
+
+    },
+    "These open your account settings on %@ in a browser sheet. You may need to sign in there.": {
+
+    },
+    "This server doesn’t support app sign-in yet. Ask its owner to update it.": {
+
+    },
+    "This server uses http. The app needs https.": {
+
+    },
+    "This server’s sign-in settings point to a different address.": {
+
+    },
+    "Track the jobs you apply for, from saved to offer.": {
+
+    },
+    "Two-Step Verification": {
+
+    },
+    "Use Server": {
+
+    },
+    "Version": {
+
+    },
+    "Your Account": {
+
+    },
+    "Your Career Workspace": {
+
+    },
+    "Your coach, knowledge and offers will appear here.": {
+
+    },
+    "Your resumes and cover letters will appear here.": {
+
+    },
+    "Your resumes, letters and applications, on %@.": {
+
+    },
+    "Your session ended. Sign in again to continue.": {
+
+    },
+    "resume.example.org": {
+
+    }
+  },
+  "version": "1.0"
+}

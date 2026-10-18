@@ -1,0 +1,7 @@
+# Xcode and SwiftPM output
+DerivedData/
+build/
+xcuserdata/
+*.xcresult
+.build/
+.swiftpm/
