@@ -279,3 +279,60 @@ it("rejects oversized REST requests before parsing multipart uploads", async () 
 	expect(response.headers.get("cache-control")).toBe("no-store");
 	expect(mocks.handleOpenApi).not.toHaveBeenCalled();
 });
+
+it("gates outdated native builds before dispatch while preserving accepted clients and recovery routes", async () => {
+	const { createApp } = await import("./app");
+	const app = createApp();
+	mocks.handleOpenApi.mockImplementation(async () => new Response("openapi"));
+	mocks.handleRpc.mockImplementation(async () => new Response("rpc"));
+	for (const platform of ["ios", "android"]) {
+		for (const path of ["/api/openapi/documents", "/api/rpc/documents/list", "/api/rpc"]) {
+			const response = await app.request(`http://localhost:3000${path}`, {
+				headers: { "X-Client": `${platform}/1.0.0 (9)` },
+			});
+			expect(response.status).toBe(426);
+			expect(await response.json()).toEqual({
+				defined: true,
+				code: "APP_UPDATE_REQUIRED",
+				status: 426,
+				message: "Update the app to continue using this server.",
+				data: { minimumBuild: 10, platform },
+			});
+			expect(response.headers.get("cache-control")).toBe("no-store");
+		}
+	}
+	expect(mocks.handleOpenApi).not.toHaveBeenCalled();
+	expect(mocks.handleRpc).not.toHaveBeenCalled();
+	for (const header of [
+		undefined,
+		"garbage",
+		"web/1.0.0 (9)",
+		"ios/1.0 (9)",
+		"ios/1.0.0 (0)",
+		"ios/1.0.0 (9007199254740993)",
+		"ios/1.0.0 (10)",
+		"android/1.0.0 (11)",
+		"ios/1.0.0-beta.1+store (10)",
+	]) {
+		for (const path of ["/api/openapi/documents", "/api/rpc/documents/list"]) {
+			const response = await app.request(`http://localhost:3000${path}`, {
+				headers: header ? { "X-Client": header } : {},
+			});
+			expect(response.status).toBe(200);
+			expect(await response.text()).toBe(path.includes("openapi") ? "openapi" : "rpc");
+		}
+	}
+	for (const [path, body] of [
+		["/api/openapi/flags", "openapi"],
+		["/api/rpc/flags/get", "rpc"],
+		["/api/health", "health"],
+		["/api/auth/oauth", "oauth"],
+		["/api/auth/get-session", "auth"],
+		["/.well-known/oauth-authorization-server", "oauth-authorization-server"],
+		["/mcp", "mcp"],
+	]) {
+		const response = await app.request(`http://localhost:3000${path}`, { headers: { "X-Client": "ios/1.0.0 (9)" } });
+		expect(response.status).toBe(200);
+		expect(await response.text()).toBe(body);
+	}
+}, 15_000);

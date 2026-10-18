@@ -4,6 +4,8 @@
 	"type": "module",
 	"private": true,
 	"exports": {
+		"./app-version": "./src/app-version.ts",
+		"./compatibility": "./src/compatibility.ts",
 		"./context": "./src/context.ts",
 		"./features/agent/runs": "./src/features/agent/runs.ts",
 		"./features/agent/streams": "./src/features/agent/streams.ts",

@@ -205,6 +205,10 @@ export const env = createEnv({
 		AI_API_KEY: z.string().trim().min(1).optional(),
 		AI_BASE_URL: z.url({ protocol: /^https?$/ }).optional(),
 
+		// Native app compatibility (build numbers, not marketing versions)
+		MOBILE_IOS_MIN_BUILD: z.coerce.number().int().positive().optional(),
+		MOBILE_ANDROID_MIN_BUILD: z.coerce.number().int().positive().optional(),
+
 		// Feature Flags
 		FLAG_DISABLE_SIGNUPS: z.stringbool().default(false),
 		FLAG_DISABLE_EMAIL_AUTH: z.stringbool().default(false),

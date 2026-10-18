@@ -171,6 +171,23 @@ export async function generateOpenApiSpec({ appUrl, version }: GenerateOpenApiSp
 				} else delete body.content["application/json"];
 			}
 			operation.responses ??= {};
+			operation.parameters = [
+				...(operation.parameters ?? []),
+				{
+					name: "X-Client",
+					in: "header",
+					required: false,
+					description:
+						"Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+					schema: { type: "string" },
+				},
+			];
+			if (path !== "/flags") {
+				operation.responses["426"] = {
+					description: "Native app build is below this server's minimum. Update the app or change server.",
+					content: { "application/json": { schema: { $ref: "#/components/schemas/AppUpdateRequired" } } },
+				};
+			}
 			operation.responses.default = {
 				description: "Structured API error. See status and code; do not branch on message text.",
 				content: {
@@ -212,6 +229,26 @@ export async function generateOpenApiSpec({ appUrl, version }: GenerateOpenApiSp
 			}
 		}
 	}
+	spec.components ??= {};
+	spec.components.schemas ??= {};
+	spec.components.schemas.AppUpdateRequired = {
+		type: "object",
+		required: ["defined", "code", "status", "message", "data"],
+		properties: {
+			defined: { type: "boolean", enum: [true] },
+			code: { type: "string", enum: ["APP_UPDATE_REQUIRED"] },
+			status: { type: "integer", enum: [426] },
+			message: { type: "string" },
+			data: {
+				type: "object",
+				required: ["minimumBuild", "platform"],
+				properties: {
+					minimumBuild: { type: "integer", minimum: 1 },
+					platform: { type: "string", enum: ["ios", "android"] },
+				},
+			},
+		},
+	};
 	addCurlSamples(spec);
 	return spec;
 }

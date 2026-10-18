@@ -130,6 +130,7 @@ export const documentsService = {
 				.select({
 					id: schema.resume.id,
 					name: schema.resume.name,
+					template: sql<string | null>`${schema.resume.data} #>> '{metadata,template}'`,
 					tags: schema.resume.tags,
 					isLocked: schema.resume.isLocked,
 					isPublic: schema.resume.isPublic,
@@ -153,6 +154,7 @@ export const documentsService = {
 				.select({
 					id: schema.coverLetter.id,
 					name: schema.coverLetter.name,
+					template: sql<string | null>`null`,
 					tags: schema.coverLetter.tags,
 					isLocked: schema.coverLetter.isLocked,
 					isPublic: sql<boolean>`false`,

@@ -11,6 +11,7 @@ const documentSchema = z.object({
 	type: documentTypeSchema,
 	id: z.string(),
 	name: z.string(),
+	template: z.string().nullable().describe("Resume template ID for its thumbnail; null for letters."),
 	tags: z.array(z.string()),
 	isLocked: z.boolean(),
 	isPublic: z.boolean().describe("Whether a resume's public link is on; always false for letters."),

@@ -153,3 +153,23 @@ Do not close these five issues based only on source checks:
 | [#2794 square-image crop](https://github.com/reactive-resume/reactive-resume/issues/2794) | Original fixture absent; square image with edge markers in preview and exported PDF    |
 
 Prior local checks recorded in the audit passed: API 399 unit and 71 isolated real-DB integration cases; auth 33; PDF 361; AI 7; web account 4; real report/export/deletion browser E2E; relevant typechecks, boundaries, production builds, lint/format. These results do not establish production migration, provider behavior, device coverage, or store approval. Do not run destructive smoke fixtures against personal production accounts.
+
+## Raising the native minimum build
+
+Deploy additive backend changes first. Release the required iOS and Android builds,
+then verify both builds are live and downloadable in their stores before raising either
+minimum. Use iOS `CURRENT_PROJECT_VERSION` and Android `versionCode`, not marketing
+versions. Update defaults in `packages/api/src/compatibility.ts` in a server release,
+or set positive-integer `MOBILE_IOS_MIN_BUILD` / `MOBILE_ANDROID_MIN_BUILD` and restart
+or redeploy. Unset an override to return to the compiled default; lower it explicitly
+when rolling back a mistaken gate.
+
+Verify public `/api/openapi/flags` reports expected `minimumAppBuild` and `serverVersion`.
+An outdated `X-Client` must receive `426 APP_UPDATE_REQUIRED` on document calls;
+flags, health and authentication must remain reachable. Confirm launch/foreground and
+mid-session 426 handling on both apps, including Update / Change server and offline
+last-known status. Server checks alone do not prove the app gate works.
+
+The app-spec CI compares against main with `oasdiff breaking --fail-on ERR`.
+Intentional breaks require a `breaking-api` PR label and a documented rollout;
+that label never authorizes raising minima before both store releases are live.

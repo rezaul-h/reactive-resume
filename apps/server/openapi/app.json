@@ -177,6 +177,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -215,6 +225,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -321,6 +342,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"502": {
 						"description": "502",
 						"content": {
@@ -415,6 +446,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -528,6 +570,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"502": {
 						"description": "502",
 						"content": {
@@ -622,6 +674,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -802,6 +865,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"502": {
 						"description": "502",
 						"content": {
@@ -896,6 +969,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -1025,6 +1109,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"502": {
 						"description": "502",
 						"content": {
@@ -1120,6 +1214,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -1153,6 +1258,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -1339,6 +1453,16 @@
 											"required": ["defined", "code", "status", "message"]
 										}
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -1714,6 +1838,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -1753,6 +1887,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -1767,6 +1912,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -2155,6 +2309,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -2206,6 +2370,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -2327,6 +2500,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -2380,6 +2563,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -2718,6 +2910,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -2771,6 +2973,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -3109,6 +3320,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"502": {
 						"description": "502",
 						"content": {
@@ -3236,6 +3457,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -3376,6 +3606,16 @@
 								"description": "Zero-based offset, when pagination is requested.",
 								"schema": {
 									"type": "integer"
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -3577,6 +3817,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -3616,6 +3866,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -3629,6 +3890,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -3844,6 +4114,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -3894,6 +4174,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -4039,6 +4328,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -4092,11 +4391,30 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -4304,6 +4622,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -4342,6 +4670,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -4393,6 +4732,16 @@
 					"200": {
 						"description": "OK"
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -4432,6 +4781,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -4450,6 +4810,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -4517,6 +4886,16 @@
 											"required": ["event"]
 										}
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -4631,6 +5010,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -4669,6 +5058,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -4749,6 +5149,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -4788,6 +5198,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -4804,11 +5225,30 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -4906,6 +5346,15 @@
 						"explode": true,
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -5336,6 +5785,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -5588,6 +6047,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -5626,6 +6095,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			},
@@ -5688,6 +6168,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -5726,6 +6216,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			},
@@ -5773,6 +6274,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -5812,6 +6323,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -5829,6 +6351,15 @@
 						"schema": {
 							"type": "string",
 							"description": "The ID of the application."
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -6237,6 +6768,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -6288,6 +6829,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -6888,6 +7438,16 @@
 										"createdAt",
 										"updatedAt"
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -6947,11 +7507,30 @@
 							"type": "string",
 							"description": "The ID of the application."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "The application was deleted successfully."
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -7004,6 +7583,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -7604,6 +8192,16 @@
 										"createdAt",
 										"updatedAt"
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -7879,6 +8477,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -7918,6 +8526,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -7942,6 +8561,15 @@
 						"required": true,
 						"schema": {
 							"enum": ["resume", "cover-letter"],
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
 							"type": "string"
 						}
 					}
@@ -8368,6 +8996,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -8418,6 +9056,15 @@
 						"required": true,
 						"schema": {
 							"enum": ["resume", "cover-letter"],
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
 							"type": "string"
 						}
 					}
@@ -8827,6 +9474,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -8880,6 +9537,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -9311,6 +9977,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -9364,6 +10040,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -9849,6 +10534,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -9910,6 +10605,15 @@
 						"name": "entryId",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -10384,6 +11088,16 @@
 										"createdAt",
 										"updatedAt"
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -10450,6 +11164,15 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -10921,6 +11644,16 @@
 										"createdAt",
 										"updatedAt"
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -10989,6 +11722,15 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -11412,6 +12154,16 @@
 										"createdAt",
 										"updatedAt"
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -11478,6 +12230,15 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -11885,6 +12646,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -11944,6 +12715,15 @@
 						"name": "entryId",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -12370,6 +13150,16 @@
 										"createdAt",
 										"updatedAt"
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -12476,6 +13266,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -12514,6 +13314,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -12563,6 +13374,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -12602,6 +13423,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -12611,7 +13443,17 @@
 				"summary": "Application pipeline stats",
 				"description": "Returns aggregate counts (per stage, per source) for the Insights view. Requires authentication.",
 				"tags": ["Applications"],
-				"parameters": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "Aggregate application counts.",
@@ -12659,6 +13501,16 @@
 										}
 									},
 									"required": ["total", "byStage", "bySource"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -12735,6 +13587,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -12767,6 +13628,16 @@
 								"description": "Zero-based offset, when pagination is requested.",
 								"schema": {
 									"type": "integer"
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -12862,6 +13733,16 @@
 										},
 										"required": ["url", "title"]
 									}
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -13072,6 +13953,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -13329,6 +14221,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"429": {
 						"description": "429",
 						"content": {
@@ -13480,6 +14382,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -13587,6 +14500,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"502": {
 						"description": "502",
 						"content": {
@@ -13682,6 +14605,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -13694,6 +14628,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -13773,6 +14716,16 @@
 											"required": ["defined", "code", "status", "message"]
 										}
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -13887,6 +14840,15 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -13978,6 +14940,16 @@
 											"required": ["defined", "code", "status", "message"]
 										}
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -14092,6 +15064,15 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -14166,6 +15147,16 @@
 											"required": ["defined", "code", "status", "message"]
 										}
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -14274,7 +15265,17 @@
 				"summary": "Get your profile",
 				"description": "Returns only the authenticated user's profile and timezone. No secrets are included.",
 				"tags": ["Authentication"],
-				"parameters": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -14319,6 +15320,16 @@
 										"emailVerified",
 										"timezone"
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -14418,6 +15429,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -14457,6 +15478,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -14466,7 +15498,17 @@
 				"summary": "List your API keys",
 				"description": "Lists only the authenticated user's API-key metadata. Key secrets are never returned.",
 				"tags": ["Authentication"],
-				"parameters": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -14554,6 +15596,16 @@
 										}
 									},
 									"required": ["apiKeys", "total"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -14650,6 +15702,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -14689,6 +15751,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -14707,6 +15780,15 @@
 							"type": "string",
 							"minLength": 1
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -14722,6 +15804,16 @@
 										}
 									},
 									"required": ["success"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -14774,7 +15866,17 @@
 				"summary": "List authentication providers",
 				"description": "Returns a list of all authentication providers enabled on this Reactive Resume instance, along with their display names. Possible providers include password-based credentials, Apple, Google, GitHub, LinkedIn, and custom OAuth. No authentication required.",
 				"tags": ["Authentication"],
-				"parameters": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "A map of enabled authentication provider identifiers to their display names.",
@@ -14789,6 +15891,16 @@
 										"enum": ["credential", "passkey", "apple", "google", "github", "linkedin", "custom"],
 										"type": "string"
 									}
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -14831,7 +15943,17 @@
 				"summary": "Export user account data",
 				"description": "Returns a JSON-serializable export of the authenticated user's profile, documents, applications, career knowledge, preparation, schedules and coaching conversations. Images remain URL references; coaching attachments include storage references. Secrets such as password hashes, tokens, and API keys are never included. Requires authentication.",
 				"tags": ["Authentication"],
-				"parameters": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "The user's exported account data.",
@@ -17759,6 +18881,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -17821,6 +18953,16 @@
 					"200": {
 						"description": "The user account and all associated data have been successfully deleted."
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -17854,6 +18996,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -17872,6 +19025,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -17925,6 +19087,16 @@
 											"model"
 										]
 									}
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -18050,6 +19222,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -18089,6 +19271,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -18101,6 +19294,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -18127,6 +19329,16 @@
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -18180,11 +19392,30 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -18279,6 +19510,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -18318,6 +19559,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -18326,7 +19578,17 @@
 				"operationId": "listCareerSchedules",
 				"summary": "List career schedules",
 				"tags": ["Career"],
-				"parameters": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -18425,6 +19687,16 @@
 											"aiProviderId"
 										]
 									}
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -18650,6 +19922,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -18689,6 +19971,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -18706,11 +19999,30 @@
 							"type": "string",
 							"minLength": 1
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -18759,7 +20071,17 @@
 				"operationId": "listCareerNotifications",
 				"summary": "List career notifications",
 				"tags": ["Career"],
-				"parameters": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -18924,6 +20246,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -18980,11 +20312,30 @@
 							"type": "string",
 							"minLength": 1
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -19033,7 +20384,17 @@
 				"operationId": "listCareerOpportunities",
 				"summary": "List discovered opportunities",
 				"tags": ["Career"],
-				"parameters": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -19131,6 +20492,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -19187,11 +20558,30 @@
 							"type": "string",
 							"minLength": 1
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -19250,6 +20640,15 @@
 							"type": "string",
 							"minLength": 1
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -19266,6 +20665,16 @@
 										}
 									},
 									"required": ["applicationId"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -19317,7 +20726,17 @@
 				"operationId": "getCareerProfile",
 				"summary": "Get career preferences",
 				"tags": ["Career"],
-				"parameters": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -19396,6 +20815,16 @@
 											"default": "ask"
 										}
 									}
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -19608,6 +21037,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -19646,6 +21085,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -19687,6 +21137,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -19808,6 +21267,16 @@
 											"usedBy"
 										]
 									}
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -20013,6 +21482,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -20052,6 +21531,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -20068,6 +21558,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -20098,6 +21597,16 @@
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -20153,11 +21662,30 @@
 							"type": "string",
 							"minLength": 1
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -20218,6 +21746,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -20314,6 +21851,16 @@
 										},
 										"required": ["id", "userId", "createdAt", "updatedAt", "applicationId", "data"]
 									}
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -20529,6 +22076,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -20568,6 +22125,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -20585,11 +22153,30 @@
 							"type": "string",
 							"minLength": 1
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -20658,6 +22245,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -21411,6 +23007,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -21467,11 +23073,30 @@
 							"type": "string",
 							"minLength": 1
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -22418,6 +24043,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -22457,6 +24092,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -22473,6 +24119,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -22501,6 +24156,16 @@
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -22557,6 +24222,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -22661,6 +24335,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -22714,6 +24398,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -23010,6 +24703,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -23065,6 +24768,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -23145,6 +24857,16 @@
 					"200": {
 						"description": "OK"
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -23202,11 +24924,30 @@
 							"type": "string",
 							"minLength": 1
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -23310,6 +25051,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -23881,6 +25631,16 @@
 										}
 									},
 									"required": ["items", "total"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -24573,6 +26333,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -24612,6 +26382,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -24629,6 +26410,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -25184,6 +26974,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -25238,6 +27038,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -26093,6 +27902,16 @@
 										"createdAt",
 										"updatedAt"
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -26152,6 +27971,15 @@
 							"type": "string",
 							"minLength": 1
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -26175,6 +28003,16 @@
 				"responses": {
 					"200": {
 						"description": "The cover letter is in Trash."
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -26230,6 +28068,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -27085,6 +28932,16 @@
 										"createdAt",
 										"updatedAt"
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -27145,6 +29002,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -27722,6 +29588,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -27778,6 +29654,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -28350,6 +30235,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -28406,6 +30301,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -28912,6 +30816,16 @@
 										}
 									},
 									"required": ["name", "recipient", "content", "style", "format", "version"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -30032,6 +31946,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -30070,6 +31994,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -30113,6 +32048,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -30166,6 +32110,16 @@
 								"description": "Zero-based offset, when pagination is requested.",
 								"schema": {
 									"type": "integer"
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -30225,6 +32179,15 @@
 							"type": "string",
 							"minLength": 1
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -30273,6 +32236,16 @@
 										}
 									},
 									"required": ["id", "kind", "name", "createdAt"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -30342,6 +32315,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -30865,6 +32847,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -30929,6 +32921,15 @@
 							"type": "string",
 							"minLength": 1
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -30977,6 +32978,16 @@
 										}
 									},
 									"required": ["id", "kind", "name", "createdAt"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -31045,11 +33056,30 @@
 							"type": "string",
 							"minLength": 1
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "The version was deleted."
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -31116,6 +33146,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -31671,6 +33710,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -31727,6 +33776,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -31822,6 +33880,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -31884,6 +33952,16 @@
 					"200": {
 						"description": "OK"
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -31922,6 +34000,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -31967,6 +34056,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -31989,6 +34087,11 @@
 											},
 											"name": {
 												"type": "string"
+											},
+											"template": {
+												"type": "string",
+												"description": "Resume template ID for its thumbnail; null for letters.",
+												"nullable": true
 											},
 											"tags": {
 												"type": "array",
@@ -32047,6 +34150,7 @@
 											"type",
 											"id",
 											"name",
+											"template",
 											"tags",
 											"isLocked",
 											"isPublic",
@@ -32077,6 +34181,16 @@
 								"description": "Zero-based offset, when pagination is requested.",
 								"schema": {
 									"type": "integer"
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -32129,7 +34243,17 @@
 				"summary": "Count documents",
 				"description": "Counts live resumes and letters, and everything in Trash. Requires authentication.",
 				"tags": ["Documents"],
-				"parameters": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -32152,6 +34276,16 @@
 										}
 									},
 									"required": ["resume", "letter", "trash"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -32236,6 +34370,16 @@
 					"200": {
 						"description": "OK"
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -32274,6 +34418,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -32320,6 +34475,16 @@
 					"200": {
 						"description": "OK"
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -32358,6 +34523,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -32398,6 +34574,16 @@
 					"200": {
 						"description": "OK"
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -32436,6 +34622,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -32479,6 +34676,16 @@
 					"200": {
 						"description": "OK"
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -32517,6 +34724,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -32554,6 +34772,16 @@
 					"200": {
 						"description": "OK"
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -32592,6 +34820,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -32629,6 +34868,16 @@
 					"200": {
 						"description": "OK"
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -32667,6 +34916,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -32704,6 +34964,16 @@
 					"200": {
 						"description": "OK"
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -32742,6 +35012,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -32793,6 +35074,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -32832,6 +35123,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -32841,7 +35143,17 @@
 				"summary": "Get feature flags",
 				"description": "Returns the current feature flags for this Reactive Resume instance. Feature flags control instance-wide settings such as whether new user signups or email-based authentication are disabled. No authentication required.",
 				"tags": ["Feature Flags"],
-				"parameters": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "The current feature flags for this instance.",
@@ -32850,6 +35162,29 @@
 								"schema": {
 									"type": "object",
 									"properties": {
+										"minimumAppBuild": {
+											"type": "object",
+											"properties": {
+												"ios": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991,
+													"exclusiveMinimum": true
+												},
+												"android": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991,
+													"exclusiveMinimum": true
+												}
+											},
+											"required": ["ios", "android"],
+											"description": "Minimum supported native app build per platform."
+										},
+										"serverVersion": {
+											"type": "string",
+											"description": "The running server application version."
+										},
 										"disableSignups": {
 											"type": "boolean",
 											"description": "Whether new user signups are disabled on this instance."
@@ -32872,6 +35207,8 @@
 										}
 									},
 									"required": [
+										"minimumAppBuild",
+										"serverVersion",
 										"disableSignups",
 										"disableEmailAuth",
 										"allowGuestLogin",
@@ -32944,6 +35281,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -32976,6 +35322,16 @@
 								"description": "Zero-based offset, when pagination is requested.",
 								"schema": {
 									"type": "integer"
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -33044,6 +35400,15 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -33053,6 +35418,16 @@
 							"application/json": {
 								"schema": {
 									"type": "boolean"
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -33104,6 +35479,15 @@
 							"type": "string",
 							"description": "The unique identifier of the resume."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -33144,6 +35528,16 @@
 										}
 									},
 									"required": ["isPublic", "views", "downloads", "lastViewedAt", "lastDownloadedAt"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -33218,6 +35612,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -33247,6 +35650,16 @@
 										},
 										"required": ["date", "views", "downloads"]
 									}
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -33307,6 +35720,15 @@
 						"schema": {
 							"type": "string",
 							"description": "The unique identifier of the resume."
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -33394,6 +35816,16 @@
 											"required": ["event"]
 										}
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -33501,6 +35933,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -33591,6 +36032,16 @@
 								"description": "Zero-based offset, when pagination is requested.",
 								"schema": {
 									"type": "integer"
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -33747,6 +36198,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -33786,6 +36247,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -33803,6 +36275,15 @@
 						"schema": {
 							"type": "string",
 							"description": "The ID of the resume."
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -33889,6 +36370,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -33940,6 +36431,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -34241,6 +36741,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -34295,6 +36805,15 @@
 						"schema": {
 							"type": "string",
 							"description": "The ID of the resume to patch."
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -34658,6 +37177,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -34712,6 +37241,15 @@
 						"schema": {
 							"type": "string",
 							"description": "The ID of the resume."
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -34771,6 +37309,16 @@
 											"required": ["defined", "code", "status", "message"]
 										}
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -34839,6 +37387,15 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -34885,6 +37442,16 @@
 										}
 									},
 									"required": ["id", "slug", "tags", "isPublic", "showDownloadButtons", "isLocked", "data", "name"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -34948,6 +37515,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -34973,6 +37549,16 @@
 										}
 									},
 									"required": ["status"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -35109,6 +37695,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -35148,6 +37744,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -35165,6 +37772,15 @@
 						"schema": {
 							"type": "string",
 							"description": "The ID of the resume."
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -35188,6 +37804,16 @@
 				"responses": {
 					"200": {
 						"description": "The resume lock status was updated successfully."
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -35244,6 +37870,15 @@
 							"type": "string",
 							"description": "The ID of the resume."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -35266,6 +37901,16 @@
 				"responses": {
 					"200": {
 						"description": "The resume lock status was updated successfully."
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -35323,6 +37968,15 @@
 						"schema": {
 							"type": "string",
 							"description": "The ID of the resume."
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -35404,6 +38058,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -35458,6 +38122,15 @@
 						"schema": {
 							"type": "string",
 							"description": "The ID of the resume."
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -35517,6 +38190,16 @@
 											"required": ["defined", "code", "status", "message"]
 										}
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -35589,6 +38272,15 @@
 							"minLength": 1,
 							"description": "The slug of the resume."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -35617,6 +38309,16 @@
 							"application/json": {
 								"schema": {
 									"type": "boolean"
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -35668,6 +38370,15 @@
 							"type": "string",
 							"description": "The ID of the resume."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -35707,6 +38418,16 @@
 								"schema": {
 									"type": "string",
 									"description": "The ID of the duplicated resume."
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -35792,6 +38513,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -35851,6 +38581,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -35906,6 +38646,15 @@
 							"type": "string",
 							"description": "The ID of the resume to name a version of."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -35957,6 +38706,16 @@
 										}
 									},
 									"required": ["id", "kind", "name", "createdAt"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -36027,6 +38786,15 @@
 							"type": "string",
 							"description": "The ID of the version."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -36062,6 +38830,16 @@
 										}
 									},
 									"required": ["id", "kind", "name", "createdAt", "data"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -36130,6 +38908,15 @@
 							"type": "string",
 							"description": "The ID of the named version."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -36181,6 +38968,16 @@
 										}
 									},
 									"required": ["id", "kind", "name", "createdAt"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -36249,11 +39046,30 @@
 							"type": "string",
 							"description": "The ID of the named version."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "The version was deleted."
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -36320,6 +39136,15 @@
 						"schema": {
 							"type": "string",
 							"description": "The ID of the version snapshot to restore."
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -36400,6 +39225,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -36467,6 +39302,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -36485,6 +39329,16 @@
 								"schema": {
 									"type": "string",
 									"format": "binary"
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -36536,7 +39390,17 @@
 				"operationId": "getStatisticsTotals",
 				"summary": "Get user and resume totals with their cache timestamp",
 				"tags": ["Platform Statistics"],
-				"parameters": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -36561,6 +39425,16 @@
 										}
 									},
 									"required": ["users", "resumes", "cachedAt"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -36603,7 +39477,17 @@
 				"summary": "Get GitHub star count",
 				"description": "Returns the number of GitHub stars for the Reactive Resume repository. The count is cached for up to 6 hours and falls back to a last-known value if the GitHub API is unavailable. No authentication required.",
 				"tags": ["Platform Statistics"],
-				"parameters": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "The number of GitHub stars for the Reactive Resume repository.",
@@ -36613,6 +39497,16 @@
 									"type": "number",
 									"description": "The number of GitHub stars.",
 									"format": "double"
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -36654,7 +39548,17 @@
 				"operationId": "getWebAccessStatus",
 				"summary": "Get search and reading availability",
 				"tags": ["Integrations"],
-				"parameters": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -36688,6 +39592,16 @@
 										}
 									},
 									"required": ["builtInReader", "configured", "provider", "managed", "canSave", "search", "read"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -36875,6 +39789,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -36913,6 +39837,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			},
@@ -37046,6 +39981,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -37084,6 +40029,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -37197,6 +40153,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"429": {
 						"description": "429",
 						"content": {
@@ -37292,6 +40258,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -37319,6 +40296,15 @@
 							"enum": ["pdf", "docx", "odt", "md", "json"],
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -37337,6 +40323,16 @@
 								"schema": {
 									"type": "string",
 									"format": "binary"
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -37438,6 +40434,15 @@
 						"explode": true,
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -37456,6 +40461,16 @@
 								"schema": {
 									"type": "string",
 									"format": "binary"
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -37516,6 +40531,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -37708,6 +40732,16 @@
 										}
 									},
 									"required": ["findings", "ignored", "counts", "totalRules", "passedRules", "score", "categories"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -38654,6 +41688,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -38683,7 +41727,18 @@
 						}
 					}
 				},
-				"security": []
+				"security": [],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
 			}
 		},
 		"/resumes/{id}/job-matches": {
@@ -38700,6 +41755,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -38793,6 +41857,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -38874,6 +41948,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -38913,6 +41997,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -38927,6 +42022,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -39228,6 +42332,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -39285,6 +42399,15 @@
 							"type": "string",
 							"description": "The ID of the resume."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -39324,6 +42447,16 @@
 								"schema": {
 									"type": "string",
 									"description": "The ID of the duplicated resume."
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -39460,6 +42593,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -39499,6 +42642,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -39525,6 +42679,15 @@
 						"schema": {
 							"type": "string",
 							"description": "The ID of the version snapshot to restore."
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -39605,6 +42768,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -39673,6 +42846,15 @@
 							"minLength": 1,
 							"description": "The slug of the resume."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -39701,6 +42883,16 @@
 							"application/json": {
 								"schema": {
 									"type": "boolean"
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -39764,6 +42956,15 @@
 						},
 						"allowEmptyValue": true,
 						"allowReserved": true
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -39789,6 +42990,16 @@
 										}
 									},
 									"required": ["status"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -39857,6 +43068,15 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -39866,6 +43086,16 @@
 							"application/json": {
 								"schema": {
 									"type": "boolean"
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -39916,6 +43146,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -40484,6 +43723,16 @@
 										"createdAt",
 										"updatedAt"
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -41604,6 +44853,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -41643,6 +44902,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -41660,6 +44930,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -42237,6 +45516,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -42293,6 +45582,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -42388,6 +45686,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -42453,6 +45761,15 @@
 						"schema": {
 							"type": "string",
 							"minLength": 1
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
 						}
 					}
 				],
@@ -43008,6 +46325,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -43076,6 +46403,15 @@
 							"minLength": 1,
 							"description": "The ID of the resume or cover letter."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -43099,6 +46435,16 @@
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -43168,6 +46514,15 @@
 							"minLength": 1,
 							"description": "The ID of the resume or cover letter."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -43195,6 +46550,16 @@
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -43264,6 +46629,15 @@
 							"minLength": 1,
 							"description": "The ID of the resume or cover letter."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -43285,6 +46659,16 @@
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -43354,6 +46738,15 @@
 							"minLength": 1,
 							"description": "The ID of the resume or cover letter."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -43378,6 +46771,16 @@
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -43447,11 +46850,30 @@
 							"minLength": 1,
 							"description": "The ID of the resume or cover letter."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -43519,11 +46941,30 @@
 							"minLength": 1,
 							"description": "The ID of the resume or cover letter."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -43593,11 +47034,30 @@
 							"minLength": 1,
 							"description": "The ID of the resume or cover letter."
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -43688,6 +47148,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -43726,6 +47196,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -43779,6 +47260,16 @@
 										},
 										"required": ["url", "title"]
 									}
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -43989,6 +47480,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -44246,6 +47748,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"429": {
 						"description": "429",
 						"content": {
@@ -44397,6 +47909,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -44504,6 +48027,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"502": {
 						"description": "502",
 						"content": {
@@ -44599,6 +48132,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -44611,6 +48155,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -44690,6 +48243,16 @@
 											"required": ["defined", "code", "status", "message"]
 										}
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -44804,6 +48367,15 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -44895,6 +48467,16 @@
 											"required": ["defined", "code", "status", "message"]
 										}
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -45009,6 +48591,15 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -45083,6 +48674,16 @@
 											"required": ["defined", "code", "status", "message"]
 										}
 									]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -45414,6 +49015,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -45453,6 +49064,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -45467,6 +49089,15 @@
 						"name": "id",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -45805,6 +49436,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"502": {
 						"description": "502",
 						"content": {
@@ -46012,6 +49653,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"429": {
 						"description": "429",
 						"content": {
@@ -46107,6 +49758,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -46120,6 +49782,15 @@
 						"name": "threadId",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -46281,6 +49952,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -46336,6 +50017,15 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -46375,6 +50065,16 @@
 				"responses": {
 					"200": {
 						"description": "OK"
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
 					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
@@ -46428,6 +50128,15 @@
 						"name": "threadId",
 						"in": "path",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
 						"schema": {
 							"type": "string"
 						}
@@ -46502,6 +50211,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -46566,6 +50285,15 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -46620,6 +50348,16 @@
 										}
 									},
 									"required": ["editsProposed", "editsAccepted"]
+								}
+							}
+						}
+					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
 								}
 							}
 						}
@@ -46768,6 +50506,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"502": {
 						"description": "502",
 						"content": {
@@ -46862,6 +50610,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -46975,6 +50734,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"502": {
 						"description": "502",
 						"content": {
@@ -47069,6 +50838,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -47249,6 +51029,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"502": {
 						"description": "502",
 						"content": {
@@ -47343,6 +51133,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -47472,6 +51273,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"502": {
 						"description": "502",
 						"content": {
@@ -47567,6 +51378,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		},
@@ -47619,6 +51441,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -47657,6 +51489,17 @@
 					},
 					{
 						"cookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			},
@@ -47799,6 +51642,16 @@
 							}
 						}
 					},
+					"426": {
+						"description": "Native app build is below this server's minimum. Update the app or change server.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AppUpdateRequired"
+								}
+							}
+						}
+					},
 					"default": {
 						"description": "Structured API error. See status and code; do not branch on message text.",
 						"content": {
@@ -47838,6 +51691,17 @@
 					{
 						"cookieAuth": []
 					}
+				],
+				"parameters": [
+					{
+						"name": "X-Client",
+						"in": "header",
+						"required": false,
+						"description": "Native client: ios/1.0.0 (10) or android/1.0.0 (10). Below-minimum builds receive 426; absent or malformed values are ignored.",
+						"schema": {
+							"type": "string"
+						}
+					}
 				]
 			}
 		}
@@ -47870,6 +51734,41 @@
 		"schemas": {
 			"ResumeData": {
 				"$ref": "#/components/schemas/NativeJson38c38ff8f73a"
+			},
+			"AppUpdateRequired": {
+				"type": "object",
+				"required": ["defined", "code", "status", "message", "data"],
+				"properties": {
+					"defined": {
+						"type": "boolean",
+						"enum": [true]
+					},
+					"code": {
+						"type": "string",
+						"enum": ["APP_UPDATE_REQUIRED"]
+					},
+					"status": {
+						"type": "integer",
+						"enum": [426]
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "object",
+						"required": ["minimumBuild", "platform"],
+						"properties": {
+							"minimumBuild": {
+								"type": "integer",
+								"minimum": 1
+							},
+							"platform": {
+								"type": "string",
+								"enum": ["ios", "android"]
+							}
+						}
+					}
+				}
 			},
 			"NativeJson1bc38bf56a38": {
 				"type": "object",

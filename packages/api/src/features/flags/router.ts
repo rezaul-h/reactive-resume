@@ -1,9 +1,13 @@
 import z from "zod";
 import { env } from "@reactive-resume/env/server";
+import { appVersion } from "../../app-version";
+import { minimumAppBuild } from "../../compatibility";
 import { publicProcedure } from "../../context";
 import { isCareerSchedulingEnabled } from "../career/runner";
 
 export type FeatureFlags = {
+	minimumAppBuild: { ios: number; android: number };
+	serverVersion: string;
 	disableSignups: boolean;
 	disableEmailAuth: boolean;
 	allowGuestLogin: boolean;
@@ -29,6 +33,10 @@ export const flagsRouter = {
 		.input(z.object({}).optional())
 		.output(
 			z.object({
+				minimumAppBuild: z
+					.object({ ios: z.number().int().positive(), android: z.number().int().positive() })
+					.describe("Minimum supported native app build per platform."),
+				serverVersion: z.string().describe("The running server application version."),
 				disableSignups: z.boolean().describe("Whether new user signups are disabled on this instance."),
 				disableEmailAuth: z.boolean().describe("Whether email-based authentication is disabled on this instance."),
 				allowGuestLogin: z.boolean().describe("Whether visitors can continue as a guest on this instance."),
@@ -39,6 +47,8 @@ export const flagsRouter = {
 			}),
 		)
 		.handler(() => ({
+			minimumAppBuild,
+			serverVersion: appVersion,
 			disableSignups: env.FLAG_DISABLE_SIGNUPS,
 			disableEmailAuth: env.FLAG_DISABLE_EMAIL_AUTH,
 			allowGuestLogin: env.FLAG_ENABLE_GUEST_LOGIN && !env.FLAG_DISABLE_SIGNUPS,

@@ -27,6 +27,7 @@ import { handleSchemaJson } from "../static/schema";
 import { handleLlms, handleRobots, handleSitemap } from "../static/seo";
 import { handleUpload } from "../static/uploads";
 import { handleWebApp, serveWebDistStatic } from "../static/web";
+import { appCompatibility } from "./app-compatibility";
 import { handleAppleAppSiteAssociation, handleAndroidAssetLinks } from "./app-links";
 import { handleAuth, handleOAuth } from "./auth";
 import { handleCareerJobs } from "./career-jobs";
@@ -75,6 +76,8 @@ export function createApp(options: AppOptions = {}) {
 		else proxies.addSubnet(address, Number(prefix), family);
 	}
 	const client = (c: Context<ServerEnvironment>) => options.trustedClient?.(c.req.raw) ?? getTrustedClient(c, proxies);
+
+	app.use("/api/*", appCompatibility);
 
 	app.use("/auth/*", async (c, next) => {
 		await next();

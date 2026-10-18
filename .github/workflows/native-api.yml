@@ -1,0 +1,44 @@
+name: Native API Compatibility
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+    paths:
+      - apps/server/openapi/app.json
+      - .github/workflows/native-api.yml
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  breaking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Read main baseline
+        id: baseline
+        run: |
+          if git cat-file -e origin/main:apps/server/openapi/app.json; then
+            git show origin/main:apps/server/openapi/app.json > "$RUNNER_TEMP/native-api-main.json"
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::main has no app.json yet; establishing the initial native API contract."
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Compare app contract (oasdiff 1.11.7)
+        if: steps.baseline.outputs.exists == 'true' && !contains(github.event.pull_request.labels.*.name, 'breaking-api')
+        run: |
+          docker run --rm \
+            -v "$RUNNER_TEMP:/baseline:ro" -v "$GITHUB_WORKSPACE:/work:ro" \
+            tufin/oasdiff:v1.11.7 breaking --fail-on ERR \
+            /baseline/native-api-main.json /work/apps/server/openapi/app.json
+      - name: Intentional breaking change override
+        if: contains(github.event.pull_request.labels.*.name, 'breaking-api')
+        run: echo "::warning::breaking-api label bypasses compatibility checking. Required app builds must be live in both stores before raising the minimum."

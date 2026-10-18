@@ -184,3 +184,66 @@ Other streams: `POST /cover-letters/{id}/drafts` (also `/draft`) returns outer o
 JSON-string plain text deltas, no inner AI SDK framing, and no resume endpoint.
 `GET /resumes/{id}/updates` returns outer SSE JSON object invalidations (`type: "resume.updated"`);
 refetch the resume. Neither stream is an agent conversation.
+
+## Native compatibility gate
+
+Send `X-Client: ios/1.0.0 (10)` or `X-Client: android/1.0.0 (10)` on API calls.
+The marketing version is SemVer; the positive integer in parentheses is iOS
+`CURRENT_PROJECT_VERSION` or Android `versionCode`. Absent or malformed headers
+are ignored, preserving web and MCP access. This header is a compatibility hint,
+not authentication or an authorization boundary.
+
+Public `GET /api/openapi/flags` (RPC `/api/rpc/flags/get`) includes:
+
+```json
+{
+  "minimumAppBuild": { "ios": 10, "android": 10 },
+  "serverVersion": "6.0.4"
+}
+```
+
+These fields supplement existing flags. `serverVersion` reuses the running app version
+reported by health. Minima default to constants in `packages/api/src/compatibility.ts`;
+positive-integer `MOBILE_IOS_MIN_BUILD` and `MOBILE_ANDROID_MIN_BUILD` override them.
+Test tasks already include `MOBILE_*` in their environment hashes.
+
+Shared server middleware checks `/api/openapi/*` and `/api/rpc[/…]` before procedure
+dispatch. Below-minimum builds receive HTTP **426 Upgrade Required**, uncached:
+
+```json
+{
+  "defined": true,
+  "code": "APP_UPDATE_REQUIRED",
+  "status": 426,
+  "message": "Update the app to continue using this server.",
+  "data": { "minimumBuild": 10, "platform": "ios" }
+}
+```
+
+Handle 426 from any call, including streams before they start. Fetch flags directly,
+not inside an RPC batch: direct flags, spec discovery, health, auth/OAuth and well-known
+routes remain accessible to outdated apps. An RPC batch is gated as one request.
+Check flags on launch and foreground against the connected server. Unknown/offline
+answers must not newly block users; retain the last known compatibility result.
+
+`GET /documents` includes nullable `template`: the resume template ID for local
+thumbnail selection, or null for cover letters. It needs no per-document resume fetch.
+
+## Breaking-change CI
+
+`Native API Compatibility` checks PR changes to `apps/server/openapi/app.json`
+against `main` with pinned `tufin/oasdiff:v1.11.7`:
+
+```sh
+oasdiff breaking --fail-on ERR /tmp/main-app.json apps/server/openapi/app.json
+```
+
+ERR-level breaks fail CI. Adding the **`breaking-api`** PR label explicitly bypasses
+this check; adding/removing the label reruns it. Explain the intentional break and
+store rollout in the PR. When main has no app spec yet, the workflow reports that
+it is establishing the initial contract instead of inventing a baseline.
+
+Prefer additive contracts. **Raise the minimum build only after the new app build is
+live in both stores.** Deploy compatible backend additions first; publish both apps;
+verify store availability, then raise release constants or deployment overrides.
+See [mobile release handoff](mobile-release-handoff.md).
