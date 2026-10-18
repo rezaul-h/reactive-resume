@@ -1,11 +1,6 @@
 package me.rxresu.feature.applications.ai
 
 import android.content.ClipData
-import android.content.Intent
-import android.speech.RecognizerIntent
-import android.speech.tts.TextToSpeech
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -13,13 +8,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import java.time.Instant
-import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -40,7 +33,7 @@ private fun interviews(application: Application): List<JsonObject> =
         .sortedBy { instant(it.text("at")) ?: Instant.MAX }
 
 /** The interview being prepared for: the next upcoming one, else the most recent. */
-private fun upcoming(application: Application): JsonObject? {
+internal fun upcoming(application: Application): JsonObject? {
     val now = Instant.now()
     val all = interviews(application)
     return all.firstOrNull {
@@ -55,7 +48,7 @@ private fun lastPast(application: Application): JsonObject? =
     }
 
 @Composable
-private fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
+internal fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall)
@@ -65,7 +58,7 @@ private fun Section(title: String, content: @Composable ColumnScope.() -> Unit) 
 }
 
 @Composable
-private fun Muted(text: String) =
+internal fun Muted(text: String) =
     Text(
         text,
         style = MaterialTheme.typography.bodyMedium,
@@ -726,7 +719,12 @@ internal fun PrepareTab(
                         )
                         Muted(row.text("detail"))
                         if (row.text("action") == "practise")
-                            TextButton(onClick = { openTab("practise") }) {
+                            TextButton(
+                                onClick = {
+                                    workspace.speakNext = true
+                                    openTab("practise")
+                                }
+                            ) {
                                 Text(stringResource(R.string.ai_tab_practise))
                             }
                     }
@@ -860,208 +858,6 @@ private fun QuestionsToAsk(workspace: AiWorkspace, suggested: List<JsonObject>) 
                 Text(stringResource(R.string.ai_prep_add))
             }
         }
-    }
-}
-
-// ----------------------------------------------------------------------------------- Practise
-
-@Composable
-internal fun PractiseTab(workspace: AiWorkspace, application: Application) {
-    val context = LocalContext.current
-    val briefing = workspace.latest("briefing")?.data()
-    val recalled =
-        workspace.saved
-            .filter { it.data().text("kind") == "debrief" }
-            .map { it.data().text("question") }
-            .filter { it.isNotBlank() }
-            .distinct()
-    val defaults =
-        listOf(
-            stringResource(R.string.ai_practise_default_1),
-            stringResource(R.string.ai_practise_default_2),
-            stringResource(R.string.ai_practise_default_3, application.company),
-        )
-    val questions =
-        (briefing?.texts("practiceQuestions").orEmpty().map { it to "simulated" } +
-                recalled.map { it to "recalled" })
-            .ifEmpty { defaults.map { it to "simulated" } }
-    var index by remember { mutableIntStateOf(0) }
-    val (question, origin) = questions[index.coerceIn(0, questions.lastIndex)]
-    var answer by remember(question) { mutableStateOf("") }
-    var mode by remember(question) { mutableStateOf("typed") }
-    var feedback by remember(question) { mutableStateOf<JsonObject?>(null) }
-    var dictationError by remember { mutableStateOf(false) }
-    val dictation =
-        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result
-            ->
-            val heard =
-                result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
-            if (!heard.isNullOrBlank()) {
-                answer = (answer + " " + heard).trim().take(6000)
-                mode = "spoken"
-            }
-        }
-    val tts = remember { mutableStateOf<TextToSpeech?>(null) }
-    DisposableEffect(Unit) { onDispose { tts.value?.shutdown() } }
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        ElevatedCard(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Muted(
-                    stringResource(R.string.ai_practise_position, index + 1, questions.size) +
-                        " · " +
-                        stringResource(
-                            if (origin == "recalled") R.string.ai_practise_recalled
-                            else R.string.ai_practise_practice
-                        )
-                )
-                Text(question, style = MaterialTheme.typography.titleMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    // Read aloud on the device; nothing leaves it.
-                    TextButton(
-                        onClick = {
-                            val current = tts.value
-                            if (current != null)
-                                current.speak(question, TextToSpeech.QUEUE_FLUSH, null, "q")
-                            else
-                                tts.value =
-                                    TextToSpeech(context.applicationContext) { status ->
-                                        if (status == TextToSpeech.SUCCESS)
-                                            tts.value
-                                                ?.apply { language = Locale.getDefault() }
-                                                ?.speak(
-                                                    question,
-                                                    TextToSpeech.QUEUE_FLUSH,
-                                                    null,
-                                                    "q",
-                                                )
-                                    }
-                        }
-                    ) {
-                        Text(stringResource(R.string.ai_practise_hear))
-                    }
-                    if (questions.size > 1)
-                        TextButton(onClick = { index = (index + 1) % questions.size }) {
-                            Text(stringResource(R.string.ai_practise_next))
-                        }
-                }
-            }
-        }
-        OutlinedTextField(
-            answer,
-            { answer = it.take(6000) },
-            Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.ai_practise_answer)) },
-            placeholder = { Text(stringResource(R.string.ai_practise_hint)) },
-            minLines = 5,
-        )
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            OutlinedButton(
-                onClick = {
-                    dictationError = false
-                    try {
-                        dictation.launch(
-                            Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-                                .putExtra(
-                                    RecognizerIntent.EXTRA_LANGUAGE_MODEL,
-                                    RecognizerIntent.LANGUAGE_MODEL_FREE_FORM,
-                                )
-                                .putExtra(
-                                    RecognizerIntent.EXTRA_LANGUAGE,
-                                    Locale.getDefault().toLanguageTag(),
-                                )
-                        )
-                    } catch (_: android.content.ActivityNotFoundException) {
-                        dictationError = true
-                    }
-                }
-            ) {
-                Icon(painterResource(R.drawable.ic_mic), null, Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.ai_practise_speak))
-            }
-            GenerateButton(
-                workspace,
-                "practice",
-                stringResource(R.string.ai_practise_feedback),
-                enabled = answer.trim().length >= 10,
-            ) {
-                workspace.run(
-                    buildJsonObject {
-                        put("task", "practice")
-                        put(
-                            "interviewId",
-                            upcoming(application)?.text("id")?.let(::JsonPrimitive) ?: JsonNull,
-                        )
-                        put("question", question.take(500))
-                        put("origin", origin)
-                        put("mode", mode)
-                        put("answer", answer.trim())
-                    }
-                ) { result ->
-                    (result?.get("item") as? JsonObject)
-                        ?.data()
-                        ?.takeIf { it.text("kind") == "practice" }
-                        ?.let { feedback = it }
-                }
-            }
-        }
-        if (dictationError)
-            Text(
-                stringResource(R.string.ai_practise_no_dictation),
-                color = MaterialTheme.colorScheme.error,
-            )
-        Muted(stringResource(R.string.ai_practise_dictation_note))
-        feedback?.let { data ->
-            Section(stringResource(R.string.ai_practise_feedback_title)) {
-                Text(
-                    stringResource(R.string.ai_practise_works),
-                    style = MaterialTheme.typography.labelLarge,
-                )
-                Text(data.text("works"))
-                Text(
-                    stringResource(R.string.ai_practise_strengthen),
-                    style = MaterialTheme.typography.labelLarge,
-                )
-                Text(data.text("strengthen"))
-                Text(
-                    stringResource(R.string.ai_practise_opening),
-                    style = MaterialTheme.typography.labelLarge,
-                )
-                Text(data.text("opening"), fontStyle = FontStyle.Italic)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = { feedback = null }) {
-                        Text(stringResource(R.string.ai_practise_try_again))
-                    }
-                    if (questions.size > 1)
-                        TextButton(onClick = { index = (index + 1) % questions.size }) {
-                            Text(stringResource(R.string.ai_practise_next))
-                        }
-                }
-                Muted(stringResource(R.string.ai_practise_saved))
-                ReportAiButton(
-                    ReportSource.Career,
-                    listOf(data.text("works"), data.text("strengthen"), data.text("opening"))
-                        .joinToString("\n"),
-                )
-            }
-        }
-        val attempts = workspace.saved.filter { it.data().text("kind") == "practice" }
-        if (attempts.isNotEmpty())
-            Section(stringResource(R.string.ai_practise_attempts)) {
-                attempts.forEach { item ->
-                    val data = item.data()
-                    Text(
-                        data.text("title").ifBlank { data.text("question") },
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    Muted(
-                        "${dateLabel(item.text("createdAt"))} · ${stringResource(if (data.text("mode") == "spoken") R.string.ai_practise_spoken else R.string.ai_practise_typed)} · ${data.text("note")}"
-                    )
-                }
-            }
     }
 }
 

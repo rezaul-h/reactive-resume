@@ -118,10 +118,7 @@
     <string name="ai_practise_next">Next question</string>
     <string name="ai_practise_answer">Your answer</string>
     <string name="ai_practise_hint">About 90 seconds when spoken</string>
-    <string name="ai_practise_speak">Speak</string>
     <string name="ai_practise_feedback">Get feedback</string>
-    <string name="ai_practise_no_dictation">This device can\'t take dictation. Type your answer instead.</string>
-    <string name="ai_practise_dictation_note">Speak uses your device\'s speech recognition, which may process the audio (Google on most Android devices). Hear it uses the device voice. Check numbers and names before getting feedback.</string>
     <string name="ai_practise_feedback_title">Feedback</string>
     <string name="ai_practise_works">What works</string>
     <string name="ai_practise_strengthen">Strengthen</string>

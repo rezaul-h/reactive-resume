@@ -11,6 +11,7 @@ import kotlinx.serialization.json.*
 import me.rxresu.core.ApiError
 import me.rxresu.core.Session
 import okhttp3.Interceptor
+import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
@@ -114,10 +115,15 @@ object AiConsent {
                 request.body
                     ?.takeIf { !it.isOneShot() }
                     ?.let { content ->
-                        val buffer = Buffer()
-                        content.writeTo(buffer)
-                        runCatching { Json.parseToJsonElement(buffer.readUtf8()) as? JsonObject }
-                            .getOrNull()
+                        if (content is MultipartBody) formFields(content)
+                        else {
+                            val buffer = Buffer()
+                            content.writeTo(buffer)
+                            runCatching {
+                                Json.parseToJsonElement(buffer.readUtf8()) as? JsonObject
+                            }
+                                .getOrNull()
+                        }
                     }
             val operation = classify(request.method, request.url.encodedPath, body)
             val streaming = request.header("Accept") == "text/event-stream"
@@ -230,3 +236,15 @@ object AiConsent {
 }
 
 private fun JsonObject.string(key: String): String? = (this[key] as? JsonPrimitive)?.contentOrNull
+
+/** A multipart form's text fields (voice transcription names its provider there); files skipped. */
+internal fun formFields(form: MultipartBody): JsonObject = buildJsonObject {
+    for (part in form.parts) {
+        val disposition = part.headers?.get("Content-Disposition") ?: continue
+        if ("filename=" in disposition) continue
+        val name = Regex("""name="([^"]*)"""").find(disposition)?.groupValues?.get(1) ?: continue
+        val buffer = Buffer()
+        part.body.writeTo(buffer)
+        put(name, buffer.readUtf8())
+    }
+}

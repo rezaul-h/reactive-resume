@@ -53,6 +53,9 @@ class AiWorkspace(
     /** Last failure of a save or generate, for the tab to show. */
     var error by mutableStateOf<Throwable?>(null)
 
+    /** Practise opens ready to speak (web `?speak=true`, from Prepare's "Practise"). */
+    var speakNext by mutableStateOf(false)
+
     private val writes = Mutex()
 
     fun load() {
