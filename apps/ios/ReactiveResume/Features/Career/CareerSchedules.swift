@@ -15,7 +15,7 @@ struct CareerScheduleSheet: View {
   @State private var at = Date.now.addingTimeInterval(3600)
   @State private var zone = TimeZone.current.identifier
   @State private var lead = "24h"
-  @State private var repeatDays = 0
+  @State private var repeatDays = 1
   @State private var enabled = true
   @State private var email = false
   @State private var restoredConflict = false
@@ -46,7 +46,11 @@ struct CareerScheduleSheet: View {
     lead = value["lead"]?.string ?? "24h"
     at = ApplicationDates.parse(value["nextRunAt"]?.string ?? "") ?? at
     zone = value["timezone"]?.string ?? zone
-    repeatDays = Int(value["intervalDays"]?.number ?? 0)
+    repeatDays = Int(value["intervalDays"]?.number ?? 1)
+    if kind == "discovery", repeatDays > 0 {
+      at = CareerParity.rollForward(
+        at, days: repeatDays, zone: TimeZone(identifier: zone) ?? .current)
+    }
     enabled = value["enabled"]?.bool ?? true
     email = value["email"]?.bool ?? false
   }
@@ -180,7 +184,7 @@ struct CareerScheduleSheet: View {
       "interviewId": kind == "prepare" ? .string(interviewID) : .null,
       "lead": kind == "prepare" ? .string(lead) : .null, "nextRunAt": .string(at.ISO8601Format()),
       "timezone": .string(zone),
-      "intervalDays": repeatDays == 0 ? .null : .number(Double(repeatDays)),
+      "intervalDays": kind != "discovery" || repeatDays == 0 ? .null : .number(Double(repeatDays)),
       "enabled": .bool(enabled), "email": .bool(email),
       "aiProviderId": providerID.isEmpty ? .null : .string(providerID),
       "locale": .string(Locale.current.identifier.replacingOccurrences(of: "_", with: "-")),
