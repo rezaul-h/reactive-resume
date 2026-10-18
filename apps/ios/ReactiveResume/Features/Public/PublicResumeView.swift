@@ -237,6 +237,10 @@ struct PublicResumeView: View {
   private func handle(_ error: any Error) {
     let error = APIError(error)
     if case .server(let failure) = error {
+      if failure.code == "INVALID_PASSWORD" {
+        self.error = String(localized: "Incorrect password. Try again.")
+        return
+      }
       if failure.code == "NEED_PASSWORD" {
         needsPassword = true
         resume = nil
