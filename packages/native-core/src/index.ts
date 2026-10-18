@@ -18,8 +18,14 @@ import {
 	matchJobDescription,
 	surfaceFormsOf,
 } from "@reactive-resume/resume/ats-pdf";
-import { composeCoverLetter, createCoverLetterResumeData } from "@reactive-resume/resume/cover-letter";
+import {
+	composeCoverLetter,
+	createCoverLetterResumeData,
+	defaultCoverLetterSignOff,
+	greetingName,
+} from "@reactive-resume/resume/cover-letter";
 import { getResumeExportData } from "@reactive-resume/resume/export-sections";
+import letterWordCatalog from "@reactive-resume/resume/letter-words";
 import { buildMarkdown } from "@reactive-resume/resume/markdown";
 import { applyProposal, getProposalState, splitBlocks } from "@reactive-resume/resume/proposals";
 import { sortSectionItemsByPeriod } from "@reactive-resume/resume/section-sort";
@@ -92,7 +98,7 @@ type RenderInput = Pick<RenderResumePdfOptions, "data" | "template" | "renderOpt
 type LetterInput = {
 	letter: Parameters<typeof composeCoverLetter>[0] & Pick<CoverLetter, "name" | "style">;
 	/** `greeting` holds `{name}`; `date` is the letter date as it should print, formatted by the app. */
-	words: Omit<LetterWords, "greeting" | "formatDate"> & { greeting: string; date?: string };
+	words?: Partial<Omit<LetterWords, "greeting" | "formatDate"> & { greeting: string; date: string }>;
 };
 
 const readImage = (blobs: Blobs) => (source: string) => {
@@ -144,14 +150,36 @@ async function render(input: RenderInput, blobs: Blobs) {
 	}
 }
 
-const letterData = ({ letter, words }: LetterInput): ResumeData =>
+/** Lingui document catalog: exact locale, first same-language catalog, English. */
+const letterWords = (locale: string) => {
+	const catalogs: Record<string, (typeof letterWordCatalog)["en-US"]> = letterWordCatalog;
+	const tags = Object.keys(catalogs);
+	const lower = locale.toLowerCase();
+	const language = lower.split("-")[0];
+	const tag =
+		tags.find((tag) => tag.toLowerCase() === lower) ??
+		tags.find((tag) => tag.toLowerCase().split("-")[0] === language) ??
+		"en-US";
+	const messages = catalogs[tag] ?? letterWordCatalog["en-US"];
+	return {
+		greeting: messages["Dear {name},"],
+		teamGreeting: messages["Dear hiring team,"],
+		hiringTeam: messages["Hiring team"],
+		signOff: messages["Kind regards,"],
+	};
+};
+const compositionWords = ({ letter, words }: LetterInput): LetterWords => {
+	const localized = { ...letterWords(letter.style.metadata.page.locale), ...words };
+	return {
+		...localized,
+		greeting: (name) => localized.greeting.replace("{name}", name),
+		formatDate: (date) => words?.date ?? date,
+	};
+};
+const letterData = (input: LetterInput): ResumeData =>
 	createCoverLetterResumeData({
-		...letter,
-		...composeCoverLetter(letter, {
-			...words,
-			greeting: (name) => words.greeting.replace("{name}", name),
-			formatDate: (date) => words.date ?? date,
-		}),
+		...input.letter,
+		...composeCoverLetter(input.letter, compositionWords(input)),
 	});
 const letterRender = (input: LetterInput): RenderInput => ({
 	data: letterData(input),
@@ -167,6 +195,15 @@ const titles = (data: ResumeData) => (sectionId: string) => getResumeSectionTitl
 const methods: Record<string, Method> = {
 	"pdf.assets": (input: RenderInput) => assets(input),
 	"pdf.render": (input: RenderInput, blobs) => render(input, blobs),
+	"letter.words": ({ locale }: { locale: string }) => json(letterWords(locale)),
+	"letter.framing": (input: LetterInput) => {
+		const words = compositionWords(input);
+		const name = greetingName(input.letter.recipientName);
+		return json({
+			greeting: name ? words.greeting(name) : words.teamGreeting,
+			signOff: defaultCoverLetterSignOff(input.letter, words),
+		});
+	},
 	"letter.compose": (input: LetterInput) => json(letterData(input)),
 	"letter.assets": (input: LetterInput) => assets(letterRender(input)),
 	"letter.render": (input: LetterInput, blobs) => render(letterRender(input), blobs),

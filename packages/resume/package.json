@@ -5,6 +5,7 @@
 	"private": true,
 	"exports": {
 		"./cover-letter": "./src/cover-letter.ts",
+		"./letter-words": "./src/letter-words.json",
 		"./ats": "./src/ats/index.ts",
 		"./ats-pdf": "./src/ats-pdf/index.ts",
 		"./export-sections": "./src/export-sections.ts",

@@ -116,7 +116,14 @@ const words = {
 	signOff: "Kind regards,",
 	date: "18 October 2026",
 };
-cases.push({ name: "letter", method: "letter.render", input: { letter, words } });
+cases.push({ name: "letter", method: "letter.render", input: { letter, words: { date: words.date } } });
+const germanLetter = structuredClone(letter);
+germanLetter.style.metadata.page.locale = "de-DE";
+cases.push({
+	name: "letter-german",
+	method: "letter.render",
+	input: { letter: germanLetter, words: { date: "18. Oktober 2026" } },
+});
 
 // A two-page resume for the timing budget (`parity bench rust/target/parity/two-page`).
 const twoPage = structuredClone(sampleResumeData);
@@ -124,6 +131,18 @@ twoPage.metadata.layout.pages = twoPage.metadata.layout.pages.slice(0, 2);
 cases.push({ name: "two-page", method: "pdf.render", input: { data: twoPage, template: "azurill" } });
 
 async function renderNode({ method, input }: Case) {
+	const selectedLetter = method === "letter.render" ? (input as { letter: typeof letter }).letter : letter;
+	// Literal Lingui reference values; the native side gets only locale and formatted date.
+	const selectedWords =
+		selectedLetter.style.metadata.page.locale === "de-DE"
+			? {
+					greeting: "Lieber {name},",
+					teamGreeting: "Liebes Einstellungsteam,",
+					hiringTeam: "Einstellungsteam",
+					signOff: "Mit freundlichen Grüßen",
+					date: "18. Oktober 2026",
+				}
+			: words;
 	const blobs = new Map<string, Uint8Array>();
 	configureFontReader(async (src) => {
 		const bytes = localFont(src);
@@ -140,11 +159,11 @@ async function renderNode({ method, input }: Case) {
 		method === "letter.render"
 			? {
 					data: createCoverLetterResumeData({
-						...letter,
-						...composeCoverLetter(letter, {
-							...words,
-							greeting: (name) => words.greeting.replace("{name}", name),
-							formatDate: () => words.date,
+						...selectedLetter,
+						...composeCoverLetter(selectedLetter, {
+							...selectedWords,
+							greeting: (name) => selectedWords.greeting.replace("{name}", name),
+							formatDate: () => selectedWords.date,
 						}),
 					}),
 					renderOptions: { includeCoverLetterHeader: true },
@@ -196,5 +215,26 @@ describe("native core PDF parity", () => {
 		}
 		console.log(`Parity: ${cases.length - mismatched.length}/${cases.length} identical`);
 		expect(mismatched).toEqual([]);
+	});
+});
+
+// No native host call is needed for these pure locale/framing methods.
+describe("letter document words", () => {
+	it("uses exact locale, language and English fallback and shared framing rules", async () => {
+		const { call } = await import("./index");
+		const run = async (method: string, input: unknown) =>
+			JSON.parse((await call(method, JSON.stringify(input), {})).json);
+		expect(await run("letter.words", { locale: "de-DE" })).toEqual({
+			greeting: "Lieber {name},",
+			teamGreeting: "Liebes Einstellungsteam,",
+			hiringTeam: "Einstellungsteam",
+			signOff: "Mit freundlichen Grüßen",
+		});
+		expect(await run("letter.words", { locale: "de-AT" })).toEqual(await run("letter.words", { locale: "de-DE" }));
+		expect(await run("letter.words", { locale: "unknown" })).toEqual(await run("letter.words", { locale: "en-US" }));
+		expect(await run("letter.framing", { letter: germanLetter })).toEqual({
+			greeting: "Lieber Dr. Reyes,",
+			signOff: `Mit freundlichen Grüßen\n${letter.style.basics.name}`,
+		});
 	});
 });

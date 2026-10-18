@@ -1,0 +1,332 @@
+{
+	"af-ZA": {
+		"Dear {name},": "Geagte {name},",
+		"Dear hiring team,": "Geagte huurspan,",
+		"Hiring team": "Huur span",
+		"Kind regards,": "Vriendelike groete,"
+	},
+	"am-ET": {
+		"Dear {name},": "ውድ {name}",
+		"Dear hiring team,": "ውድ የቅጥር ቡድን፣",
+		"Hiring team": "የቅጥር ቡድን",
+		"Kind regards,": "ምልካም ምኞት፣"
+	},
+	"ar-SA": {
+		"Dear {name},": "عزيزي {name}،",
+		"Dear hiring team,": "عزيزي فريق التوظيف،",
+		"Hiring team": "فريق التوظيف",
+		"Kind regards,": "أطيب التحيات،"
+	},
+	"az-AZ": {
+		"Dear {name},": "Hörmətli {name},",
+		"Dear hiring team,": "Hörmətli işə qəbul komandası,",
+		"Hiring team": "İşə götürmə komandası",
+		"Kind regards,": "Hörmətlə,"
+	},
+	"bg-BG": {
+		"Dear {name},": "Уважаеми {name},",
+		"Dear hiring team,": "Уважаеми екип по наемане,",
+		"Hiring team": "Екип за наемане",
+		"Kind regards,": "с уважение,"
+	},
+	"bn-BD": {
+		"Dear {name},": "প্রিয় {name},",
+		"Dear hiring team,": "প্রিয় নিয়োগকারী দল,",
+		"Hiring team": "নিয়োগকারী দল",
+		"Kind regards,": "আন্তরিক শুভেচ্ছা,"
+	},
+	"ca-ES": {
+		"Dear {name},": "Benvolgut {name},",
+		"Dear hiring team,": "Benvolgut equip de contractació,",
+		"Hiring team": "Equip de contractació",
+		"Kind regards,": "Salutacions cordials,"
+	},
+	"cs-CZ": {
+		"Dear {name},": "Vážený {name},",
+		"Dear hiring team,": "Vážený náborový tým,",
+		"Hiring team": "Najímání týmu",
+		"Kind regards,": "s pozdravem"
+	},
+	"da-DK": {
+		"Dear {name},": "Kære {name},",
+		"Dear hiring team,": "Kære ansættelsesteam,",
+		"Hiring team": "Ansættelsesteam",
+		"Kind regards,": "Venlig hilsen,"
+	},
+	"de-DE": {
+		"Dear {name},": "Lieber {name},",
+		"Dear hiring team,": "Liebes Einstellungsteam,",
+		"Hiring team": "Einstellungsteam",
+		"Kind regards,": "Mit freundlichen Grüßen"
+	},
+	"el-GR": {
+		"Dear {name},": "Αγαπητέ {name},",
+		"Dear hiring team,": "Αγαπητή ομάδα προσλήψεων,",
+		"Hiring team": "Ομάδα πρόσληψης",
+		"Kind regards,": "Με εκτίμηση,"
+	},
+	"en-GB": {
+		"Dear {name},": "Dear {name},",
+		"Dear hiring team,": "Dear hiring team,",
+		"Hiring team": "Hiring team",
+		"Kind regards,": "Kind regards,"
+	},
+	"en-US": {
+		"Dear {name},": "Dear {name},",
+		"Dear hiring team,": "Dear hiring team,",
+		"Hiring team": "Hiring team",
+		"Kind regards,": "Kind regards,"
+	},
+	"es-ES": {
+		"Dear {name},": "Estimado {name},",
+		"Dear hiring team,": "Estimado equipo de contratación,",
+		"Hiring team": "equipo de contratación",
+		"Kind regards,": "Atentamente,"
+	},
+	"fa-IR": {
+		"Dear {name},": "{name} عزیز،",
+		"Dear hiring team,": "تیم استخدامی محترم",
+		"Hiring team": "تیم استخدام",
+		"Kind regards,": "با احترام"
+	},
+	"fi-FI": {
+		"Dear {name},": "Hyvä {name},",
+		"Dear hiring team,": "Arvoisa rekrytointitiimi,",
+		"Hiring team": "Palkkaava tiimi",
+		"Kind regards,": "Ystävällisin terveisin"
+	},
+	"fr-FR": {
+		"Dear {name},": "Cher {name},",
+		"Dear hiring team,": "Chère équipe de recrutement,",
+		"Hiring team": "Équipe de recrutement",
+		"Kind regards,": "Cordialement,"
+	},
+	"he-IL": {
+		"Dear {name},": "{name} היקר,",
+		"Dear hiring team,": "צוות גיוס יקר,",
+		"Hiring team": "צוות גיוס",
+		"Kind regards,": "בברכה,"
+	},
+	"hi-IN": {
+		"Dear {name},": "प्रिय {name},",
+		"Dear hiring team,": "प्रिय भर्ती टीम,",
+		"Hiring team": "नियुक्ति दल",
+		"Kind regards,": "सादर प्रणाम,"
+	},
+	"hu-HU": {
+		"Dear {name},": "Kedves {name}!",
+		"Dear hiring team,": "Kedves felvételi csapat!",
+		"Hiring team": "Bérbeadó csapat",
+		"Kind regards,": "Üdvözlettel,"
+	},
+	"id-ID": {
+		"Dear {name},": "{name} yang terhormat,",
+		"Dear hiring team,": "Tim perekrutan yang terhormat,",
+		"Hiring team": "Mempekerjakan tim",
+		"Kind regards,": "Salam hormat,"
+	},
+	"it-IT": {
+		"Dear {name},": "Caro {name},",
+		"Dear hiring team,": "Caro team di assunzione,",
+		"Hiring team": "Assumere squadra",
+		"Kind regards,": "Cordiali saluti,"
+	},
+	"ja-JP": {
+		"Dear {name},": "{name} 様",
+		"Dear hiring team,": "採用チームの皆様",
+		"Hiring team": "採用チーム",
+		"Kind regards,": "敬具、"
+	},
+	"km-KH": {
+		"Dear {name},": "សូមគោរព {name}",
+		"Dear hiring team,": "ជូនចំពោះក្រុមការងារជ្រើសរើសបុគ្គលិក",
+		"Hiring team": "ក្រុមជួល",
+		"Kind regards,": "ដោយក្តីគោរព,"
+	},
+	"kn-IN": {
+		"Dear {name},": "ಆತ್ಮೀಯ {name},",
+		"Dear hiring team,": "ಆತ್ಮೀಯ ನೇಮಕಾತಿ ತಂಡ,",
+		"Hiring team": "ನೇಮಕ ತಂಡ",
+		"Kind regards,": "ಆತ್ಮೀಯ ವಂದನೆಗಳು,"
+	},
+	"ko-KR": {
+		"Dear {name},": "친애하는 {name}님,",
+		"Dear hiring team,": "친애하는 채용팀 여러분,",
+		"Hiring team": "채용팀",
+		"Kind regards,": "감사합니다."
+	},
+	"lt-LT": {
+		"Dear {name},": "Gerbiamas {name},",
+		"Dear hiring team,": "Miela nuomos komanda,",
+		"Hiring team": "Darbo komanda",
+		"Kind regards,": "Pagarbiai"
+	},
+	"lv-LV": {
+		"Dear {name},": "Cien. {name}!",
+		"Dear hiring team,": "Cienījamā darbā pieņemšanas komanda!",
+		"Hiring team": "Pieņemšanas komanda",
+		"Kind regards,": "Ar cieņu,"
+	},
+	"ml-IN": {
+		"Dear {name},": "പ്രിയ {name},",
+		"Dear hiring team,": "പ്രിയ നിയമന ടീം,",
+		"Hiring team": "റിക്രൂട്ട് ടീം",
+		"Kind regards,": "വിശ്വസ്തതയോടെ,"
+	},
+	"mr-IN": {
+		"Dear {name},": "प्रिय {name},",
+		"Dear hiring team,": "प्रिय नोकरदार संघ,",
+		"Hiring team": "कामावर घेणारी टीम",
+		"Kind regards,": "विनम्र अभिवादन,"
+	},
+	"ms-MY": {
+		"Dear {name},": "{name} yang dihormati,",
+		"Dear hiring team,": "Pasukan pengambilan yang dihormati,",
+		"Hiring team": "Mengupah pasukan",
+		"Kind regards,": "salam hormat,"
+	},
+	"ne-NP": {
+		"Dear {name},": "प्रिय {name},",
+		"Dear hiring team,": "प्रिय भर्ती टोली,",
+		"Hiring team": "भर्ती टोली",
+		"Kind regards,": "हार्दिक श्रद्धाञ्जली,"
+	},
+	"nl-NL": {
+		"Dear {name},": "Beste {name},",
+		"Dear hiring team,": "Beste recruitmentteam,",
+		"Hiring team": "Inhuurteam",
+		"Kind regards,": "Met vriendelijke groeten,"
+	},
+	"no-NO": {
+		"Dear {name},": "Kjære {name},",
+		"Dear hiring team,": "Kjære ansettelsesteam,",
+		"Hiring team": "Ansettelsesteam",
+		"Kind regards,": "Vennlig hilsen,"
+	},
+	"or-IN": {
+		"Dear {name},": "ପ୍ରିୟ {name},",
+		"Dear hiring team,": "ପ୍ରିୟ ନିଯୁକ୍ତି ଦଳ,",
+		"Hiring team": "ନିଯୁକ୍ତି ଦଳ",
+		"Kind regards,": "ଦୟାକରି,"
+	},
+	"pl-PL": {
+		"Dear {name},": "Drogi {name},",
+		"Dear hiring team,": "Drogi zespole rekrutacyjnym,",
+		"Hiring team": "Zatrudnianie zespołu",
+		"Kind regards,": "Serdeczne pozdrowienia,"
+	},
+	"pt-BR": {
+		"Dear {name},": "Prezado {name},",
+		"Dear hiring team,": "Prezada equipe de contratação,",
+		"Hiring team": "Contratação de equipe",
+		"Kind regards,": "Atenciosamente,"
+	},
+	"pt-PT": {
+		"Dear {name},": "Estimado {name},",
+		"Dear hiring team,": "Estimada equipa de contratação,",
+		"Hiring team": "Contratação de pessoal",
+		"Kind regards,": "Atenciosamente,"
+	},
+	"ro-RO": {
+		"Dear {name},": "Stimate {name},",
+		"Dear hiring team,": "Dragă echipă de angajare,",
+		"Hiring team": "Echipa de angajare",
+		"Kind regards,": "Salutări calde,"
+	},
+	"ru-RU": {
+		"Dear {name},": "Дорогой {name},",
+		"Dear hiring team,": "Уважаемая команда по подбору персонала,",
+		"Hiring team": "Найм команды",
+		"Kind regards,": "С уважением,"
+	},
+	"sk-SK": {
+		"Dear {name},": "Vážený {name},",
+		"Dear hiring team,": "Vážený náborový tím,",
+		"Hiring team": "Nájomný tím",
+		"Kind regards,": "s pozdravom"
+	},
+	"sl-SI": {
+		"Dear {name},": "Spoštovani {name},",
+		"Dear hiring team,": "Spoštovana najemna ekipa,",
+		"Hiring team": "Najemna ekipa",
+		"Kind regards,": "Lep pozdrav,"
+	},
+	"sq-AL": {
+		"Dear {name},": "I dashur {name},",
+		"Dear hiring team,": "I nderuar ekip i punësimit,",
+		"Hiring team": "Ekipi i punësimit",
+		"Kind regards,": "Përshëndetje,"
+	},
+	"sr-SP": {
+		"Dear {name},": "Поштовани {name},",
+		"Dear hiring team,": "Драги тиму за запошљавање,",
+		"Hiring team": "Тим за запошљавање",
+		"Kind regards,": "срдачан поздрав,"
+	},
+	"sv-SE": {
+		"Dear {name},": "Bästa {name},",
+		"Dear hiring team,": "Kära anställningsteam,",
+		"Hiring team": "Anställningsteam",
+		"Kind regards,": "Med vänlig hälsning,"
+	},
+	"ta-IN": {
+		"Dear {name},": "அன்புள்ள {name},",
+		"Dear hiring team,": "அன்புள்ள பணியமர்த்தல் குழு,",
+		"Hiring team": "பணியமர்த்தல் குழு",
+		"Kind regards,": "அன்புடன்,"
+	},
+	"te-IN": {
+		"Dear {name},": "ప్రియమైన {name},",
+		"Dear hiring team,": "ప్రియమైన నియామక బృందం,",
+		"Hiring team": "నియామక బృందం",
+		"Kind regards,": "దయతో,"
+	},
+	"th-TH": {
+		"Dear {name},": "เรียนคุณ {name}",
+		"Dear hiring team,": "เรียน ทีมงานผู้จ้างงาน",
+		"Hiring team": "ทีมงานรับสมัคร",
+		"Kind regards,": "ขอแสดงความนับถือ"
+	},
+	"tr-TR": {
+		"Dear {name},": "Sayın {name},",
+		"Dear hiring team,": "Sayın işe alım ekibi,",
+		"Hiring team": "İşe alma ekibi",
+		"Kind regards,": "Saygılarımla,"
+	},
+	"uk-UA": {
+		"Dear {name},": "Шановний {name},",
+		"Dear hiring team,": "Шановна команда найму!",
+		"Hiring team": "Команда найму",
+		"Kind regards,": "З повагою,"
+	},
+	"uz-UZ": {
+		"Dear {name},": "Hurmatli {name},",
+		"Dear hiring team,": "Hurmatli ishga qabul qilish jamoasi,",
+		"Hiring team": "Ishga qabul qilish jamoasi",
+		"Kind regards,": "Ezgu tilaklar ila,"
+	},
+	"vi-VN": {
+		"Dear {name},": "Kính gửi {name},",
+		"Dear hiring team,": "Kính gửi đội ngũ tuyển dụng,",
+		"Hiring team": "Đội ngũ tuyển dụng",
+		"Kind regards,": "Trân trọng,"
+	},
+	"zh-CN": {
+		"Dear {name},": "亲爱的{name}，",
+		"Dear hiring team,": "亲爱的招聘团队，",
+		"Hiring team": "招聘团队",
+		"Kind regards,": "亲切的问候，"
+	},
+	"zh-TW": {
+		"Dear {name},": "親愛的{name}，",
+		"Dear hiring team,": "親愛的招募團隊，",
+		"Hiring team": "招募團隊",
+		"Kind regards,": "親切的問候，"
+	},
+	"zu-ZA": {
+		"Dear {name},": "Dear {name},",
+		"Dear hiring team,": "Dear hiring team,",
+		"Hiring team": "Hiring team",
+		"Kind regards,": "Kind regards,"
+	}
+}

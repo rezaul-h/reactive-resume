@@ -28,7 +28,7 @@ export async function generatePresentLabels(catalogDirectory: string) {
 	return Object.fromEntries(Object.entries(catalog).map(([locale, messages]) => [locale, messages.Present]));
 }
 
-async function generateCatalog(catalogDirectory: string, titles: readonly string[]) {
+export async function generateCatalog(catalogDirectory: string, titles: readonly string[]) {
 	const result: Record<string, Record<string, string>> = {};
 	for (const filename of (await readdir(catalogDirectory)).filter((file) => file.endsWith(".po")).sort()) {
 		const locale = filename.slice(0, -3);

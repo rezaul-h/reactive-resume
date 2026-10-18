@@ -83,8 +83,10 @@ Every method takes a JSON object and returns JSON. Each is a thin wrapper over t
 | --------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `pdf.assets`                      | `{ data, template?, renderOptions? }`              | `{ fonts: string[], images: string[] }`: font URLs this core hasn't read yet, and picture sources other than data URIs |
 | `pdf.render`                      | same, plus blobs                                   | JSON `{ pageMap, lostCharacters }`, blob `pdf`                                                                         |
-| `letter.compose`                  | `{ letter, words }`                                | the letter as resume data (sender header, recipient, greeting, body, sign-off)                                         |
-| `letter.assets` / `letter.render` | `{ letter, words }` (+ blobs)                      | as `pdf.*`, printed with the letter header                                                                             |
+| `letter.words`                    | `{ locale }`                                       | Lingui greeting template (`{name}`), teamGreeting, hiringTeam, signOff; exact locale → language → en-US                |
+| `letter.framing`                  | `{ letter, words? }`                               | default greeting and signOff (includes sender name), from shared cover-letter helpers                                  |
+| `letter.compose`                  | `{ letter, words? }`                               | the letter as resume data (sender header, recipient, greeting, body, sign-off)                                         |
+| `letter.assets` / `letter.render` | `{ letter, words? }` (+ blobs)                     | as `pdf.*`, printed with the letter header                                                                             |
 | `resume.parse`                    | `{ data }`                                         | validated, upgraded resume data (`parseResumeData`)                                                                    |
 | `resume.defaults`                 | `{}`                                               | `defaultResumeData`                                                                                                    |
 | `resume.exportData`               | `{ data, target: "resume" \| "cover-letter" }`     | `getResumeExportData`                                                                                                  |
@@ -107,7 +109,7 @@ Every method takes a JSON object and returns JSON. Each is a thin wrapper over t
 | `ats.parse`                       | `{ raw, now? }` (`RawExtraction` built by the app) | what a parser reads: `{ charCount, columns, lines, contact, headings, dates }` (Check parser view)                     |
 | `stylesheet.compile`              | `{ languageVersion, text }`                        | compile result plus `fatal`                                                                                            |
 
-`letter.words` is `{ greeting: "Dear {name},", teamGreeting, hiringTeam, signOff, date? }`, in the letter's language; `date` is the letter date as it prints, formatted by the app.
+`letter.*` accepts optional `words`: `{ greeting: "Dear {name},", teamGreeting, hiringTeam, signOff, date? }`, in the letter's language; `date` is the letter date as it prints, formatted by the app in the document locale. Omitted word fields use the generated Lingui catalog from `packages/resume/src/letter-words.json` (regenerate with `pnpm pdf:translations`).
 
 Simple mappings (labels, enums, colours, template lists, locale lists) stay native; do not route them through the engine.
 
