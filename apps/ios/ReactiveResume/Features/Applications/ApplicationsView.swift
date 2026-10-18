@@ -348,10 +348,10 @@ private struct ApplicationsRoot: View {
     .buttonStyle(.plain)
     .accessibilityElement(children: .combine)
     .accessibilityActions {
-      ForEach(ApplicationStage.pipeline) { stage in
+      // Swipe actions already appear here: the next stage and Close.
+      ForEach(ApplicationStage.pipeline.filter { $0 != app.stage && $0 != app.stage.next }) { stage in
         Button(stage.title) { move(id: app.id, stage: stage, reason: nil) }
       }
-      Button("Close Application") { closeTarget = app.id }
       Button("Select") {
         selecting = true
         selection = [app.id]
