@@ -111,7 +111,12 @@ private class DesignWriter(private val model: BuilderModel) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DesignPanel(model: BuilderModel, document: JsonObject, locked: Boolean) {
+fun DesignPanel(
+    model: BuilderModel,
+    document: JsonObject,
+    locked: Boolean,
+    openResumeDesign: (String) -> Unit = {},
+) {
     val resume = model.kind == "resume"
     // A letter's own design sits in its style; the draft edits it as `metadata`.
     val content: JsonElement =
@@ -141,9 +146,12 @@ fun DesignPanel(model: BuilderModel, document: JsonObject, locked: Boolean) {
             when (tab) {
                 DesignTab.Template ->
                     if (resume) TemplateGroup(model, content, !locked)
-                    else LetterTemplateGroup(model, document, !locked)
+                    else LetterTemplateGroup(model, document, !locked, openResumeDesign)
                 DesignTab.Type -> TypeGroup(metadata, writer, !locked)
-                DesignTab.Color -> ColorGroup(metadata, writer, !locked)
+                DesignTab.Color -> {
+                    ColorGroup(metadata, writer, !locked)
+                    if (resume) LevelGroup(metadata, writer, !locked)
+                }
                 DesignTab.Page -> PageGroup(model, metadata, writer, !locked, resume)
                 DesignTab.Layout -> LayoutGroup(model, content, !locked)
                 DesignTab.Styles -> StylesGroup(model, metadata, !locked)
@@ -379,7 +387,12 @@ private fun LabeledSlider(
  * Letters match their resume's design by default; turned off, they keep a template of their own.
  */
 @Composable
-private fun LetterTemplateGroup(model: BuilderModel, document: JsonObject, enabled: Boolean) {
+private fun LetterTemplateGroup(
+    model: BuilderModel,
+    document: JsonObject,
+    enabled: Boolean,
+    openResumeDesign: (String) -> Unit,
+) {
     val scope = rememberCoroutineScope()
     val snackbar = LocalBuilderSnackbar.current
     val failed = stringResource(R.string.design_failed)
@@ -404,7 +417,7 @@ private fun LetterTemplateGroup(model: BuilderModel, document: JsonObject, enabl
     val matched = stringResource(R.string.design_letter_matched)
     val own = stringResource(R.string.design_letter_own)
     PanelTitle(stringResource(R.string.design_letter_matching))
-    if (source != null)
+    if (source != null) {
         SwitchRow(
             stringResource(R.string.design_letter_match),
             linked,
@@ -416,7 +429,13 @@ private fun LetterTemplateGroup(model: BuilderModel, document: JsonObject, enabl
                 ),
             enabled = enabled && !busy,
         )
-    else Hint(stringResource(R.string.design_letter_no_resume))
+        if (linked)
+            FilledTonalButton(onClick = { openResumeDesign(source) }) {
+                Icon(painterResource(R.drawable.ic_palette), null)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.design_letter_change_resume))
+            }
+    } else Hint(stringResource(R.string.design_letter_no_resume))
     if (!linked) {
         PanelTitle(stringResource(R.string.design_template))
         TemplateGrid(
@@ -993,6 +1012,55 @@ private val LOCALES =
 private fun localeName(tag: String) = Locale.forLanguageTag(tag).getDisplayName(Locale.getDefault())
 
 @OptIn(ExperimentalMaterial3Api::class)
+// Level ------------------------------------------------------------------------------------------
+
+private val LEVEL_TYPES =
+    listOf(
+        "hidden" to R.string.design_level_hidden,
+        "circle" to R.string.design_level_circle,
+        "square" to R.string.design_level_square,
+        "rectangle" to R.string.design_level_rectangle,
+        "rectangle-full" to R.string.design_level_rectangle_full,
+        "progress-bar" to R.string.design_level_progress_bar,
+        "icon" to R.string.design_level_icon,
+    )
+
+/** How skill and language levels show on the page (web Design → Level): type, and the icon for "Icon". */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LevelGroup(metadata: JsonElement, writer: DesignWriter, enabled: Boolean) {
+    val type = metadata.at("design", "level", "type").string ?: "circle"
+    var expanded by remember { mutableStateOf(false) }
+    PanelTitle(stringResource(R.string.design_level))
+    ExposedDropdownMenuBox(expanded, { if (enabled) expanded = it }) {
+        OutlinedTextField(
+            stringResource(LEVEL_TYPES.firstOrNull { it.first == type }?.second ?: R.string.design_level_circle),
+            {},
+            label = { Text(stringResource(R.string.design_level_type)) },
+            readOnly = true,
+            enabled = enabled,
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
+            modifier =
+                Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth(),
+        )
+        ExposedDropdownMenu(expanded, { expanded = false }) {
+            LEVEL_TYPES.forEach { (id, label) ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(label)) },
+                    onClick = {
+                        writer.set("levelType", listOf("design", "level", "type"), JsonPrimitive(id), discrete = true)
+                        expanded = false
+                    },
+                )
+            }
+        }
+    }
+    if (type == "icon")
+        IconField(metadata.at("design", "level", "icon").string.orEmpty(), !enabled) {
+            writer.set("levelIcon", listOf("design", "level", "icon"), JsonPrimitive(it))
+        }
+}
+
 @Composable
 private fun PageGroup(
     model: BuilderModel,
@@ -1549,6 +1617,15 @@ private fun LayoutColumn(
                                             moveTo(id, null, "main")
                                         },
                                     )
+                                    sectionPath(data, id)?.let { path ->
+                                        HorizontalDivider()
+                                        SectionBreakItem(model, data, path, "keepTogether", R.string.write_label_keeptogether)
+                                        Hint(
+                                            stringResource(R.string.design_keep_together_hint),
+                                            Modifier.padding(horizontal = 16.dp),
+                                        )
+                                        SectionBreakItem(model, data, path, "startOnNewPage", R.string.write_label_startonnewpage)
+                                    }
                                 }
                             }
                         },
@@ -1557,6 +1634,31 @@ private fun LayoutColumn(
             }
         }
     }
+}
+
+/** Where a section's settings live: the summary, a built-in section or a custom section. */
+private fun sectionPath(data: JsonElement, id: String): List<String>? =
+    when {
+        id == "summary" -> listOf("summary")
+        data.at("sections", id) != null -> listOf("sections", id)
+        else ->
+            (data.at("customSections") as? JsonArray)
+                ?.indexOfFirst { it.at("id").string == id }
+                ?.takeIf { it >= 0 }
+                ?.let { listOf("customSections", "$it") }
+    }
+
+/** Web Layout's per-section page breaks: keep together, start on a new page. */
+@Composable
+private fun SectionBreakItem(model: BuilderModel, data: JsonElement, path: List<String>, field: String, label: Int) {
+    val checked = data.at(path + field).bool == true
+    DropdownMenuItem(
+        text = { Text(stringResource(label)) },
+        leadingIcon = { Checkbox(checked, null) },
+        onClick = {
+            model.store.update(newStep = true) { it.with(path + field, JsonPrimitive(!checked)) }
+        },
+    )
 }
 
 // Custom styles -----------------------------------------------------------------------------------

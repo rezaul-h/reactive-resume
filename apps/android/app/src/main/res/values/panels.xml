@@ -18,6 +18,17 @@
     <string name="design_template">Template</string>
     <string name="design_type">Type</string>
     <string name="design_color">Color</string>
+    <string name="design_keep_together_hint">Only applies when the section fits on a single page.</string>
+    <string name="design_letter_change_resume">Change the resume\'s design</string>
+    <string name="design_level">Level</string>
+    <string name="design_level_type">Type</string>
+    <string name="design_level_hidden">Hidden</string>
+    <string name="design_level_circle">Circle</string>
+    <string name="design_level_square">Square</string>
+    <string name="design_level_rectangle">Rectangle</string>
+    <string name="design_level_rectangle_full">Rectangle (Full Width)</string>
+    <string name="design_level_progress_bar">Progress Bar</string>
+    <string name="design_level_icon">Icon</string>
     <string name="design_page">Page</string>
     <string name="design_layout">Layout</string>
     <string name="design_styles">Styles</string>
