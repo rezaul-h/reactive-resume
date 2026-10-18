@@ -274,20 +274,7 @@ internal fun WriteRichText(
         Text(stringResource(R.string.write_a911f9eac3))
     }
     if (improve)
-        AlertDialog(
-            onDismissRequest = { improve = false },
-            title = { Text(stringResource(R.string.write_18f3427625)) },
-            text = {
-                Text(
-                    "AI writing suggestions are being built. Keep writing here; your edits save automatically."
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = { improve = false }) {
-                    Text(stringResource(R.string.write_832a800d51))
-                }
-            },
-        )
+        me.rxresu.feature.assistant.ImproveSheet(model, path, html, label) { improve = false }
 }
 
 private fun safeEditorLink(value: String) = runCatching {

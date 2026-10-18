@@ -547,25 +547,19 @@ internal fun ApplicationDetail(
                     }
                     else ->
                         item {
-                            ElevatedCard(Modifier.fillMaxWidth()) {
-                                Column(
-                                    Modifier.padding(24.dp),
-                                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                                ) {
-                                    Icon(
-                                        painterResource(R.drawable.ic_explore),
-                                        null,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                    )
-                                    Text(
-                                        "${tabs[tab]} · coming next",
-                                        style = MaterialTheme.typography.headlineSmall,
-                                    )
-                                    Text(
-                                        "Your application, posting and documents are ready. AI workflows arrive in the next update."
-                                    )
-                                }
-                            }
+                            me.rxresu.feature.applications.ai.ApplicationAiTab(
+                                me.rxresu.feature.applications.ai.AI_TABS[tab - 5],
+                                application,
+                                model.repository.owner,
+                                openTab = { name ->
+                                    tab =
+                                        5 + me.rxresu.feature.applications.ai.AI_TABS.indexOf(name)
+                                },
+                                addInterview = {
+                                    entry = null
+                                    interviewEditor = true
+                                },
+                            )
                         }
                 }
             }

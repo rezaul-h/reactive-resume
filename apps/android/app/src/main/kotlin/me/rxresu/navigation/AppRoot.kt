@@ -123,7 +123,7 @@ internal fun AppContent(model: MainViewModel) {
                 }
             },
     )
-    me.rxresu.feature.assistant.AiConsentHost()
+    me.rxresu.feature.safety.AiConsentHost()
     if (browserError)
         AlertDialog(
             onDismissRequest = { browserError = false },
@@ -241,7 +241,6 @@ private fun Shell(
         }
     }
     val placeholder: (String) -> Unit = { stack.add(Placeholder(it)) }
-    val careerLabel = stringResource(R.string.career)
     val search = stringResource(R.string.search)
     val newDocument = stringResource(R.string.new_document)
     LaunchedEffect(shortcuts) {
@@ -436,7 +435,7 @@ private fun Shell(
                                                             }
                                                         },
                                                     )
-                                                2 -> CareerScreen { placeholder(careerLabel) }
+                                                2 -> CareerScreen(model.auth)
                                                 3 ->
                                                     SettingsScreen(
                                                         account,

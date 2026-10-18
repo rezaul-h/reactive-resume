@@ -72,7 +72,7 @@ fun ThreadView(
     chips: List<ContextChip>,
     providerLabel: String,
     disclosure: String,
-    reportSource: String,
+    reportSource: me.rxresu.core.safety.ReportSource,
     modifier: Modifier = Modifier,
     readOnly: Boolean = false,
     empty: @Composable () -> Unit = {},
@@ -137,7 +137,9 @@ fun ThreadView(
             }
         Composer(model, chips, disclosure, readOnly || document?.locked == true)
     }
-    report?.let { text -> ReportSheet(model.repo, reportSource, text) { report = null } }
+    report?.let { text ->
+        me.rxresu.feature.safety.ReportSheet(reportSource, text) { report = null }
+    }
 }
 
 @Composable

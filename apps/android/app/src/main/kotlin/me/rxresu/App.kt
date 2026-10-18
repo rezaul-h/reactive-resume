@@ -25,7 +25,16 @@ class App : Application(), SingletonImageLoader.Factory {
 
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val documentCache by lazy { DocumentCache(this) }
-    val auth by lazy { AuthRepository(SecureStorage(this), onForget = documentCache::delete) }
+    val blockedAuthors by lazy { me.rxresu.core.safety.BlockedAuthors(this) }
+    val auth by lazy {
+        AuthRepository(
+            SecureStorage(this),
+            onForget = {
+                documentCache.delete(it)
+                blockedAuthors.forget(it)
+            },
+        )
+    }
     val engine = NativeCoreEngine()
     val renderer by lazy {
         DocumentRenderer(engine, AssetCache(File(noBackupFilesDir, "asset-cache")))

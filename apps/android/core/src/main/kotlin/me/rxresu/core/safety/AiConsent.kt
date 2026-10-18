@@ -1,4 +1,4 @@
-package me.rxresu.core.agent
+package me.rxresu.core.safety
 
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CompletableDeferred
@@ -228,3 +228,5 @@ object AiConsent {
         if (!allowed) throw ApiError.ConsentDeclined()
     }
 }
+
+private fun JsonObject.string(key: String): String? = (this[key] as? JsonPrimitive)?.contentOrNull

@@ -36,6 +36,7 @@ private enum class CheckTab(val label: Int) {
     Issues(R.string.check_issues),
     Match(R.string.check_job_match),
     Parser(R.string.check_parser),
+    Writing(R.string.writing_tab),
 }
 
 /** The live checks on the draft (`ats.lint`, on device), debounced so typing stays smooth. */
@@ -101,6 +102,19 @@ fun CheckPanel(
                 }
                 CheckTab.Match -> JobMatch(model, document, data, locked)
                 CheckTab.Parser -> ParserView(model, issues)
+                CheckTab.Writing ->
+                    me.rxresu.feature.assistant.WritingTab(
+                        model,
+                        data,
+                        report.findings.map { finding ->
+                            buildJsonObject {
+                                put("code", finding["code"] ?: JsonPrimitive(""))
+                                put("severity", finding["severity"] ?: JsonPrimitive(""))
+                                put("message", finding["code"] ?: JsonPrimitive(""))
+                            }
+                        },
+                        locked,
+                    )
             }
         }
     }

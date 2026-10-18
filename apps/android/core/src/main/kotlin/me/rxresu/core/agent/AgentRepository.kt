@@ -175,23 +175,6 @@ class AgentRepository(private val auth: AuthRepository, val owner: Session) {
     fun resume(threadId: String): Flow<AgentEvent> =
         stream("GET", "/agent/threads/$threadId/stream", null)
 
-    /**
-     * Private report to the server operator (`source`: assistant, writing, letter, career,
-     * public-resume, …).
-     */
-    suspend fun report(source: String, reason: String, content: String, note: String) {
-        call(
-            "POST",
-            "/ai/content-reports",
-            buildJsonObject {
-                put("source", source)
-                put("reason", reason)
-                put("content", content.take(20_000))
-                put("note", note.take(1_000))
-            },
-        )
-    }
-
     private fun stream(method: String, path: String, body: JsonObject?): Flow<AgentEvent> =
         callbackFlow {
             requireOwner()

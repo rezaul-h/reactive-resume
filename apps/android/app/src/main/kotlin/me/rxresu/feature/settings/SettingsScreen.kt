@@ -70,6 +70,7 @@ internal fun SettingsRoot(
                 "MCP server",
                 "Web access",
                 "Report AI content",
+                "Blocked authors",
             )) {
             item {
                 ListItem(

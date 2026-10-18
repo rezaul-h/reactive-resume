@@ -105,6 +105,7 @@ fun BuilderScreen(
         if (panel != Panel.History && panel != Panel.Page) model.versionPreview.value = null
     }
     val snackbar = remember { SnackbarHostState() }
+    var assistantOpen by rememberSaveable { mutableStateOf(false) }
     val restoredText = stringResource(R.string.builder_restored)
     val kindLabel =
         stringResource(
@@ -147,6 +148,12 @@ fun BuilderScreen(
                         }
                     },
                     actions = {
+                        IconButton(onClick = { assistantOpen = true }) {
+                            Icon(
+                                painterResource(R.drawable.ic_auto_awesome),
+                                stringResource(R.string.assistant_title),
+                            )
+                        }
                         IconButton(
                             onClick = model::undo,
                             enabled = state.canUndo && !editingLocked,
@@ -256,6 +263,10 @@ fun BuilderScreen(
         }
     }
 
+    if (assistantOpen)
+        CompositionLocalProvider(LocalBuilderSnackbar provides snackbar) {
+            me.rxresu.feature.assistant.BuilderAssistantSheet(model) { assistantOpen = false }
+        }
     state.conflict?.let { remote ->
         ConflictSheet(
             kind = model.kind,

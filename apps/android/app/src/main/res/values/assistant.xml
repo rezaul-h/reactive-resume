@@ -83,6 +83,10 @@
     <string name="assistant_suggest_weak">Find weak bullets</string>
     <string name="assistant_suggest_one_page">Tighten to one page</string>
     <string name="assistant_suggest_summary">Draft a summary</string>
+    <string name="assistant_edit_applied">Edit applied</string>
+    <string name="assistant_edits_applied">%1$d edits applied</string>
+    <string name="assistant_delete">Delete</string>
+    <string name="assistant_delete_named">Delete %1$s</string>
     <string name="assistant_close">Close the assistant</string>
 
     <string name="consent_title">Share data with %1$s?</string>
@@ -124,4 +128,45 @@
     <string name="block_author_body">Shared resumes from %1$s won\'t open on this device for this account. You can unblock them from this screen later.</string>
     <string name="blocked_resume">You blocked resumes shared by %1$s.</string>
     <string name="unblock_author">Unblock</string>
+    <string name="block_confirm">Block</string>
+    <string name="blocked_authors">Blocked authors</string>
+    <string name="blocked_authors_body">Shared resumes from these public usernames don\'t open on this device for this account and server. Blocking isn\'t a server-wide ban.</string>
+    <string name="blocked_authors_empty">You haven\'t blocked anyone.</string>
+
+    <string name="improve_title">Improve selected line</string>
+    <string name="improve_empty">Write something first; there\'s no line to improve yet.</string>
+    <string name="improve_check_accurate">Check it\'s accurate.</string>
+    <string name="improve_changed">The line changed since you asked, so it wasn\'t replaced.</string>
+    <string name="improve_replace">Replace</string>
+    <string name="improve_keep">Keep mine</string>
+    <string name="improve_working">Improving…</string>
+    <string name="improve_what">What should change?</string>
+    <string name="improve_ask">Ask</string>
+    <string name="improve_verb">Stronger verb</string>
+    <string name="improve_result">Add a result</string>
+    <string name="improve_go">Suggest</string>
+    <string name="improve_other">Ask for something else…</string>
+    <string name="improve_try_again">Try again</string>
+
+    <string name="writing_tab">Writing</string>
+    <string name="writing_title">A second opinion on your wording</string>
+    <string name="writing_summary_label">Summary</string>
+    <string name="writing_bullet">bullet {n}</string>
+    <string name="writing_paragraph">paragraph {n}</string>
+    <string name="writing_needs_provider">Connect your own AI provider to have a language model read your bullets and suggest rewrites. Issues and Job match need no provider.</string>
+    <plurals name="writing_reading">
+        <item quantity="one">Reading %d passage of your resume…</item>
+        <item quantity="other">Reading %d bullets and paragraphs of your resume…</item>
+    </plurals>
+    <string name="writing_still_work">Issues and Job match still work without AI.</string>
+    <string name="writing_body">The checks are mechanical. This asks a language model how a reader might react to your bullets and suggests rewrites. It isn\'t part of the score.</string>
+    <string name="writing_sends">Sends your resume\'s text only to %1$s · %2$s, with your key.</string>
+    <string name="writing_run">Review writing</string>
+    <string name="writing_nothing">Add a summary or describe a role first; there\'s nothing to review yet.</string>
+    <string name="writing_high">High</string>
+    <string name="writing_medium">Medium</string>
+    <string name="writing_low">Low</string>
+    <string name="writing_working">What\'s working</string>
+    <string name="writing_opinion">A model\'s opinion, not a verdict. It can be wrong.</string>
+    <string name="writing_again">Run again</string>
 </resources>

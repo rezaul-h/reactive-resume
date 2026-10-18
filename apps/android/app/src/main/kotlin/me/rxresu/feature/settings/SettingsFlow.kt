@@ -93,6 +93,7 @@ fun SettingsScreen(
                                         "MCP server",
                                         "Web access",
                                         "Report AI content",
+                                        "Blocked authors",
                                     )
                             )
                                 stack.add(SettingsPage(title))
@@ -103,7 +104,9 @@ fun SettingsScreen(
                 }
                 entry<SettingsPage> { page ->
                     if (page.title == "Report AI content")
-                        me.rxresu.feature.assistant.ReportPage(auth) {
+                        me.rxresu.feature.safety.ReportPage { stack.removeAt(stack.lastIndex) }
+                    else if (page.title == "Blocked authors")
+                        me.rxresu.feature.safety.BlockedAuthorsPage {
                             stack.removeAt(stack.lastIndex)
                         }
                     else

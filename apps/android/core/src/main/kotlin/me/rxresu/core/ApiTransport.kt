@@ -116,7 +116,7 @@ fun apiHttpClient(
                     interceptors()
                         .add(
                             0,
-                            me.rxresu.core.agent.AiConsent.gate(
+                            me.rxresu.core.safety.AiConsent.gate(
                                 owner,
                                 { auth.session.value },
                                 plain,
