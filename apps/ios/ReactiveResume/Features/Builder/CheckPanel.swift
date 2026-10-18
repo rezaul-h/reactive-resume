@@ -304,6 +304,34 @@ private struct JobMatchView: View {
 
 			Button(application == nil ? "Link Application" : "Change Application") { linking = true }
 				.disabled(draft.isLocked || busy)
+				.sheet(isPresented: $linking) {
+					NavigationStack {
+						List {
+							if session.applications?.loading == true { ProgressView() }
+							if let error = session.applications?.error {
+								Text(error.message).foregroundStyle(.red)
+								Button("Reload") { Task { await session.applications?.refresh() } }
+							}
+							let choices = session.applications?.applications.filter { $0.stage != .closed } ?? []
+							if choices.isEmpty, session.applications?.loading != true {
+								Text("No Active Applications")
+							}
+							ForEach(choices) { app in
+								Button(app.company + " · " + app.role) {
+									linking = false
+									Task { await link(app.id) }
+								}
+							}
+						}
+						.navigationTitle("Link Application")
+						.toolbar {
+							ToolbarItem(placement: .cancellationAction) {
+								Button("Cancel") { linking = false }
+							}
+						}
+						.task { await session.applications?.start() }
+					}
+				}
 			if application != nil {
 				Button("Unlink Application", role: .destructive) { Task { await link(nil) } }.disabled(
 					draft.isLocked || busy)
@@ -327,23 +355,6 @@ private struct JobMatchView: View {
 			}
 		}
 		.task(id: draft.document?["applicationId"]) { await loadApplication() }
-		.sheet(isPresented: $linking) {
-			NavigationStack {
-				List(session.applications?.applications.filter { $0.stage != .closed } ?? []) { app in
-					Button(app.company + " · " + app.role) {
-						linking = false
-						Task { await link(app.id) }
-					}
-				}
-				.navigationTitle("Link Application")
-				.toolbar {
-					ToolbarItem(placement: .cancellationAction) {
-						Button("Cancel") { linking = false }
-					}
-				}
-				.task { await session.applications?.start() }
-			}
-		}
 		.task(id: MatchInput(posting: activePosting, changes: draft.changes)) { await match() }
 		if reading {
 			Section { Label("Reading the posting…", systemImage: "hourglass") }
