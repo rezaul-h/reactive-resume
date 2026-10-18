@@ -9,6 +9,9 @@ struct SearchView: View {
   @State private var threads: [JSONValue] = []
   @State private var threadError: String?
   @State private var newDocument = false
+  @State private var newApplication = false
+  @State private var asking = false
+  @Environment(\.openURL) private var openURL
   @State private var recent: [String] = []
   enum Scope: String, CaseIterable {
     case all = "All"
@@ -59,6 +62,12 @@ struct SearchView: View {
       ("ATS Checker", "Check a PDF Readability", "checkmark.seal", .atsChecker, nil),
       ("Templates", "Gallery Design", "square.grid.2x2", .templates, nil),
       ("Applications", "Jobs", "briefcase", nil, "applications"),
+      ("New Application", "Track Job Create", "plus", nil, "new-application"),
+      ("Ask Coach", "Ask Question Assistant", "sparkles", nil, "ask"),
+      ("System Appearance", "Theme", "circle.lefthalf.filled", nil, "theme-system"),
+      ("Light Appearance", "Theme", "sun.max", nil, "theme-light"),
+      ("Dark Appearance", "Theme", "moon", nil, "theme-dark"),
+      ("Interface Language", "Language", "globe", nil, "language"),
       ("Career", "Coach Knowledge Offers", "sparkles", nil, "career"),
       ("Settings", "Account", "gear", nil, "settings"),
       ("Profile", "Name Username", "person", .profile, nil),
@@ -71,7 +80,8 @@ struct SearchView: View {
     ]
     rows += actions.map {
       Result(
-        id: "action:" + $0.0, title: $0.0, detail: $0.1, symbol: $0.2, scope: .actions, route: $0.3,
+        id: "action:" + $0.0, title: $0.0, detail: $0.1, symbol: $0.2, scope: .actions,
+        route: $0.3,
         action: $0.4, updated: .distantPast)
     }
     return rows
@@ -103,7 +113,12 @@ struct SearchView: View {
         } label: {
           Label {
             VStack(alignment: .leading) {
-              Text(row.title).foregroundStyle(Color.primary)
+              Text(
+                row.scope == .actions
+                  ? String(
+                    localized: String.LocalizationValue(
+                      row.title)) : row.title
+              ).foregroundStyle(Color.primary)
               Text(row.detail).font(.caption).foregroundStyle(.secondary)
             }
           } icon: {
@@ -127,6 +142,15 @@ struct SearchView: View {
     .onSubmit(of: .search) { remember() }
     .task(id: session.state.publicAccountScope) { await refresh() }
     .refreshable { await refresh() }
+    .sheet(isPresented: $newApplication) {
+      if let store = session.applications {
+        ApplicationEditor(store: store, application: nil) { id in
+          newApplication = false
+          router.search.append(.application(id: id))
+        }
+      }
+    }
+    .sheet(isPresented: $asking) { NavigationStack { AgentThreadsView() } }
     .sheet(isPresented: $newDocument) {
       if let library = session.library {
         NewDocumentSheet(library: library) { router.search.append($0) }
@@ -165,6 +189,13 @@ struct SearchView: View {
       return
     }
     switch result.action {
+    case "new-application": newApplication = true
+    case "ask": asking = true
+    case "language": openURL(URL(string: UIApplication.openSettingsURLString)!)
+    case "theme-system", "theme-light", "theme-dark":
+      let theme = String((result.action ?? "theme-system").dropFirst(6))
+      SettingsAppearance.apply(theme)
+      Task { await SettingsAppearance.save(theme) }
     case "new": newDocument = true
     case "documents": router.tab = .documents
     case "applications": router.tab = .applications

@@ -1,1804 +1,1718 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "%@ (copy)" : {
-
-    },
-    "%@ · %lld days left" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$lld days left"
+  "sourceLanguage": "en",
+  "strings": {
+    "": {},
+    "%@": {},
+    "%@ (copy)": {},
+    "%@ come last in the text. Most systems still find them; some don't.": {},
+    "%@ doesn't say when. Dates place it on your timeline.": {},
+    "%@ is split into %@ columns": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ is split into %2$@ columns"
           }
         }
       }
     },
-    "%@ · Edited %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · Edited %2$@"
+    "%@ names the role but not what you did, so it adds no keywords.": {},
+    "%@ never prints": {},
+    "%@ pt": {},
+    "%@ sits in the sidebar": {},
+    "%@ type": {},
+    "%@ · %lld days left": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · %2$lld days left"
           }
         }
       }
     },
-    "%lld" : {
-
-    },
-    "%lld Selected" : {
-
-    },
-    "%lld found" : {
-
-    },
-    "%lld found, %lld unreadable" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld found, %2$lld unreadable"
+    "%@ · Edited %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · Edited %2$@"
           }
         }
       }
     },
-    "%lld of %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld of %2$lld"
+    "%@ · read-only": {},
+    "%lld": {},
+    "%lld / 100": {},
+    "%lld / 5": {},
+    "%lld Minutes": {},
+    "%lld Selected": {},
+    "%lld applications": {},
+    "%lld checks skipped because the required data was unavailable.": {},
+    "%lld found": {},
+    "%lld found, %lld unreadable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld found, %2$lld unreadable"
           }
         }
       }
     },
-    "%lld of %lld checks pass." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld of %2$lld checks pass."
+    "%lld minutes · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld minutes · %2$@"
           }
         }
       }
     },
-    "%lld of %lld posting terms appear" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld of %2$lld posting terms appear"
+    "%lld of %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld of %2$lld"
           }
         }
       }
     },
-    "%lld to review" : {
-
-    },
-    "2 Hours Before" : {
-
-    },
-    "24 Hours Before" : {
-
-    },
-    "AI Provider" : {
-
-    },
-    "AI Providers" : {
-
-    },
-    "AI Safety" : {
-
-    },
-    "AI reviews clarity and phrasing. It is not part of the readability score. Check every suggestion against your experience before accepting." : {
-
-    },
-    "API Keys" : {
-
-    },
-    "About" : {
-
-    },
-    "Accept" : {
-
-    },
-    "Account Data" : {
-
-    },
-    "Add Fact" : {
-
-    },
-    "Add Schedule" : {
-
-    },
-    "Add Story" : {
-
-    },
-    "Add Tag" : {
-
-    },
-    "Add a Result" : {
-
-    },
-    "Add a tested connection with transcription in AI Providers, or type using keyboard dictation." : {
-
-    },
-    "Add an application before practising an answer." : {
-
-    },
-    "Add to Skills" : {
-
-    },
-    "Additional Details (Optional)" : {
-
-    },
-    "All" : {
-
-    },
-    "Allow Scheduled Sharing" : {
-
-    },
-    "Allow This Operation" : {
-
-    },
-    "Already Covered" : {
-
-    },
-    "Answer Mode" : {
-
-    },
-    "Answer in Your Own Words" : {
-
-    },
-    "Application" : {
-
-    },
-    "Application Answers" : {
-
-    },
-    "Applications" : {
-
-    },
-    "Apply Selected Changes" : {
-
-    },
-    "Ask Before Saving" : {
-
-    },
-    "Ask Coach About This Application" : {
-
-    },
-    "Ask your coach or assistant. Choose the context you want to share." : {
-
-    },
-    "Assistant" : {
-
-    },
-    "Attach File" : {
-
-    },
-    "Base Pay Difference" : {
-
-    },
-    "Basics" : {
-
-    },
-    "Block" : {
-
-    },
-    "Block Shared Author" : {
-
-    },
-    "Block this shared author?" : {
-
-    },
-    "Blocked Shared Authors" : {
-
-    },
-    "Blocking hides all shared resumes at this username on this device, for this account and server. It is not a server-wide ban. A changed username is a new address." : {
-
-    },
-    "Body" : {
-
-    },
-    "Bold, italic and lists from the web editor are removed when you edit the body here." : {
-
-    },
-    "Cancel" : {
-
-    },
-    "Cancel Editing Answer" : {
-
-    },
-    "Cancel Recording" : {
-
-    },
-    "Cancel Voice Request" : {
-
-    },
-    "Career" : {
-
-    },
-    "Career Knowledge" : {
-
-    },
-    "Career Memory" : {
-
-    },
-    "Career Preferences" : {
-
-    },
-    "Category" : {
-
-    },
-    "Change server" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Change server"
+    "%lld of %lld checks pass.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld of %2$lld checks pass."
           }
         }
       }
     },
-    "Changes to “%@” were saved on another device. Your edits are still on this device. Choose which version to keep." : {
-
-    },
-    "Check" : {
-
-    },
-    "Check Views" : {
-
-    },
-    "Check that every fact is accurate before accepting." : {
-
-    },
-    "Check your experience against this posting. Review evidence and gaps before applying." : {
-
-    },
-    "Checking %@…" : {
-
-    },
-    "Checks by Category" : {
-
-    },
-    "Choose Application" : {
-
-    },
-    "Choose Audio File" : {
-
-    },
-    "Choose Connection" : {
-
-    },
-    "Choose Interview" : {
-
-    },
-    "Choose a supported audio file up to 2 MB: M4A, MP3, WAV, Ogg or WebM." : {
-
-    },
-    "Choose a tested AI provider in Settings → AI Providers, then try again." : {
-
-    },
-    "Choose a tested provider in Settings." : {
-
-    },
-    "Choose another Reactive Resume server" : {
-
-    },
-    "Choose your theme, language and defaults here in a later update." : {
-
-    },
-    "Clear" : {
-
-    },
-    "Clear Filters" : {
-
-    },
-    "Clear Search and Filters" : {
-
-    },
-    "Close" : {
-
-    },
-    "Coach" : {
-
-    },
-    "Coming Up" : {
-
-    },
-    "Coming next. Until then, use the web app for this." : {
-
-    },
-    "Comparison" : {
-
-    },
-    "Connected Apps & MCP" : {
-
-    },
-    "Content or Public Resume URL" : {
-
-    },
-    "Continue as Guest" : {
-
-    },
-    "Continue in Browser" : {
-
-    },
-    "Conversation Name" : {
-
-    },
-    "Conversation Unavailable" : {
-
-    },
-    "Copy Public Link" : {
-
-    },
-    "Copy a Resume for a Job" : {
-
-    },
-    "Copy for a Job" : {
-
-    },
-    "Copy for a Job…" : {
-
-    },
-    "Copy or Share" : {
-
-    },
-    "Couldn't Open This Document" : {
-
-    },
-    "Couldn't Show the Page" : {
-
-    },
-    "Couldn't load text. Original content is preserved." : {
-
-    },
-    "Couldn't reach the server. Your edits are still on this device. Try again." : {
-
-    },
-    "Couldn't save this formatting. Your text remains here; remove unsupported formatting and try again." : {
-
-    },
-    "Couldn't start recording. Try again or type your answer." : {
-
-    },
-    "Couldn't transcribe. Your recording is still here. Retry or type your answer." : {
-
-    },
-    "Couldn’t Load Documents" : {
-
-    },
-    "Couldn’t Load Trash" : {
-
-    },
-    "Couldn’t reach the AI provider. Try again in a moment." : {
-
-    },
-    "Couldn’t reach the server. Check your connection and try again." : {
-
-    },
-    "Couldn’t refresh" : {
-
-    },
-    "Couldn’t restore “%@”" : {
-
-    },
-    "Create Copy" : {
-
-    },
-    "Created" : {
-
-    },
-    "Currency" : {
-
-    },
-    "Data Sharing" : {
-
-    },
-    "Data sharing cancelled. No new AI request was sent." : {
-
-    },
-    "Dates" : {
-
-    },
-    "Delete" : {
-
-    },
-    "Delete Account" : {
-
-    },
-    "Delete Now" : {
-
-    },
-    "Delete Now…" : {
-
-    },
-    "Delete Saved Item" : {
-
-    },
-    "Delete Schedule" : {
-
-    },
-    "Delete saved work?" : {
-
-    },
-    "Delete this conversation?" : {
-
-    },
-    "Delete this schedule?" : {
-
-    },
-    "Delete “%@” now?" : {
-
-    },
-    "Deleted “%@”" : {
-
-    },
-    "Deselect All" : {
-
-    },
-    "Design" : {
-
-    },
-    "Destination" : {
-
-    },
-    "Different currencies, pay periods or unknown pay cannot be compared without guessing." : {
-
-    },
-    "Discard" : {
-
-    },
-    "Discard Recording" : {
-
-    },
-    "Discard your edits on this device and load the saved version." : {
-
-    },
-    "Discard your edits on this device?" : {
-
-    },
-    "Dismiss" : {
-
-    },
-    "Document" : {
-
-    },
-    "Documents" : {
-
-    },
-    "Don't Share" : {
-
-    },
-    "Done" : {
-
-    },
-    "Draft Letter" : {
-
-    },
-    "Draft with AI" : {
-
-    },
-    "Drafting…" : {
-
-    },
-    "Drafts use the linked resume and application posting. Review all facts before keeping text." : {
-
-    },
-    "Duplicate" : {
-
-    },
-    "Duplicated" : {
-
-    },
-    "Edit Answer" : {
-
-    },
-    "Edit Preferences" : {
-
-    },
-    "Edit this field on the web" : {
-
-    },
-    "Edit your name, username, picture and locale here in a later update." : {
-
-    },
-    "Email" : {
-
-    },
-    "Email Results" : {
-
-    },
-    "Enabled" : {
-
-    },
-    "Enter an address like resume.example.org." : {
-
-    },
-    "Enter the address you open Reactive Resume at in a browser. The app checks that the server allows app sign-in." : {
-
-    },
-    "Every %lld Days" : {
-
-    },
-    "Exclude" : {
-
-    },
-    "Export" : {
-
-    },
-    "Extracted from the PDF on the page · reading order" : {
-
-    },
-    "Fact" : {
-
-    },
-    "Facts" : {
-
-    },
-    "Filter" : {
-
-    },
-    "Find resumes and cover letters by title, tag or application." : {
-
-    },
-    "Fit Page" : {
-
-    },
-    "Follow-up" : {
-
-    },
-    "For" : {
-
-    },
-    "For this visit only. Nothing is uploaded: the match runs on this device." : {
-
-    },
-    "Forget" : {
-
-    },
-    "Full Name" : {
-
-    },
-    "Go" : {
-
-    },
-    "Hard for software to read" : {
-
-    },
-    "Headline" : {
-
-    },
-    "Hear Question" : {
-
-    },
-    "Hidden: %@" : {
-
-    },
-    "History" : {
-
-    },
-    "How It Landed" : {
-
-    },
-    "If web access is used, links and search terms also go to the configured web search service and the sites being read." : {
-
-    },
-    "Ignore" : {
-
-    },
-    "Import a Resume" : {
-
-    },
-    "Import the resume you have, or start a new one." : {
-
-    },
-    "Importing %@…" : {
-
-    },
-    "Improve" : {
-
-    },
-    "Improve with Request" : {
-
-    },
-    "Include" : {
-
-    },
-    "Interview" : {
-
-    },
-    "Interview Preparation" : {
-
-    },
-    "Interview Question" : {
-
-    },
-    "Issue %lld: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Issue %1$lld: %2$@"
+    "%lld of %lld posting terms appear": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld of %2$lld posting terms appear"
           }
         }
       }
     },
-    "Issues %lld" : {
-
-    },
-    "It will be deleted for good and can’t be restored." : {
-
-    },
-    "Items are deleted permanently after 30 days." : {
-
-    },
-    "Items you move here stay for 30 days." : {
-
-    },
-    "JSON" : {
-
-    },
-    "Job" : {
-
-    },
-    "Job Match" : {
-
-    },
-    "Job Posting" : {
-
-    },
-    "Keep" : {
-
-    },
-    "Keep Draft" : {
-
-    },
-    "Keep Mine" : {
-
-    },
-    "Keep Recording Until I Leave" : {
-
-    },
-    "Keep in Trash" : {
-
-    },
-    "Kind" : {
-
-    },
-    "Last Edited" : {
-
-    },
-    "Latest Result" : {
-
-    },
-    "Lead Time" : {
-
-    },
-    "Legacy Word files aren’t supported. Open the file in Word and save it as .docx first." : {
-
-    },
-    "Letter" : {
-
-    },
-    "Letters" : {
-
-    },
-    "Licences" : {
-
-    },
-    "Link copied" : {
-
-    },
-    "Link to Application" : {
-
-    },
-    "Link to Application…" : {
-
-    },
-    "Linked Accounts" : {
-
-    },
-    "Linked Application" : {
-
-    },
-    "Links" : {
-
-    },
-    "Live · updates as you edit" : {
-
-    },
-    "Loading text…" : {
-
-    },
-    "Location" : {
-
-    },
-    "Locations (comma separated)" : {
-
-    },
-    "Lock" : {
-
-    },
-    "Lock Editing" : {
-
-    },
-    "Locked" : {
-
-    },
-    "Make It Shorter" : {
-
-    },
-    "Make Private" : {
-
-    },
-    "Make Public" : {
-
-    },
-    "Mark Read" : {
-
-    },
-    "Mark Submitted" : {
-
-    },
-    "Mark this application as submitted?" : {
-
-    },
-    "Markdown" : {
-
-    },
-    "Maximum Office Days (0–5, optional)" : {
-
-    },
-    "Message" : {
-
-    },
-    "Message Received" : {
-
-    },
-    "Microphone Level" : {
-
-    },
-    "Microphone access is off. Enable it in Settings, or keep typing." : {
-
-    },
-    "Minimum Base Pay (optional)" : {
-
-    },
-    "Mixed" : {
-
-    },
-    "More Panels" : {
-
-    },
-    "More Personal" : {
-
-    },
-    "Morning Of" : {
-
-    },
-    "Mostly readable" : {
-
-    },
-    "Move to Trash" : {
-
-    },
-    "Moved %lld of %lld to Trash. Locked documents were skipped." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Moved %1$lld of %2$lld to Trash. Locked documents were skipped."
+    "%lld of %lld shown": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld of %2$lld shown"
           }
         }
       }
     },
-    "Name" : {
-
-    },
-    "Needs You" : {
-
-    },
-    "New" : {
-
-    },
-    "New Conversation" : {
-
-    },
-    "New Cover Letter" : {
-
-    },
-    "New Document" : {
-
-    },
-    "New Resume" : {
-
-    },
-    "New Roles" : {
-
-    },
-    "New sign-ups are turned off on this server. You can still sign in with an existing account." : {
-
-    },
-    "Next Page" : {
-
-    },
-    "No" : {
-
-    },
-    "No Applications Yet" : {
-
-    },
-    "No Conversations" : {
-
-    },
-    "No Documents Yet" : {
-
-    },
-    "No Linked Fact" : {
-
-    },
-    "No Offers Yet" : {
-
-    },
-    "No Reactive Resume server answered at this address." : {
-
-    },
-    "No Results for “%@”" : {
-
-    },
-    "No applications yet. Add one in Applications first." : {
-
-    },
-    "No blocked authors." : {
-
-    },
-    "No job yet" : {
-
-    },
-    "No new roles yet. Add an opportunity discovery schedule." : {
-
-    },
-    "No terms stood out in this posting." : {
-
-    },
-    "None" : {
-
-    },
-    "Not True for Me, Hide It" : {
-
-    },
-    "Not Well" : {
-
-    },
-    "Not in Your Resume · Add Only If True" : {
-
-    },
-    "Not saved" : {
-
-    },
-    "Nothing Matches These Filters" : {
-
-    },
-    "Nothing saved yet." : {
-
-    },
-    "Nothing to fix. Every check passes." : {
-
-    },
-    "Notice Weeks (0–52, optional)" : {
-
-    },
-    "Off" : {
-
-    },
-    "Offline" : {
-
-    },
-    "Offline · saved on this device" : {
-
-    },
-    "On" : {
-
-    },
-    "Once" : {
-
-    },
-    "Open" : {
-
-    },
-    "Open Microphone Settings" : {
-
-    },
-    "Open in Browser" : {
-
-    },
-    "Open-source licences for the components in this app will be listed here." : {
-
-    },
-    "OpenDocument (ODT)" : {
-
-    },
-    "Opens in a browser sheet" : {
-
-    },
-    "Opens the editor on your name. Nothing else to fill in first." : {
-
-    },
-    "Opportunity Discovery" : {
-
-    },
-    "Origin" : {
-
-    },
-    "Original HTML" : {
-
-    },
-    "Original formatting is preserved. Your PDF still includes this content." : {
-
-    },
-    "PDF" : {
-
-    },
-    "PDF, Word, Reactive Resume or JSON Resume, or a LinkedIn export. Every section is filled in." : {
-
-    },
-    "Page" : {
-
-    },
-    "Page %lld of %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Page %1$lld of %2$lld"
+    "%lld of %lld terms appear": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld of %2$lld terms appear"
           }
         }
       }
     },
-    "Panel" : {
-
-    },
-    "Paragraph or Bullet" : {
-
-    },
-    "Parser" : {
-
-    },
-    "Passage" : {
-
-    },
-    "Passkeys" : {
-
-    },
-    "Password" : {
-
-    },
-    "Paste a job posting…" : {
-
-    },
-    "Paste a recruiter message or offer" : {
-
-    },
-    "Paste an offer into an application's Messages tab." : {
-
-    },
-    "Pay Period" : {
-
-    },
-    "Phone" : {
-
-    },
-    "Plan What to Ask" : {
-
-    },
-    "Play Recording" : {
-
-    },
-    "Practise Story Aloud" : {
-
-    },
-    "Practise a Spoken Answer" : {
-
-    },
-    "Preferences" : {
-
-    },
-    "Preparing…" : {
-
-    },
-    "Previous Page" : {
-
-    },
-    "Previous Results" : {
-
-    },
-    "Processing Audio" : {
-
-    },
-    "Profile" : {
-
-    },
-    "Provider retention and use follow its privacy policy. Declining prevents this operation and leaves other app features available." : {
-
-    },
-    "Public" : {
-
-    },
-    "Public Resume" : {
-
-    },
-    "Public resumes open here in a later update." : {
-
-    },
-    "Question" : {
-
-    },
-    "Questions to Ask" : {
-
-    },
-    "Reactive Resume" : {
-
-    },
-    "Read Aloud With" : {
-
-    },
-    "Read aloud supports questions up to 2,000 characters." : {
-
-    },
-    "Readability score: %lld out of 100" : {
-
-    },
-    "Reading Word files needs an AI provider. Set one up on the web in Settings, or import a PDF or JSON file instead." : {
-
-    },
-    "Reading the PDF…" : {
-
-    },
-    "Reading the posting…" : {
-
-    },
-    "Reads cleanly" : {
-
-    },
-    "Ready for sign-in" : {
-
-    },
-    "Reason" : {
-
-    },
-    "Reasoning" : {
-
-    },
-    "Recalled" : {
-
-    },
-    "Record Your Answer" : {
-
-    },
-    "Record up to 2 minutes. Audio stays on this device until you choose Transcribe. Upload requires separate consent; the server keeps transcripts, never recordings." : {
-
-    },
-    "Recorded %lld seconds" : {
-
-    },
-    "Recorded %lld seconds of 120" : {
-
-    },
-    "Recording started" : {
-
-    },
-    "Recording stopped at %lld seconds" : {
-
-    },
-    "Redo" : {
-
-    },
-    "Refresh Transcript" : {
-
-    },
-    "Reject" : {
-
-    },
-    "Reload" : {
-
-    },
-    "Remember for This Application" : {
-
-    },
-    "Remove" : {
-
-    },
-    "Remove Answer" : {
-
-    },
-    "Remove Included Offers (%lld)" : {
-
-    },
-    "Remove this career knowledge?" : {
-
-    },
-    "Rename" : {
-
-    },
-    "Replace Passage" : {
-
-    },
-    "Reply interrupted. Resume or refresh the transcript; do not resend the message." : {
-
-    },
-    "Replying…" : {
-
-    },
-    "Report AI Content" : {
-
-    },
-    "Report Public Resume" : {
-
-    },
-    "Report received" : {
-
-    },
-    "Reports are private. They go to the operator of your selected server for review, not to other users. Include only content needed to review the problem." : {
-
-    },
-    "Restore" : {
-
-    },
-    "Restored “%@”" : {
-
-    },
-    "Resume" : {
-
-    },
-    "Resumes" : {
-
-    },
-    "Retry Saving" : {
-
-    },
-    "Review Writing" : {
-
-    },
-    "Review and edit your transcript before getting feedback. Changes are saved with that transcript." : {
-
-    },
-    "Run At" : {
-
-    },
-    "Safety" : {
-
-    },
-    "Safety & Blocked Authors" : {
-
-    },
-    "Sample resume" : {
-
-    },
-    "Save" : {
-
-    },
-    "Save Answer" : {
-
-    },
-    "Save Answers Snapshot" : {
-
-    },
-    "Save Automatically" : {
-
-    },
-    "Save Message" : {
-
-    },
-    "Save Question" : {
-
-    },
-    "Save Recording" : {
-
-    },
-    "Save Schedule" : {
-
-    },
-    "Save Suggested Question" : {
-
-    },
-    "Save a Copy" : {
-
-    },
-    "Save accomplishments, experience and skills for your coach." : {
-
-    },
-    "Save your version over theirs." : {
-
-    },
-    "Save yours as a new document and keep theirs here." : {
-
-    },
-    "Saved" : {
-
-    },
-    "Saved Kind" : {
-
-    },
-    "Saved Work" : {
-
-    },
-    "Saved to Career Knowledge" : {
-
-    },
-    "Saving…" : {
-
-    },
-    "Schedule" : {
-
-    },
-    "Schedules" : {
-
-    },
-    "Schedules run on your server and can share data repeatedly while enabled. This does not enable push notifications or device reminders." : {
-
-    },
-    "Score" : {
-
-    },
-    "Search" : {
-
-    },
-    "Search Query" : {
-
-    },
-    "Search covers titles, tags and linked applications." : {
-
-    },
-    "Sections" : {
-
-    },
-    "Security & Sign-In" : {
-
-    },
-    "Select" : {
-
-    },
-    "Select All" : {
-
-    },
-    "Selected" : {
-
-    },
-    "Self-Hosted Server" : {
-
-    },
-    "Send" : {
-
-    },
-    "Send Answer" : {
-
-    },
-    "Send Private Report" : {
-
-    },
-    "Server" : {
-
-    },
-    "Server Default" : {
-
-    },
-    "Server: %@" : {
-
-    },
-    "Settings" : {
-
-    },
-    "Share" : {
-
-    },
-    "Share Across Applications" : {
-
-    },
-    "Share Context" : {
-
-    },
-    "Share with AI?" : {
-
-    },
-    "Shared Author Blocked" : {
-
-    },
-    "Sharing" : {
-
-    },
-    "Shorter" : {
-
-    },
-    "Show %lld Ignored Issues Again" : {
-
-    },
-    "Show Hidden Terms Again" : {
-
-    },
-    "Shows the tags they all share. Tags you add go on every document; tags you remove come off every one. Locked documents are left as they are." : {
-
-    },
-    "Sign Out" : {
-
-    },
-    "Sign in or create an account in the browser. You come back here when you’re done." : {
-
-    },
-    "Sign out of Reactive Resume?" : {
-
-    },
-    "Sign-in was declined in the browser." : {
-
-    },
-    "Signed Out" : {
-
-    },
-    "Simulated" : {
-
-    },
-    "Sort By" : {
-
-    },
-    "Sort and Filter" : {
-
-    },
-    "Spoken" : {
-
-    },
-    "Start Blank" : {
-
-    },
-    "Start From" : {
-
-    },
-    "Start a Conversation" : {
-
-    },
-    "Start from one you have and link the application." : {
-
-    },
-    "Start with a question about your career or document." : {
-
-    },
-    "Starting Recorder" : {
-
-    },
-    "Stop" : {
-
-    },
-    "Stop Audio" : {
-
-    },
-    "Stop Recording" : {
-
-    },
-    "Stories" : {
-
-    },
-    "Story" : {
-
-    },
-    "Stronger Verb" : {
-
-    },
-    "Submission Checklist" : {
-
-    },
-    "Suggestion" : {
-
-    },
-    "Suggestions" : {
-
-    },
-    "Summary" : {
-
-    },
-    "System Voice (On Device)" : {
-
-    },
-    "Tags" : {
-
-    },
-    "Tags (comma separated)" : {
-
-    },
-    "Tags for %lld Documents" : {
-
-    },
-    "Tags group documents in the library; filter by one from the Sort and Filter menu." : {
-
-    },
-    "Tags: %@" : {
-
-    },
-    "Tags…" : {
-
-    },
-    "Take Theirs" : {
-
-    },
-    "Target Roles (comma separated)" : {
-
-    },
-    "Tell me about a piece of work you're proud of. What was your part in it, and how did you measure success?" : {
-
-    },
-    "Tell me about “%@”. What was your part, what did you do, and what changed?" : {
-
-    },
-    "Text layer ✓ · 1 column" : {
-
-    },
-    "Text layer ✓ · 2 columns" : {
-
-    },
-    "That recording was empty or over 2 MB. Try a shorter answer." : {
-
-    },
-    "The checks couldn't run. Edit anything to try again." : {
-
-    },
-    "The connection was interrupted. Try again." : {
-
-    },
-    "The file couldn’t be opened." : {
-
-    },
-    "The file couldn’t be read as a resume." : {
-
-    },
-    "The official server" : {
-
-    },
-    "The page's PDF couldn't be read. Edit anything to render it again." : {
-
-    },
-    "The posting from the application this resume was made for. The match runs on this device." : {
-
-    },
-    "The question text may contain personal information. This operation sends it through the selected server to the named speech provider to generate spoken audio." : {
-
-    },
-    "The score counts how reliably software reads your resume. It doesn't predict whether you'll be shortlisted." : {
-
-    },
-    "The server couldn’t complete the request. Try again." : {
-
-    },
-    "The server didn’t accept the sign-in. Try again." : {
-
-    },
-    "The server sent something this app can’t read. Update the app and try again." : {
-
-    },
-    "The sign-in response couldn’t be verified. Try again." : {
-
-    },
-    "These open your account settings on %@ in a browser sheet. You may need to sign in there." : {
-
-    },
-    "This PDF has no text layer, so a parser reads nothing from it." : {
-
-    },
-    "This document is locked. Unlock it before keeping your edits here, or save a copy." : {
-
-    },
-    "This enables recurring processing while the schedule is on, using your server's selected providers. Turn the schedule off to stop future runs. Email delivery is separately optional." : {
-
-    },
-    "This file type can’t be imported. Use a PDF, Word, Reactive Resume or JSON Resume file, or a LinkedIn export (.zip)." : {
-
-    },
-    "This hides every shared resume at this username on this device, scoped to your account and server. It does not ban the author or send a report." : {
-
-    },
-    "This letter changed elsewhere" : {
-
-    },
-    "This letter is locked and cannot be updated." : {
-
-    },
-    "This passage changed. Ask for a fresh suggestion." : {
-
-    },
-    "This records your current documents and answers as submitted. It does not send them to an employer." : {
-
-    },
-    "This resume changed elsewhere" : {
-
-    },
-    "This resume is locked and cannot be updated." : {
-
-    },
-    "This server doesn’t support app sign-in yet. Ask its owner to update it." : {
-
-    },
-    "This server runs an older Reactive Resume. Some features may not work." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This server runs an older Reactive Resume. Some features may not work."
+    "%lld pages": {},
+    "%lld ready · %lld missing company or role · %lld contacts skipped": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld ready · %2$lld missing company or role · %3$lld contacts skipped"
           }
         }
       }
     },
-    "This server uses http. The app needs https." : {
-
-    },
-    "This server’s sign-in settings point to a different address." : {
-
-    },
-    "Timezone" : {
-
-    },
-    "Titles, tags and applications" : {
-
-    },
-    "Track" : {
-
-    },
-    "Track the jobs you apply for, from saved to offer." : {
-
-    },
-    "Transcribe Recording" : {
-
-    },
-    "Transcribe With" : {
-
-    },
-    "Trash" : {
-
-    },
-    "Trash Is Empty" : {
-
-    },
-    "Try Again" : {
-
-    },
-    "Try with a Sample Resume" : {
-
-    },
-    "Two-Step Verification" : {
-
-    },
-    "Two-minute limit reached. Review or transcribe your answer." : {
-
-    },
-    "Type" : {
-
-    },
-    "Type Instead" : {
-
-    },
-    "Typed" : {
-
-    },
-    "Unblock" : {
-
-    },
-    "Unblock Shared Author" : {
-
-    },
-    "Unblock this shared author?" : {
-
-    },
-    "Undo" : {
-
-    },
-    "Unlink" : {
-
-    },
-    "Unlock" : {
-
-    },
-    "Untitled letter" : {
-
-    },
-    "Untitled resume" : {
-
-    },
-    "Update" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update"
+    "%lld selected": {},
+    "%lld sent · %lld replies": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld sent · %2$lld replies"
           }
         }
       }
     },
-    "Update Answer" : {
-
-    },
-    "Update Reactive Resume" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update Reactive Resume"
+    "%lld to review": {},
+    "%lld words": {},
+    "%lld%%": {},
+    "%lld. %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld. %2$@"
           }
         }
       }
     },
-    "Update the app to continue using this server." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update the app to continue using this server."
+    "2 Hours Before": {},
+    "24 Hours Before": {},
+    "A backup of this letter. Imports back into Reactive Resume as a letter.": {},
+    "A city and country let roles be matched to where you are.": {},
+    "A comfortable length, and it fits on one page.": {},
+    "A date is in the future.": {},
+    "A date range ends before it starts.": {},
+    "A date range is written in a form most software cannot read.": {},
+    "A date won't be read": {},
+    "A font is referenced but not embedded.": {},
+    "A full-height gap splits this page into two columns.": {},
+    "A gap is not a problem. Add a one-line explanation if you want to; many strong resumes simply do not.": {},
+    "A link isn't a full address": {},
+    "A link points somewhere other than the address it shows.": {},
+    "A numeric date reads differently in different countries.": {},
+    "A page is rotated.": {},
+    "A role has no description": {},
+    "A web address is written without https://.": {},
+    "AI Provider": {},
+    "AI Providers": {},
+    "AI Safety": {},
+    "AI edit": {},
+    "AI reviews clarity and phrasing. It is not part of the readability score. Check every suggestion against your experience before accepting.": {},
+    "API Key": {},
+    "API Keys": {},
+    "ATS Checker": {},
+    "ATS-safe": {},
+    "About": {},
+    "Accent": {},
+    "Accent is used for headings, icons and the header band. Body text stays near-black for print and ATS.": {},
+    "Accept": {},
+    "Account Data": {},
+    "Active Stages": {},
+    "Add": {},
+    "Add %@": {},
+    "Add AI Provider": {},
+    "Add Contact": {},
+    "Add Custom Section": {},
+    "Add Date": {},
+    "Add Entry": {},
+    "Add Fact": {},
+    "Add Field": {},
+    "Add Keyword": {},
+    "Add Note": {},
+    "Add Page": {},
+    "Add Participant": {},
+    "Add Role": {},
+    "Add Schedule": {},
+    "Add Section": {},
+    "Add Story": {},
+    "Add Tag": {},
+    "Add Tags": {},
+    "Add a Result": {},
+    "Add a location": {},
+    "Add a phone number": {},
+    "Add a provider to use writing help and the assistant.": {},
+    "Add a section headed \"Education\". Many systems have a required education field.": {},
+    "Add a section headed \"Experience\" or \"Work Experience\". It is the field most systems rank on.": {},
+    "Add a section to tell your story.": {},
+    "Add an @ and the domain, like name@example.com": {},
+    "Add an address.": {},
+    "Add an email": {},
+    "Add dates": {},
+    "Add experience": {},
+    "Add figures where you have them: volumes, percentages, timeframes, team sizes.": {},
+    "Add it to page 1": {},
+    "Add one link that shows your work.": {},
+    "Add one with its country code; some application forms require it before you can submit.": {},
+    "Add some whitespace between sections so a person can skim it.": {},
+    "Add to Skills": {},
+    "Add two or three lines at the top describing what you do.": {},
+    "Add your first entry below.": {},
+    "Add your name": {},
+    "Additional Details (Optional)": {},
+    "Address": {},
+    "Advanced": {},
+    "All": {},
+    "All (%lld)": {},
+    "All Applications": {},
+    "All Stages": {},
+    "All account data, documents, applications, career records and conversations as JSON. Attachments remain references.": {},
+    "All their shared resumes will be hidden on this device for this account and server.": {},
+    "Allow Scheduled Sharing": {},
+    "Allow This Operation": {},
+    "Almost none of your bullets carry a number.": {},
+    "Already Covered": {},
+    "Also Check the Exported PDF": {},
+    "Also Download the Cover Letter": {},
+    "Also shows the icons on skills, profiles and interests.": {},
+    "An embedded font could not be read.": {},
+    "An entry has no dates": {},
+    "Another of your resumes uses this address.": {},
+    "Answer in Your Own Words": {},
+    "Any font": {},
+    "Anyone who opens the public link will need this password.": {},
+    "Anyone with the link will be able to view your resume.": {},
+    "Appearance": {},
+    "Application": {},
+    "Application Answers": {},
+    "Application Date Range": {},
+    "Application Notes": {},
+    "Application Pipeline": {},
+    "Application Section": {},
+    "Application Unavailable": {},
+    "Application stages reached, including closed applications": {},
+    "Applications": {},
+    "Applications Unavailable": {},
+    "Apply Selected Changes": {},
+    "Apply Suggestions": {},
+    "Applying suggestions replaces these fields. Review and edit them before Save.": {},
+    "Arrange Sections": {},
+    "As Software Reads It": {},
+    "Ask Before Saving": {},
+    "Ask Coach About This Application": {},
+    "Ask your coach or assistant. Choose the context you want to share.": {},
+    "Ask your server administrator to enable credential encryption or configure a shared web connection.": {},
+    "Aspect Ratio": {},
+    "Assistant": {},
+    "Attach File": {},
+    "Attach PDF": {},
+    "Audience": {},
+    "Author Blocked": {},
+    "Autosaves are grouped by session and kept for 90 days. Named versions are kept until you delete them. Restoring saves the current state first.": {},
+    "Avoid heavy letter-spacing effects, then re-export.": {},
+    "Awards": {},
+    "Back to Now": {},
+    "Background Color": {},
+    "Base Pay Difference": {},
+    "Base Resume": {},
+    "Base URL": {},
+    "Basics": {},
+    "Before restore": {},
+    "Block": {},
+    "Block Author": {},
+    "Block Shared Author": {},
+    "Block this author?": {},
+    "Block this shared author?": {},
+    "Blocked Shared Authors": {},
+    "Blocking hides all shared resumes at this username on this device, for this account and server. It is not a server-wide ban. A changed username is a new address.": {},
+    "Board Stage": {},
+    "Body": {},
+    "Body text is very small": {},
+    "Bold, italic and lists from the web editor are removed when you edit the body here.": {},
+    "Border": {},
+    "Break the resume into the usual sections so it can be segmented.": {},
+    "Breaks long words between syllables, using the language set in Page.": {},
+    "Built-in Reader Active": {},
+    "Built-in Sections": {},
+    "Bulleted list": {},
+    "CSV": {},
+    "Calendar (ICS)": {},
+    "Calendar exports include interviews and follow-up dates, in UTC.": {},
+    "Cancel": {},
+    "Cancel Editing Answer": {},
+    "Career": {},
+    "Career Knowledge": {},
+    "Career Memory": {},
+    "Career Preferences": {},
+    "Category": {},
+    "Certifications": {},
+    "Change": {},
+    "Change Application": {},
+    "Change Connection": {},
+    "Change Email or Resend Verification": {},
+    "Change It in Design": {},
+    "Change Photo": {},
+    "Change Stage": {},
+    "Change Template": {},
+    "Change server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change server"
           }
         }
       }
     },
-    "Updated %lld of %lld. Locked documents, and letters for public links, were skipped." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Updated %1$lld of %2$lld. Locked documents, and letters for public links, were skipped."
+    "Change the Resume's Design": {},
+    "Changes could not be saved on this device.": {},
+    "Changes to “%@” were saved on another device. Your edits are still on this device. Choose which version to keep.": {},
+    "Check": {},
+    "Check Another File": {},
+    "Check Views": {},
+    "Check on the server?": {},
+    "Check that every fact is accurate before accepting.": {},
+    "Check the exported file contains everything you expect, and that all of it is selectable text.": {},
+    "Check your connection and try again.": {},
+    "Check your experience against this posting. Review evidence and gaps before applying.": {},
+    "Checked locally. Nothing uploaded.": {},
+    "Checked on the server; no file was stored.": {},
+    "Checked on your device. Nothing is uploaded. No AI provider is needed.": {},
+    "Checking %@…": {},
+    "Checking… Copy is available after saving.": {},
+    "Checks by Category": {},
+    "Choose Image File": {},
+    "Choose Interview": {},
+    "Choose PDF": {},
+    "Choose Photo": {},
+    "Choose a resume in Write to match its design. Until then, the letter has its own.": {},
+    "Choose a tested AI provider in Settings → AI Providers, then try again.": {},
+    "Choose a tested provider in Settings.": {},
+    "Choose another Reactive Resume server": {},
+    "Choose date": {},
+    "Choose month and year": {},
+    "Choose the fields your section needs. Its title can be anything you like.": {},
+    "Choose your theme, language and defaults here in a later update.": {},
+    "Circle": {},
+    "Clear": {},
+    "Clear Filters": {},
+    "Clear Search and Filters": {},
+    "Clear Section": {},
+    "Clear the greeting or sign-off to omit it. Clearing the sign-off also removes the automatic signature.": {},
+    "Close": {},
+    "Close Application": {},
+    "Closed Reason": {},
+    "Coach": {},
+    "Color": {},
+    "Columns can scramble the order text is read in.": {},
+    "Columns: %lld": {},
+    "Coming Up": {},
+    "Coming next. Until then, use the web app for this.": {},
+    "Comma-separated tags": {},
+    "Command Palette": {},
+    "Compact": {},
+    "Company": {},
+    "Company, role, location, contacts, tags": {},
+    "Comparison": {},
+    "Complete data backup. Imports back into Reactive Resume or JSON Resume tools.": {},
+    "Compress or remove large images to keep uploads quick.": {},
+    "Confirm Password": {},
+    "Connect a Service": {},
+    "Connected Applications": {},
+    "Connected Apps & MCP": {},
+    "Connection": {},
+    "Connection Test": {},
+    "Contact details": {},
+    "Contain (whole picture)": {},
+    "Content is laid out in a grid.": {},
+    "Content or Public Resume URL": {},
+    "Continue as Guest": {},
+    "Continue in Browser": {},
+    "Conversation Name": {},
+    "Conversation Unavailable": {},
+    "Copied": {},
+    "Copy Address": {},
+    "Copy Link": {},
+    "Copy Public Link": {},
+    "Copy a Resume for a Job": {},
+    "Copy for a Job": {},
+    "Copy for a Job…": {},
+    "Copy or Share": {},
+    "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place.": {},
+    "Correct the year, or write \"Present\" for ongoing work.": {},
+    "Couldn't Load Settings": {},
+    "Couldn't Open Resume": {},
+    "Couldn't Open This Document": {},
+    "Couldn't Open This Version": {},
+    "Couldn't Show the PDF": {},
+    "Couldn't Show the Page": {},
+    "Couldn't change the design. Try again.": {},
+    "Couldn't download this picture. Try again when online.": {},
+    "Couldn't load text. Original content is preserved.": {},
+    "Couldn't load this picture. Choose another image.": {},
+    "Couldn't prepare this picture. Choose another image.": {},
+    "Couldn't reach the server. Your edits are still on this device. Try again.": {},
+    "Couldn't read dates. The resume keeps the last saved dates. Try again.": {},
+    "Couldn't save that change. Try again.": {},
+    "Couldn't save this formatting. Your text remains here; remove unsupported formatting and try again.": {},
+    "Couldn't sort entries. Try again.": {},
+    "Couldn't upload this picture. Check your connection and choose it again.": {},
+    "Couldn’t Load Applications": {},
+    "Couldn’t Load Documents": {},
+    "Couldn’t Load Trash": {},
+    "Couldn’t reach the AI provider. Try again in a moment.": {},
+    "Couldn’t reach the server. Check your connection and try again.": {},
+    "Couldn’t refresh": {},
+    "Couldn’t restore “%@”": {},
+    "Count": {},
+    "Cover (crop overflow)": {},
+    "Create API Key": {},
+    "Create Copy": {},
+    "Create Pipeline Image": {},
+    "Create a key in web settings to connect a script or MCP client.": {},
+    "Created": {},
+    "Creating Resume…": {},
+    "Creation may have completed. Close and refresh the tracker before creating another application.": {},
+    "Crop": {},
+    "Crop Current Picture": {},
+    "Crop Picture": {},
+    "Cropped picture preview": {},
+    "Currency": {},
+    "Current": {},
+    "Current Template": {},
+    "Current stage": {},
+    "Custom": {},
+    "Custom Field": {},
+    "Custom Fields": {},
+    "Custom Section": {},
+    "Custom Styles": {},
+    "Custom styles aren't applied. Fix these errors to apply them:": {},
+    "Daily views over 30 days, peak %lld": {},
+    "Dangerous content": {},
+    "Dark": {},
+    "Data Sharing": {},
+    "Data sharing cancelled. No new AI request was sent.": {},
+    "Date": {},
+    "Date Format": {},
+    "Dates": {},
+    "Dates run backwards": {},
+    "Dates start in the future": {},
+    "Dates won't be read": {},
+    "Day": {},
+    "Default": {},
+    "Delete": {},
+    "Delete Account": {},
+    "Delete Entry": {},
+    "Delete Key": {},
+    "Delete Now": {},
+    "Delete Now…": {},
+    "Delete Permanently": {},
+    "Delete Provider": {},
+    "Delete Saved Item": {},
+    "Delete Schedule": {},
+    "Delete Section": {},
+    "Delete Timeline Entry?": {},
+    "Delete it. Hidden keywords are treated as a deliberate attempt to game the search.": {},
+    "Delete saved work?": {},
+    "Delete this API key? Apps using it stop working immediately. This cannot be undone.": {},
+    "Delete this conversation?": {},
+    "Delete this entry?": {},
+    "Delete this provider? Its saved key is deleted. Conversations using it need another provider.": {},
+    "Delete this schedule?": {},
+    "Delete “%@” now?": {},
+    "Delete “%@”?": {},
+    "Deleted “%@”": {},
+    "Density": {},
+    "Describe each role with short bullets. Solid paragraphs are harder to skim and to segment.": {},
+    "Describe the role": {},
+    "Deselect All": {},
+    "Design": {},
+    "Destination": {},
+    "Different currencies, pay periods or unknown pay cannot be compared without guessing.": {},
+    "Discard": {},
+    "Discard Draft": {},
+    "Discard Suggestions": {},
+    "Discard your edits on this device and load the saved version.": {},
+    "Discard your edits on this device?": {},
+    "Dismiss": {},
+    "Document": {},
+    "Documents": {},
+    "Documents, applications, threads, actions": {},
+    "Don't Share": {},
+    "Done": {},
+    "Done Selecting": {},
+    "Download PDF": {},
+    "Download totals can include repeat clicks.": {},
+    "Draft Letter": {},
+    "Draft saved on this device. Save sends notes to your server.": {},
+    "Draft with AI": {},
+    "Draft · not printed yet": {},
+    "Drafting…": {},
+    "Drafts use the linked resume and application posting. Review all facts before keeping text.": {},
+    "Drop the pronouns and start from the verb. That is the convention in most markets.": {},
+    "Duplicate": {},
+    "Duplicate Entry": {},
+    "Duplicated": {},
+    "Edit": {},
+    "Edit %@": {},
+    "Edit AI Provider": {},
+    "Edit Answer": {},
+    "Edit Application": {},
+    "Edit Contact": {},
+    "Edit Preferences": {},
+    "Edit in Write": {},
+    "Edit the email": {},
+    "Edit the link": {},
+    "Edit this field on the web": {},
+    "Edit your name, username, picture and locale here in a later update.": {},
+    "Editing session": {},
+    "Education": {},
+    "Email": {},
+    "Email Results": {},
+    "Email address won't be recognised": {},
+    "Embed all fonts when exporting, so characters map the way you intended.": {},
+    "Enabled": {},
+    "Enhanced Reading Failed": {},
+    "Enter a number within the allowed range. The last valid value is kept.": {},
+    "Enter a web address, like example.com": {},
+    "Enter an address like resume.example.org.": {},
+    "Enter the address you open Reactive Resume at in a browser. The app checks that the server allows app sign-in.": {},
+    "Entries": {},
+    "Entry Type": {},
+    "Entry removed": {},
+    "Every %lld Days": {},
+    "Every entry has dates in a form systems read, in order, and none in the future.": {},
+    "Every role says what you did. Opinions on wording live in the web's Writing tab.": {},
+    "Exa": {},
+    "Exclude": {},
+    "Experience": {},
+    "Expires": {},
+    "Export": {},
+    "Export Applications": {},
+    "Export CSV / Calendar": {},
+    "Export Everything": {},
+    "Export Skipped Rows": {},
+    "Export from the original document instead of scanning or screenshotting it.": {},
+    "Export the resume as a text PDF rather than as an image or a scan.": {},
+    "Extracted from the PDF on the page · reading order": {},
+    "Fact": {},
+    "Facts": {},
+    "File Name": {},
+    "Filled from the application. The greeting follows the name.": {},
+    "Filter": {},
+    "Filter and Sort": {},
+    "Find resumes and cover letters by title, tag or application.": {},
+    "Firecrawl": {},
+    "Fit": {},
+    "Fit Page": {},
+    "Fix These in the Editor": {},
+    "Fix the date": {},
+    "Fix the dates": {},
+    "Flatten the form so the text is part of the page.": {},
+    "Follow-Up / Deadline": {},
+    "Follow-Up Note": {},
+    "Follow-up": {},
+    "Font Family": {},
+    "Font Size": {},
+    "Font Weight": {},
+    "Font Weights": {},
+    "For": {},
+    "For LibreOffice and other open-source editors. Layout is simplified.": {},
+    "For portals or recruiters who ask for Word. Layout is simplified.": {},
+    "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents. Creation opens in a browser sheet.": {},
+    "For this visit only. Nothing is uploaded: the match runs on this device.": {},
+    "Forget": {},
+    "Format": {},
+    "Formatting editing coming soon. Edit this field on the web to keep its formatting.": {},
+    "Frame": {},
+    "Free-form": {},
+    "From": {},
+    "Full Name": {},
+    "Full Rectangle": {},
+    "Full Width": {},
+    "Furthest Stage Reached": {},
+    "Getting long. Try cutting the least specific paragraph.": {},
+    "Give every role a period, such as \"Jan 2020 - Present\", so your timeline can be reconstructed.": {},
+    "Give every role and qualification a date range.": {},
+    "Go": {},
+    "Greeting": {},
+    "Hard for software to read": {},
+    "Hate or harassment": {},
+    "Heading": {},
+    "Headline": {},
+    "Help Translate": {},
+    "Hex": {},
+    "Hidden": {},
+    "Hidden from PDF": {},
+    "Hidden: %@": {},
+    "Hide / Show": {},
+    "Hide Section Icons": {},
+    "Hide the photo": {},
+    "Highlight": {},
+    "Hiring team": {},
+    "History": {},
+    "Hold and drag a section to reorder it. Use its menu to move it to another column or page. Removing a page moves its sections to the first page.": {},
+    "Horizontal Position": {},
+    "How It Landed": {},
+    "Hyphenation": {},
+    "Icon": {},
+    "Icons in Contact Line": {},
+    "If it came from a scan, that is expected. Otherwise remove it; recruiters read it as keyword stuffing.": {},
+    "If someone sent you this link, ask them for a new one.": {},
+    "If web access is used, links and search terms also go to the configured web search service and the sites being read.": {},
+    "Ignore": {},
+    "Images cover most of the page.": {},
+    "Import %lld Applications": {},
+    "Import Applications": {},
+    "Import CSV": {},
+    "Import Complete": {},
+    "Import a Resume": {},
+    "Import complete": {},
+    "Import may have completed. Close and refresh Applications before importing again.": {},
+    "Import supports files up to 10 MB. Start a blank resume or choose a smaller PDF.": {},
+    "Import the resume you have, or start a new one.": {},
+    "Imported": {},
+    "Imported %lld applications": {},
+    "Imported: %lld sections": {},
+    "Importing %@…": {},
+    "Importing into the editor uploads this PDF to your server to create a saved resume.": {},
+    "Imports add new applications. Stage history, interviews and exported contact summaries are not restored.": {},
+    "Improve": {},
+    "Improve with Request": {},
+    "Include": {},
+    "Incorrect password. Try again.": {},
+    "Increase line spacing so two lines are not merged into one.": {},
+    "Inline": {},
+    "Inline skill items": {},
+    "Input is sent to your server and configured AI/web provider. Nothing is saved until you review and save.": {},
+    "Integrations and job search use the web access connection in AI & developer settings.": {},
+    "Interests": {},
+    "Interface Language": {},
+    "Interface only. Each resume sets its own language in Design. Available app languages follow iOS settings.": {},
+    "Interview": {},
+    "Interview Preparation": {},
+    "Interview Question": {},
+    "Interview times, reminders and schedules in Career use it.": {},
+    "Issue %lld: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Issue %1$lld: %2$@"
           }
         }
       }
     },
-    "Uploading…" : {
-
-    },
-    "Use Server" : {
-
-    },
-    "Use Suggested Answer" : {
-
-    },
-    "Version" : {
-
-    },
-    "Voice Model" : {
-
-    },
-    "Web Access" : {
-
-    },
-    "Web Search" : {
-
-    },
-    "Website" : {
-
-    },
-    "Well" : {
-
-    },
-    "Word (DOCX)" : {
-
-    },
-    "Working…" : {
-
-    },
-    "Write" : {
-
-    },
-    "Write Numbers as Digits" : {
-
-    },
-    "Writing" : {
-
-    },
-    "Writing Review" : {
-
-    },
-    "Yes" : {
-
-    },
-    "You" : {
-
-    },
-    "You answered: %@" : {
-
-    },
-    "You don’t have a resume to copy yet. Import or create a resume first, then return to copy it for this job." : {
-
-    },
-    "You're up to date." : {
-
-    },
-    "Your Account" : {
-
-    },
-    "Your Answer" : {
-
-    },
-    "Your Career Workspace" : {
-
-    },
-    "Your Data & Tools" : {
-
-    },
-    "Your Request" : {
-
-    },
-    "Your changes on this device will be replaced by the saved version." : {
-
-    },
-    "Your coach, knowledge and offers will appear here." : {
-
-    },
-    "Your letter changed. Keep your edits or generate a fresh draft." : {
-
-    },
-    "Your recording may contain personal information. This operation uploads it through the selected server to the named transcription provider. The server saves the transcript, never the recording." : {
-
-    },
-    "Your request and relevant resume, letter, posting, application, career knowledge, conversation history and attachments can contain personal information. This operation sends data through your server to this provider, according to the feature and context you selected." : {
-
-    },
-    "Your resumes and cover letters will appear here." : {
-
-    },
-    "Your resumes, letters and applications, on %@." : {
-
-    },
-    "Your selected font can't display %@. It shows as “?”. In Design, choose a font that has it." : {
-
-    },
-    "Your selected font can't display %@. They show as “?”. In Design, choose a font that has them." : {
-
-    },
-    "Your selected font can't display some characters. They show as “?”. In Design, choose a font that has them." : {
-
-    },
-    "Your session ended. Sign in again to continue." : {
-
-    },
-    "Your session ended. Sign in again." : {
-
-    },
-    "You’re offline. Check your connection and try again." : {
-
-    },
-    "Zoom In" : {
-
-    },
-    "Zoom Out" : {
-
-    },
-    "^[%lld document](inflect: true) moved to Trash" : {
-
-    },
-    "^[%lld document](inflect: true) updated" : {
-
-    },
-    "bullet {n}" : {
-
-    },
-    "issue %lld" : {
-
-    },
-    "not found" : {
-
-    },
-    "not scored" : {
-
-    },
-    "paragraph {n}" : {
-
-    },
-    "resume.example.org" : {
-
-    },
-    "“%@” appears %lld× in the posting. If it's part of your experience, add it where it belongs." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "“%1$@” appears %2$lld× in the posting. If it's part of your experience, add it where it belongs."
+    "Issues %lld": {},
+    "It has entries but isn't placed on a page.": {},
+    "It may have been deleted. Refresh the tracker.": {},
+    "It will be deleted for good and can’t be restored.": {},
+    "Items are deleted permanently after 30 days.": {},
+    "Items you move here stay for 30 days.": {},
+    "Its own design (%@).": {},
+    "JSON": {},
+    "Job": {},
+    "Job Description": {},
+    "Job Details": {},
+    "Job Match": {},
+    "Job Posting": {},
+    "Keep": {},
+    "Keep Draft": {},
+    "Keep Mine": {},
+    "Keep a single address, so software does not have to guess which one to use.": {},
+    "Keep in Trash": {},
+    "Keep it under 2.5 MB, usually by removing or shrinking images.": {},
+    "Keep on one page": {},
+    "Keep private notes about this resume here. Nobody else can see them.": {},
+    "Keep resume content as real text rather than as pictures of text.": {},
+    "Keep running heads short, or drop them. They repeat in the extracted text too.": {},
+    "Keep them to roughly two lines, so a skim-reader finishes them.": {},
+    "Keep to two or three families. Each extra font is another chance for one to map badly.": {},
+    "Key": {},
+    "Keyword": {},
+    "Keyword Layout": {},
+    "Keywords": {},
+    "Kind": {},
+    "Language": {},
+    "Language changes section titles and date words only, not your content.": {},
+    "Languages": {},
+    "Last Edited": {},
+    "Last Updated": {},
+    "Last Used": {},
+    "Latest Result": {},
+    "Lay the text out horizontally. Rotated runs are often dropped or misplaced.": {},
+    "Layout": {},
+    "Layout and Icon": {},
+    "Lead Time": {},
+    "Leave at least half an inch around the page.": {},
+    "Left": {},
+    "Legacy Word files aren’t supported. Open the file in Word and save it as .docx first.": {},
+    "Length": {},
+    "Length is not a defect, and there is no universal one-page rule. Keep the pages that earn their place.": {},
+    "Let AI clients like Claude or Cursor read and edit your resumes, using an API key.": {},
+    "Letter": {},
+    "Letters": {},
+    "Letters (%lld)": {},
+    "Level": {},
+    "Level Icon": {},
+    "Licences": {},
+    "Ligatures can drop letters out of words such as \"workflow\".": {},
+    "Light": {},
+    "Line Height": {},
+    "Lines are packed tightly": {},
+    "Lines this close can run together when read. Use at least %@.": {},
+    "Link": {},
+    "Link %@": {},
+    "Link Application": {},
+    "Link an Application": {},
+    "Link copied": {},
+    "Link to Application": {},
+    "Link to Application…": {},
+    "Linked Accounts": {},
+    "Linked Application": {},
+    "Linked. Name, email, phone and city update when the resume does.": {},
+    "Links": {},
+    "List View": {},
+    "List the tools and technologies you use. Recruiters search skills more than any other field.": {},
+    "Live at %@/%@/%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Live at %1$@/%2$@/%3$@"
           }
         }
       }
-    }
+    },
+    "Live · updates as you edit": {},
+    "Loading Model Suggestions…": {},
+    "Loading text…": {},
+    "Local Reminders": {},
+    "Local parser results are available. Full scoring requires the shared PDF checker engine update.": {},
+    "Local reading failed. This uploads your PDF and optional posting to the connected server. Files up to 25 MB, at most 30 pages; the server stores nothing. Continue only if you agree.": {},
+    "Location": {},
+    "Location / Meeting Link": {},
+    "Locations (comma separated)": {},
+    "Lock": {},
+    "Lock Editing": {},
+    "Locked": {},
+    "Long stretches are set in capitals.": {},
+    "Looks exactly like the page. Use it for applications and email.": {},
+    "MCP Server": {},
+    "Made with Reactive Resume": {},
+    "Main": {},
+    "Main Column": {},
+    "Make Default": {},
+    "Make It Shorter": {},
+    "Make Private": {},
+    "Make Public": {},
+    "Make the visible text and the destination match.": {},
+    "Make them visibly larger, bolder or capitalised.": {},
+    "Manage Connected Applications": {},
+    "Many bullets start with the same phrase.": {},
+    "Mar 2022": {},
+    "Margin (Horizontal)": {},
+    "Margin (Vertical)": {},
+    "Margins": {},
+    "Margins are very narrow": {},
+    "Mark Read": {},
+    "Mark Submitted": {},
+    "Mark this application as submitted?": {},
+    "Markdown": {},
+    "Match Columns": {},
+    "Match the Resume": {},
+    "Matches the resume (%@).": {},
+    "Matching the Resume": {},
+    "Maximum 500 applications per import.": {},
+    "Maximum Office Days (0–5, optional)": {},
+    "Median Reply Time": {},
+    "Message": {},
+    "Message Received": {},
+    "Minimum Base Pay (optional)": {},
+    "Mixed": {},
+    "Model": {},
+    "Model ID": {},
+    "Model Suggestions": {},
+    "Model suggestions are unavailable. You can still enter any model ID.": {},
+    "More": {},
+    "More Panels": {},
+    "More Personal": {},
+    "More than one email address appears.": {},
+    "Morning Of": {},
+    "Most bullets open with filler rather than something you did.": {},
+    "Most entries have no dates.": {},
+    "Most recruiters read 180–320 words.": {},
+    "Most systems file candidates by email address.": {},
+    "Mostly readable": {},
+    "Move To": {},
+    "Move all content inside the page boundaries and re-export.": {},
+    "Move it to the main column": {},
+    "Move real content into the body of the page; some software discards the margins.": {},
+    "Move to Stage": {},
+    "Move to Trash": {},
+    "Move your email and phone number to the top of page one.": {},
+    "Moved %lld of %lld to Trash. Locked documents were skipped.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Moved %1$lld of %2$lld to Trash. Locked documents were skipped."
+          }
+        }
+      }
+    },
+    "Name": {},
+    "Name or Team": {},
+    "Name this version, e.g. Sent to Lumen": {},
+    "Name, email, phone and location are found, and links are full addresses.": {},
+    "Named version": {},
+    "Named versions are kept until you delete them. This can't be undone.": {},
+    "Narrow": {},
+    "Needs You": {},
+    "New": {},
+    "New API Key (optional)": {},
+    "New Application": {},
+    "New Conversation": {},
+    "New Cover Letter": {},
+    "New Document": {},
+    "New Page": {},
+    "New Resume": {},
+    "New Roles": {},
+    "New sign-ups are turned off on this server. You can still sign in with an existing account.": {},
+    "Next Page": {},
+    "Next Step": {},
+    "No": {},
+    "No AI Providers": {},
+    "No API Keys": {},
+    "No Application": {},
+    "No Applications Yet": {},
+    "No Conversations": {},
+    "No Documents Yet": {},
+    "No Interviews Scheduled": {},
+    "No Linked Fact": {},
+    "No Offers Yet": {},
+    "No Reactive Resume server answered at this address.": {},
+    "No Results for “%@”": {},
+    "No Resume": {},
+    "No Timeline Entries": {},
+    "No applications yet. Add one in Applications first.": {},
+    "No blocked authors.": {},
+    "No bullet lists were found.": {},
+    "No conventional section headings were found.": {},
+    "No dates were found.": {},
+    "No education section was found.": {},
+    "No email address": {},
+    "No email address was found.": {},
+    "No entries yet": {},
+    "No interviews or follow-ups": {},
+    "No job yet": {},
+    "No lines look like a job title paired with an employer.": {},
+    "No location": {},
+    "No new roles yet. Add an opportunity discovery schedule.": {},
+    "No phone number": {},
+    "No phone number was found.": {},
+    "No sections": {},
+    "No skills section was found.": {},
+    "No suggestions for this provider. Enter any model ID.": {},
+    "No terms stood out in this posting.": {},
+    "No text could be read from this file.": {},
+    "No work experience shows": {},
+    "No work-experience section was found.": {},
+    "None": {},
+    "Normal": {},
+    "Not True for Me, Hide It": {},
+    "Not Well": {},
+    "Not in Your Resume · Add Only If True": {},
+    "Not saved": {},
+    "Not selected": {},
+    "Not supported by PDF rendering": {},
+    "Note": {},
+    "Notes": {},
+    "Nothing Matches These Filters": {},
+    "Nothing marks a role as ongoing.": {},
+    "Nothing saved yet.": {},
+    "Nothing to fix. Every check passes.": {},
+    "Nothing to fix. The remaining pages were simply not covered by this report.": {},
+    "Notice Weeks (0–52, optional)": {},
+    "Notification Settings": {},
+    "Notifications are disabled. Enable them in iOS Settings, or export the calendar.": {},
+    "Now": {},
+    "OK": {},
+    "Off": {},
+    "Off. Only you can see this resume.": {},
+    "Off. The letter keeps its own copy of your details.": {},
+    "Offline": {},
+    "Offline · Read Only": {},
+    "Offline · saved on this device": {},
+    "On": {},
+    "On this device only, using the last synced interview and follow-up schedule. Open Applications to refresh changes. Up to 60 upcoming reminders.": {},
+    "On. Anyone with the link can view. It isn't listed or indexed by search engines.": {},
+    "Once": {},
+    "One column": {},
+    "Only month and year are saved.": {},
+    "Only one recognisable section heading was found.": {},
+    "Only one version so far. Every editing session adds one automatically.": {},
+    "Only providers that pass their test can be turned on.": {},
+    "Only the first 30 pages were checked.": {},
+    "Only the first pages were checked.": {},
+    "Only this resume's URL, your reason and note are sent privately to the server operator. No report is sent to an AI provider.": {},
+    "Only you see these": {},
+    "Open": {},
+    "Open Application": {},
+    "Open Imported Document": {},
+    "Open Posting": {},
+    "Open Public Page": {},
+    "Open in Browser": {},
+    "Open the exported file and confirm you can select and copy every part of it.": {},
+    "Open-source licences for the components in this app will be listed here.": {},
+    "OpenDocument": {},
+    "OpenDocument (ODT)": {},
+    "Opens in a browser sheet": {},
+    "Opens the editor on your name. Nothing else to fill in first.": {},
+    "Opportunity Discovery": {},
+    "Optional Job Posting": {},
+    "Optional Note": {},
+    "Optional suggestions from the public models.dev catalog. Model IDs stay unchanged.": {},
+    "Origin": {},
+    "Original HTML": {},
+    "Original formatting is preserved. Your PDF still includes this content.": {},
+    "Other": {},
+    "Outcomes": {},
+    "Outline": {},
+    "PDF": {},
+    "PDF attachments: up to 10 MiB. Saved documents open in the native builder.": {},
+    "PDF only, up to 25 MB. At most 30 pages are checked.": {},
+    "PDF styles support a subset of CSS. Rotation, dashed and dotted borders, and some layout properties are ignored.": {},
+    "PDF, Word, Reactive Resume or JSON Resume, or a LinkedIn export. Every section is filled in.": {},
+    "Page": {},
+    "Page %lld": {},
+    "Page %lld of %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Page %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Page %lld · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Page %1$lld · %2$@"
+          }
+        }
+      }
+    },
+    "Page %lld, Main Column": {},
+    "Page %lld, Sidebar": {},
+    "Pages": {},
+    "Panel": {},
+    "Paper": {},
+    "Paragraph or Bullet": {},
+    "Parser": {},
+    "Participants": {},
+    "Passage": {},
+    "Passkeys": {},
+    "Password": {},
+    "Paste Posting or URL for Autofill": {},
+    "Paste a job posting…": {},
+    "Paste a recruiter message or offer": {},
+    "Paste an offer into an application's Messages tab.": {},
+    "Pay Period": {},
+    "Permanently delete %lld applications?": {},
+    "Permanently removes everything. Export first if you want a copy. Account deletion opens in a browser sheet.": {},
+    "Phone": {},
+    "Pick one format and use it everywhere.": {},
+    "Picture": {},
+    "Plain text with headings. Paste into application forms and notes.": {},
+    "Plan What to Ask": {},
+    "Posting": {},
+    "Posting URL": {},
+    "Prefer a single column, or keep the side column to short, self-contained lists.": {},
+    "Preferences": {},
+    "Preparing file": {},
+    "Preparing picture…": {},
+    "Preparing…": {},
+    "Present": {},
+    "Preview Unavailable": {},
+    "Previous Page": {},
+    "Previous Results": {},
+    "Primary Color": {},
+    "Print or export the form to a flat PDF before sending it.": {},
+    "Printed dates": {},
+    "Problems": {},
+    "Profile": {},
+    "Profile Photo": {},
+    "Profile photo": {},
+    "Profiles": {},
+    "Progress Bar": {},
+    "Projects": {},
+    "Protect With a Password": {},
+    "Provider": {},
+    "Provider retention and use follow its privacy policy. Declining prevents this operation and leaves other app features available.": {},
+    "Public": {},
+    "Public HTTPS Profile URL": {},
+    "Public Link": {},
+    "Public Resume": {},
+    "Public resumes open here in a later update.": {},
+    "Publications": {},
+    "Put a plain email address near the top of the first page. It is what most systems file you under.": {},
+    "QR Code": {},
+    "QR code for %@": {},
+    "Question": {},
+    "Questions to Ask": {},
+    "Rating": {},
+    "Re-export from a single-column layout, then copy the text out and check it reads top to bottom.": {},
+    "Re-export from the original document rather than converting from another format.": {},
+    "Re-export from the original document with fonts embedded properly.": {},
+    "Re-export with fonts embedded, and check the text copies out cleanly.": {},
+    "Re-export with fonts embedded, then open the file and check that the text copies out cleanly.": {},
+    "Reached": {},
+    "Reactive Resume": {},
+    "Read Posting and Suggest Fields": {},
+    "Readability Score": {},
+    "Readability score: %lld out of 100": {},
+    "Reading Posting…": {},
+    "Reading Word files needs an AI provider. Set one up on the web in Settings, or import a PDF or JSON file instead.": {},
+    "Reading Works": {},
+    "Reading and checking your PDF…": {},
+    "Reading and importing sections": {},
+    "Reading the PDF…": {},
+    "Reading the posting…": {},
+    "Reads cleanly": {},
+    "Reads supported public job pages. No account needed. Saving and preparing jobs works without a connection.": {},
+    "Ready for sign-in": {},
+    "Reason": {},
+    "Reasoning": {},
+    "Recalled": {},
+    "Recruiters see this name. Your name plus “Cover Letter” works well.": {},
+    "Rectangle": {},
+    "Redo": {},
+    "References": {},
+    "Refresh Transcript": {},
+    "Reject": {},
+    "Reload": {},
+    "Remember for This Application": {},
+    "Remind Me 15 Minutes Before": {},
+    "Remove": {},
+    "Remove Answer": {},
+    "Remove Attached PDF?": {},
+    "Remove Connection": {},
+    "Remove Contact": {},
+    "Remove Contact?": {},
+    "Remove Content": {},
+    "Remove Date": {},
+    "Remove Included Offers (%lld)": {},
+    "Remove PDF": {},
+    "Remove Page %lld": {},
+    "Remove Participant": {},
+    "Remove Photo": {},
+    "Remove Picture": {},
+    "Remove picture from this resume?": {},
+    "Remove the password?": {},
+    "Remove this career knowledge?": {},
+    "Remove this section's content?": {},
+    "Remove this web connection? The built-in reader remains active.": {},
+    "Rename": {},
+    "Rename Version": {},
+    "Rename…": {},
+    "Rendering Preview…": {},
+    "Replace Passage": {},
+    "Replace icon fonts with plain text, then re-export.": {},
+    "Replace tables with plain paragraphs and lists. Cells extract in storage order, not reading order.": {},
+    "Reply Rate": {},
+    "Reply interrupted. Resume or refresh the transcript; do not resend the message.": {},
+    "Replying…": {},
+    "Report AI Content": {},
+    "Report Public Resume": {},
+    "Report Resume": {},
+    "Report This Resume": {},
+    "Report received": {},
+    "Reports are private. They go to the operator of your selected server for review, not to other users. Include only content needed to review the problem.": {},
+    "Require a Password": {},
+    "Reserve capitals for short headings. They slow reading and can defeat case-sensitive search.": {},
+    "Reset Design Defaults": {},
+    "Reset Filters": {},
+    "Reset keeps paper, language, date format, section placement and custom styles. Undo brings the design back.": {},
+    "Restore": {},
+    "Restore This Version": {},
+    "Restore this version?": {},
+    "Restored a version": {},
+    "Restored the version from %@. Your previous state is saved as “Before restore”.": {},
+    "Restored “%@”": {},
+    "Results View": {},
+    "Resume": {},
+    "Resume + letter": {},
+    "Resume Comparison": {},
+    "Resume Password": {},
+    "Resume View": {},
+    "Resume and cover letter, shared together.": {},
+    "Resumes": {},
+    "Resumes (%lld)": {},
+    "Resumes always render on white paper, whatever the theme.": {},
+    "Retry": {},
+    "Retry Saving": {},
+    "Review": {},
+    "Review Roles": {},
+    "Review Schedule": {},
+    "Review Schedules": {},
+    "Review Suggestions": {},
+    "Review Writing": {},
+    "Review imported dates: %@. Enter dates so they sort and print consistently.": {},
+    "Revoke an application's access to your account. This server exposes consent management in browser settings.": {},
+    "Right": {},
+    "Role": {},
+    "Role removed": {},
+    "Roles at this company": {},
+    "Roomy": {},
+    "Rotation": {},
+    "Run At": {},
+    "Safety": {},
+    "Safety & Blocked Authors": {},
+    "Salary": {},
+    "Sample resume": {},
+    "Sample resume.pdf": {},
+    "Save": {},
+    "Save Answer": {},
+    "Save Answers Snapshot": {},
+    "Save Automatically": {},
+    "Save Connection": {},
+    "Save Message": {},
+    "Save Notes": {},
+    "Save Posting to Application": {},
+    "Save Profile": {},
+    "Save Question": {},
+    "Save Schedule": {},
+    "Save Suggested Question": {},
+    "Save Version": {},
+    "Save a Copy": {},
+    "Save accomplishments, experience and skills for your coach.": {},
+    "Save an unprotected copy, with no password and no permissions restrictions.": {},
+    "Save and Test": {},
+    "Save the file with every page upright.": {},
+    "Save your version over theirs.": {},
+    "Save yours as a new document and keep theirs here.": {},
+    "Saved": {},
+    "Saved Cover Letter": {},
+    "Saved Kind": {},
+    "Saved Resume": {},
+    "Saved Work": {},
+    "Saved to Career Knowledge": {},
+    "Saved “%@”": {},
+    "Saving %@/%@/%@… Copy is available after saving.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Saving %1$@/%2$@/%3$@… Copy is available after saving."
+          }
+        }
+      }
+    },
+    "Saving document": {},
+    "Saving…": {},
+    "Schedule": {},
+    "Schedule Follow-Up": {},
+    "Schedule Interview": {},
+    "Scheduled Start": {},
+    "Schedules": {},
+    "Schedules run on your server and can share data repeatedly while enabled. This does not enable push notifications or device reminders.": {},
+    "Score": {},
+    "Search": {},
+    "Search Failed": {},
+    "Search Models": {},
+    "Search Query": {},
+    "Search Timezones": {},
+    "Search Works": {},
+    "Search and reading are set up for everyone here. Ask your administrator about changes.": {},
+    "Search covers titles, tags and linked applications.": {},
+    "Search for an icon": {},
+    "Search from Applications and the assistant, and read pages the built-in reader can't. One service covers both.": {},
+    "Section Settings": {},
+    "Section Title": {},
+    "Section headings": {},
+    "Sections": {},
+    "Sections follow print order. Reorder across pages and columns with Edit.": {},
+    "Sections use headings systems recognise, and work experience shows.": {},
+    "Security & Sign-In": {},
+    "See what software reads": {},
+    "Select": {},
+    "Select All": {},
+    "Select All (up to 200)": {},
+    "Select Applications": {},
+    "Select an Application": {},
+    "Selected": {},
+    "Selected Day": {},
+    "Self-Hosted Server": {},
+    "Semantic CSS stylesheet": {},
+    "Send": {},
+    "Send Answer": {},
+    "Send Posting for Autofill?": {},
+    "Send Private Report": {},
+    "Send Report": {},
+    "Send and Review": {},
+    "Send the resume itself rather than a portfolio wrapper.": {},
+    "Sent": {},
+    "Sent Cover Letter PDF": {},
+    "Sent Resume PDF": {},
+    "Sent in Last Eight Weeks": {},
+    "Sent to %@": {},
+    "Server": {},
+    "Server Default": {},
+    "Server notes changed since this draft began. Review both before replacing.": {},
+    "Server: %@": {},
+    "Set Stage Date": {},
+    "Set the document language when exporting.": {},
+    "Settings": {},
+    "Setup Guide": {},
+    "Sexual content": {},
+    "Shadow": {},
+    "Share": {},
+    "Share Across Applications": {},
+    "Share Context": {},
+    "Share Link": {},
+    "Share with AI?": {},
+    "Shared Author Blocked": {},
+    "Shared resumes from this author are hidden on this device.": {},
+    "Sharing": {},
+    "Short and direct. Fine if the posting asks for brevity.": {},
+    "Shorter": {},
+    "Show %lld Ignored Issues Again": {},
+    "Show Closed": {},
+    "Show Hidden Terms Again": {},
+    "Show Templates": {},
+    "Show heading": {},
+    "Show link in title": {},
+    "Show on Page": {},
+    "Shows the tags they all share. Tags you add go on every document; tags you remove come off every one. Locked documents are left as they are.": {},
+    "Sidebar": {},
+    "Sidebar Width": {},
+    "Sidebar is read after the main column": {},
+    "Sidebars are often read last, or mixed into the main column.": {},
+    "Sign In": {},
+    "Sign In for Safety Actions": {},
+    "Sign Out": {},
+    "Sign in or create an account in the browser. You come back here when you’re done.": {},
+    "Sign in to this resume's server to report content or block its author. Public reading stays available without an account.": {},
+    "Sign in to track applications.": {},
+    "Sign out of Reactive Resume?": {},
+    "Sign-in was declined in the browser.": {},
+    "Sign-off": {},
+    "Signed Out": {},
+    "Simulated": {},
+    "Skills": {},
+    "Skip Column": {},
+    "Some application systems ask for one before you can apply.": {},
+    "Some bullets run long.": {},
+    "Some characters come out as question marks.": {},
+    "Some dates couldn't be read. Those entries stayed at the end.": {},
+    "Some glyphs have no meaning outside this file.": {},
+    "Some lines are stored out of reading order.": {},
+    "Some systems mishandle images, and photos are discouraged in some countries.": {},
+    "Some systems only recognise links that start with https://. This one reads as plain text: “%@”.": {},
+    "Some text falls outside the page.": {},
+    "Some text is rotated.": {},
+    "Sort": {},
+    "Sort By": {},
+    "Sort and Filter": {},
+    "Sort by Date": {},
+    "Source": {},
+    "Sources": {},
+    "Spacing (Horizontal)": {},
+    "Spacing (Vertical)": {},
+    "Spell the month, as in \"Mar 2022\".": {},
+    "Square": {},
+    "Stage": {},
+    "Stage Date": {},
+    "Start Blank": {},
+    "Start From": {},
+    "Start a Conversation": {},
+    "Start each one with a concrete verb: built, led, reduced, migrated.": {},
+    "Start from one you have and link the application.": {},
+    "Start on a new page": {},
+    "Start the resume with your name on its own line.": {},
+    "Start time uses this device’s timezone; selected timezone describes the interview context.": {},
+    "Start with a question about your career or document.": {},
+    "Start writing": {},
+    "Status": {},
+    "Stop": {},
+    "Stories": {},
+    "Story": {},
+    "Stronger Verb": {},
+    "Submission Checklist": {},
+    "Suggestion": {},
+    "Suggestions": {},
+    "Summary": {},
+    "Swap the start and end dates.": {},
+    "Switch to one column": {},
+    "System": {},
+    "Systems file you under the name at the top of the page.": {},
+    "Systems look for an experience section. Projects or volunteering can show the same history.": {},
+    "Tags": {},
+    "Tags (comma separated)": {},
+    "Tags (comma-separated)": {},
+    "Tags for %lld Documents": {},
+    "Tags give software an explicit reading order. Enable them when exporting, if your tool offers it.": {},
+    "Tags group documents in the library; filter by one from the Sort and Filter menu.": {},
+    "Tags: %@": {},
+    "Tags…": {},
+    "Tailored Resume": {},
+    "Take Theirs": {},
+    "Target Roles (comma separated)": {},
+    "Tavily": {},
+    "Template": {},
+    "Template Gallery": {},
+    "Template, type and colors follow the resume, so the pair always matches.": {},
+    "Templates": {},
+    "Terms from the Posting · Not Scored": {},
+    "Test Connection": {},
+    "Text": {},
+    "Text Color": {},
+    "Text Entry": {},
+    "Text Size": {},
+    "Text comes out in the order a person reads it, at a size and spacing that survive.": {},
+    "Text is written one character at a time.": {},
+    "Text layer ✓ · 1 column": {},
+    "Text layer ✓ · 2 columns": {},
+    "Text sits in the header or footer area.": {},
+    "Text size 10–11 pt is recommended.": {},
+    "Text this close to the edge can be cut off. Use at least %@ pt.": {},
+    "Text under %@ pt can be misread when a system re-renders it.": {},
+    "The built-in reader remains active. Only this service was tested.": {},
+    "The checks couldn't run. Edit anything to try again.": {},
+    "The connection was interrupted. Try again.": {},
+    "The end is before the start.": {},
+    "The file couldn’t be opened.": {},
+    "The file couldn’t be read as a resume.": {},
+    "The greeting follows the name.": {},
+    "The key is encrypted on the server and never shown again. Saving tests the connection.": {},
+    "The key is encrypted on the server and never shown again. Saving tests the connection. Your chosen provider receives the content you ask AI to work with.": {},
+    "The letter as it is": {},
+    "The letter keeps a design of its own.": {},
+    "The official server": {},
+    "The order the text is stored in disagrees badly with the order it reads in.": {},
+    "The page's PDF couldn't be read. Edit anything to render it again.": {},
+    "The pages are pictures, with no text behind them.": {},
+    "The passwords don't match.": {},
+    "The posting from the application this resume was made for. The match runs on this device.": {},
+    "The resume": {},
+    "The resume as it is": {},
+    "The same line repeats on every page.": {},
+    "The score counts how reliably software reads your resume. It doesn't predict whether you'll be shortlisted.": {},
+    "The score reflects how reliably text is extracted, not your chances of being shortlisted.": {},
+    "The server couldn’t complete the request. Try again.": {},
+    "The server didn’t accept the sign-in. Try again.": {},
+    "The server sent something this app can’t read. Update the app and try again.": {},
+    "The service did not respond in time.": {},
+    "The service is unavailable or does not support this operation.": {},
+    "The service quota is exhausted.": {},
+    "The service rejected the credentials.": {},
+    "The sign-in response couldn’t be verified. Try again.": {},
+    "The text comes out unreadable.": {},
+    "The top of the first page does not look like a name.": {},
+    "There is a gap between two dated roles.": {},
+    "There is no link to a profile, portfolio or repository.": {},
+    "There is no summary paragraph.": {},
+    "These open your account settings on %@ in a browser sheet. You may need to sign in there.": {},
+    "They look for headings such as Experience, Education and Skills.": {},
+    "This PDF has no text layer, so a parser reads nothing from it.": {},
+    "This date hasn't been saved. Use a month and year, like Mar 2022, or just a year. The resume keeps the last valid date.": {},
+    "This document is locked. Unlock it before keeping your edits here, or save a copy.": {},
+    "This document is locked. Unlock it to change its design.": {},
+    "This enables recurring processing while the schedule is on, using your server's selected providers. Turn the schedule off to stop future runs. Email delivery is separately optional.": {},
+    "This entry": {},
+    "This entry is a draft. Add its primary field before it prints.": {},
+    "This entry may have been saved. Close and refresh the timeline before adding another.": {},
+    "This field is no longer available": {},
+    "This file contains form fields.": {},
+    "This file contains text drawn invisibly.": {},
+    "This file contains white-on-white text.": {},
+    "This file declares no language.": {},
+    "This file has no accessibility tags.": {},
+    "This file is encrypted.": {},
+    "This file is large for a resume.": {},
+    "This file is larger than many application forms accept.": {},
+    "This file type can’t be imported. Use a PDF, Word, Reactive Resume or JSON Resume file, or a LinkedIn export (.zip).": {},
+    "This file uses a lot of different fonts.": {},
+    "This hides every shared resume at this username on this device, scoped to your account and server. It does not ban the author or send a report.": {},
+    "This is a PDF Portfolio: the visible page is only a cover.": {},
+    "This is an XFA form, so most software reads only the empty shell.": {},
+    "This is not a common resume page size.": {},
+    "This letter and “%@” as two PDFs, named to match.": {},
+    "This letter changed elsewhere": {},
+    "This letter is locked and cannot be updated.": {},
+    "This letter is locked. Unlock it from its menu to edit.": {},
+    "This page is in columns, and the text extracts out of order.": {},
+    "This page is very densely packed.": {},
+    "This passage changed. Ask for a fresh suggestion.": {},
+    "This records your current documents and answers as submitted. It does not send them to an employer.": {},
+    "This resume changed elsewhere": {},
+    "This resume is locked and cannot be updated.": {},
+    "This resume is long.": {},
+    "This resume is password protected": {},
+    "This resume isn't shared right now.": {},
+    "This schedule is unavailable. Refresh and try again.": {},
+    "This server doesn’t support app sign-in yet. Ask its owner to update it.": {},
+    "This server runs an older Reactive Resume. Some features may not work.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This server runs an older Reactive Resume. Some features may not work."
+          }
+        }
+      }
+    },
+    "This server uses http. The app needs https.": {},
+    "This server’s sign-in settings point to a different address.": {},
+    "Threads couldn't refresh. Showing cached titles.": {},
+    "Through": {},
+    "Timeline, interviews and linked application data will be deleted. This cannot be undone.": {},
+    "Timezone": {},
+    "Titles, tags and applications": {},
+    "To": {},
+    "Today %@": {},
+    "Too light for headings on white. It may be hard to read and print faintly.": {},
+    "Too many requests. Try again later.": {},
+    "Track": {},
+    "Track jobs from saved to offer.": {},
+    "Track the jobs you apply for, from saved to offer.": {},
+    "Trash": {},
+    "Trash Is Empty": {},
+    "Try %@": {},
+    "Try Again": {},
+    "Try a Sample": {},
+    "Try with a Sample Resume": {},
+    "Turn off discretionary ligatures when exporting.": {},
+    "Turn on the link to choose an address.": {},
+    "Turn on the public link to count views and downloads. Counts are anonymous.": {},
+    "Two columns": {},
+    "Two-Step Verification": {},
+    "Type": {},
+    "Typography": {},
+    "Unblock": {},
+    "Unblock Shared Author": {},
+    "Unblock this shared author?": {},
+    "Underline Links": {},
+    "Undo": {},
+    "Undo in the builder to restore it.": {},
+    "Unlink": {},
+    "Unlink Application": {},
+    "Unlock": {},
+    "Unlock Resume": {},
+    "Unsent changes stay on this device until saved or discarded.": {},
+    "Untitled Entry": {},
+    "Untitled Role": {},
+    "Untitled letter": {},
+    "Untitled resume": {},
+    "Upcoming": {},
+    "Update": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update"
+          }
+        }
+      }
+    },
+    "Update Answer": {},
+    "Update Reactive Resume": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update Reactive Resume"
+          }
+        }
+      }
+    },
+    "Update the app to continue using this server.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update the app to continue using this server."
+          }
+        }
+      }
+    },
+    "Updated %lld of %lld. Locked documents, and letters for public links, were skipped.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Updated %1$lld of %2$lld. Locked documents, and letters for public links, were skipped."
+          }
+        }
+      }
+    },
+    "Upload": {},
+    "Upload and Check": {},
+    "Uploading picture…": {},
+    "Uploading…": {},
+    "Use %@": {},
+    "Use %@ pt": {},
+    "Use %@ pt margins": {},
+    "Use 6 to 64 characters.": {},
+    "Use A4 or US Letter so the layout survives being re-rendered.": {},
+    "Use Default": {},
+    "Use Device Timezone (%@)": {},
+    "Use Server": {},
+    "Use Server Check…": {},
+    "Use Server Notes": {},
+    "Use Suggested Answer": {},
+    "Use This Provider": {},
+    "Use This Template": {},
+    "Use a Darker Shade": {},
+    "Use a plain international form, such as +1 555 010 1234.": {},
+    "Use a recognised form such as \"Jan 2020 - Mar 2022\" or \"2020 - 2022\".": {},
+    "Use a single column for anything that has to be read in sequence.": {},
+    "Use at least 9pt.": {},
+    "Use details from “%@”": {},
+    "Use https://%@": {},
+    "Use lowercase letters, numbers and single dashes.": {},
+    "Use one column": {},
+    "Use plain headings such as \"Experience\", \"Education\" and \"Skills\".": {},
+    "Use the standard heading": {},
+    "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence.": {},
+    "Username": {},
+    "Vary the openings so the section does not read as boilerplate.": {},
+    "Verified": {},
+    "Version": {},
+    "Versions": {},
+    "Vertical Position": {},
+    "Very few words were recovered for a resume.": {},
+    "Very little text was recovered for this many pages.": {},
+    "View": {},
+    "Views": {},
+    "Views and Downloads": {},
+    "Violence": {},
+    "Visitors Can Download the PDF": {},
+    "Visitors enter it before they see the resume. Share it only with people you trust.": {},
+    "Volunteering": {},
+    "Web Access": {},
+    "Web Access & Job Search": {},
+    "Web Search": {},
+    "Website": {},
+    "Week": {},
+    "Well": {},
+    "Wide": {},
+    "Without one, you fill in the recipient yourself and drafting uses only your resume.": {},
+    "Word": {},
+    "Word (DOCX)": {},
+    "Words": {},
+    "Words run together when the text is extracted.": {},
+    "Working…": {},
+    "Write": {},
+    "Write \"Present\" as the end date of your current role.": {},
+    "Write each role as a clear title and company line, with the dates alongside.": {},
+    "Write it as one uninterrupted piece, with no special spacing.": {},
+    "Write the full address so it is recognised as a link.": {},
+    "Writing": {},
+    "Writing Review": {},
+    "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick a different one.": {},
+    "Yes": {},
+    "Yesterday %@": {},
+    "You": {},
+    "You already use this for “%@”.": {},
+    "You answered: %@": {},
+    "You can restore it with Undo.": {},
+    "You don’t have a resume to copy yet. Import or create a resume first, then return to copy it for this job.": {},
+    "You're offline. Try again when you're connected.": {},
+    "You're up to date.": {},
+    "Your Account": {},
+    "Your Answer": {},
+    "Your Career Workspace": {},
+    "Your Data": {},
+    "Your Data & Tools": {},
+    "Your Request": {},
+    "Your body text is very small.": {},
+    "Your bullets are drawn with unusual characters.": {},
+    "Your changes on this device will be replaced by the saved version.": {},
+    "Your coach, knowledge and offers will appear here.": {},
+    "Your contact details are not on the first page.": {},
+    "Your current state is saved as “Before restore” first, so you can go back to it.": {},
+    "Your dates are written several different ways.": {},
+    "Your email address is broken across pieces of text.": {},
+    "Your file stays on this device unless you explicitly choose server processing.": {},
+    "Your headings look the same as your body text.": {},
+    "Your key is stored encrypted and used only for your requests.": {},
+    "Your letter changed. Keep your edits or generate a fresh draft.": {},
+    "Your lines are packed very tightly.": {},
+    "Your margins are very narrow.": {},
+    "Your name and contact details come from a resume.": {},
+    "Your name is missing": {},
+    "Your phone number is written in an unusual shape.": {},
+    "Your request and relevant resume, letter, posting, application, career knowledge, conversation history and attachments can contain personal information. This operation sends data through your server to this provider, according to the feature and context you selected.": {},
+    "Your resume has a photo": {},
+    "Your resume uses \"I\" and \"my\".": {},
+    "Your resumes and cover letters will appear here.": {},
+    "Your resumes, letters and applications, on %@.": {},
+    "Your selected font can't display %@. It shows as “?”. In Design, choose a font that has it.": {},
+    "Your selected font can't display %@. They show as “?”. In Design, choose a font that has them.": {},
+    "Your selected font can't display some characters. They show as “?”. In Design, choose a font that has them.": {},
+    "Your server and configured AI/web provider receive this input. Review suggestions before saving.": {},
+    "Your session ended. Sign in again to continue.": {},
+    "Your session ended. Sign in again.": {},
+    "Your username is part of every public link. Account photos do not change resume pictures.": {},
+    "You’re offline. Check your connection and try again.": {},
+    "Zoom": {},
+    "Zoom In": {},
+    "Zoom Out": {},
+    "^[%lld document](inflect: true) moved to Trash": {},
+    "^[%lld document](inflect: true) updated": {},
+    "autosaved": {},
+    "bullet {n}": {},
+    "downloads": {},
+    "from the assistant or API": {},
+    "issue %lld": {},
+    "models.dev": {},
+    "named": {},
+    "not found": {},
+    "not scored": {},
+    "paragraph {n}": {},
+    "resume.example.org": {},
+    "saved": {},
+    "since last view": {},
+    "the resume": {},
+    "views · 30 days": {},
+    "“%@” appears %lld× in the posting. If it's part of your experience, add it where it belongs.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "“%1$@” appears %2$lld× in the posting. If it's part of your experience, add it where it belongs."
+          }
+        }
+      }
+    },
+    "“%@” ends before it starts.": {},
+    "“%@” isn't a form systems recognise, such as Mar 2020 – Present.": {},
+    "“%@” isn't a form systems recognise, such as March 2022.": {},
+    "“%@” isn't a heading systems look for": {},
+    "“%@” isn't a plain address like name@example.com.": {},
+    "“%@” starts after today. Check the year, or mark it as current.": {},
+    "Add a tested connection with transcription in AI Providers, or type using keyboard dictation.": {},
+    "Add an application before practising an answer.": {},
+    "Answer Mode": {},
+    "Cancel Recording": {},
+    "Cancel Voice Request": {},
+    "Choose Application": {},
+    "Choose Audio File": {},
+    "Choose Connection": {},
+    "Choose a supported audio file up to 2 MB: M4A, MP3, WAV, Ogg or WebM.": {},
+    "Couldn't start recording. Try again or type your answer.": {},
+    "Couldn't transcribe. Your recording is still here. Retry or type your answer.": {},
+    "Discard Recording": {},
+    "Hear Question": {},
+    "Keep Recording Until I Leave": {},
+    "Microphone Level": {},
+    "Microphone access is off. Enable it in Settings, or keep typing.": {},
+    "Open Microphone Settings": {},
+    "Play Recording": {},
+    "Practise Story Aloud": {},
+    "Practise a Spoken Answer": {},
+    "Processing Audio": {},
+    "Read Aloud With": {},
+    "Read aloud supports questions up to 2,000 characters.": {},
+    "Record Your Answer": {},
+    "Record up to 2 minutes. Audio stays on this device until you choose Transcribe. Upload requires separate consent; the server keeps transcripts, never recordings.": {},
+    "Recorded %lld seconds": {},
+    "Recorded %lld seconds of 120": {},
+    "Recording started": {},
+    "Recording stopped at %lld seconds": {},
+    "Review and edit your transcript before getting feedback. Changes are saved with that transcript.": {},
+    "Save Recording": {},
+    "Spoken": {},
+    "Starting Recorder": {},
+    "Stop Audio": {},
+    "Stop Recording": {},
+    "System Voice (On Device)": {},
+    "Tell me about a piece of work you're proud of. What was your part in it, and how did you measure success?": {},
+    "Tell me about “%@”. What was your part, what did you do, and what changed?": {},
+    "That recording was empty or over 2 MB. Try a shorter answer.": {},
+    "The question text may contain personal information. This operation sends it through the selected server to the named speech provider to generate spoken audio.": {},
+    "Transcribe Recording": {},
+    "Transcribe With": {},
+    "Two-minute limit reached. Review or transcribe your answer.": {},
+    "Type Instead": {},
+    "Typed": {},
+    "Voice Model": {},
+    "Write Numbers as Digits": {},
+    "Your recording may contain personal information. This operation uploads it through the selected server to the named transcription provider. The server saves the transcript, never the recording.": {}
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

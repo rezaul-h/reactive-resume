@@ -20,14 +20,17 @@ struct AIProvidersView: View {
         Section {
           ContentUnavailableView(
             "No AI Providers", systemImage: "sparkles",
-            description: Text("Add a provider to use writing help and the assistant."))
+            description: Text(
+              "Add a provider to use writing help and the assistant."))
         }
       }
       ForEach(providers) { provider in ProviderRow(provider: provider, api: api, reload: reload) }
       if !providers.contains(where: \.managed) {
         Section { Button("Add AI Provider", systemImage: "plus") { adding = true } }
           .sheet(isPresented: $adding) {
-            NavigationStack { ProviderEditor(api: api, existing: nil, reload: reload) }
+            NavigationStack {
+              ProviderEditor(api: api, existing: nil, reload: reload)
+            }
           }
       }
     }.environment(context)
@@ -125,8 +128,13 @@ private struct ProviderEditor: View {
         TextField("Name", text: $label)
         TextField("Model ID", text: $model).textInputAutocapitalization(.never)
           .autocorrectionDisabled()
-        TextField("Base URL", text: $baseURL).keyboardType(.URL).textInputAutocapitalization(.never)
-          .autocorrectionDisabled()
+        NavigationLink("Model Suggestions") {
+          ModelSuggestions(provider: provider, selection: $model)
+        }
+        TextField("Base URL", text: $baseURL).keyboardType(.URL).textInputAutocapitalization(
+          .never
+        )
+        .autocorrectionDisabled()
         SecureField(existing == nil ? "API Key" : "New API Key (optional)", text: $key)
           .textInputAutocapitalization(.never).autocorrectionDisabled()
       } footer: {
@@ -145,7 +153,9 @@ private struct ProviderEditor: View {
                   busy = true
                   defer { busy = false }
                   do {
-                    try await api.enableProvider(id: existing.id, enabled: enabled)
+                    try await api.enableProvider(
+                      id: existing.id,
+                      enabled: enabled)
                     await reload()
                     dismiss()
                   } catch { message = APIError(error).message }
@@ -167,7 +177,9 @@ private struct ProviderEditor: View {
       .navigationTitle(existing == nil ? "Add AI Provider" : "Edit AI Provider")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
-        ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() }.disabled(busy) }
+        ToolbarItem(placement: .cancellationAction) {
+          Button("Close") { dismiss() }.disabled(busy)
+        }
       }
       .interactiveDismissDisabled(busy)
       .task {
@@ -186,7 +198,8 @@ private struct ProviderEditor: View {
     defer { busy = false }
     do {
       let id = try await api.saveProvider(
-        id: existing?.id ?? savedID, label: label.isEmpty ? provider : label, provider: provider,
+        id: existing?.id ?? savedID, label: label.isEmpty ? provider : label,
+        provider: provider,
         model: model.trimmingCharacters(in: .whitespacesAndNewlines),
         baseURL: baseURL.trimmingCharacters(in: .whitespacesAndNewlines),
         apiKey: (existing == nil && savedID == nil) || !key.isEmpty
@@ -199,7 +212,8 @@ private struct ProviderEditor: View {
         dismiss()
       } else {
         message =
-          tested.testError ?? "The provider did not answer. Check the model, key and base URL."
+          tested.testError
+          ?? "The provider did not answer. Check the model, key and base URL."
       }
     } catch {
       if existing == nil && savedID == nil && APIError(error) == .network {
