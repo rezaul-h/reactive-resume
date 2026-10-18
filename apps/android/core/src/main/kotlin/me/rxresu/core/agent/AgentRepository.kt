@@ -205,7 +205,7 @@ class AgentRepository(private val auth: AuthRepository, val owner: Session) {
                             if (count < 0) break
                             parser.feed(String(buffer, 0, count))
                         }
-                        if (!parser.isFinished) trySendBlocking(StreamInterrupted)
+                        parser.endOfInput(allowEmptyResume = method == "GET")
                     }
                     close()
                 } catch (error: ApiError) {

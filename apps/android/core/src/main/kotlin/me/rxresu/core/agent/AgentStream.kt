@@ -15,6 +15,9 @@ class SseParser(private val onEvent: (SseEvent) -> Unit) {
     private var hasData = false
     private var event = ""
     private var afterCr = false
+    private var sawField = false
+    internal val isEmpty: Boolean
+        get() = !sawField && line.isEmpty()
 
     fun feed(text: String) {
         for (char in text) {
@@ -44,6 +47,7 @@ class SseParser(private val onEvent: (SseEvent) -> Unit) {
             return
         }
         if (text.startsWith(':')) return
+        sawField = true
         val colon = text.indexOf(':')
         val field = if (colon < 0) text else text.substring(0, colon)
         val value =
@@ -81,7 +85,10 @@ class AgentStreamParser(private val onEvent: (AgentEvent) -> Unit) {
     private val inner = SseParser { frame ->
         if (finished) return@SseParser
         val text = frame.data.trim()
-        if (text == "[DONE]") return@SseParser
+        if (text == "[DONE]") {
+            finish(AgentEvent.Done)
+            return@SseParser
+        }
         val value = runCatching { Json.parseToJsonElement(text) }.getOrNull() as? JsonObject
         // Malformed frames are dropped, like the web.
         if (value != null && value["type"] is JsonPrimitive) onEvent(AgentEvent.Chunk(value))
@@ -113,6 +120,12 @@ class AgentStreamParser(private val onEvent: (AgentEvent) -> Unit) {
         get() = finished
 
     fun feed(text: String) = outer.feed(text)
+
+    /** Empty EOF is valid only when resuming an inactive run, never after partial data. */
+    fun endOfInput(allowEmptyResume: Boolean = false) {
+        if (!finished)
+            finish(if (allowEmptyResume && outer.isEmpty) AgentEvent.Done else StreamInterrupted)
+    }
 
     private fun finish(event: AgentEvent) {
         finished = true

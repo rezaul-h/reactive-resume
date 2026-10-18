@@ -64,7 +64,11 @@ class AgentStreamTest {
             assertEquals("tool-calls", builder.finishReason)
             assertEquals(
                 3,
-                message["metadata"]!!.jsonObject["usage"]!!.jsonObject["tokens"]!!.jsonPrimitive.int,
+                message["metadata"]!!
+                    .jsonObject["usage"]!!
+                    .jsonObject["tokens"]!!
+                    .jsonPrimitive
+                    .int,
             )
 
             // The question is unanswered, so the reply doesn't continue yet; answering completes
@@ -73,6 +77,93 @@ class AgentStreamTest {
             assertTrue(builder.answer("call-2", JsonPrimitive("A")))
             assertTrue(lastAssistantMessageIsCompleteWithToolCalls(listOf(builder.message())))
         }
+    }
+
+    @Test
+    fun `captured server streams terminate reconcile tools and preserve finish metadata`() {
+        for (name in listOf("reply", "question", "stop", "resume")) {
+            val wire = javaClass.classLoader!!.getResource("agent/captured-$name.sse")!!.readText()
+            repeat(20) { seed ->
+                val events = parse(wire, Random(seed))
+                assertEquals("$name terminal", AgentEvent.Done, events.last())
+                val builder = UiMessageBuilder()
+                events.filterIsInstance<AgentEvent.Chunk>().forEach { builder.apply(it.value) }
+                val message = builder.message()
+                val parts = message.getValue("parts").jsonArray.map { it.jsonObject }
+                when (name) {
+                    "reply" -> {
+                        assertEquals(
+                            "I tightened one passage. Accept it if it reads right.",
+                            parts
+                                .single { it["type"] == JsonPrimitive("text") }["text"]!!
+                                .jsonPrimitive
+                                .content,
+                        )
+                        val edit =
+                            parts
+                                .single { it["type"] == JsonPrimitive("tool-propose_edits") }[
+                                    "output"]!!
+                                .jsonObject["edits"]!!
+                                .jsonArray
+                                .single()
+                                .jsonObject
+                        assertEquals(
+                            "<p>Built accessible tools for twelve teams. (tightened by the stub)</p>",
+                            edit["after"]!!.jsonPrimitive.content,
+                        )
+                        assertEquals("pending", edit["status"]!!.jsonPrimitive.content)
+                        assertEquals(
+                            "stub",
+                            message["metadata"]!!.jsonObject["model"]!!.jsonPrimitive.content,
+                        )
+                    }
+                    "question" -> {
+                        assertEquals("tool-calls", builder.finishReason)
+                        assertFalse(lastAssistantMessageIsCompleteWithToolCalls(listOf(message)))
+                        assertEquals(
+                            "input-available",
+                            parts
+                                .single { it["type"] == JsonPrimitive("tool-ask_user_question") }[
+                                    "state"]!!
+                                .jsonPrimitive
+                                .content,
+                        )
+                    }
+                    else ->
+                        assertEquals(
+                            "word0 word1 word2 word3 word4 ",
+                            parts
+                                .single { it["type"] == JsonPrimitive("text") }["text"]!!
+                                .jsonPrimitive
+                                .content,
+                        )
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `empty resume succeeds but empty send and partial resume remain interrupted`() {
+        val empty =
+            javaClass.classLoader!!.getResource("agent/captured-empty-resume.sse")!!.readText()
+        for ((wire, resume, expected) in
+            listOf(
+                Triple(empty, true, AgentEvent.Done),
+                Triple(empty, false, StreamInterrupted),
+                Triple("event: message\ndata: ", true, StreamInterrupted),
+            )) {
+            val events = mutableListOf<AgentEvent>()
+            val parser = AgentStreamParser { events += it }
+            parser.feed(wire)
+            parser.endOfInput(allowEmptyResume = resume)
+            assertEquals(listOf(expected), events)
+        }
+        val reply = javaClass.classLoader!!.getResource("agent/captured-reply.sse")!!.readText()
+        val events = mutableListOf<AgentEvent>()
+        val parser = AgentStreamParser { events += it }
+        parser.feed(reply.split("\n\n").take(3).joinToString("\n\n", postfix = "\n\n"))
+        parser.endOfInput(allowEmptyResume = true)
+        assertEquals(StreamInterrupted, events.last())
     }
 
     @Test

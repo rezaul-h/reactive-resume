@@ -1,0 +1,32 @@
+: 
+
+event: message
+data: "data: {\"type\":\"start\",\"messageId\":\"01a14fcc-0ebf-77a9-a5b0-1c46cbf03c23\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"start-step\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-start\",\"id\":\"txt-0\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"word0 \"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"word1 \"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"word2 \"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"word3 \"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"word4 \"}\n\n"
+
+event: message
+data: "data: {\"type\":\"abort\",\"reason\":\"AbortError: USER_STOPPED\"}\n\n"
+
+event: message
+data: "data: [DONE]\n\n"
+

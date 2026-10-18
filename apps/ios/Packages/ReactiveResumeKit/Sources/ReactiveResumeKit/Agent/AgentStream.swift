@@ -10,6 +10,8 @@ public struct SSEDecoder: Sendable {
   private var name = "message"
   private var lines: [String] = []
   private var frameBytes = 0
+  private var sawField = false
+  var isEmpty: Bool { !sawField && bytes.isEmpty }
   public init() {}
   public mutating func feed(_ data: Data) throws -> [Event] {
     bytes.append(data)
@@ -28,6 +30,7 @@ public struct SSEDecoder: Sendable {
         lines = []
         frameBytes = 0
       } else if !text.hasPrefix(":") {
+        sawField = true
         let pieces = text.split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false)
         var value = pieces.count > 1 ? String(pieces[1]) : ""
         if value.hasPrefix(" ") { value.removeFirst() }
@@ -80,7 +83,9 @@ public struct AgentStreamDecoder: Sendable {
     }
     return result
   }
-  public func finish() throws { if !terminated { throw AgentStreamError.interrupted } }
+  public func finish(allowEmptyResume: Bool = false) throws {
+    if !terminated && !(allowEmptyResume && outer.isEmpty) { throw AgentStreamError.interrupted }
+  }
 }
 
 public enum AgentStreamError: Error, Sendable { case interrupted }
@@ -100,11 +105,17 @@ public struct AgentTranscript: Sendable {
       }
       messages.append(
         .object(["id": .string(messageID), "role": .string("assistant"), "parts": .array([])]))
+      messages[messages.count - 1]["metadata"] = part["messageMetadata"]
       return
     }
-    guard !["finish", "abort", "finish-step"].contains(type) else { return }
     if messageID.isEmpty { consume(.object(["type": .string("start")])) }
     guard let index = messages.firstIndex(where: { $0["id"]?.string == messageID }) else { return }
+    if case .object(let update) = part["messageMetadata"] {
+      var metadata = messages[index]["metadata"] ?? .object([:])
+      for (key, value) in update { metadata[key] = value }
+      messages[index]["metadata"] = metadata
+    }
+    guard !["finish", "abort", "finish-step", "message-metadata"].contains(type) else { return }
     var parts = messages[index]["parts"]?.array ?? []
     let id = part["id"]?.string ?? part["toolCallId"]?.string
     if type == "start-step" {
@@ -141,8 +152,6 @@ public struct AgentTranscript: Sendable {
       }
       for key in ["input", "output", "errorText"] { if let v = part[key] { tool[key] = v } }
       if let p { parts[p] = tool } else { parts.append(tool) }
-    } else if type == "message-metadata" {
-      messages[index]["metadata"] = part["messageMetadata"]
     } else if type == "text-end" || type == "reasoning-end" {
       if let p = parts.firstIndex(where: { $0["id"]?.string == id }) {
         parts[p]["state"] = .string("done")

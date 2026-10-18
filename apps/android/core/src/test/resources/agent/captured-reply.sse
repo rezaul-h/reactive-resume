@@ -1,0 +1,89 @@
+: 
+
+event: message
+data: "data: {\"type\":\"start\",\"messageId\":\"01a14fcc-0a2d-7512-87d0-a5380f8f57ac\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"start-step\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"tool-input-start\",\"toolCallId\":\"call_read_resume_1792340134734\",\"toolName\":\"read_resume\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"tool-input-delta\",\"toolCallId\":\"call_read_resume_1792340134734\",\"inputTextDelta\":\"{}\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"tool-input-available\",\"toolCallId\":\"call_read_resume_1792340134734\",\"toolName\":\"read_resume\",\"input\":{}}\n\n"
+
+event: message
+data: "data: {\"type\":\"tool-output-available\",\"toolCallId\":\"call_read_resume_1792340134734\",\"output\":{\"name\":\"LIVE1 stream fixture\",\"updatedAt\":\"2026-10-18T16:15:34.049Z\",\"data\":{\"resume\":\"# LIVE1 Tester\\n\\nBuilt accessible tools for twelve teams.\\n\",\"passages\":[{\"id\":\"p_1q9n44n\",\"location\":\"Summary · paragraph 1\",\"text\":\"Built accessible tools for twelve teams.\"}]}}}\n\n"
+
+event: message
+data: "data: {\"type\":\"finish-step\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"start-step\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"tool-input-start\",\"toolCallId\":\"call_propose_edits_1792340134836\",\"toolName\":\"propose_edits\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"tool-input-delta\",\"toolCallId\":\"call_propose_edits_1792340134836\",\"inputTextDelta\":\"{\\\"title\\\":\\\"Tighten the first passage\\\",\\\"edits\\\":[{\\\"passageId\\\":\\\"p_1q9n44n\\\",\\\"text\\\":\\\"Built accessible tools for twelve teams. (tightened by the stub)\\\",\\\"why\\\":\\\"Leads with the outcome.\\\"}]}\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"tool-input-available\",\"toolCallId\":\"call_propose_edits_1792340134836\",\"toolName\":\"propose_edits\",\"input\":{\"title\":\"Tighten the first passage\",\"edits\":[{\"passageId\":\"p_1q9n44n\",\"text\":\"Built accessible tools for twelve teams. (tightened by the stub)\",\"why\":\"Leads with the outcome.\"}]}}\n\n"
+
+event: message
+data: "data: {\"type\":\"tool-output-available\",\"toolCallId\":\"call_propose_edits_1792340134836\",\"output\":{\"title\":\"Tighten the first passage\",\"edits\":[{\"id\":\"01a14fcc-0bcf-7756-8c62-c52ad6f6d4c0\",\"target\":{\"sectionId\":\"summary\",\"field\":\"content\"},\"location\":\"Summary · paragraph 1\",\"before\":\"<p>Built accessible tools for twelve teams.</p>\",\"after\":\"<p>Built accessible tools for twelve teams. (tightened by the stub)</p>\",\"why\":\"Leads with the outcome.\",\"status\":\"pending\"}],\"skipped\":[]}}\n\n"
+
+event: message
+data: "data: {\"type\":\"finish-step\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"start-step\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-start\",\"id\":\"txt-0\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"I \"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"tightened \"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"one \"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"passage. \"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"Accept \"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"it \"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"if \"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"it \"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"reads \"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-delta\",\"id\":\"txt-0\",\"delta\":\"right.\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"text-end\",\"id\":\"txt-0\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"finish-step\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"finish\",\"finishReason\":\"stop\",\"messageMetadata\":{\"usage\":{\"inputTokenDetails\":{},\"outputTokenDetails\":{}},\"model\":\"stub\",\"provider\":\"openai-compatible\"}}\n\n"
+
+event: message
+data: "data: [DONE]\n\n"
+

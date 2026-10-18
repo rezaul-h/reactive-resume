@@ -38,8 +38,7 @@ import Testing
     #expect(decoded.contains { $0["type"]?.string == "data-future" })
   }
   @Test func androidTwinWireFixtureMatchesTextToolsAndData() throws {
-    let url = Bundle.module.url(
-      forResource: "reply", withExtension: "sse", subdirectory: "Fixtures/agent")!
+    let url = fixture("reply")
     let wire = try Data(contentsOf: url)
     var parser = AgentStreamDecoder()
     var transcript = AgentTranscript()
@@ -58,6 +57,57 @@ import Testing
       parts.first { $0["type"]?.string == "tool-ask_user_question" }?["state"]?.string
         == "input-available")
     #expect(message["metadata"]?["usage"]?["tokens"]?.number == 3)
+  }
+  private func fixture(_ name: String) -> URL {
+    var root = URL(fileURLWithPath: #filePath)
+    for _ in 0..<7 { root.deleteLastPathComponent() }
+    return root.appending(path: "apps/android/core/src/test/resources/agent/\(name).sse")
+  }
+  @Test func capturedServerStreamsPreserveTextToolsAndFinishMetadata() throws {
+    for name in ["reply", "question", "stop", "resume"] {
+      let wire = try Data(contentsOf: fixture("captured-" + name))
+      var parser = AgentStreamDecoder()
+      var transcript = AgentTranscript()
+      for byte in wire { for value in try parser.feed(Data([byte])) { transcript.consume(value) } }
+      try parser.finish()
+      let message = try #require(transcript.messages.first)
+      let parts = message["parts"]?.array ?? []
+      switch name {
+      case "reply":
+        #expect(
+          parts.first { $0["type"]?.string == "text" }?["text"]?.string
+            == "I tightened one passage. Accept it if it reads right.")
+        let edit = try #require(
+          parts.first { $0["type"]?.string == "tool-propose_edits" }?["output"]?["edits"]?.array?
+            .first)
+        #expect(
+          edit["after"]?.string
+            == "<p>Built accessible tools for twelve teams. (tightened by the stub)</p>")
+        #expect(edit["status"]?.string == "pending")
+        #expect(message["metadata"]?["model"]?.string == "stub")
+      case "question":
+        #expect(
+          parts.first { $0["type"]?.string == "tool-ask_user_question" }?["state"]?.string
+            == "input-available")
+      default:
+        #expect(
+          parts.first { $0["type"]?.string == "text" }?["text"]?.string
+            == "word0 word1 word2 word3 word4 ")
+      }
+    }
+  }
+  @Test func emptyResumeSucceedsButEmptySendAndPartialResumeStayInterrupted() throws {
+    let empty = try Data(contentsOf: fixture("captured-empty-resume"))
+    var parser = AgentStreamDecoder()
+    #expect(try parser.feed(empty).isEmpty)
+    try parser.finish(allowEmptyResume: true)
+    #expect(throws: AgentStreamError.self) { try parser.finish() }
+    var partial = AgentStreamDecoder()
+    _ = try partial.feed(Data("event: message\ndata: ".utf8))
+    #expect(throws: AgentStreamError.self) { try partial.finish(allowEmptyResume: true) }
+    var started = AgentStreamDecoder()
+    _ = try started.feed(outer("data: {\"type\":\"start\",\"messageId\":\"m\"}\n\n"))
+    #expect(throws: AgentStreamError.self) { try started.finish(allowEmptyResume: true) }
   }
   @Test func replayReplacesSameMessageRatherThanDuplicatingIt() throws {
     var transcript = AgentTranscript(messages: [

@@ -44,7 +44,7 @@ let package = Package(
 			plugins: [.plugin(name: "OpenAPIGenerator", package: "swift-openapi-generator")]
 		),
 		.binaryTarget(name: "NativeCore", path: nativeCore),
-		.testTarget(name: "ReactiveResumeKitTests", dependencies: ["ReactiveResumeKit"], resources: [.copy("Fixtures")]),
+		.testTarget(name: "ReactiveResumeKitTests", dependencies: ["ReactiveResumeKit"]),
 	],
 	swiftLanguageModes: [.v6]
 )

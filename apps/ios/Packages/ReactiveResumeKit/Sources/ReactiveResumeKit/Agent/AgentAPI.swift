@@ -105,7 +105,7 @@ extension DocumentAPI {
       }
     }
     if !chunk.isEmpty { for part in try parser.feed(chunk, letter: letter) { await consume(part) } }
-    try parser.finish()
+    try parser.finish(allowEmptyResume: method == "GET" && path.hasSuffix("/stream"))
   }
   public static func component(_ value: String) -> String {
     value.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? value

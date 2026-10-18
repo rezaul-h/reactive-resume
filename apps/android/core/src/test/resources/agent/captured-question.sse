@@ -1,0 +1,26 @@
+: 
+
+event: message
+data: "data: {\"type\":\"start\",\"messageId\":\"01a14fcc-0df7-74cd-b201-dfb160f0b3da\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"start-step\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"tool-input-start\",\"toolCallId\":\"call_ask_user_question_1792340135469\",\"toolName\":\"ask_user_question\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"tool-input-delta\",\"toolCallId\":\"call_ask_user_question_1792340135469\",\"inputTextDelta\":\"{\\\"question\\\":\\\"The posting mentions accessibility. Have you done accessibility work?\\\",\\\"choices\\\":[\\\"Yes, I have\\\",\\\"No, skip it\\\"]}\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"tool-input-available\",\"toolCallId\":\"call_ask_user_question_1792340135469\",\"toolName\":\"ask_user_question\",\"input\":{\"question\":\"The posting mentions accessibility. Have you done accessibility work?\",\"choices\":[\"Yes, I have\",\"No, skip it\"]}}\n\n"
+
+event: message
+data: "data: {\"type\":\"finish-step\"}\n\n"
+
+event: message
+data: "data: {\"type\":\"finish\",\"finishReason\":\"tool-calls\",\"messageMetadata\":{\"usage\":{\"inputTokenDetails\":{},\"outputTokenDetails\":{}},\"model\":\"stub\",\"provider\":\"openai-compatible\"}}\n\n"
+
+event: message
+data: "data: [DONE]\n\n"
+
