@@ -45,3 +45,16 @@ filter:
     - deleteWebAccessKey
     - createWebAccessTest
     - createFile
+    - createApplication
+    - patchApplication
+    - patchApplications
+    - deleteApplications
+    - importApplications
+    - aiParseApplicationPosting
+    - addApplicationNote
+    - addApplicationInterview
+    - updateApplicationInterview
+    - updateApplicationTimelineEntry
+    - deleteApplicationTimelineEntry
+    - attachApplicationDocument
+    - removeApplicationDocument
