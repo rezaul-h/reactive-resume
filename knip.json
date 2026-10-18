@@ -77,5 +77,6 @@
 		"packages/api": {
 			"ignoreDependencies": ["ioredis"]
 		}
-	}
+	},
+	"ignore": ["apps/ios/**"]
 }
