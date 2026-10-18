@@ -15,6 +15,7 @@
 	"scripts": {
 		"build": "node scripts/build.mjs",
 		"build:native": "node scripts/build.mjs && bash rust/build.sh",
+		"build:ios": "bash rust/build-ios.sh",
 		"typecheck": "tsgo --noEmit",
 		"test:parity": "node scripts/build.mjs && cargo build --manifest-path rust/Cargo.toml --release --example parity && vitest run src/parity.test.ts"
 	},
