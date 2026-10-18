@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Írás</string>
+    <string name="letter_application">Jelentkezés</string>
+    <string name="letter_no_application">Nincs jelentkezés</string>
+    <string name="letter_recipient_name">Név vagy csapat</string>
+    <string name="letter_company">Cég</string>
+    <string name="letter_date">Dátum</string>
+    <string name="letter_done">Kész</string>
+    <string name="letter_clear_date">Dátum törlése</string>
+    <string name="letter_recipient">Címzett</string>
+    <string name="letter_resume">Önéletrajz</string>
+    <string name="letter_no_resume">Nincs önéletrajz</string>
+    <string name="letter_sender_linked">Adatok átvétele az önéletrajzból</string>
+    <string name="letter_sender_hint">A kapcsolt adatok az önéletrajzzal együtt frissülnek. Kapcsold ki, ha másolatot szeretnél ebben a levélben.</string>
+    <string name="letter_sender_no_resume">Az Ön neve és elérhetőségei egy önéletrajzból származnak.</string>
+    <string name="letter_change_failed">Nem sikerült betölteni vagy menteni a módosítást. Próbáld újra.</string>
+    <string name="letter_retry">Újrapróbálkozás</string>
+    <string name="letter_greeting_label">Megszólítás</string>
+    <string name="letter_sign_off_label">Elköszönés</string>
+    <string name="letter_use_default">Alapértelmezett használata</string>
+    <string name="letter_framing_hint">A megszólítás vagy az elköszönés kihagyásához törölje a tartalmát. Az elköszönés törlése az automatikus aláírást is eltávolítja.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d szó</item>
+        <item quantity="other">%1$d szó</item>
+    </plurals>
+    <string name="letter_length_empty">A legtöbb toborzó 180–320 szót olvas el.</string>
+    <string name="letter_length_short">Rövid és közvetlen. Rendben, ha az álláshirdetés rövidséget kér.</string>
+    <string name="letter_length_comfortable">Kényelmes hosszúságú, egy oldalon elfér.</string>
+    <string name="letter_length_long">Kezd hosszú lenni. Húzd ki a legkevésbé konkrét bekezdést.</string>
+    <string name="letter_design_linked">A dizájn az önéletrajzot követi. Ezt a Dizájnban módosíthatod.</string>
+    <string name="letter_design_own">Ennek a levélnek saját dizájnja van. A Dizájnban módosíthatod.</string>
+    <string name="letter_pair">önéletrajz + levél</string>
+    <string name="letter_pair_hint">Két PDF, egymáshoz illő névvel.</string>
+    <string name="letter_pair_failed">Nem sikerült mindkét fájlt exportálni. Ha a mentés részben megtörtént, újrapróbálás előtt nézd meg a választott mappát.</string>
+</resources>

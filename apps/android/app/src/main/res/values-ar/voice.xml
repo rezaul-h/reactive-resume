@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">كتابة</string>
+    <string name="ai_voice_speak">تحدّث</string>
+    <string name="ai_voice_record">سجّل إجابتك</string>
+    <string name="ai_voice_stop">أوقف التسجيل</string>
+    <string name="ai_voice_recording">جارٍ التسجيل · %1$s</string>
+    <string name="ai_voice_recording_hint">توقّف عندما تنتهي. لا يُرسل شيء حتى ذلك الحين.</string>
+    <string name="ai_voice_hint">حتى دقيقتين.</string>
+    <string name="ai_voice_hint_device">حتى دقيقتين. يحوّل الإملاء في جهازك كلامك إلى نص.</string>
+    <string name="ai_voice_choose_file">اختر ملفًا صوتيًا حتى 2 MB</string>
+    <string name="ai_voice_started">بدأ التسجيل</string>
+    <string name="ai_voice_stopped">توقف عند %1$s</string>
+    <string name="ai_voice_limit">توقّف التسجيل عند حد الدقيقتين. جارٍ تفريغ ما قلته نصيًا.</string>
+    <string name="ai_voice_left_app">توقف التسجيل لأنك غادرت التطبيق. لم يُرسَل شيء.</string>
+    <string name="ai_voice_empty">كان ذلك التسجيل فارغًا أو أكبر من 2 MB. جرّب إجابة أقصر.</string>
+    <string name="ai_voice_nothing_heard">لم يُسمع شيء. حاول مرة أخرى، أو اكتب إجابتك.</string>
+    <string name="ai_voice_no_dictation">لا يدعم هذا الجهاز الإملاء. اكتب إجابتك، أو أضف اتصال ذكاء اصطناعي يمكنه تحويل الكلام إلى نص في الإعدادات.</string>
+    <string name="ai_voice_start_failed">تعذّر بدء التسجيل. اختر ملفًا صوتيًا، أو اكتب إجابتك.</string>
+    <string name="ai_voice_file_type">اختر ملف WebM أو MP4 أو M4A أو MP3 أو WAV أو Ogg حتى 2 MB.</string>
+    <string name="ai_voice_blocked">الوصول إلى الميكروفون متوقف. اسمح به في الإعدادات، أو اكتب إجابتك.</string>
+    <string name="ai_voice_open_settings">فتح الإعدادات</string>
+    <string name="ai_voice_type_instead">اكتب بدلًا من ذلك</string>
+    <string name="ai_voice_transcribing">جارٍ تحويل الكلام إلى نص باستخدام %1$s…</string>
+    <string name="ai_voice_transcribe_failed">تعذّر التفريغ النصي. تسجيلك لا يزال هنا.</string>
+    <string name="ai_voice_transcribed">تم التفريغ النصي</string>
+    <string name="ai_voice_check">تحقّق من الأرقام والأسماء قبل استخدامه</string>
+    <string name="ai_voice_digits">اكتب الأعداد بالأرقام</string>
+    <string name="ai_voice_again">سجّل مجددًا</string>
+    <string name="ai_voice_privacy_device">يحوّل جهازك كلامك إلى نص. قد تعالج خدمة الكلام فيه الصوت (Google على معظم أجهزة Android).</string>
+    <string name="ai_voice_privacy_server">يذهب تسجيلك إلى %1$s لتحويله إلى نص، وقد يستهلك ذلك رموزًا من ذلك الحساب.</string>
+    <string name="ai_voice_feedback_note">يرسل «الحصول على ملاحظات» السؤال وإجابتك وهذا الإعلان وقصصك إلى اتصال الذكاء الاصطناعي.</string>
+    <string name="ai_voice_stop_audio">أوقف الصوت</string>
+    <string name="ai_voice_speak_failed">الصوت المنطوق غير متاح. تابع بالسؤال النصي.</string>
+    <string name="ai_voice_settings">إعدادات الصوت</string>
+    <string name="ai_voice_transcribe_with">فرّغ الإجابات نصيًا باستخدام</string>
+    <string name="ai_voice_read_with">اقرأ الأسئلة باستخدام</string>
+    <string name="ai_voice_device">جهازك</string>
+    <string name="ai_voice_keep">أبقِ التسجيل على هذه الشاشة لأتمكن من حفظه</string>
+    <string name="ai_voice_save_recording">حفظ</string>
+    <string name="ai_voice_settings_note">تحتسب الاتصالات تكلفة الكلام بشكل منفصل وقد تستهلك رموزًا من حسابك. كلام جهازك مجاني، لكن خدمة الكلام فيه قد تعالج الصوت. يحتفظ الخادم بالنصوص المفرّغة، وليس بالتسجيلات أبدًا.</string>
+</resources>

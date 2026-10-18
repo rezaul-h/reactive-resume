@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Вибрати</string>
+    <string name="write_06fb1a259b" formatted="false">Завантажити оригінал</string>
+    <string name="write_0a024e54cb" formatted="false">Завантажити зображення</string>
+    <string name="write_18f3427625" formatted="false">Сильніша розповідь — уже незабаром</string>
+    <string name="write_1b8593617e" formatted="false">Більше форматування</string>
+    <string name="write_2211f8f0e6" formatted="false">бер 2022, 03/2022, 2022-03 або 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Перемістити вниз</string>
+    <string name="write_2cedac205b" formatted="false">Видалити власне поле</string>
+    <string name="write_2d73af982f" formatted="false">Фото, обрізання, форма та рамка</string>
+    <string name="write_2ebb22b3bc" formatted="false">Вилучити фото</string>
+    <string name="write_404c66f0e4" formatted="false">Редагувати розділ</string>
+    <string name="write_4055aab01e" formatted="false">Його можна відновити за допомогою «Скасувати».</string>
+    <string name="write_41c79292db" formatted="false">Видалити це фото?</string>
+    <string name="write_5301648dcf" formatted="false">Редагувати</string>
+    <string name="write_538b47ced8" formatted="false">Додати посилання</string>
+    <string name="write_5fcebeefad" formatted="false">Основне</string>
+    <string name="write_61852524b8" formatted="false">Фото</string>
+    <string name="write_61cc55aa04" formatted="false">Додати</string>
+    <string name="write_64c72b0650" formatted="false">Додати власне поле</string>
+    <string name="write_76eb2efe35" formatted="false">Створити розділ</string>
+    <string name="write_77dfd2135f" formatted="false">Скасувати</string>
+    <string name="write_832a800d51" formatted="false">Писати далі</string>
+    <string name="write_884a4afe4e" formatted="false">Цей розділ вилучено.</string>
+    <string name="write_8ae95d8612" formatted="false">Перетягніть, щоб змінити положення. Зведіть пальці для масштабування перед завантаженням.</string>
+    <string name="write_8c6a8ea298" formatted="false">Додати запис</string>
+    <string name="write_8d48d1f9e7" formatted="false">Вилучити посилання</string>
+    <string name="write_972d57379d" formatted="false">Дублювати</string>
+    <string name="write_a911f9eac3" formatted="false">Покращити за допомогою AI</string>
+    <string name="write_b0047cec1d" formatted="false">Вибрати значок</string>
+    <string name="write_b4383fdac3" formatted="false">Додати ключове слово</string>
+    <string name="write_b4f57cd0cd" formatted="false">Перемістити вгору</string>
+    <string name="write_bae451f8fe" formatted="false">Очистити форматування тексту</string>
+    <string name="write_d0517071aa" formatted="false">Посилання</string>
+    <string name="write_d0a00499af" formatted="false">Вказати місяць</string>
+    <string name="write_d4dc2f5d89" formatted="false">Записів ще немає. Додайте один, щоб почати писати.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Додати посаду</string>
+    <string name="write_e1da9275bc" formatted="false">Виділення</string>
+    <string name="write_e963907dac" formatted="false">Вилучити</string>
+    <string name="write_f2cd7c777e" formatted="false">Додати розділ</string>
+    <string name="write_f42ba6ce79" formatted="false">Видалити цей вміст?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Видалити</string>
+    <string name="write_f9310bf74c" formatted="false">Видалити власний розділ</string>
+    <string name="write_f9b58557fc" formatted="false">Обрізати й завантажити</string>
+    <string name="write_fbf0667eaa" formatted="false">Видалити посаду</string>
+    <string name="write_label_area" formatted="false">Сфера навчання</string>
+    <string name="write_label_awarder" formatted="false">Ким вручено</string>
+    <string name="write_label_awards" formatted="false">Нагороди</string>
+    <string name="write_label_certifications" formatted="false">Сертифікати</string>
+    <string name="write_label_company" formatted="false">Компанія</string>
+    <string name="write_label_contain" formatted="false">Вмістити</string>
+    <string name="write_label_content" formatted="false">Зміст</string>
+    <string name="write_label_cover" formatted="false">Заповнити</string>
+    <string name="write_label_customfields" formatted="false">Власні поля</string>
+    <string name="write_label_default" formatted="false">Типовий</string>
+    <string name="write_label_degree" formatted="false">Ступінь</string>
+    <string name="write_label_description" formatted="false">Опис</string>
+    <string name="write_label_education" formatted="false">Освіта</string>
+    <string name="write_label_email" formatted="false">Ел. пошта</string>
+    <string name="write_label_end" formatted="false">Кінець</string>
+    <string name="write_label_experience" formatted="false">Досвід</string>
+    <string name="write_label_fluency" formatted="false">Володіння мовою</string>
+    <string name="write_label_grade" formatted="false">Оцінка</string>
+    <string name="write_label_headline" formatted="false">Заголовок</string>
+    <string name="write_label_iconcolor" formatted="false">Колір значка</string>
+    <string name="write_label_inline" formatted="false">В рядок</string>
+    <string name="write_label_interests" formatted="false">Інтереси</string>
+    <string name="write_label_issuer" formatted="false">Ким видано</string>
+    <string name="write_label_keeptogether" formatted="false">Не розривати</string>
+    <string name="write_label_language" formatted="false">Мова</string>
+    <string name="write_label_languages" formatted="false">Мови</string>
+    <string name="write_label_list" formatted="false">Список</string>
+    <string name="write_label_location" formatted="false">Місцезнаходження</string>
+    <string name="write_label_main" formatted="false">Основний блок</string>
+    <string name="write_label_name" formatted="false">Назва</string>
+    <string name="write_label_network" formatted="false">Мережа</string>
+    <string name="write_label_organization" formatted="false">Організація</string>
+    <string name="write_label_phone" formatted="false">Номер телефону</string>
+    <string name="write_label_position" formatted="false">Посада</string>
+    <string name="write_label_proficiency" formatted="false">Рівень володіння</string>
+    <string name="write_label_profiles" formatted="false">Профілі</string>
+    <string name="write_label_projects" formatted="false">Проєкти</string>
+    <string name="write_label_publications" formatted="false">Публікації</string>
+    <string name="write_label_publisher" formatted="false">Видавець</string>
+    <string name="write_label_recipient" formatted="false">Одержувач</string>
+    <string name="write_label_references" formatted="false">Рекомендації</string>
+    <string name="write_label_school" formatted="false">Школа</string>
+    <string name="write_label_showheading" formatted="false">Показати заголовок</string>
+    <string name="write_label_sidebar" formatted="false">Бічна панель</string>
+    <string name="write_label_skills" formatted="false">Навички</string>
+    <string name="write_label_start" formatted="false">Початок</string>
+    <string name="write_label_startonnewpage" formatted="false">Почати на новій сторінці</string>
+    <string name="write_label_summary" formatted="false">Загальні відомості</string>
+    <string name="write_label_title" formatted="false">Назва</string>
+    <string name="write_label_username" formatted="false">Ім’я користувача</string>
+    <string name="write_label_volunteer" formatted="false">Волонтерство</string>
+</resources>

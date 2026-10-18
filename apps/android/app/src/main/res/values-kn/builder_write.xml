@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">ಆರಿಸಿ</string>
+    <string name="write_06fb1a259b" formatted="false">ಮೂಲವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="write_0a024e54cb" formatted="false">ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="write_18f3427625" formatted="false">ಇನ್ನಷ್ಟು ಬಲವಾದ ಕಥೆ, ಶೀಘ್ರದಲ್ಲೇ</string>
+    <string name="write_1b8593617e" formatted="false">ಇನ್ನಷ್ಟು ಫಾರ್ಮ್ಯಾಟಿಂಗ್</string>
+    <string name="write_2211f8f0e6" formatted="false">ಮಾರ್ಚ್ 2022, 03/2022, 2022-03 ಅಥವಾ 2022</string>
+    <string name="write_260ff8ae71" formatted="false">ಕೆಳಗೆ ಸರಿಸಿ</string>
+    <string name="write_2cedac205b" formatted="false">ಕಸ್ಟಮ್ ಕ್ಷೇತ್ರ ಅಳಿಸಿ</string>
+    <string name="write_2d73af982f" formatted="false">ಫೋಟೋ, ಕ್ರಾಪ್, ಆಕಾರ ಮತ್ತು ಅಂಚು</string>
+    <string name="write_2ebb22b3bc" formatted="false">ಚಿತ್ರ ತೆಗೆದುಹಾಕಿ</string>
+    <string name="write_404c66f0e4" formatted="false">ವಿಭಾಗ ಸಂಪಾದಿಸಿ</string>
+    <string name="write_4055aab01e" formatted="false">ರದ್ದುಮಾಡಿ ಮೂಲಕ ಇದನ್ನು ಮರುಸ್ಥಾಪಿಸಬಹುದು.</string>
+    <string name="write_41c79292db" formatted="false">ಈ ಫೋಟೋವನ್ನು ತೆಗೆದುಹಾಕುವುದೇ?</string>
+    <string name="write_5301648dcf" formatted="false">ಸಂಪಾದಿಸಿ</string>
+    <string name="write_538b47ced8" formatted="false">ಲಿಂಕ್ ಸೇರಿಸಿ</string>
+    <string name="write_5fcebeefad" formatted="false">ಮೂಲಭೂತಗಳು</string>
+    <string name="write_61852524b8" formatted="false">ಚಿತ್ರ</string>
+    <string name="write_61cc55aa04" formatted="false">ಸೇರಿಸಿ</string>
+    <string name="write_64c72b0650" formatted="false">ಕಸ್ಟಮ್ ಕ್ಷೇತ್ರ ಸೇರಿಸಿ</string>
+    <string name="write_76eb2efe35" formatted="false">ವಿಭಾಗ ರಚಿಸಿ</string>
+    <string name="write_77dfd2135f" formatted="false">ರದ್ದು ಮಾಡಿ</string>
+    <string name="write_832a800d51" formatted="false">ಬರೆಯುತ್ತಿರಿ</string>
+    <string name="write_884a4afe4e" formatted="false">ಈ ವಿಭಾಗವನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ.</string>
+    <string name="write_8ae95d8612" formatted="false">ಸ್ಥಾನ ಬದಲಿಸಲು ಎಳೆಯಿರಿ. ಅಪ್‌ಲೋಡ್ ಮಾಡುವ ಮೊದಲು ಜೂಮ್ ಮಾಡಲು ಪಿಂಚ್ ಮಾಡಿ.</string>
+    <string name="write_8c6a8ea298" formatted="false">ನಮೂದನ್ನು ಸೇರಿಸಿ</string>
+    <string name="write_8d48d1f9e7" formatted="false">ಲಿಂಕ್ ತೆಗೆದುಹಾಕಿ</string>
+    <string name="write_972d57379d" formatted="false">ನಕಲು</string>
+    <string name="write_a911f9eac3" formatted="false">AI ಮೂಲಕ ಸುಧಾರಿಸಿ</string>
+    <string name="write_b0047cec1d" formatted="false">ಐಕಾನ್ ಆರಿಸಿ</string>
+    <string name="write_b4383fdac3" formatted="false">ಕೀವರ್ಡ್ ಸೇರಿಸಿ</string>
+    <string name="write_b4f57cd0cd" formatted="false">ಮೇಲಕ್ಕೆ ಸರಿಸಿ</string>
+    <string name="write_bae451f8fe" formatted="false">ಪಠ್ಯ ಫಾರ್ಮ್ಯಾಟಿಂಗ್ ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="write_d0517071aa" formatted="false">ಲಿಂಕ್</string>
+    <string name="write_d0a00499af" formatted="false">ತಿಂಗಳು ಬಳಸಿ</string>
+    <string name="write_d4dc2f5d89" formatted="false">ಇನ್ನೂ ನಮೂದುಗಳಿಲ್ಲ. ಬರೆಯಲು ಪ್ರಾರಂಭಿಸಲು ಒಂದನ್ನು ಸೇರಿಸಿ.</string>
+    <string name="write_d8d5d55c4c" formatted="false">ಪಾತ್ರವನ್ನು ಸೇರಿಸಿ</string>
+    <string name="write_e1da9275bc" formatted="false">ಹೈಲೈಟ್</string>
+    <string name="write_e963907dac" formatted="false">ತೆಗೆದುಹಾಕಿ</string>
+    <string name="write_f2cd7c777e" formatted="false">ವಿಭಾಗವನ್ನು ಸೇರಿಸಿ</string>
+    <string name="write_f42ba6ce79" formatted="false">ಈ ವಿಷಯವನ್ನು ಅಳಿಸಬೇಕೇ?</string>
+    <string name="write_f6fdbe48dc" formatted="false">ಅಳಿಸಿ</string>
+    <string name="write_f9310bf74c" formatted="false">ಕಸ್ಟಮ್ ವಿಭಾಗ ಅಳಿಸಿ</string>
+    <string name="write_f9b58557fc" formatted="false">ಕ್ರಾಪ್ ಮಾಡಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="write_fbf0667eaa" formatted="false">ಪಾತ್ರ ಅಳಿಸಿ</string>
+    <string name="write_label_area" formatted="false">ಅಧ್ಯಯನದ ಪ್ರದೇಶ</string>
+    <string name="write_label_awarder" formatted="false">ಪ್ರಶಸ್ತಿದಾರ</string>
+    <string name="write_label_awards" formatted="false">ಪ್ರಶಸ್ತಿಗಳು</string>
+    <string name="write_label_certifications" formatted="false">ಪ್ರಮಾಣಪತ್ರಗಳು</string>
+    <string name="write_label_company" formatted="false">ಕಂಪನಿ</string>
+    <string name="write_label_contain" formatted="false">ಒಳಗೆ ಹೊಂದಿಸಿ</string>
+    <string name="write_label_content" formatted="false">ವಿಷಯ</string>
+    <string name="write_label_cover" formatted="false">ತುಂಬಿಸಿ</string>
+    <string name="write_label_customfields" formatted="false">ಕಸ್ಟಮ್ ಕ್ಷೇತ್ರಗಳು</string>
+    <string name="write_label_default" formatted="false">ಡೀಫಾಲ್ಟ್</string>
+    <string name="write_label_degree" formatted="false">ಪದವಿ</string>
+    <string name="write_label_description" formatted="false">ವಿವರಣೆ</string>
+    <string name="write_label_education" formatted="false">ಶಿಕ್ಷಣ</string>
+    <string name="write_label_email" formatted="false">ಇಮೇಲ್</string>
+    <string name="write_label_end" formatted="false">ಅಂತ್ಯ</string>
+    <string name="write_label_experience" formatted="false">ಅನುಭವ</string>
+    <string name="write_label_fluency" formatted="false">ಪಾರಂಗತತೆ</string>
+    <string name="write_label_grade" formatted="false">ಗ್ರೇಡ್</string>
+    <string name="write_label_headline" formatted="false">ಶೀರ್ಷಿಕೆ</string>
+    <string name="write_label_iconcolor" formatted="false">ಐಕಾನ್ ಬಣ್ಣ</string>
+    <string name="write_label_inline" formatted="false">ಇನ್ಲೈನ್</string>
+    <string name="write_label_interests" formatted="false">ಆಸಕ್ತಿಗಳು</string>
+    <string name="write_label_issuer" formatted="false">ನೀಡುವವರು</string>
+    <string name="write_label_keeptogether" formatted="false">ಒಟ್ಟಿಗೆ ಇರಿಸಿ</string>
+    <string name="write_label_language" formatted="false">ಭಾಷೆ</string>
+    <string name="write_label_languages" formatted="false">ಭಾಷೆಗಳು</string>
+    <string name="write_label_list" formatted="false">ಪಟ್ಟಿ</string>
+    <string name="write_label_location" formatted="false">ಸ್ಥಳ</string>
+    <string name="write_label_main" formatted="false">ಮುಖ್ಯ</string>
+    <string name="write_label_name" formatted="false">ಹೆಸರು</string>
+    <string name="write_label_network" formatted="false">ನೆಟ್ವರ್ಕ್</string>
+    <string name="write_label_organization" formatted="false">ಸಂಸ್ಥೆ</string>
+    <string name="write_label_phone" formatted="false">ದೂರವಾಣಿ</string>
+    <string name="write_label_position" formatted="false">ಸ್ಥಾನ</string>
+    <string name="write_label_proficiency" formatted="false">ಪ್ರಾವೀಣ್ಯ</string>
+    <string name="write_label_profiles" formatted="false">ಪ್ರೊಫೈಲ್‌ಗಳು</string>
+    <string name="write_label_projects" formatted="false">ಯೋಜನೆಗಳು</string>
+    <string name="write_label_publications" formatted="false">ಪ್ರಕಟನೆಗಳು</string>
+    <string name="write_label_publisher" formatted="false">ಪ್ರಕಾಶಕರು</string>
+    <string name="write_label_recipient" formatted="false">ಸ್ವೀಕೃತದಾರ</string>
+    <string name="write_label_references" formatted="false">ಉಲ್ಲೇಖಗಳು</string>
+    <string name="write_label_school" formatted="false">ಶಾಲೆ</string>
+    <string name="write_label_showheading" formatted="false">ಶೀರ್ಷಿಕೆ ತೋರಿಸು</string>
+    <string name="write_label_sidebar" formatted="false">ಪಾರ್ಶ್ವಪಟ್ಟಿ</string>
+    <string name="write_label_skills" formatted="false">ಕೌಶಲ್ಯಗಳು</string>
+    <string name="write_label_start" formatted="false">ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="write_label_startonnewpage" formatted="false">ಹೊಸ ಪುಟದಲ್ಲಿ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="write_label_summary" formatted="false">ಸಾರಾಂಶ</string>
+    <string name="write_label_title" formatted="false">ಶೀರ್ಷಿಕೆ</string>
+    <string name="write_label_username" formatted="false">ಬಳಕೆದಾರರ ಹೆಸರು</string>
+    <string name="write_label_volunteer" formatted="false">ಸ್ವಯಂಸೇವೆ</string>
+</resources>

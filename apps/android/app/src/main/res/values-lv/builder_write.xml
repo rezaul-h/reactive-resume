@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Izvēlēties</string>
+    <string name="write_06fb1a259b" formatted="false">Augšupielādēt oriģinālu</string>
+    <string name="write_0a024e54cb" formatted="false">Augšupielādēt attēlu</string>
+    <string name="write_18f3427625" formatted="false">Spēcīgāks stāsts – drīzumā</string>
+    <string name="write_1b8593617e" formatted="false">Vairāk formatējuma</string>
+    <string name="write_2211f8f0e6" formatted="false">Mar 2022, 03/2022, 2022-03 vai 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Pārvietot uz leju</string>
+    <string name="write_2cedac205b" formatted="false">Dzēst pielāgoto lauku</string>
+    <string name="write_2d73af982f" formatted="false">Foto, apgriešana, forma un apmale</string>
+    <string name="write_2ebb22b3bc" formatted="false">Noņemt attēlu</string>
+    <string name="write_404c66f0e4" formatted="false">Rediģēt sadaļu</string>
+    <string name="write_4055aab01e" formatted="false">To var atjaunot ar “Atsaukt”.</string>
+    <string name="write_41c79292db" formatted="false">Vai noņemt šo fotoattēlu?</string>
+    <string name="write_5301648dcf" formatted="false">Rediģēt</string>
+    <string name="write_538b47ced8" formatted="false">Pievienot saiti</string>
+    <string name="write_5fcebeefad" formatted="false">Pamatinformācija</string>
+    <string name="write_61852524b8" formatted="false">Attēls</string>
+    <string name="write_61cc55aa04" formatted="false">Pievienot</string>
+    <string name="write_64c72b0650" formatted="false">Pievienot pielāgotu lauku</string>
+    <string name="write_76eb2efe35" formatted="false">Izveidot sadaļu</string>
+    <string name="write_77dfd2135f" formatted="false">Atcelt</string>
+    <string name="write_832a800d51" formatted="false">Turpināt rakstīt</string>
+    <string name="write_884a4afe4e" formatted="false">Šī sadaļa tika noņemta.</string>
+    <string name="write_8ae95d8612" formatted="false">Velciet, lai pārvietotu. Pirms augšupielādes savelciet ar pirkstiem, lai tuvinātu.</string>
+    <string name="write_8c6a8ea298" formatted="false">Pievienot ierakstu</string>
+    <string name="write_8d48d1f9e7" formatted="false">Noņemt saiti</string>
+    <string name="write_972d57379d" formatted="false">Dublēt</string>
+    <string name="write_a911f9eac3" formatted="false">Uzlabot ar AI</string>
+    <string name="write_b0047cec1d" formatted="false">Izvēlēties ikonu</string>
+    <string name="write_b4383fdac3" formatted="false">Pievienot atslēgvārdu</string>
+    <string name="write_b4f57cd0cd" formatted="false">Pārvietot uz augšu</string>
+    <string name="write_bae451f8fe" formatted="false">Notīrīt teksta formatējumu</string>
+    <string name="write_d0517071aa" formatted="false">Saite</string>
+    <string name="write_d0a00499af" formatted="false">Izmantot mēnesi</string>
+    <string name="write_d4dc2f5d89" formatted="false">Vēl nav ierakstu. Pievienojiet vienu, lai sāktu rakstīt.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Pievienot amatu</string>
+    <string name="write_e1da9275bc" formatted="false">Izcēlums</string>
+    <string name="write_e963907dac" formatted="false">Noņemt</string>
+    <string name="write_f2cd7c777e" formatted="false">Pievienot sadaļu</string>
+    <string name="write_f42ba6ce79" formatted="false">Dzēst šo saturu?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Dzēst</string>
+    <string name="write_f9310bf74c" formatted="false">Dzēst pielāgoto sadaļu</string>
+    <string name="write_f9b58557fc" formatted="false">Apgriezt un augšupielādēt</string>
+    <string name="write_fbf0667eaa" formatted="false">Dzēst amatu</string>
+    <string name="write_label_area" formatted="false">Studiju joma</string>
+    <string name="write_label_awarder" formatted="false">Apbalvotājs</string>
+    <string name="write_label_awards" formatted="false">Apbalvojumi</string>
+    <string name="write_label_certifications" formatted="false">Sertifikāti</string>
+    <string name="write_label_company" formatted="false">Uzņēmums</string>
+    <string name="write_label_contain" formatted="false">Ietilpināt pilnībā</string>
+    <string name="write_label_content" formatted="false">Saturs</string>
+    <string name="write_label_cover" formatted="false">Aizpildīt</string>
+    <string name="write_label_customfields" formatted="false">Pielāgotie lauki</string>
+    <string name="write_label_default" formatted="false">Noklusējums</string>
+    <string name="write_label_degree" formatted="false">Grāds</string>
+    <string name="write_label_description" formatted="false">Apraksts</string>
+    <string name="write_label_education" formatted="false">Izglītība</string>
+    <string name="write_label_email" formatted="false">E-pasts</string>
+    <string name="write_label_end" formatted="false">Beigas</string>
+    <string name="write_label_experience" formatted="false">Pieredze</string>
+    <string name="write_label_fluency" formatted="false">Valodas prasme</string>
+    <string name="write_label_grade" formatted="false">Atzīme</string>
+    <string name="write_label_headline" formatted="false">Īss apraksts</string>
+    <string name="write_label_iconcolor" formatted="false">Ikonas krāsa</string>
+    <string name="write_label_inline" formatted="false">Vienā rindā</string>
+    <string name="write_label_interests" formatted="false">Intereses</string>
+    <string name="write_label_issuer" formatted="false">Izdevējs</string>
+    <string name="write_label_keeptogether" formatted="false">Turēt kopā</string>
+    <string name="write_label_language" formatted="false">Valoda</string>
+    <string name="write_label_languages" formatted="false">Valodas</string>
+    <string name="write_label_list" formatted="false">Saraksts</string>
+    <string name="write_label_location" formatted="false">Atrašanās vieta</string>
+    <string name="write_label_main" formatted="false">Galvenā</string>
+    <string name="write_label_name" formatted="false">Nosaukums</string>
+    <string name="write_label_network" formatted="false">Tīkls</string>
+    <string name="write_label_organization" formatted="false">Organizācija</string>
+    <string name="write_label_phone" formatted="false">Tālrunis</string>
+    <string name="write_label_position" formatted="false">Amats</string>
+    <string name="write_label_proficiency" formatted="false">Prasmju līmenis</string>
+    <string name="write_label_profiles" formatted="false">Profili</string>
+    <string name="write_label_projects" formatted="false">Projekti</string>
+    <string name="write_label_publications" formatted="false">Publikācijas</string>
+    <string name="write_label_publisher" formatted="false">Izdevējs</string>
+    <string name="write_label_recipient" formatted="false">Saņēmējs</string>
+    <string name="write_label_references" formatted="false">Atsauksmes</string>
+    <string name="write_label_school" formatted="false">Skola</string>
+    <string name="write_label_showheading" formatted="false">Rādīt virsrakstu</string>
+    <string name="write_label_sidebar" formatted="false">Sānu josla</string>
+    <string name="write_label_skills" formatted="false">Prasmes</string>
+    <string name="write_label_start" formatted="false">Sākums</string>
+    <string name="write_label_startonnewpage" formatted="false">Sākt jaunā lapā</string>
+    <string name="write_label_summary" formatted="false">Kopsavilkums</string>
+    <string name="write_label_title" formatted="false">Nosaukums</string>
+    <string name="write_label_username" formatted="false">Lietotājvārds</string>
+    <string name="write_label_volunteer" formatted="false">Brīvprātīgais darbs</string>
+</resources>

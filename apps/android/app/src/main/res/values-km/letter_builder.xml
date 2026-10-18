@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">សរសេរ</string>
+    <string name="letter_application">ការដាក់ពាក្យ</string>
+    <string name="letter_no_application">គ្មានការដាក់ពាក្យ</string>
+    <string name="letter_recipient_name">ឈ្មោះ ឬក្រុម</string>
+    <string name="letter_company">ក្រុមហ៊ុន</string>
+    <string name="letter_date">កាលបរិច្ឆេទ</string>
+    <string name="letter_done">រួចរាល់</string>
+    <string name="letter_clear_date">សម្អាតកាលបរិច្ឆេទ</string>
+    <string name="letter_recipient">អ្នកទទួល</string>
+    <string name="letter_resume">ប្រវត្តិរូបសង្ខេប</string>
+    <string name="letter_no_resume">គ្មានប្រវត្តិរូបសង្ខេប</string>
+    <string name="letter_sender_linked">ប្រើព័ត៌មានពីប្រវត្តិរូបសង្ខេប</string>
+    <string name="letter_sender_hint">ព័ត៌មានដែលបានភ្ជាប់ធ្វើបច្ចុប្បន្នភាពពេលប្រវត្តិរូបសង្ខេបផ្លាស់ប្ដូរ។ បិទដើម្បីរក្សាច្បាប់ចម្លងក្នុងលិខិតនេះ។</string>
+    <string name="letter_sender_no_resume">ឈ្មោះ និងព័ត៌មានលម្អិតទំនាក់ទំនងរបស់អ្នកបានមកពីប្រវត្តិរូបសង្ខេប។</string>
+    <string name="letter_change_failed">មិនអាចផ្ទុក ឬរក្សាទុកការផ្លាស់ប្ដូរនោះបានទេ។ សូមព្យាយាមម្ដងទៀត។</string>
+    <string name="letter_retry">សាកល្បងម្តងទៀត</string>
+    <string name="letter_greeting_label">ពាក្យជម្រាបសួរ</string>
+    <string name="letter_sign_off_label">ពាក្យបញ្ចប់</string>
+    <string name="letter_use_default">ប្រើលំនាំដើម</string>
+    <string name="letter_framing_hint">សម្អាតពាក្យស្វាគមន៍ ឬពាក្យបញ្ចប់ ដើម្បីលុបវាចេញ។ ការសម្អាតពាក្យបញ្ចប់ក៏លុបហត្ថលេខាស្វ័យប្រវត្តិផងដែរ។</string>
+    <plurals name="letter_word_count">
+        <item quantity="other">%1$d ពាក្យ</item>
+    </plurals>
+    <string name="letter_length_empty">អ្នកជ្រើសរើសបុគ្គលិកភាគច្រើនអាន 180–320 ពាក្យ។</string>
+    <string name="letter_length_short">ខ្លីនិងដោយផ្ទាល់។ ជាការប្រសើរណាស់ប្រសិនបើការប្រកាសការងារសុំឱ្យខ្លី។</string>
+    <string name="letter_length_comfortable">ប្រវែងដ៏មានផាសុកភាព ហើយវាសមនៅលើទំព័រមួយ។</string>
+    <string name="letter_length_long">កំពុងវែងពេក។ សូមកាត់កថាខណ្ឌដែលមិនសូវជាក់លាក់បំផុត។</string>
+    <string name="letter_design_linked">ការរចនាធ្វើតាមប្រវត្តិរូបសង្ខេប។ ផ្លាស់ប្ដូរវាក្នុងការរចនា។</string>
+    <string name="letter_design_own">លិខិតនេះមានការរចនាផ្ទាល់ខ្លួន។ ផ្លាស់ប្ដូរវាក្នុងការរចនា។</string>
+    <string name="letter_pair">ប្រវត្តិរូបសង្ខេប + សំបុត្រ</string>
+    <string name="letter_pair_hint">PDF ពីរ ដាក់ឈ្មោះឱ្យត្រូវគ្នា។</string>
+    <string name="letter_pair_failed">មិនអាចនាំចេញឯកសារទាំងពីរបានទេ។ ប្រសិនបើការរក្សាទុកបានបញ្ចប់មួយផ្នែក សូមពិនិត្យថតដែលបានជ្រើសមុនពេលព្យាយាមម្ដងទៀត។</string>
+</resources>

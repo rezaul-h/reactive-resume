@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Tippen</string>
+    <string name="ai_voice_speak">Sprechen</string>
+    <string name="ai_voice_record">Antwort aufnehmen</string>
+    <string name="ai_voice_stop">Aufnahme stoppen</string>
+    <string name="ai_voice_recording">Aufnahme · %1$s</string>
+    <string name="ai_voice_recording_hint">Stoppen Sie, wenn Sie fertig sind. Bis dahin wird nichts gesendet.</string>
+    <string name="ai_voice_hint">Bis zu 2 Minuten.</string>
+    <string name="ai_voice_hint_device">Bis zu 2 Minuten. Die Diktierfunktion Ihres Geräts wandelt Ihre Sprache in Text um.</string>
+    <string name="ai_voice_choose_file">Audiodatei bis 2 MB auswählen</string>
+    <string name="ai_voice_started">Aufnahme gestartet</string>
+    <string name="ai_voice_stopped">Gestoppt bei %1$s</string>
+    <string name="ai_voice_limit">Aufnahme beim 2-Minuten-Limit beendet. Ihre Worte werden transkribiert.</string>
+    <string name="ai_voice_left_app">Die Aufnahme wurde gestoppt, weil Sie die App verlassen haben. Es wurde nichts gesendet.</string>
+    <string name="ai_voice_empty">Diese Aufnahme war leer oder größer als 2 MB. Versuchen Sie es mit einer kürzeren Antwort.</string>
+    <string name="ai_voice_nothing_heard">Es wurde nichts gehört. Versuchen Sie es erneut oder tippen Sie Ihre Antwort.</string>
+    <string name="ai_voice_no_dictation">Dieses Gerät unterstützt kein Diktieren. Tippen Sie Ihre Antwort oder fügen Sie in den Einstellungen eine KI-Verbindung hinzu, die Sprache transkribieren kann.</string>
+    <string name="ai_voice_start_failed">Die Aufnahme konnte nicht gestartet werden. Wählen Sie eine Audiodatei oder tippen Sie Ihre Antwort.</string>
+    <string name="ai_voice_file_type">Wählen Sie eine WebM-, MP4-, M4A-, MP3-, WAV- oder Ogg-Datei bis 2 MB.</string>
+    <string name="ai_voice_blocked">Der Mikrofonzugriff ist deaktiviert. Erlauben Sie ihn in den Einstellungen oder tippen Sie Ihre Antwort.</string>
+    <string name="ai_voice_open_settings">Einstellungen öffnen</string>
+    <string name="ai_voice_type_instead">Stattdessen tippen</string>
+    <string name="ai_voice_transcribing">Transkription mit %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Transkription fehlgeschlagen. Ihre Aufnahme ist noch da.</string>
+    <string name="ai_voice_transcribed">Transkribiert</string>
+    <string name="ai_voice_check">prüfen Sie Zahlen und Namen vor der Verwendung</string>
+    <string name="ai_voice_digits">Zahlen als Ziffern schreiben</string>
+    <string name="ai_voice_again">Neu aufnehmen</string>
+    <string name="ai_voice_privacy_device">Ihr Gerät wandelt Ihre Sprache in Text um. Sein Sprachdienst kann das Audio verarbeiten (auf den meisten Android-Geräten Google).</string>
+    <string name="ai_voice_privacy_server">Ihre Aufnahme geht zur Transkription an %1$s; dabei können Tokens auf diesem Konto verbraucht werden.</string>
+    <string name="ai_voice_feedback_note">„Feedback erhalten“ sendet die Frage, Ihre Antwort, diese Stellenanzeige und Ihre Geschichten an Ihre KI-Verbindung.</string>
+    <string name="ai_voice_stop_audio">Audio stoppen</string>
+    <string name="ai_voice_speak_failed">Sprachausgabe ist nicht verfügbar. Fahren Sie mit der Frage als Text fort.</string>
+    <string name="ai_voice_settings">Spracheinstellungen</string>
+    <string name="ai_voice_transcribe_with">Antworten transkribieren mit</string>
+    <string name="ai_voice_read_with">Fragen vorlesen mit</string>
+    <string name="ai_voice_device">Ihr Gerät</string>
+    <string name="ai_voice_keep">Aufnahme auf diesem Bildschirm behalten, damit ich sie speichern kann</string>
+    <string name="ai_voice_save_recording">Speichern</string>
+    <string name="ai_voice_settings_note">Verbindungen rechnen Sprache separat ab und können Tokens auf Ihrem Konto verbrauchen. Die Sprachfunktion Ihres Geräts ist kostenlos, ihr Sprachdienst kann das Audio jedoch verarbeiten. Der Server speichert Transkripte, nie Aufnahmen.</string>
+</resources>

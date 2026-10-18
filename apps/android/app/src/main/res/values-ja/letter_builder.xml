@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">書く</string>
+    <string name="letter_application">応募</string>
+    <string name="letter_no_application">応募なし</string>
+    <string name="letter_recipient_name">名前またはチーム</string>
+    <string name="letter_company">会社名</string>
+    <string name="letter_date">日付</string>
+    <string name="letter_done">完了</string>
+    <string name="letter_clear_date">日付をクリア</string>
+    <string name="letter_recipient">宛先</string>
+    <string name="letter_resume">レジュメ</string>
+    <string name="letter_no_resume">レジュメなし</string>
+    <string name="letter_sender_linked">レジュメの情報を使う</string>
+    <string name="letter_sender_hint">リンクした情報はレジュメの更新に合わせて変わります。オフにすると、このレターにコピーが保持されます。</string>
+    <string name="letter_sender_no_resume">あなたの名前と連絡先の詳細は履歴書に記載されています。</string>
+    <string name="letter_change_failed">変更を読み込みまたは保存できませんでした。もう一度お試しください。</string>
+    <string name="letter_retry">再試行</string>
+    <string name="letter_greeting_label">宛名の挨拶</string>
+    <string name="letter_sign_off_label">結びの言葉</string>
+    <string name="letter_use_default">デフォルトを使用</string>
+    <string name="letter_framing_hint">宛名の挨拶または結びの言葉を省略するには、内容を消去してください。結びの言葉を消去すると、自動署名も削除されます。</string>
+    <plurals name="letter_word_count">
+        <item quantity="other">%1$d語</item>
+    </plurals>
+    <string name="letter_length_empty">多くの採用担当者が読むのは180～320語です。</string>
+    <string name="letter_length_short">短くて直接的。求人情報に簡潔さが求められている場合は問題ありません。</string>
+    <string name="letter_length_comfortable">1ページに収まるほどよい長さです。</string>
+    <string name="letter_length_long">長くなっています。最も具体性の低い段落を削りましょう。</string>
+    <string name="letter_design_linked">デザインはレジュメに合わせています。「デザイン」で変更できます。</string>
+    <string name="letter_design_own">このレターには独自のデザインがあります。「デザイン」で変更できます。</string>
+    <string name="letter_pair">履歴書+手紙</string>
+    <string name="letter_pair_hint">名前をそろえた2つのPDF。</string>
+    <string name="letter_pair_failed">両方のファイルをエクスポートできませんでした。一部が保存された場合は、再試行の前に選択したフォルダーを確認してください。</string>
+</resources>

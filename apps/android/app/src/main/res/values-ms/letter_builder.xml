@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Tulis</string>
+    <string name="letter_application">Permohonan</string>
+    <string name="letter_no_application">Tiada permohonan kerja</string>
+    <string name="letter_recipient_name">Nama atau pasukan</string>
+    <string name="letter_company">Syarikat</string>
+    <string name="letter_date">Tarikh</string>
+    <string name="letter_done">Selesai</string>
+    <string name="letter_clear_date">Kosongkan tarikh</string>
+    <string name="letter_recipient">Penerima</string>
+    <string name="letter_resume">Resume</string>
+    <string name="letter_no_resume">Tiada resume</string>
+    <string name="letter_sender_linked">Guna butiran daripada resume</string>
+    <string name="letter_sender_hint">Butiran yang dipautkan dikemas kini apabila resume dikemas kini. Matikan untuk menyimpan salinan dalam surat ini.</string>
+    <string name="letter_sender_no_resume">Nama dan butiran hubungan anda datang daripada resume.</string>
+    <string name="letter_change_failed">Tidak dapat memuatkan atau menyimpan perubahan itu. Cuba lagi.</string>
+    <string name="letter_retry">Cuba semula</string>
+    <string name="letter_greeting_label">Salam pembuka</string>
+    <string name="letter_sign_off_label">Salam penutup</string>
+    <string name="letter_use_default">Guna lalai</string>
+    <string name="letter_framing_hint">Kosongkan salam pembuka atau salam penutup untuk meninggalkannya. Mengosongkan salam penutup turut membuang tandatangan automatik.</string>
+    <plurals name="letter_word_count">
+        <item quantity="other">%1$d perkataan</item>
+    </plurals>
+    <string name="letter_length_empty">Kebanyakan perekrut membaca 180–320 perkataan.</string>
+    <string name="letter_length_short">Pendek dan langsung. Baik jika penyiaran kerja meminta ringkasan.</string>
+    <string name="letter_length_comfortable">Panjang yang selesa, dan muat pada satu muka surat.</string>
+    <string name="letter_length_long">Semakin panjang. Buang perenggan yang paling kurang spesifik.</string>
+    <string name="letter_design_linked">Reka bentuk mengikut resume. Ubah ini dalam Reka Bentuk.</string>
+    <string name="letter_design_own">Surat ini mempunyai reka bentuknya sendiri. Ubahnya dalam Reka Bentuk.</string>
+    <string name="letter_pair">resume + surat</string>
+    <string name="letter_pair_hint">Dua PDF, dinamakan secara sepadan.</string>
+    <string name="letter_pair_failed">Tidak dapat mengeksport kedua-dua fail. Jika penyimpanan selesai sebahagian, semak folder yang dipilih sebelum mencuba lagi.</string>
+</resources>

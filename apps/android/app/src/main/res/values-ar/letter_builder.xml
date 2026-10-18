@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">كتابة</string>
+    <string name="letter_application">الطلب</string>
+    <string name="letter_no_application">لا يوجد طلب وظيفة</string>
+    <string name="letter_recipient_name">الاسم أو الفريق</string>
+    <string name="letter_company">الشركة</string>
+    <string name="letter_date">التاريخ</string>
+    <string name="letter_done">تم</string>
+    <string name="letter_clear_date">مسح التاريخ</string>
+    <string name="letter_recipient">المستلم</string>
+    <string name="letter_resume">سيرة ذاتية</string>
+    <string name="letter_no_resume">لا توجد سيرة ذاتية</string>
+    <string name="letter_sender_linked">استخدام البيانات من السيرة الذاتية</string>
+    <string name="letter_sender_hint">تتحدث البيانات المرتبطة عند تحديث السيرة الذاتية. أوقفها للاحتفاظ بنسخة في هذا الخطاب.</string>
+    <string name="letter_sender_no_resume">اسمك وتفاصيل الاتصال الخاصة بك تأتي من السيرة الذاتية.</string>
+    <string name="letter_change_failed">تعذّر تحميل هذا التغيير أو حفظه. حاول مرة أخرى.</string>
+    <string name="letter_retry">إعادة المحاولة</string>
+    <string name="letter_greeting_label">التحية</string>
+    <string name="letter_sign_off_label">عبارة الختام</string>
+    <string name="letter_use_default">استخدام الافتراضي</string>
+    <string name="letter_framing_hint">امسح التحية أو عبارة الختام لحذفها. يؤدي مسح عبارة الختام أيضًا إلى إزالة التوقيع التلقائي.</string>
+    <plurals name="letter_word_count">
+        <item quantity="zero">%1$d كلمة</item>
+        <item quantity="one">%1$d كلمة</item>
+        <item quantity="two">%1$d كلمتان</item>
+        <item quantity="few">%1$d كلمات</item>
+        <item quantity="many">%1$d كلمة</item>
+        <item quantity="other">%1$d كلمة</item>
+    </plurals>
+    <string name="letter_length_empty">يقرأ معظم مسؤولي التوظيف 180–320 كلمة.</string>
+    <string name="letter_length_short">قصيرة ومباشرة. حسنًا إذا كان إعلان الوظيفة يطلب الإيجاز.</string>
+    <string name="letter_length_comfortable">طول مريح، ويتسع لصفحة واحدة.</string>
+    <string name="letter_length_long">أصبح طويلًا. احذف الفقرة الأقل تحديدًا.</string>
+    <string name="letter_design_linked">يتبع التصميم السيرة الذاتية. غيّر ذلك في التصميم.</string>
+    <string name="letter_design_own">لهذا الخطاب تصميمه الخاص. غيّره في التصميم.</string>
+    <string name="letter_pair">السيرة الذاتية + الرسالة</string>
+    <string name="letter_pair_hint">ملفا PDF بأسماء متطابقة.</string>
+    <string name="letter_pair_failed">تعذّر تصدير الملفين. إذا اكتمل الحفظ جزئيًا، فتحقق من المجلد المختار قبل إعادة المحاولة.</string>
+</resources>

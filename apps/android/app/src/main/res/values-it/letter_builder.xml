@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Scrivi</string>
+    <string name="letter_application">Candidatura</string>
+    <string name="letter_no_application">Nessuna candidatura</string>
+    <string name="letter_recipient_name">Nome o squadra</string>
+    <string name="letter_company">Azienda</string>
+    <string name="letter_date">Data</string>
+    <string name="letter_done">Fatto</string>
+    <string name="letter_clear_date">Cancella data</string>
+    <string name="letter_recipient">Destinatario</string>
+    <string name="letter_resume">Curriculum</string>
+    <string name="letter_no_resume">Nessun curriculum</string>
+    <string name="letter_sender_linked">Usa i dati del curriculum</string>
+    <string name="letter_sender_hint">I dati collegati si aggiornano quando cambia il curriculum. Disattiva per tenerne una copia in questa lettera.</string>
+    <string name="letter_sender_no_resume">Il tuo nome e i dettagli di contatto provengono da un curriculum.</string>
+    <string name="letter_change_failed">Impossibile caricare o salvare la modifica. Riprova.</string>
+    <string name="letter_retry">Riprova</string>
+    <string name="letter_greeting_label">Saluto iniziale</string>
+    <string name="letter_sign_off_label">Formula di chiusura</string>
+    <string name="letter_use_default">Usa predefinito</string>
+    <string name="letter_framing_hint">Cancella il saluto iniziale o la formula di chiusura per ometterli. Cancellare la formula di chiusura rimuove anche la firma automatica.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d parola</item>
+        <item quantity="many">%1$d parole</item>
+        <item quantity="other">%1$d parole</item>
+    </plurals>
+    <string name="letter_length_empty">La maggior parte dei selezionatori legge 180–320 parole.</string>
+    <string name="letter_length_short">Breve e diretto. Va bene se l\'annuncio di lavoro richiede brevità.</string>
+    <string name="letter_length_comfortable">Una lunghezza comoda e sta su una pagina.</string>
+    <string name="letter_length_long">Sta diventando lunga. Taglia il paragrafo meno specifico.</string>
+    <string name="letter_design_linked">Il design segue il curriculum. Modificalo in Design.</string>
+    <string name="letter_design_own">Questa lettera ha un design proprio. Modificalo in Design.</string>
+    <string name="letter_pair">curriculum + lettera</string>
+    <string name="letter_pair_hint">Due PDF, con nomi abbinati.</string>
+    <string name="letter_pair_failed">Impossibile esportare entrambi i file. Se il salvataggio è stato completato in parte, controlla la cartella scelta prima di riprovare.</string>
+</resources>

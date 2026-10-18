@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Valitse</string>
+    <string name="write_06fb1a259b" formatted="false">Lataa alkuperäinen</string>
+    <string name="write_0a024e54cb" formatted="false">Lataa kuva</string>
+    <string name="write_18f3427625" formatted="false">Vahvempi tarina, tulossa seuraavaksi</string>
+    <string name="write_1b8593617e" formatted="false">Lisää muotoiluja</string>
+    <string name="write_2211f8f0e6" formatted="false">maalis 2022, 03/2022, 2022-03 tai 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Siirrä alas</string>
+    <string name="write_2cedac205b" formatted="false">Poista mukautettu kenttä</string>
+    <string name="write_2d73af982f" formatted="false">Kuva, rajaus, muoto ja reunus</string>
+    <string name="write_2ebb22b3bc" formatted="false">Poista kuva</string>
+    <string name="write_404c66f0e4" formatted="false">Muokkaa osiota</string>
+    <string name="write_4055aab01e" formatted="false">Voit palauttaa sen Kumoa-toiminnolla.</string>
+    <string name="write_41c79292db" formatted="false">Poistetaanko tämä kuva?</string>
+    <string name="write_5301648dcf" formatted="false">Muokkaa</string>
+    <string name="write_538b47ced8" formatted="false">Lisää linkki</string>
+    <string name="write_5fcebeefad" formatted="false">Perustiedot</string>
+    <string name="write_61852524b8" formatted="false">Kuva</string>
+    <string name="write_61cc55aa04" formatted="false">Lisää</string>
+    <string name="write_64c72b0650" formatted="false">Lisää mukautettu kenttä</string>
+    <string name="write_76eb2efe35" formatted="false">Luo osio</string>
+    <string name="write_77dfd2135f" formatted="false">Peruuta</string>
+    <string name="write_832a800d51" formatted="false">Jatka kirjoittamista</string>
+    <string name="write_884a4afe4e" formatted="false">Tämä osio poistettiin.</string>
+    <string name="write_8ae95d8612" formatted="false">Siirrä vetämällä. Zoomaa nipistämällä ennen lataamista.</string>
+    <string name="write_8c6a8ea298" formatted="false">Lisää merkintä</string>
+    <string name="write_8d48d1f9e7" formatted="false">Poista linkki</string>
+    <string name="write_972d57379d" formatted="false">Monista</string>
+    <string name="write_a911f9eac3" formatted="false">Paranna tekoälyllä</string>
+    <string name="write_b0047cec1d" formatted="false">Valitse kuvake</string>
+    <string name="write_b4383fdac3" formatted="false">Lisää avainsana</string>
+    <string name="write_b4f57cd0cd" formatted="false">Siirrä ylös</string>
+    <string name="write_bae451f8fe" formatted="false">Poista tekstin muotoilu</string>
+    <string name="write_d0517071aa" formatted="false">Linkki</string>
+    <string name="write_d0a00499af" formatted="false">Käytä kuukautta</string>
+    <string name="write_d4dc2f5d89" formatted="false">Ei vielä merkintöjä. Lisää yksi aloittaaksesi kirjoittamisen.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Lisää rooli</string>
+    <string name="write_e1da9275bc" formatted="false">Korostus</string>
+    <string name="write_e963907dac" formatted="false">Poista</string>
+    <string name="write_f2cd7c777e" formatted="false">Lisää osio</string>
+    <string name="write_f42ba6ce79" formatted="false">Poistetaanko tämä sisältö?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Poista</string>
+    <string name="write_f9310bf74c" formatted="false">Poista mukautettu osio</string>
+    <string name="write_f9b58557fc" formatted="false">Rajaa ja lataa</string>
+    <string name="write_fbf0667eaa" formatted="false">Poista rooli</string>
+    <string name="write_label_area" formatted="false">Opintoalue</string>
+    <string name="write_label_awarder" formatted="false">Palkinnon antaja</string>
+    <string name="write_label_awards" formatted="false">Palkinnot</string>
+    <string name="write_label_certifications" formatted="false">Sertifikaatit</string>
+    <string name="write_label_company" formatted="false">Yritys</string>
+    <string name="write_label_contain" formatted="false">Sovita</string>
+    <string name="write_label_content" formatted="false">Sisältö</string>
+    <string name="write_label_cover" formatted="false">Täytä</string>
+    <string name="write_label_customfields" formatted="false">Mukautetut kentät</string>
+    <string name="write_label_default" formatted="false">Oletus</string>
+    <string name="write_label_degree" formatted="false">Tutkinto</string>
+    <string name="write_label_description" formatted="false">Kuvaus</string>
+    <string name="write_label_education" formatted="false">Koulutus</string>
+    <string name="write_label_email" formatted="false">Sähköposti</string>
+    <string name="write_label_end" formatted="false">Loppu</string>
+    <string name="write_label_experience" formatted="false">Työkokemus</string>
+    <string name="write_label_fluency" formatted="false">Sujuvuus</string>
+    <string name="write_label_grade" formatted="false">Arvosana</string>
+    <string name="write_label_headline" formatted="false">Kuvausteksti</string>
+    <string name="write_label_iconcolor" formatted="false">Kuvakkeen väri</string>
+    <string name="write_label_inline" formatted="false">Peräkkäin</string>
+    <string name="write_label_interests" formatted="false">Kiinnostuksen kohteet</string>
+    <string name="write_label_issuer" formatted="false">Myöntäjä</string>
+    <string name="write_label_keeptogether" formatted="false">Pidä yhdessä</string>
+    <string name="write_label_language" formatted="false">Kieli</string>
+    <string name="write_label_languages" formatted="false">Kielet</string>
+    <string name="write_label_list" formatted="false">Lista</string>
+    <string name="write_label_location" formatted="false">Sijainti</string>
+    <string name="write_label_main" formatted="false">Pääosa</string>
+    <string name="write_label_name" formatted="false">Nimi</string>
+    <string name="write_label_network" formatted="false">Verkosto</string>
+    <string name="write_label_organization" formatted="false">Organisaatio</string>
+    <string name="write_label_phone" formatted="false">Puhelin</string>
+    <string name="write_label_position" formatted="false">Tehtävänimike</string>
+    <string name="write_label_proficiency" formatted="false">Osaamistaso</string>
+    <string name="write_label_profiles" formatted="false">Profiilit</string>
+    <string name="write_label_projects" formatted="false">Projektit</string>
+    <string name="write_label_publications" formatted="false">Julkaisut</string>
+    <string name="write_label_publisher" formatted="false">Julkaisija</string>
+    <string name="write_label_recipient" formatted="false">Vastaanottaja</string>
+    <string name="write_label_references" formatted="false">Suosittelijat</string>
+    <string name="write_label_school" formatted="false">Oppilaitos</string>
+    <string name="write_label_showheading" formatted="false">Näytä otsikko</string>
+    <string name="write_label_sidebar" formatted="false">Sivupalkki</string>
+    <string name="write_label_skills" formatted="false">Taidot</string>
+    <string name="write_label_start" formatted="false">Alku</string>
+    <string name="write_label_startonnewpage" formatted="false">Aloita uudelta sivulta</string>
+    <string name="write_label_summary" formatted="false">Yhteenveto</string>
+    <string name="write_label_title" formatted="false">Otsikko</string>
+    <string name="write_label_username" formatted="false">Käyttäjätunnus</string>
+    <string name="write_label_volunteer" formatted="false">Vapaaehtoistyö</string>
+</resources>

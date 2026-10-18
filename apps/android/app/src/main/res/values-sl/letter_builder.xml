@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Pisanje</string>
+    <string name="letter_application">Prijava</string>
+    <string name="letter_no_application">Brez prijave</string>
+    <string name="letter_recipient_name">Ime ali ekipa</string>
+    <string name="letter_company">Podjetje</string>
+    <string name="letter_date">Datum</string>
+    <string name="letter_done">Končano</string>
+    <string name="letter_clear_date">Počisti datum</string>
+    <string name="letter_recipient">Prejemnik</string>
+    <string name="letter_resume">Življenjepis</string>
+    <string name="letter_no_resume">Brez življenjepisa</string>
+    <string name="letter_sender_linked">Uporabi podatke iz življenjepisa</string>
+    <string name="letter_sender_hint">Povezani podatki se posodobijo skupaj z življenjepisom. Izklopite, da obdržite kopijo v tem pismu.</string>
+    <string name="letter_sender_no_resume">Vaše ime in kontaktni podatki so iz življenjepisa.</string>
+    <string name="letter_change_failed">Te spremembe ni bilo mogoče naložiti ali shraniti. Poskusite znova.</string>
+    <string name="letter_retry">Poskusi znova</string>
+    <string name="letter_greeting_label">Nagovor</string>
+    <string name="letter_sign_off_label">Zaključni pozdrav</string>
+    <string name="letter_use_default">Uporabi privzeto</string>
+    <string name="letter_framing_hint">Počistite nagovor ali zaključni pozdrav, da ga izpustite. Če počistite zaključni pozdrav, se odstrani tudi samodejni podpis.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d beseda</item>
+        <item quantity="two">%1$d besedi</item>
+        <item quantity="few">%1$d besede</item>
+        <item quantity="other">%1$d besed</item>
+    </plurals>
+    <string name="letter_length_empty">Večina zaposlovalcev prebere 180–320 besed.</string>
+    <string name="letter_length_short">Kratko in direktno. V redu, če objava za delo zahteva kratkost.</string>
+    <string name="letter_length_comfortable">Udobne dolžine in se prilega eni strani.</string>
+    <string name="letter_length_long">Postaja dolgo. Odstranite najmanj konkreten odstavek.</string>
+    <string name="letter_design_linked">Oblikovanje sledi življenjepisu. To spremenite v Oblikovanju.</string>
+    <string name="letter_design_own">To pismo ima lastno oblikovanje. Spremenite ga v Oblikovanju.</string>
+    <string name="letter_pair">življenjepis + pismo</string>
+    <string name="letter_pair_hint">Dva PDF-ja z ujemajočima imenoma.</string>
+    <string name="letter_pair_failed">Obeh datotek ni bilo mogoče izvoziti. Če je bilo shranjevanje delno uspešno, pred ponovnim poskusom preverite izbrano mapo.</string>
+</resources>

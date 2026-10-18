@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">लिखें</string>
+    <string name="letter_application">आवेदन</string>
+    <string name="letter_no_application">कोई नौकरी आवेदन नहीं</string>
+    <string name="letter_recipient_name">नाम या टीम</string>
+    <string name="letter_company">कंपनी</string>
+    <string name="letter_date">दिनांक</string>
+    <string name="letter_done">हो गया</string>
+    <string name="letter_clear_date">तारीख हटाएँ</string>
+    <string name="letter_recipient">प्राप्तकर्ता</string>
+    <string name="letter_resume">रेज़्यूमे</string>
+    <string name="letter_no_resume">कोई रेज़्यूमे नहीं</string>
+    <string name="letter_sender_linked">रेज़्यूमे का विवरण उपयोग करें</string>
+    <string name="letter_sender_hint">जुड़ा हुआ विवरण रेज़्यूमे के साथ अपडेट होता है। इस पत्र में एक प्रति रखने के लिए बंद करें।</string>
+    <string name="letter_sender_no_resume">आपका नाम और संपर्क विवरण एक बायोडाटा से आता है।</string>
+    <string name="letter_change_failed">वह बदलाव लोड या सहेजा नहीं जा सका। फिर से कोशिश करें।</string>
+    <string name="letter_retry">पुन: प्रयास करें</string>
+    <string name="letter_greeting_label">अभिवादन</string>
+    <string name="letter_sign_off_label">समापन</string>
+    <string name="letter_use_default">डिफ़ॉल्ट का उपयोग करें</string>
+    <string name="letter_framing_hint">अभिवादन या समापन को हटाने के लिए उसे खाली करें। समापन खाली करने से स्वचालित हस्ताक्षर भी हट जाता है।</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d शब्द</item>
+        <item quantity="other">%1$d शब्द</item>
+    </plurals>
+    <string name="letter_length_empty">ज़्यादातर रिक्रूटर 180–320 शब्द पढ़ते हैं।</string>
+    <string name="letter_length_short">लघु और प्रत्यक्ष. यदि नौकरी की पोस्टिंग संक्षिप्तता के लिए पूछती है तो ठीक है।</string>
+    <string name="letter_length_comfortable">आरामदायक लंबाई, और यह एक पृष्ठ पर फिट बैठता है।</string>
+    <string name="letter_length_long">लंबा हो रहा है। सबसे कम विशिष्ट अनुच्छेद हटाएँ।</string>
+    <string name="letter_design_linked">डिज़ाइन रेज़्यूमे के अनुसार है। इसे डिज़ाइन में बदलें।</string>
+    <string name="letter_design_own">इस पत्र का अपना डिज़ाइन है। इसे डिज़ाइन में बदलें।</string>
+    <string name="letter_pair">बायोडाटा + पत्र</string>
+    <string name="letter_pair_hint">दो PDF, मेल खाते नामों के साथ।</string>
+    <string name="letter_pair_failed">दोनों फ़ाइलें निर्यात नहीं हो सकीं। अगर सहेजना आंशिक रूप से पूरा हुआ, तो दोबारा कोशिश करने से पहले चुना गया फ़ोल्डर देखें।</string>
+</resources>

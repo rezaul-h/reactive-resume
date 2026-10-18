@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Scrivi</string>
+    <string name="ai_voice_speak">Parla</string>
+    <string name="ai_voice_record">Registra la tua risposta</string>
+    <string name="ai_voice_stop">Interrompi la registrazione</string>
+    <string name="ai_voice_recording">Registrazione · %1$s</string>
+    <string name="ai_voice_recording_hint">Interrompi quando hai finito. Fino ad allora non viene inviato nulla.</string>
+    <string name="ai_voice_hint">Fino a 2 minuti.</string>
+    <string name="ai_voice_hint_device">Fino a 2 minuti. La dettatura del dispositivo trasforma la tua voce in testo.</string>
+    <string name="ai_voice_choose_file">Scegli un file audio fino a 2 MB</string>
+    <string name="ai_voice_started">Registrazione avviata</string>
+    <string name="ai_voice_stopped">Interrotta a %1$s</string>
+    <string name="ai_voice_limit">Registrazione interrotta al limite di 2 minuti. Trascrizione di ciò che hai detto in corso.</string>
+    <string name="ai_voice_left_app">Registrazione interrotta perché sei uscito dall\'app. Non è stato inviato nulla.</string>
+    <string name="ai_voice_empty">La registrazione era vuota o superava 2 MB. Prova con una risposta più breve.</string>
+    <string name="ai_voice_nothing_heard">Non è stato rilevato nulla. Riprova o scrivi la risposta.</string>
+    <string name="ai_voice_no_dictation">Questo dispositivo non supporta la dettatura. Scrivi la risposta o aggiungi nelle Impostazioni una connessione IA in grado di trascrivere la voce.</string>
+    <string name="ai_voice_start_failed">Impossibile avviare la registrazione. Scegli un file audio o scrivi la risposta.</string>
+    <string name="ai_voice_file_type">Scegli un file WebM, MP4, M4A, MP3, WAV o Ogg fino a 2 MB.</string>
+    <string name="ai_voice_blocked">L\'accesso al microfono è disattivato. Consentilo nelle Impostazioni o scrivi la risposta.</string>
+    <string name="ai_voice_open_settings">Apri Impostazioni</string>
+    <string name="ai_voice_type_instead">Scrivi invece</string>
+    <string name="ai_voice_transcribing">Trascrizione con %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Impossibile trascrivere. La registrazione è ancora qui.</string>
+    <string name="ai_voice_transcribed">Trascritta</string>
+    <string name="ai_voice_check">controlla numeri e nomi prima di usarla</string>
+    <string name="ai_voice_digits">Scrivi i numeri in cifre</string>
+    <string name="ai_voice_again">Registra di nuovo</string>
+    <string name="ai_voice_privacy_device">Il tuo dispositivo trasforma la voce in testo. Il suo servizio vocale potrebbe elaborare l\'audio (Google sulla maggior parte dei dispositivi Android).</string>
+    <string name="ai_voice_privacy_server">La tua registrazione va a %1$s per la trascrizione, che potrebbe consumare token su quell\'account.</string>
+    <string name="ai_voice_feedback_note">Ottieni feedback invia la domanda, la tua risposta, questo annuncio e le tue storie alla tua connessione IA.</string>
+    <string name="ai_voice_stop_audio">Interrompi l\'audio</string>
+    <string name="ai_voice_speak_failed">L\'audio parlato non è disponibile. Continua con la domanda scritta.</string>
+    <string name="ai_voice_settings">Impostazioni vocali</string>
+    <string name="ai_voice_transcribe_with">Trascrivi le risposte con</string>
+    <string name="ai_voice_read_with">Leggi le domande con</string>
+    <string name="ai_voice_device">Il tuo dispositivo</string>
+    <string name="ai_voice_keep">Tieni la registrazione su questa schermata così posso salvarla</string>
+    <string name="ai_voice_save_recording">Salva</string>
+    <string name="ai_voice_settings_note">Le connessioni fatturano la voce separatamente e possono consumare token sul tuo account. La voce del dispositivo è gratuita, ma il suo servizio vocale potrebbe elaborare l\'audio. Il server conserva le trascrizioni, mai le registrazioni.</string>
+</resources>

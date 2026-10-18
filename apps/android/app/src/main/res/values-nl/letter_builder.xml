@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Schrijven</string>
+    <string name="letter_application">Sollicitatie</string>
+    <string name="letter_no_application">Geen sollicitatie</string>
+    <string name="letter_recipient_name">Naam of team</string>
+    <string name="letter_company">Bedrijf</string>
+    <string name="letter_date">Datum</string>
+    <string name="letter_done">Klaar</string>
+    <string name="letter_clear_date">Datum wissen</string>
+    <string name="letter_recipient">Ontvanger</string>
+    <string name="letter_resume">Cv</string>
+    <string name="letter_no_resume">Geen cv</string>
+    <string name="letter_sender_linked">Gegevens uit het cv gebruiken</string>
+    <string name="letter_sender_hint">Gekoppelde gegevens worden bijgewerkt als het cv verandert. Zet dit uit om een kopie in deze brief te houden.</string>
+    <string name="letter_sender_no_resume">Uw naam en contactgegevens komen uit een CV.</string>
+    <string name="letter_change_failed">Kon die wijziging niet laden of opslaan. Probeer het opnieuw.</string>
+    <string name="letter_retry">Opnieuw proberen</string>
+    <string name="letter_greeting_label">Aanhef</string>
+    <string name="letter_sign_off_label">Afsluiting</string>
+    <string name="letter_use_default">Standaard gebruiken</string>
+    <string name="letter_framing_hint">Maak de aanhef of afsluiting leeg om deze weg te laten. Als je de afsluiting leegmaakt, wordt ook de automatische handtekening verwijderd.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d woord</item>
+        <item quantity="other">%1$d woorden</item>
+    </plurals>
+    <string name="letter_length_empty">De meeste recruiters lezen 180–320 woorden.</string>
+    <string name="letter_length_short">Kort en direct. Prima als de vacature om beknoptheid vraagt.</string>
+    <string name="letter_length_comfortable">Een comfortabele lengte en past op één pagina.</string>
+    <string name="letter_length_long">Wordt lang. Schrap de minst specifieke alinea.</string>
+    <string name="letter_design_linked">Ontwerp volgt het cv. Wijzig dit in Ontwerp.</string>
+    <string name="letter_design_own">Deze brief heeft een eigen ontwerp. Wijzig het in Ontwerp.</string>
+    <string name="letter_pair">CV + brief</string>
+    <string name="letter_pair_hint">Twee PDF\'s, met bijpassende namen.</string>
+    <string name="letter_pair_failed">Kon niet beide bestanden exporteren. Als het opslaan deels is gelukt, controleer dan de gekozen map voordat u het opnieuw probeert.</string>
+</resources>

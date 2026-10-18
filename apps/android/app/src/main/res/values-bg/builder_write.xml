@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Избор</string>
+    <string name="write_06fb1a259b" formatted="false">Качване на оригинала</string>
+    <string name="write_0a024e54cb" formatted="false">Качване на снимка</string>
+    <string name="write_18f3427625" formatted="false">По-силна история, предстои</string>
+    <string name="write_1b8593617e" formatted="false">Още форматиране</string>
+    <string name="write_2211f8f0e6" formatted="false">мар 2022, 03/2022, 2022-03 или 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Преместване надолу</string>
+    <string name="write_2cedac205b" formatted="false">Изтриване на персонализирано поле</string>
+    <string name="write_2d73af982f" formatted="false">Снимка, изрязване, форма и рамка</string>
+    <string name="write_2ebb22b3bc" formatted="false">Премахване на снимката</string>
+    <string name="write_404c66f0e4" formatted="false">Редактиране на раздела</string>
+    <string name="write_4055aab01e" formatted="false">Можете да го възстановите с Отмяна.</string>
+    <string name="write_41c79292db" formatted="false">Премахване на тази снимка?</string>
+    <string name="write_5301648dcf" formatted="false">Редактиране</string>
+    <string name="write_538b47ced8" formatted="false">Добавяне на връзка</string>
+    <string name="write_5fcebeefad" formatted="false">Основна информация</string>
+    <string name="write_61852524b8" formatted="false">Снимка</string>
+    <string name="write_61cc55aa04" formatted="false">Добавяне</string>
+    <string name="write_64c72b0650" formatted="false">Добавяне на персонализирано поле</string>
+    <string name="write_76eb2efe35" formatted="false">Създаване на раздел</string>
+    <string name="write_77dfd2135f" formatted="false">Отказ</string>
+    <string name="write_832a800d51" formatted="false">Продължете да пишете</string>
+    <string name="write_884a4afe4e" formatted="false">Този раздел беше премахнат.</string>
+    <string name="write_8ae95d8612" formatted="false">Плъзнете, за да преместите. Раздалечете пръсти за мащабиране преди качване.</string>
+    <string name="write_8c6a8ea298" formatted="false">Добавяне на запис</string>
+    <string name="write_8d48d1f9e7" formatted="false">Премахване на връзката</string>
+    <string name="write_972d57379d" formatted="false">Дублиране</string>
+    <string name="write_a911f9eac3" formatted="false">Подобряване с AI</string>
+    <string name="write_b0047cec1d" formatted="false">Избор на икона</string>
+    <string name="write_b4383fdac3" formatted="false">Добавяне на ключова дума</string>
+    <string name="write_b4f57cd0cd" formatted="false">Преместване нагоре</string>
+    <string name="write_bae451f8fe" formatted="false">Изчистване на форматирането</string>
+    <string name="write_d0517071aa" formatted="false">Връзка</string>
+    <string name="write_d0a00499af" formatted="false">Използване на месец</string>
+    <string name="write_d4dc2f5d89" formatted="false">Все още няма записи. Добавете един, за да започнете да пишете.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Добавяне на роля</string>
+    <string name="write_e1da9275bc" formatted="false">Маркиране</string>
+    <string name="write_e963907dac" formatted="false">Премахване</string>
+    <string name="write_f2cd7c777e" formatted="false">Добавяне на раздел</string>
+    <string name="write_f42ba6ce79" formatted="false">Изтриване на това съдържание?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Изтриване</string>
+    <string name="write_f9310bf74c" formatted="false">Изтриване на персонализирания раздел</string>
+    <string name="write_f9b58557fc" formatted="false">Изрязване и качване</string>
+    <string name="write_fbf0667eaa" formatted="false">Изтриване на ролята</string>
+    <string name="write_label_area" formatted="false">Област на изследване</string>
+    <string name="write_label_awarder" formatted="false">Връчена от</string>
+    <string name="write_label_awards" formatted="false">Награди</string>
+    <string name="write_label_certifications" formatted="false">Сертификати</string>
+    <string name="write_label_company" formatted="false">Компания</string>
+    <string name="write_label_contain" formatted="false">Вписване</string>
+    <string name="write_label_content" formatted="false">Съдържание</string>
+    <string name="write_label_cover" formatted="false">Запълване</string>
+    <string name="write_label_customfields" formatted="false">Персонализирани полета</string>
+    <string name="write_label_default" formatted="false">По подразбиране</string>
+    <string name="write_label_degree" formatted="false">Степен</string>
+    <string name="write_label_description" formatted="false">Описание</string>
+    <string name="write_label_education" formatted="false">Образование</string>
+    <string name="write_label_email" formatted="false">Имейл</string>
+    <string name="write_label_end" formatted="false">Край</string>
+    <string name="write_label_experience" formatted="false">Професионален опит</string>
+    <string name="write_label_fluency" formatted="false">Владеене</string>
+    <string name="write_label_grade" formatted="false">Оценка</string>
+    <string name="write_label_headline" formatted="false">Подзаглавие</string>
+    <string name="write_label_iconcolor" formatted="false">Цвят на иконата</string>
+    <string name="write_label_inline" formatted="false">Вграден</string>
+    <string name="write_label_interests" formatted="false">Интереси</string>
+    <string name="write_label_issuer" formatted="false">Издател</string>
+    <string name="write_label_keeptogether" formatted="false">Без разделяне</string>
+    <string name="write_label_language" formatted="false">Език</string>
+    <string name="write_label_languages" formatted="false">Езици</string>
+    <string name="write_label_list" formatted="false">Списък</string>
+    <string name="write_label_location" formatted="false">Местоположение</string>
+    <string name="write_label_main" formatted="false">Основен</string>
+    <string name="write_label_name" formatted="false">Име</string>
+    <string name="write_label_network" formatted="false">Мрежа</string>
+    <string name="write_label_organization" formatted="false">Организация</string>
+    <string name="write_label_phone" formatted="false">Телефон</string>
+    <string name="write_label_position" formatted="false">Позиция</string>
+    <string name="write_label_proficiency" formatted="false">Ниво на умение</string>
+    <string name="write_label_profiles" formatted="false">Профили</string>
+    <string name="write_label_projects" formatted="false">Проекти</string>
+    <string name="write_label_publications" formatted="false">Публикации</string>
+    <string name="write_label_publisher" formatted="false">Издател</string>
+    <string name="write_label_recipient" formatted="false">Получател</string>
+    <string name="write_label_references" formatted="false">Препоръки</string>
+    <string name="write_label_school" formatted="false">Училище</string>
+    <string name="write_label_showheading" formatted="false">Показване на заглавието</string>
+    <string name="write_label_sidebar" formatted="false">Странична лента</string>
+    <string name="write_label_skills" formatted="false">Умения</string>
+    <string name="write_label_start" formatted="false">Начало</string>
+    <string name="write_label_startonnewpage" formatted="false">Започнете на нова страница</string>
+    <string name="write_label_summary" formatted="false">Резюме</string>
+    <string name="write_label_title" formatted="false">Заглавие</string>
+    <string name="write_label_username" formatted="false">Потребителско име</string>
+    <string name="write_label_volunteer" formatted="false">Доброволчество</string>
+</resources>

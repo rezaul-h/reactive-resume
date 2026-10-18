@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Shkruaj</string>
+    <string name="letter_application">Aplikimi</string>
+    <string name="letter_no_application">Asnjë aplikim për punë</string>
+    <string name="letter_recipient_name">Emri ose ekipi</string>
+    <string name="letter_company">Kompania</string>
+    <string name="letter_date">Data</string>
+    <string name="letter_done">Gati</string>
+    <string name="letter_clear_date">Pastro datën</string>
+    <string name="letter_recipient">Marrësi</string>
+    <string name="letter_resume">CV</string>
+    <string name="letter_no_resume">Asnjë CV</string>
+    <string name="letter_sender_linked">Përdor të dhënat nga CV-ja</string>
+    <string name="letter_sender_hint">Të dhënat e lidhura përditësohen kur përditësohet CV-ja. Çaktivizojeni për të mbajtur një kopje në këtë letër.</string>
+    <string name="letter_sender_no_resume">Emri juaj dhe detajet e kontaktit vijnë nga një CV.</string>
+    <string name="letter_change_failed">Ky ndryshim nuk u ngarkua ose nuk u ruajt. Provoni sërish.</string>
+    <string name="letter_retry">Riprovo</string>
+    <string name="letter_greeting_label">Përshëndetja</string>
+    <string name="letter_sign_off_label">Mbyllja</string>
+    <string name="letter_use_default">Përdor parazgjedhjen</string>
+    <string name="letter_framing_hint">Pastroni përshëndetjen ose mbylljen për ta hequr. Pastrimi i mbylljes heq edhe nënshkrimin automatik.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d fjalë</item>
+        <item quantity="other">%1$d fjalë</item>
+    </plurals>
+    <string name="letter_length_empty">Shumica e rekrutuesve lexojnë 180–320 fjalë.</string>
+    <string name="letter_length_short">E shkurtër dhe e drejtpërdrejtë. Mirë nëse postimi i punës kërkon shkurtësi.</string>
+    <string name="letter_length_comfortable">Një gjatësi e rehatshme dhe përshtatet në një faqe.</string>
+    <string name="letter_length_long">Po zgjatet. Hiqni paragrafin më pak specifik.</string>
+    <string name="letter_design_linked">Dizajni ndjek CV-në. Ndryshojeni te Dizajni.</string>
+    <string name="letter_design_own">Kjo letër ka dizajnin e vet. Ndryshojeni te Dizajni.</string>
+    <string name="letter_pair">rezyme + letër</string>
+    <string name="letter_pair_hint">Dy PDF, me emra që përputhen.</string>
+    <string name="letter_pair_failed">Të dy skedarët nuk u eksportuan. Nëse ruajtja u krye pjesërisht, kontrolloni dosjen e zgjedhur para se të provoni sërish.</string>
+</resources>

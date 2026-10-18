@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">تایپ</string>
+    <string name="ai_voice_speak">صحبت کردن</string>
+    <string name="ai_voice_record">پاسخ خود را ضبط کنید</string>
+    <string name="ai_voice_stop">توقف ضبط</string>
+    <string name="ai_voice_recording">در حال ضبط · %1$s</string>
+    <string name="ai_voice_recording_hint">وقتی تمام شد، متوقف کنید. تا آن زمان چیزی ارسال نمی‌شود.</string>
+    <string name="ai_voice_hint">حداکثر ۲ دقیقه.</string>
+    <string name="ai_voice_hint_device">حداکثر ۲ دقیقه. دیکتهٔ دستگاه شما گفتارتان را به متن تبدیل می‌کند.</string>
+    <string name="ai_voice_choose_file">یک فایل صوتی تا ۲ مگابایت انتخاب کنید</string>
+    <string name="ai_voice_started">ضبط آغاز شد</string>
+    <string name="ai_voice_stopped">در %1$s متوقف شد</string>
+    <string name="ai_voice_limit">ضبط در سقف ۲ دقیقه متوقف شد. در حال رونویسی گفته‌های شما.</string>
+    <string name="ai_voice_left_app">چون از برنامه خارج شدید، ضبط متوقف شد. چیزی فرستاده نشد.</string>
+    <string name="ai_voice_empty">آن ضبط خالی بود یا از ۲ مگابایت بیشتر بود. پاسخ کوتاه‌تری را امتحان کنید.</string>
+    <string name="ai_voice_nothing_heard">صدایی شنیده نشد. دوباره امتحان کنید یا پاسخ خود را تایپ کنید.</string>
+    <string name="ai_voice_no_dictation">این دستگاه نمی‌تواند دیکته بگیرد. پاسخ خود را تایپ کنید یا در تنظیمات یک اتصال هوش مصنوعی با قابلیت رونویسی گفتار اضافه کنید.</string>
+    <string name="ai_voice_start_failed">شروع ضبط ممکن نشد. یک فایل صوتی انتخاب کنید یا پاسخ خود را تایپ کنید.</string>
+    <string name="ai_voice_file_type">یک فایل WebM، MP4، M4A، MP3، WAV یا Ogg تا ۲ مگابایت انتخاب کنید.</string>
+    <string name="ai_voice_blocked">دسترسی به میکروفون خاموش است. آن را در تنظیمات مجاز کنید یا پاسخ خود را تایپ کنید.</string>
+    <string name="ai_voice_open_settings">باز کردن تنظیمات</string>
+    <string name="ai_voice_type_instead">به‌جای آن تایپ کنید</string>
+    <string name="ai_voice_transcribing">در حال رونویسی با %1$s…</string>
+    <string name="ai_voice_transcribe_failed">رونویسی ممکن نشد. ضبط شما هنوز اینجاست.</string>
+    <string name="ai_voice_transcribed">رونویسی‌شده</string>
+    <string name="ai_voice_check">پیش از استفاده، اعداد و نام‌ها را بررسی کنید</string>
+    <string name="ai_voice_digits">نوشتن اعداد به رقم</string>
+    <string name="ai_voice_again">ضبط دوباره</string>
+    <string name="ai_voice_privacy_device">دستگاه شما گفتارتان را به متن تبدیل می‌کند. سرویس گفتار آن ممکن است صدا را پردازش کند (در بیشتر دستگاه‌های Android، Google).</string>
+    <string name="ai_voice_privacy_server">ضبط شما برای رونویسی به %1$s می‌رود که ممکن است از توکن‌های آن حساب استفاده کند.</string>
+    <string name="ai_voice_feedback_note">«دریافت بازخورد» پرسش، پاسخ شما، این آگهی و داستان‌هایتان را به اتصال هوش مصنوعی شما می‌فرستد.</string>
+    <string name="ai_voice_stop_audio">توقف صدا</string>
+    <string name="ai_voice_speak_failed">صدای گفتاری در دسترس نیست. با پرسش متنی ادامه دهید.</string>
+    <string name="ai_voice_settings">تنظیمات صدا</string>
+    <string name="ai_voice_transcribe_with">رونویسی پاسخ‌ها با</string>
+    <string name="ai_voice_read_with">خواندن پرسش‌ها با</string>
+    <string name="ai_voice_device">دستگاه شما</string>
+    <string name="ai_voice_keep">ضبط را در این صفحه نگه دار تا بتوانم ذخیره‌اش کنم</string>
+    <string name="ai_voice_save_recording">ذخیره</string>
+    <string name="ai_voice_settings_note">اتصال‌ها هزینهٔ گفتار را جداگانه حساب می‌کنند و ممکن است از توکن‌های حساب شما استفاده کنند. گفتار دستگاه شما رایگان است، اما سرویس گفتار آن ممکن است صدا را پردازش کند. سرور رونوشت‌ها را نگه می‌دارد، هرگز ضبط‌ها را.</string>
+</resources>

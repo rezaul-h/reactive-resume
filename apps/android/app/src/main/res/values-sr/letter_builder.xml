@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Писање</string>
+    <string name="letter_application">Пријава</string>
+    <string name="letter_no_application">Нема пријаве за посао</string>
+    <string name="letter_recipient_name">Име или тим</string>
+    <string name="letter_company">Компанија</string>
+    <string name="letter_date">Датум</string>
+    <string name="letter_done">Готово</string>
+    <string name="letter_clear_date">Обриши датум</string>
+    <string name="letter_recipient">Прималац</string>
+    <string name="letter_resume">Резиме</string>
+    <string name="letter_no_resume">Без резимеа</string>
+    <string name="letter_sender_linked">Користи податке из резимеа</string>
+    <string name="letter_sender_hint">Повезани подаци се ажурирају када се ажурира резиме. Искључите да задржите копију у овом писму.</string>
+    <string name="letter_sender_no_resume">Ваше име и контакт подаци потичу из резимеа.</string>
+    <string name="letter_change_failed">Учитавање или чување те измене није успело. Покушајте поново.</string>
+    <string name="letter_retry">Покушај поново</string>
+    <string name="letter_greeting_label">Обраћање</string>
+    <string name="letter_sign_off_label">Завршни поздрав</string>
+    <string name="letter_use_default">Користи подразумевано</string>
+    <string name="letter_framing_hint">Обришите обраћање или завршни поздрав да бисте их изоставили. Брисањем завршног поздрава уклања се и аутоматски потпис.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d реч</item>
+        <item quantity="few">%1$d речи</item>
+        <item quantity="other">%1$d речи</item>
+    </plurals>
+    <string name="letter_length_empty">Већина регрутера чита 180–320 речи.</string>
+    <string name="letter_length_short">Кратко и директно. Добро ако оглас за посао тражи сажетост.</string>
+    <string name="letter_length_comfortable">Удобне дужине и стане на једну страницу.</string>
+    <string name="letter_length_long">Постаје дугачко. Скратите најмање конкретан пасус.</string>
+    <string name="letter_design_linked">Дизајн прати резиме. Промените то у Дизајну.</string>
+    <string name="letter_design_own">Ово писмо има сопствени дизајн. Промените га у Дизајну.</string>
+    <string name="letter_pair">резиме + писмо</string>
+    <string name="letter_pair_hint">Два PDF-а, усклађених назива.</string>
+    <string name="letter_pair_failed">Извоз обе датотеке није успео. Ако је чување делимично обављено, проверите изабрану фасциклу пре поновног покушаја.</string>
+</resources>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Välj</string>
+    <string name="write_06fb1a259b" formatted="false">Ladda upp original</string>
+    <string name="write_0a024e54cb" formatted="false">Ladda upp bild</string>
+    <string name="write_18f3427625" formatted="false">En starkare berättelse, kommer härnäst</string>
+    <string name="write_1b8593617e" formatted="false">Mer formatering</string>
+    <string name="write_2211f8f0e6" formatted="false">mar 2022, 03/2022, 2022-03 eller 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Flytta ner</string>
+    <string name="write_2cedac205b" formatted="false">Radera anpassat fält</string>
+    <string name="write_2d73af982f" formatted="false">Foto, beskärning, form och kant</string>
+    <string name="write_2ebb22b3bc" formatted="false">Ta bort bild</string>
+    <string name="write_404c66f0e4" formatted="false">Redigera avsnitt</string>
+    <string name="write_4055aab01e" formatted="false">Du kan återställa det med Ångra.</string>
+    <string name="write_41c79292db" formatted="false">Vill du ta bort det här fotot?</string>
+    <string name="write_5301648dcf" formatted="false">Redigera</string>
+    <string name="write_538b47ced8" formatted="false">Lägg till länk</string>
+    <string name="write_5fcebeefad" formatted="false">Grunderna</string>
+    <string name="write_61852524b8" formatted="false">Bild</string>
+    <string name="write_61cc55aa04" formatted="false">Lägg till</string>
+    <string name="write_64c72b0650" formatted="false">Lägg till anpassat fält</string>
+    <string name="write_76eb2efe35" formatted="false">Skapa avsnitt</string>
+    <string name="write_77dfd2135f" formatted="false">Avbryt</string>
+    <string name="write_832a800d51" formatted="false">Fortsätt skriva</string>
+    <string name="write_884a4afe4e" formatted="false">Det här avsnittet togs bort.</string>
+    <string name="write_8ae95d8612" formatted="false">Dra för att flytta. Nyp för att zooma innan du laddar upp.</string>
+    <string name="write_8c6a8ea298" formatted="false">Lägg till post</string>
+    <string name="write_8d48d1f9e7" formatted="false">Ta bort länk</string>
+    <string name="write_972d57379d" formatted="false">Duplicera</string>
+    <string name="write_a911f9eac3" formatted="false">Förbättra med AI</string>
+    <string name="write_b0047cec1d" formatted="false">Välj ikon</string>
+    <string name="write_b4383fdac3" formatted="false">Lägg till nyckelord</string>
+    <string name="write_b4f57cd0cd" formatted="false">Flytta upp</string>
+    <string name="write_bae451f8fe" formatted="false">Rensa textformatering</string>
+    <string name="write_d0517071aa" formatted="false">Länk</string>
+    <string name="write_d0a00499af" formatted="false">Använd månad</string>
+    <string name="write_d4dc2f5d89" formatted="false">Inga poster än. Lägg till en för att börja skriva.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Lägg till roll</string>
+    <string name="write_e1da9275bc" formatted="false">Markering</string>
+    <string name="write_e963907dac" formatted="false">Ta bort</string>
+    <string name="write_f2cd7c777e" formatted="false">Lägg till avsnitt</string>
+    <string name="write_f42ba6ce79" formatted="false">Radera det här innehållet?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Radera</string>
+    <string name="write_f9310bf74c" formatted="false">Radera anpassat avsnitt</string>
+    <string name="write_f9b58557fc" formatted="false">Beskär och ladda upp</string>
+    <string name="write_fbf0667eaa" formatted="false">Radera roll</string>
+    <string name="write_label_area" formatted="false">Studieområde</string>
+    <string name="write_label_awarder" formatted="false">Utdelare</string>
+    <string name="write_label_awards" formatted="false">Utmärkelser</string>
+    <string name="write_label_certifications" formatted="false">Certifieringar</string>
+    <string name="write_label_company" formatted="false">Företag</string>
+    <string name="write_label_contain" formatted="false">Anpassa</string>
+    <string name="write_label_content" formatted="false">Innehåll</string>
+    <string name="write_label_cover" formatted="false">Fyll</string>
+    <string name="write_label_customfields" formatted="false">Anpassade fält</string>
+    <string name="write_label_default" formatted="false">Standard</string>
+    <string name="write_label_degree" formatted="false">Examen</string>
+    <string name="write_label_description" formatted="false">Beskrivning</string>
+    <string name="write_label_education" formatted="false">Utbildning</string>
+    <string name="write_label_email" formatted="false">E-post</string>
+    <string name="write_label_end" formatted="false">Slut</string>
+    <string name="write_label_experience" formatted="false">Erfarenhet</string>
+    <string name="write_label_fluency" formatted="false">Språknivå</string>
+    <string name="write_label_grade" formatted="false">Betyg</string>
+    <string name="write_label_headline" formatted="false">Rubrik</string>
+    <string name="write_label_iconcolor" formatted="false">Ikonfärg</string>
+    <string name="write_label_inline" formatted="false">På rad</string>
+    <string name="write_label_interests" formatted="false">Intressen</string>
+    <string name="write_label_issuer" formatted="false">Utfärdare</string>
+    <string name="write_label_keeptogether" formatted="false">Håll ihop</string>
+    <string name="write_label_language" formatted="false">Språk</string>
+    <string name="write_label_languages" formatted="false">Språk</string>
+    <string name="write_label_list" formatted="false">Lista</string>
+    <string name="write_label_location" formatted="false">Plats</string>
+    <string name="write_label_main" formatted="false">Huvud</string>
+    <string name="write_label_name" formatted="false">Namn</string>
+    <string name="write_label_network" formatted="false">Nätverk</string>
+    <string name="write_label_organization" formatted="false">Organisation</string>
+    <string name="write_label_phone" formatted="false">Telefon</string>
+    <string name="write_label_position" formatted="false">Position</string>
+    <string name="write_label_proficiency" formatted="false">Färdighet</string>
+    <string name="write_label_profiles" formatted="false">Profiler</string>
+    <string name="write_label_projects" formatted="false">Projekt</string>
+    <string name="write_label_publications" formatted="false">Publikationer</string>
+    <string name="write_label_publisher" formatted="false">Utgivare</string>
+    <string name="write_label_recipient" formatted="false">Mottagare</string>
+    <string name="write_label_references" formatted="false">Referenser</string>
+    <string name="write_label_school" formatted="false">Skola</string>
+    <string name="write_label_showheading" formatted="false">Visa rubrik</string>
+    <string name="write_label_sidebar" formatted="false">Sidofält</string>
+    <string name="write_label_skills" formatted="false">Färdigheter</string>
+    <string name="write_label_start" formatted="false">Start</string>
+    <string name="write_label_startonnewpage" formatted="false">Börja på ny sida</string>
+    <string name="write_label_summary" formatted="false">Sammanfattning</string>
+    <string name="write_label_title" formatted="false">Titel</string>
+    <string name="write_label_username" formatted="false">Användarnamn</string>
+    <string name="write_label_volunteer" formatted="false">Volontärarbete</string>
+</resources>

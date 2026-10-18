@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">输入</string>
+    <string name="ai_voice_speak">语音</string>
+    <string name="ai_voice_record">录制您的回答</string>
+    <string name="ai_voice_stop">停止录音</string>
+    <string name="ai_voice_recording">录音中 · %1$s</string>
+    <string name="ai_voice_recording_hint">说完后请停止。在此之前不会发送任何内容。</string>
+    <string name="ai_voice_hint">最长 2 分钟。</string>
+    <string name="ai_voice_hint_device">最长 2 分钟。您设备的听写功能会将语音转为文字。</string>
+    <string name="ai_voice_choose_file">选择不超过 2 MB 的音频文件</string>
+    <string name="ai_voice_started">已开始录音</string>
+    <string name="ai_voice_stopped">停止于 %1$s</string>
+    <string name="ai_voice_limit">已达 2 分钟上限，录音已停止。正在转写您说的内容。</string>
+    <string name="ai_voice_left_app">由于您离开了应用，录音已停止。未发送任何内容。</string>
+    <string name="ai_voice_empty">录音为空或超过 2 MB。请尝试更简短的回答。</string>
+    <string name="ai_voice_nothing_heard">没有听到声音。请重试，或输入您的回答。</string>
+    <string name="ai_voice_no_dictation">此设备无法听写。请输入您的回答，或在“设置”中添加可转写语音的 AI 连接。</string>
+    <string name="ai_voice_start_failed">无法开始录音。请选择音频文件，或输入您的回答。</string>
+    <string name="ai_voice_file_type">请选择不超过 2 MB 的 WebM、MP4、M4A、MP3、WAV 或 Ogg 文件。</string>
+    <string name="ai_voice_blocked">麦克风权限已关闭。请在“设置”中允许，或输入您的回答。</string>
+    <string name="ai_voice_open_settings">打开设置</string>
+    <string name="ai_voice_type_instead">改为输入</string>
+    <string name="ai_voice_transcribing">正在使用 %1$s 转写…</string>
+    <string name="ai_voice_transcribe_failed">无法转写。您的录音仍在这里。</string>
+    <string name="ai_voice_transcribed">已转写</string>
+    <string name="ai_voice_check">使用前请核对数字和名称</string>
+    <string name="ai_voice_digits">用阿拉伯数字书写数字</string>
+    <string name="ai_voice_again">重新录音</string>
+    <string name="ai_voice_privacy_device">您的设备会将语音转为文字。其语音服务可能会处理音频（大多数 Android 设备上为 Google）。</string>
+    <string name="ai_voice_privacy_server">您的录音会发送到 %1$s 进行转写，可能会消耗该账户的 token。</string>
+    <string name="ai_voice_feedback_note">“获取反馈”会将问题、您的回答、此职位公告和您的故事发送到您的 AI 连接。</string>
+    <string name="ai_voice_stop_audio">停止音频</string>
+    <string name="ai_voice_speak_failed">语音音频不可用。请继续使用文字问题。</string>
+    <string name="ai_voice_settings">语音设置</string>
+    <string name="ai_voice_transcribe_with">转写回答使用</string>
+    <string name="ai_voice_read_with">朗读问题使用</string>
+    <string name="ai_voice_device">您的设备</string>
+    <string name="ai_voice_keep">将录音保留在此页面，以便我保存</string>
+    <string name="ai_voice_save_recording">保存</string>
+    <string name="ai_voice_settings_note">连接会单独对语音计费，并可能消耗您账户的 token。您设备的语音功能免费，但其语音服务可能会处理音频。服务器只保留转写文本，绝不保留录音。</string>
+</resources>

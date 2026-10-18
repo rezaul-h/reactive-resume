@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Alege</string>
+    <string name="write_06fb1a259b" formatted="false">Încarcă originalul</string>
+    <string name="write_0a024e54cb" formatted="false">Încărcați imaginea</string>
+    <string name="write_18f3427625" formatted="false">O poveste mai puternică, în curând</string>
+    <string name="write_1b8593617e" formatted="false">Mai multe opțiuni de formatare</string>
+    <string name="write_2211f8f0e6" formatted="false">mar. 2022, 03/2022, 2022-03 sau 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Mută în jos</string>
+    <string name="write_2cedac205b" formatted="false">Șterge câmpul personalizat</string>
+    <string name="write_2d73af982f" formatted="false">Fotografie, decupare, formă și bordură</string>
+    <string name="write_2ebb22b3bc" formatted="false">Elimină imaginea</string>
+    <string name="write_404c66f0e4" formatted="false">Editează secțiunea</string>
+    <string name="write_4055aab01e" formatted="false">O poți restaura cu Anulează.</string>
+    <string name="write_41c79292db" formatted="false">Eliminați această fotografie?</string>
+    <string name="write_5301648dcf" formatted="false">Editează</string>
+    <string name="write_538b47ced8" formatted="false">Adaugă link</string>
+    <string name="write_5fcebeefad" formatted="false">Informații de bază</string>
+    <string name="write_61852524b8" formatted="false">Imagine</string>
+    <string name="write_61cc55aa04" formatted="false">Adaugă</string>
+    <string name="write_64c72b0650" formatted="false">Adaugă câmp personalizat</string>
+    <string name="write_76eb2efe35" formatted="false">Creează secțiune</string>
+    <string name="write_77dfd2135f" formatted="false">Anulează</string>
+    <string name="write_832a800d51" formatted="false">Continuă să scrii</string>
+    <string name="write_884a4afe4e" formatted="false">Această secțiune a fost eliminată.</string>
+    <string name="write_8ae95d8612" formatted="false">Trage pentru a repoziționa. Ciupește pentru zoom înainte de încărcare.</string>
+    <string name="write_8c6a8ea298" formatted="false">Adăugați intrare</string>
+    <string name="write_8d48d1f9e7" formatted="false">Elimină linkul</string>
+    <string name="write_972d57379d" formatted="false">Duplică</string>
+    <string name="write_a911f9eac3" formatted="false">Îmbunătățește cu AI</string>
+    <string name="write_b0047cec1d" formatted="false">Alege pictograma</string>
+    <string name="write_b4383fdac3" formatted="false">Adăugați cuvântul cheie</string>
+    <string name="write_b4f57cd0cd" formatted="false">Mută în sus</string>
+    <string name="write_bae451f8fe" formatted="false">Șterge formatarea textului</string>
+    <string name="write_d0517071aa" formatted="false">Legătură</string>
+    <string name="write_d0a00499af" formatted="false">Folosește luna</string>
+    <string name="write_d4dc2f5d89" formatted="false">Încă nu există intrări. Adaugă una ca să începi să scrii.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Adăugați un rol</string>
+    <string name="write_e1da9275bc" formatted="false">Evidențiere</string>
+    <string name="write_e963907dac" formatted="false">Elimină</string>
+    <string name="write_f2cd7c777e" formatted="false">Adăugați o secțiune</string>
+    <string name="write_f42ba6ce79" formatted="false">Ștergi acest conținut?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Șterge</string>
+    <string name="write_f9310bf74c" formatted="false">Șterge secțiunea personalizată</string>
+    <string name="write_f9b58557fc" formatted="false">Decupează și încarcă</string>
+    <string name="write_fbf0667eaa" formatted="false">Șterge rolul</string>
+    <string name="write_label_area" formatted="false">Domeniul de studiu</string>
+    <string name="write_label_awarder" formatted="false">Acordat de</string>
+    <string name="write_label_awards" formatted="false">Distincții</string>
+    <string name="write_label_certifications" formatted="false">Certificări</string>
+    <string name="write_label_company" formatted="false">Companie</string>
+    <string name="write_label_contain" formatted="false">Încadrare</string>
+    <string name="write_label_content" formatted="false">Conținut</string>
+    <string name="write_label_cover" formatted="false">Acoperire</string>
+    <string name="write_label_customfields" formatted="false">Câmpuri personalizate</string>
+    <string name="write_label_default" formatted="false">Implicit</string>
+    <string name="write_label_degree" formatted="false">Diplomă</string>
+    <string name="write_label_description" formatted="false">Descriere</string>
+    <string name="write_label_education" formatted="false">Educație</string>
+    <string name="write_label_email" formatted="false">E-mail</string>
+    <string name="write_label_end" formatted="false">Sfârșit</string>
+    <string name="write_label_experience" formatted="false">Experiență</string>
+    <string name="write_label_fluency" formatted="false">Fluență</string>
+    <string name="write_label_grade" formatted="false">Notă</string>
+    <string name="write_label_headline" formatted="false">Headline</string>
+    <string name="write_label_iconcolor" formatted="false">Culoarea pictogramei</string>
+    <string name="write_label_inline" formatted="false">În linie</string>
+    <string name="write_label_interests" formatted="false">Interese</string>
+    <string name="write_label_issuer" formatted="false">Emitent</string>
+    <string name="write_label_keeptogether" formatted="false">Păstrează împreună</string>
+    <string name="write_label_language" formatted="false">Limbă</string>
+    <string name="write_label_languages" formatted="false">Limbi</string>
+    <string name="write_label_list" formatted="false">Listă</string>
+    <string name="write_label_location" formatted="false">Locație</string>
+    <string name="write_label_main" formatted="false">Principal</string>
+    <string name="write_label_name" formatted="false">Nume</string>
+    <string name="write_label_network" formatted="false">Rețea</string>
+    <string name="write_label_organization" formatted="false">Organizație</string>
+    <string name="write_label_phone" formatted="false">Telefon</string>
+    <string name="write_label_position" formatted="false">Poziție</string>
+    <string name="write_label_proficiency" formatted="false">Nivel de competență</string>
+    <string name="write_label_profiles" formatted="false">Profile</string>
+    <string name="write_label_projects" formatted="false">Proiecte</string>
+    <string name="write_label_publications" formatted="false">Publicații</string>
+    <string name="write_label_publisher" formatted="false">Editor</string>
+    <string name="write_label_recipient" formatted="false">Destinatar</string>
+    <string name="write_label_references" formatted="false">Referințe</string>
+    <string name="write_label_school" formatted="false">Școală</string>
+    <string name="write_label_showheading" formatted="false">Afișează titlul</string>
+    <string name="write_label_sidebar" formatted="false">Bară laterală</string>
+    <string name="write_label_skills" formatted="false">Abilități</string>
+    <string name="write_label_start" formatted="false">Început</string>
+    <string name="write_label_startonnewpage" formatted="false">Începeți pe o pagină nouă</string>
+    <string name="write_label_summary" formatted="false">Sumar</string>
+    <string name="write_label_title" formatted="false">Titlu</string>
+    <string name="write_label_username" formatted="false">Nume utilizator</string>
+    <string name="write_label_volunteer" formatted="false">Voluntariat</string>
+</resources>

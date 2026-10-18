@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Pasirinkti</string>
+    <string name="write_06fb1a259b" formatted="false">Įkelti originalą</string>
+    <string name="write_0a024e54cb" formatted="false">Įkelti nuotrauką</string>
+    <string name="write_18f3427625" formatted="false">Stipresnė istorija – jau netrukus</string>
+    <string name="write_1b8593617e" formatted="false">Daugiau formatavimo</string>
+    <string name="write_2211f8f0e6" formatted="false">2022 kov., 03/2022, 2022-03 arba 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Perkelti žemyn</string>
+    <string name="write_2cedac205b" formatted="false">Ištrinti pasirinktinį lauką</string>
+    <string name="write_2d73af982f" formatted="false">Nuotrauka, apkirpimas, forma ir rėmelis</string>
+    <string name="write_2ebb22b3bc" formatted="false">Pašalinti paveikslėlį</string>
+    <string name="write_404c66f0e4" formatted="false">Redaguoti skyrių</string>
+    <string name="write_4055aab01e" formatted="false">Galite jį atkurti mygtuku „Anuliuoti“.</string>
+    <string name="write_41c79292db" formatted="false">Pašalinti šią nuotrauką?</string>
+    <string name="write_5301648dcf" formatted="false">Redaguoti</string>
+    <string name="write_538b47ced8" formatted="false">Pridėti nuorodą</string>
+    <string name="write_5fcebeefad" formatted="false">Pagrindai</string>
+    <string name="write_61852524b8" formatted="false">Paveikslėlis</string>
+    <string name="write_61cc55aa04" formatted="false">Pridėti</string>
+    <string name="write_64c72b0650" formatted="false">Pridėti pasirinktinį lauką</string>
+    <string name="write_76eb2efe35" formatted="false">Sukurti skyrių</string>
+    <string name="write_77dfd2135f" formatted="false">Atšaukti</string>
+    <string name="write_832a800d51" formatted="false">Rašyti toliau</string>
+    <string name="write_884a4afe4e" formatted="false">Šis skyrius pašalintas.</string>
+    <string name="write_8ae95d8612" formatted="false">Vilkite, kad perkeltumėte. Prieš įkeldami suimkite pirštais, kad priartintumėte.</string>
+    <string name="write_8c6a8ea298" formatted="false">Pridėti įrašą</string>
+    <string name="write_8d48d1f9e7" formatted="false">Pašalinti nuorodą</string>
+    <string name="write_972d57379d" formatted="false">Dubliuoti</string>
+    <string name="write_a911f9eac3" formatted="false">Patobulinti su AI</string>
+    <string name="write_b0047cec1d" formatted="false">Pasirinkti piktogramą</string>
+    <string name="write_b4383fdac3" formatted="false">Pridėti raktažodį</string>
+    <string name="write_b4f57cd0cd" formatted="false">Perkelti aukštyn</string>
+    <string name="write_bae451f8fe" formatted="false">Išvalyti teksto formatavimą</string>
+    <string name="write_d0517071aa" formatted="false">Nuoroda</string>
+    <string name="write_d0a00499af" formatted="false">Naudoti mėnesį</string>
+    <string name="write_d4dc2f5d89" formatted="false">Įrašų dar nėra. Pridėkite vieną ir pradėkite rašyti.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Pridėti pareigas</string>
+    <string name="write_e1da9275bc" formatted="false">Žymeklis</string>
+    <string name="write_e963907dac" formatted="false">Pašalinti</string>
+    <string name="write_f2cd7c777e" formatted="false">Pridėti skyrių</string>
+    <string name="write_f42ba6ce79" formatted="false">Ištrinti šį turinį?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Ištrinti</string>
+    <string name="write_f9310bf74c" formatted="false">Ištrinti pasirinktinį skyrių</string>
+    <string name="write_f9b58557fc" formatted="false">Apkirpti ir įkelti</string>
+    <string name="write_fbf0667eaa" formatted="false">Ištrinti pareigas</string>
+    <string name="write_label_area" formatted="false">Studijų sritis</string>
+    <string name="write_label_awarder" formatted="false">Apdovanotojas</string>
+    <string name="write_label_awards" formatted="false">Apdovanojimai</string>
+    <string name="write_label_certifications" formatted="false">Sertifikatai</string>
+    <string name="write_label_company" formatted="false">Įmonė</string>
+    <string name="write_label_contain" formatted="false">Talpinti</string>
+    <string name="write_label_content" formatted="false">Turinys</string>
+    <string name="write_label_cover" formatted="false">Užpildyti</string>
+    <string name="write_label_customfields" formatted="false">Pasirinktiniai laukai</string>
+    <string name="write_label_default" formatted="false">Numatytasis</string>
+    <string name="write_label_degree" formatted="false">Laipsnis</string>
+    <string name="write_label_description" formatted="false">Aprašymas</string>
+    <string name="write_label_education" formatted="false">Išsilavinimas</string>
+    <string name="write_label_email" formatted="false">El. paštas</string>
+    <string name="write_label_end" formatted="false">Pabaiga</string>
+    <string name="write_label_experience" formatted="false">Patirtis</string>
+    <string name="write_label_fluency" formatted="false">Kalbos mokėjimas</string>
+    <string name="write_label_grade" formatted="false">Pažymys</string>
+    <string name="write_label_headline" formatted="false">Antraštė</string>
+    <string name="write_label_iconcolor" formatted="false">Piktogramos spalva</string>
+    <string name="write_label_inline" formatted="false">Įterptinis</string>
+    <string name="write_label_interests" formatted="false">Pomėgiai</string>
+    <string name="write_label_issuer" formatted="false">Išdavėjas</string>
+    <string name="write_label_keeptogether" formatted="false">Laikyti kartu</string>
+    <string name="write_label_language" formatted="false">Kalba</string>
+    <string name="write_label_languages" formatted="false">Kalbos</string>
+    <string name="write_label_list" formatted="false">Sąrašas</string>
+    <string name="write_label_location" formatted="false">Vieta</string>
+    <string name="write_label_main" formatted="false">Pagrindinis</string>
+    <string name="write_label_name" formatted="false">Pavadinimas</string>
+    <string name="write_label_network" formatted="false">Tinklas</string>
+    <string name="write_label_organization" formatted="false">Organizacija</string>
+    <string name="write_label_phone" formatted="false">Telefonas</string>
+    <string name="write_label_position" formatted="false">Pareigos</string>
+    <string name="write_label_proficiency" formatted="false">Įgūdžių lygis</string>
+    <string name="write_label_profiles" formatted="false">Profiliai</string>
+    <string name="write_label_projects" formatted="false">Projektai</string>
+    <string name="write_label_publications" formatted="false">Publikacijos</string>
+    <string name="write_label_publisher" formatted="false">Leidėjas</string>
+    <string name="write_label_recipient" formatted="false">Gavėjas</string>
+    <string name="write_label_references" formatted="false">Rekomendacijos</string>
+    <string name="write_label_school" formatted="false">Mokykla</string>
+    <string name="write_label_showheading" formatted="false">Rodyti antraštę</string>
+    <string name="write_label_sidebar" formatted="false">Šoninė juosta</string>
+    <string name="write_label_skills" formatted="false">Įgūdžiai</string>
+    <string name="write_label_start" formatted="false">Pradžia</string>
+    <string name="write_label_startonnewpage" formatted="false">Pradėti naujame puslapyje</string>
+    <string name="write_label_summary" formatted="false">Santrauka</string>
+    <string name="write_label_title" formatted="false">Pavadinimas</string>
+    <string name="write_label_username" formatted="false">Naudotojo vardas</string>
+    <string name="write_label_volunteer" formatted="false">Savanorystė</string>
+</resources>

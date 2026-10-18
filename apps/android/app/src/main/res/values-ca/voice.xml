@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Escriu</string>
+    <string name="ai_voice_speak">Parla</string>
+    <string name="ai_voice_record">Graveu la resposta</string>
+    <string name="ai_voice_stop">Atura la gravació</string>
+    <string name="ai_voice_recording">Gravant · %1$s</string>
+    <string name="ai_voice_recording_hint">Atureu quan acabeu. Fins aleshores no s\'envia res.</string>
+    <string name="ai_voice_hint">Fins a 2 minuts.</string>
+    <string name="ai_voice_hint_device">Fins a 2 minuts. El dictat del dispositiu converteix la vostra veu en text.</string>
+    <string name="ai_voice_choose_file">Trieu un fitxer d\'àudio de fins a 2 MB</string>
+    <string name="ai_voice_started">S\'ha iniciat la gravació</string>
+    <string name="ai_voice_stopped">Aturat a %1$s</string>
+    <string name="ai_voice_limit">La gravació s\'ha aturat al límit de 2 minuts. S\'està transcrivint el que heu dit.</string>
+    <string name="ai_voice_left_app">La gravació s\'ha aturat perquè heu sortit de l\'aplicació. No s\'ha enviat res.</string>
+    <string name="ai_voice_empty">La gravació era buida o superava els 2 MB. Proveu una resposta més curta.</string>
+    <string name="ai_voice_nothing_heard">No s\'ha sentit res. Torneu-ho a provar o escriviu la resposta.</string>
+    <string name="ai_voice_no_dictation">Aquest dispositiu no admet el dictat. Escriviu la resposta o afegiu a Configuració una connexió d\'IA que pugui transcriure la veu.</string>
+    <string name="ai_voice_start_failed">No s\'ha pogut començar a gravar. Trieu un fitxer d\'àudio o escriviu la resposta.</string>
+    <string name="ai_voice_file_type">Trieu un fitxer WebM, MP4, M4A, MP3, WAV o Ogg de fins a 2 MB.</string>
+    <string name="ai_voice_blocked">L\'accés al micròfon està desactivat. Permeteu-lo a Configuració o escriviu la resposta.</string>
+    <string name="ai_voice_open_settings">Obre Configuració</string>
+    <string name="ai_voice_type_instead">Escriu-ho en lloc de parlar</string>
+    <string name="ai_voice_transcribing">S\'està transcrivint amb %1$s…</string>
+    <string name="ai_voice_transcribe_failed">No s\'ha pogut transcriure. La gravació encara és aquí.</string>
+    <string name="ai_voice_transcribed">Transcrit</string>
+    <string name="ai_voice_check">comproveu xifres i noms abans de fer-ho servir</string>
+    <string name="ai_voice_digits">Escriu els números amb xifres</string>
+    <string name="ai_voice_again">Torna a gravar</string>
+    <string name="ai_voice_privacy_device">El dispositiu converteix la vostra veu en text. El seu servei de veu pot processar l\'àudio (Google a la majoria de dispositius Android).</string>
+    <string name="ai_voice_privacy_server">La gravació s\'envia a %1$s per transcriure-la, cosa que pot consumir testimonis en aquell compte.</string>
+    <string name="ai_voice_feedback_note">Obtenir comentaris envia la pregunta, la vostra resposta, aquest anunci i les vostres històries a la vostra connexió d\'IA.</string>
+    <string name="ai_voice_stop_audio">Atura l\'àudio</string>
+    <string name="ai_voice_speak_failed">L\'àudio parlat no està disponible. Continueu amb la pregunta en text.</string>
+    <string name="ai_voice_settings">Configuració de veu</string>
+    <string name="ai_voice_transcribe_with">Transcriu les respostes amb</string>
+    <string name="ai_voice_read_with">Llegeix les preguntes amb</string>
+    <string name="ai_voice_device">El vostre dispositiu</string>
+    <string name="ai_voice_keep">Conserva la gravació en aquesta pantalla perquè la pugui desar</string>
+    <string name="ai_voice_save_recording">Desa</string>
+    <string name="ai_voice_settings_note">Les connexions facturen la veu per separat i poden consumir testimonis del vostre compte. La veu del dispositiu és gratuïta, però el seu servei de veu pot processar l\'àudio. El servidor conserva les transcripcions, mai les gravacions.</string>
+</resources>

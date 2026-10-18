@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Tanlash</string>
+    <string name="write_06fb1a259b" formatted="false">Aslini yuklash</string>
+    <string name="write_0a024e54cb" formatted="false">Rasm yuklash</string>
+    <string name="write_18f3427625" formatted="false">Kuchliroq hikoya — keyingi qadamda</string>
+    <string name="write_1b8593617e" formatted="false">Boshqa formatlash</string>
+    <string name="write_2211f8f0e6" formatted="false">Mar 2022, 03/2022, 2022-03 yoki 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Pastga surish</string>
+    <string name="write_2cedac205b" formatted="false">Maxsus maydonni oʻchirish</string>
+    <string name="write_2d73af982f" formatted="false">Rasm, kesish, shakl va chegara</string>
+    <string name="write_2ebb22b3bc" formatted="false">Rasmni olib tashlash</string>
+    <string name="write_404c66f0e4" formatted="false">Boʻlimni tahrirlash</string>
+    <string name="write_4055aab01e" formatted="false">Uni Bekor qilish orqali tiklashingiz mumkin.</string>
+    <string name="write_41c79292db" formatted="false">Bu surat olib tashlansinmi?</string>
+    <string name="write_5301648dcf" formatted="false">Tahrirlash</string>
+    <string name="write_538b47ced8" formatted="false">Havola qoʻshish</string>
+    <string name="write_5fcebeefad" formatted="false">Asoslar</string>
+    <string name="write_61852524b8" formatted="false">Rasm</string>
+    <string name="write_61cc55aa04" formatted="false">Qo\'shish</string>
+    <string name="write_64c72b0650" formatted="false">Maxsus maydon qoʻshish</string>
+    <string name="write_76eb2efe35" formatted="false">Boʻlim yaratish</string>
+    <string name="write_77dfd2135f" formatted="false">Bekor qilish</string>
+    <string name="write_832a800d51" formatted="false">Yozishda davom etish</string>
+    <string name="write_884a4afe4e" formatted="false">Bu boʻlim olib tashlandi.</string>
+    <string name="write_8ae95d8612" formatted="false">Joyini oʻzgartirish uchun torting. Yuklashdan oldin kattalashtirish uchun chimchilang.</string>
+    <string name="write_8c6a8ea298" formatted="false">Yozuv qoʻshish</string>
+    <string name="write_8d48d1f9e7" formatted="false">Havolani olib tashlash</string>
+    <string name="write_972d57379d" formatted="false">Nusxalash</string>
+    <string name="write_a911f9eac3" formatted="false">AI bilan yaxshilash</string>
+    <string name="write_b0047cec1d" formatted="false">Belgini tanlash</string>
+    <string name="write_b4383fdac3" formatted="false">Kalit soʻz qoʻshish</string>
+    <string name="write_b4f57cd0cd" formatted="false">Yuqoriga surish</string>
+    <string name="write_bae451f8fe" formatted="false">Matn formatini tozalash</string>
+    <string name="write_d0517071aa" formatted="false">Havola</string>
+    <string name="write_d0a00499af" formatted="false">Oyni ishlatish</string>
+    <string name="write_d4dc2f5d89" formatted="false">Hali yozuvlar yoʻq. Yozishni boshlash uchun bittasini qoʻshing.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Lavozim qoʻshish</string>
+    <string name="write_e1da9275bc" formatted="false">Ajratib ko‘rsatish</string>
+    <string name="write_e963907dac" formatted="false">O\'chirish</string>
+    <string name="write_f2cd7c777e" formatted="false">Bo\'lim qo\'shish</string>
+    <string name="write_f42ba6ce79" formatted="false">Bu kontent oʻchirilsinmi?</string>
+    <string name="write_f6fdbe48dc" formatted="false">O\'chirish</string>
+    <string name="write_f9310bf74c" formatted="false">Maxsus boʻlimni oʻchirish</string>
+    <string name="write_f9b58557fc" formatted="false">Kesish va yuklash</string>
+    <string name="write_fbf0667eaa" formatted="false">Lavozimni oʻchirish</string>
+    <string name="write_label_area" formatted="false">Ta\'lim sohasi</string>
+    <string name="write_label_awarder" formatted="false">Mukofot beruvchi</string>
+    <string name="write_label_awards" formatted="false">Mukofotlar</string>
+    <string name="write_label_certifications" formatted="false">Sertifikatlar</string>
+    <string name="write_label_company" formatted="false">Tashkilot</string>
+    <string name="write_label_contain" formatted="false">Sigʻdirish</string>
+    <string name="write_label_content" formatted="false">Mazmun</string>
+    <string name="write_label_cover" formatted="false">Qoplash</string>
+    <string name="write_label_customfields" formatted="false">Maxsus maydonlar</string>
+    <string name="write_label_default" formatted="false">Standart</string>
+    <string name="write_label_degree" formatted="false">Daraja</string>
+    <string name="write_label_description" formatted="false">Ta\'rif</string>
+    <string name="write_label_education" formatted="false">Ta\'lim</string>
+    <string name="write_label_email" formatted="false">Elektron pochta</string>
+    <string name="write_label_end" formatted="false">Oxiri</string>
+    <string name="write_label_experience" formatted="false">Tajriba</string>
+    <string name="write_label_fluency" formatted="false">Ravonlik</string>
+    <string name="write_label_grade" formatted="false">Baho</string>
+    <string name="write_label_headline" formatted="false">Sarlavha</string>
+    <string name="write_label_iconcolor" formatted="false">Belgi rangi</string>
+    <string name="write_label_inline" formatted="false">Qatorda</string>
+    <string name="write_label_interests" formatted="false">Qiziqishlar</string>
+    <string name="write_label_issuer" formatted="false">Beruvchi</string>
+    <string name="write_label_keeptogether" formatted="false">Birga saqlash</string>
+    <string name="write_label_language" formatted="false">Til</string>
+    <string name="write_label_languages" formatted="false">Tillar</string>
+    <string name="write_label_list" formatted="false">Roʻyxat</string>
+    <string name="write_label_location" formatted="false">Manzil</string>
+    <string name="write_label_main" formatted="false">Asosiy</string>
+    <string name="write_label_name" formatted="false">Ism</string>
+    <string name="write_label_network" formatted="false">Tarmoq</string>
+    <string name="write_label_organization" formatted="false">Tashkilot</string>
+    <string name="write_label_phone" formatted="false">Telefon</string>
+    <string name="write_label_position" formatted="false">Lavozim</string>
+    <string name="write_label_proficiency" formatted="false">Daraja</string>
+    <string name="write_label_profiles" formatted="false">Profillar</string>
+    <string name="write_label_projects" formatted="false">Loyihalar</string>
+    <string name="write_label_publications" formatted="false">Nashrlar</string>
+    <string name="write_label_publisher" formatted="false">Nashriyotchi</string>
+    <string name="write_label_recipient" formatted="false">Qabul qiluvchi</string>
+    <string name="write_label_references" formatted="false">Tavsiyalar</string>
+    <string name="write_label_school" formatted="false">Maktab</string>
+    <string name="write_label_showheading" formatted="false">Sarlavhani ko\'rsatish</string>
+    <string name="write_label_sidebar" formatted="false">Yon panel</string>
+    <string name="write_label_skills" formatted="false">Koʻnikmalar</string>
+    <string name="write_label_start" formatted="false">Boshlanish</string>
+    <string name="write_label_startonnewpage" formatted="false">Yangi sahifadan boshlang</string>
+    <string name="write_label_summary" formatted="false">Qisqacha ma\'lumot</string>
+    <string name="write_label_title" formatted="false">Sarlavha</string>
+    <string name="write_label_username" formatted="false">Foydalanuvchi nomi</string>
+    <string name="write_label_volunteer" formatted="false">Koʻngillilik</string>
+</resources>

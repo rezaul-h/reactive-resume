@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Escrever</string>
+    <string name="ai_voice_speak">Falar</string>
+    <string name="ai_voice_record">Grave a sua resposta</string>
+    <string name="ai_voice_stop">Parar gravação</string>
+    <string name="ai_voice_recording">A gravar · %1$s</string>
+    <string name="ai_voice_recording_hint">Pare quando terminar. Nada é enviado até lá.</string>
+    <string name="ai_voice_hint">Até 2 minutos.</string>
+    <string name="ai_voice_hint_device">Até 2 minutos. O ditado do seu dispositivo converte a sua voz em texto.</string>
+    <string name="ai_voice_choose_file">Escolha um ficheiro de áudio até 2 MB</string>
+    <string name="ai_voice_started">Gravação iniciada</string>
+    <string name="ai_voice_stopped">Parado em %1$s</string>
+    <string name="ai_voice_limit">A gravação parou no limite de 2 minutos. A transcrever o que disse.</string>
+    <string name="ai_voice_left_app">A gravação parou porque saiu da aplicação. Nada foi enviado.</string>
+    <string name="ai_voice_empty">Essa gravação estava vazia ou tinha mais de 2 MB. Experimente uma resposta mais curta.</string>
+    <string name="ai_voice_nothing_heard">Não foi ouvido nada. Tente novamente ou escreva a sua resposta.</string>
+    <string name="ai_voice_no_dictation">Este dispositivo não suporta ditado. Escreva a sua resposta ou adicione nas Configurações uma ligação de IA que consiga transcrever voz.</string>
+    <string name="ai_voice_start_failed">Não foi possível iniciar a gravação. Escolha um ficheiro de áudio ou escreva a sua resposta.</string>
+    <string name="ai_voice_file_type">Escolha um ficheiro WebM, MP4, M4A, MP3, WAV ou Ogg até 2 MB.</string>
+    <string name="ai_voice_blocked">O acesso ao microfone está desativado. Permita-o nas Definições ou escreva a sua resposta.</string>
+    <string name="ai_voice_open_settings">Abrir Definições</string>
+    <string name="ai_voice_type_instead">Escrever em vez disso</string>
+    <string name="ai_voice_transcribing">A transcrever com %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Não foi possível transcrever. A sua gravação continua aqui.</string>
+    <string name="ai_voice_transcribed">Transcrito</string>
+    <string name="ai_voice_check">verifique números e nomes antes de a usar</string>
+    <string name="ai_voice_digits">Escrever números como algarismos</string>
+    <string name="ai_voice_again">Gravar novamente</string>
+    <string name="ai_voice_privacy_device">O seu dispositivo converte a sua voz em texto. O respetivo serviço de voz pode processar o áudio (Google na maioria dos dispositivos Android).</string>
+    <string name="ai_voice_privacy_server">A sua gravação vai para %1$s para ser transcrita, o que pode gastar tokens nessa conta.</string>
+    <string name="ai_voice_feedback_note">Obter feedback envia a pergunta, a sua resposta, este anúncio e as suas histórias para a sua ligação de IA.</string>
+    <string name="ai_voice_stop_audio">Parar áudio</string>
+    <string name="ai_voice_speak_failed">O áudio falado não está disponível. Continue com a pergunta em texto.</string>
+    <string name="ai_voice_settings">Definições de voz</string>
+    <string name="ai_voice_transcribe_with">Transcrever respostas com</string>
+    <string name="ai_voice_read_with">Ler perguntas com</string>
+    <string name="ai_voice_device">O seu dispositivo</string>
+    <string name="ai_voice_keep">Manter a gravação neste ecrã para a poder guardar</string>
+    <string name="ai_voice_save_recording">Guardar</string>
+    <string name="ai_voice_settings_note">As ligações cobram a voz separadamente e podem gastar tokens na sua conta. A voz do seu dispositivo é gratuita, mas o respetivo serviço de voz pode processar o áudio. O servidor guarda transcrições, nunca gravações.</string>
+</resources>

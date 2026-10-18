@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">ጻፍ</string>
+    <string name="letter_application">ማመልከቻ</string>
+    <string name="letter_no_application">ምንም የሥራ ማመልከቻ የለም</string>
+    <string name="letter_recipient_name">ስም ወይም ቡድን</string>
+    <string name="letter_company">ኩባንያ</string>
+    <string name="letter_date">ቀን</string>
+    <string name="letter_done">ተከናውኗል</string>
+    <string name="letter_clear_date">ቀን አጽዳ</string>
+    <string name="letter_recipient">ተቀባይ</string>
+    <string name="letter_resume">የስራ ልምድ ማስረጃ</string>
+    <string name="letter_no_resume">የስራ ልምድ ማስረጃ የለም</string>
+    <string name="letter_sender_linked">ከስራ ልምድ ማስረጃው ዝርዝሮችን ተጠቀም</string>
+    <string name="letter_sender_hint">የተገናኙ ዝርዝሮች የስራ ልምድ ማስረጃው ሲዘምን ይዘምናሉ። በዚህ ደብዳቤ ውስጥ ቅጂ ለማቆየት ያጥፉት።</string>
+    <string name="letter_sender_no_resume">የእርስዎ ስም እና የእውቂያ ዝርዝሮች ከሪሱሜ የመጡ ናቸው።</string>
+    <string name="letter_change_failed">ያንን ለውጥ መጫን ወይም ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።</string>
+    <string name="letter_retry">እንደገና ሞክር</string>
+    <string name="letter_greeting_label">ሰላምታ</string>
+    <string name="letter_sign_off_label">መዝጊያ</string>
+    <string name="letter_use_default">ነባሪውን ተጠቀም</string>
+    <string name="letter_framing_hint">ሰላምታውን ወይም መዝጊያውን ለማስቀረት ባዶ ያድርጉት። መዝጊያውን ባዶ ማድረግ ራስ-ሰር ፊርማውንም ያስወግዳል።</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d ቃል</item>
+        <item quantity="other">%1$d ቃላት</item>
+    </plurals>
+    <string name="letter_length_empty">አብዛኞቹ ቀጣሪዎች 180–320 ቃላት ያነባሉ።</string>
+    <string name="letter_length_short">አጭር እና ቀጥተኛ። የሥራ ማስታወቂያው አጭርነትን ከጠየቀ ጥሩ ነው።</string>
+    <string name="letter_length_comfortable">ምቹ ርዝመት, እና በአንድ ገጽ ላይ ይጣጣማል.</string>
+    <string name="letter_length_long">እየረዘመ ነው። ብዙም ዝርዝር የሌለውን አንቀጽ ይቁረጡ።</string>
+    <string name="letter_design_linked">ዲዛይኑ የስራ ልምድ ማስረጃውን ይከተላል። ይህን በዲዛይን ውስጥ ይቀይሩ።</string>
+    <string name="letter_design_own">ይህ ደብዳቤ የራሱ ዲዛይን አለው። በዲዛይን ውስጥ ይቀይሩት።</string>
+    <string name="letter_pair">ሪሱሜ + ደብዳቤ</string>
+    <string name="letter_pair_hint">ሁለት PDFዎች፣ እንዲዛመዱ የተሰየሙ።</string>
+    <string name="letter_pair_failed">ሁለቱንም ፋይሎች መላክ አልተቻለም። ማስቀመጡ በከፊል ከተጠናቀቀ፣ እንደገና ከመሞከርዎ በፊት የተመረጠውን አቃፊ ያረጋግጡ።</string>
+</resources>

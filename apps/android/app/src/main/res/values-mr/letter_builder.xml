@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">लिहा</string>
+    <string name="letter_application">अर्ज</string>
+    <string name="letter_no_application">नोकरीसाठी अर्ज नाही</string>
+    <string name="letter_recipient_name">नाव किंवा संघ</string>
+    <string name="letter_company">कंपनी</string>
+    <string name="letter_date">तारीख</string>
+    <string name="letter_done">झाले</string>
+    <string name="letter_clear_date">तारीख काढा</string>
+    <string name="letter_recipient">प्राप्तकर्ता</string>
+    <string name="letter_resume">रेझ्युमे</string>
+    <string name="letter_no_resume">रेझ्युमे नाही</string>
+    <string name="letter_sender_linked">रेझ्युमेमधील तपशील वापरा</string>
+    <string name="letter_sender_hint">जोडलेले तपशील रेझ्युमेसोबत अपडेट होतात. या पत्रात प्रत ठेवण्यासाठी बंद करा.</string>
+    <string name="letter_sender_no_resume">तुमचे नाव आणि संपर्क तपशील रेझ्युमेमधून येतात.</string>
+    <string name="letter_change_failed">तो बदल लोड किंवा जतन करता आला नाही. पुन्हा प्रयत्न करा.</string>
+    <string name="letter_retry">पुन्हा प्रयत्न करा</string>
+    <string name="letter_greeting_label">अभिवादन</string>
+    <string name="letter_sign_off_label">समारोप</string>
+    <string name="letter_use_default">डीफॉल्ट वापरा</string>
+    <string name="letter_framing_hint">अभिवादन किंवा समारोप वगळण्यासाठी तो रिकामा करा. समारोप रिकामा केल्यास स्वयंचलित स्वाक्षरीही काढली जाते.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d शब्द</item>
+        <item quantity="other">%1$d शब्द</item>
+    </plurals>
+    <string name="letter_length_empty">बहुतेक रिक्रूटर 180–320 शब्द वाचतात.</string>
+    <string name="letter_length_short">लहान आणि थेट. जॉब पोस्टिंग संक्षिप्ततेसाठी विचारत असल्यास ठीक आहे.</string>
+    <string name="letter_length_comfortable">एक आरामदायक लांबी, आणि ती एका पृष्ठावर बसते.</string>
+    <string name="letter_length_long">लांब होत आहे. सर्वात कमी नेमका परिच्छेद काढा.</string>
+    <string name="letter_design_linked">डिझाइन रेझ्युमेनुसार आहे. हे डिझाइनमध्ये बदला.</string>
+    <string name="letter_design_own">या पत्राचे स्वतःचे डिझाइन आहे. ते डिझाइनमध्ये बदला.</string>
+    <string name="letter_pair">रेझ्युमे + अक्षर</string>
+    <string name="letter_pair_hint">दोन PDF, जुळणाऱ्या नावांसह.</string>
+    <string name="letter_pair_failed">दोन्ही फाइल्स निर्यात करता आल्या नाहीत. जतन अंशतः झाले असल्यास, पुन्हा प्रयत्न करण्यापूर्वी निवडलेला फोल्डर तपासा.</string>
+</resources>

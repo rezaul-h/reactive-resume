@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Escriu</string>
+    <string name="letter_application">Candidatura</string>
+    <string name="letter_no_application">Cap candidatura</string>
+    <string name="letter_recipient_name">Nom o equip</string>
+    <string name="letter_company">Empresa</string>
+    <string name="letter_date">Data</string>
+    <string name="letter_done">Fet</string>
+    <string name="letter_clear_date">Esborra la data</string>
+    <string name="letter_recipient">Destinatari</string>
+    <string name="letter_resume">Currículum vitae</string>
+    <string name="letter_no_resume">Sense currículum</string>
+    <string name="letter_sender_linked">Fes servir les dades del currículum</string>
+    <string name="letter_sender_hint">Les dades vinculades s\'actualitzen quan ho fa el currículum. Desactiveu-ho per conservar-ne una còpia en aquesta carta.</string>
+    <string name="letter_sender_no_resume">El vostre nom i dades de contacte provenen d\'un currículum.</string>
+    <string name="letter_change_failed">No s\'ha pogut carregar o desar aquest canvi. Torneu-ho a provar.</string>
+    <string name="letter_retry">Torna-ho a intentar</string>
+    <string name="letter_greeting_label">Salutació</string>
+    <string name="letter_sign_off_label">Comiat</string>
+    <string name="letter_use_default">Utilitza el valor per defecte</string>
+    <string name="letter_framing_hint">Esborreu la salutació o el comiat per ometre\'ls. Esborrar el comiat també elimina la signatura automàtica.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d paraula</item>
+        <item quantity="many">%1$d paraules</item>
+        <item quantity="other">%1$d paraules</item>
+    </plurals>
+    <string name="letter_length_empty">La majoria de seleccionadors llegeixen 180–320 paraules.</string>
+    <string name="letter_length_short">Breu i directe. Està bé si l\'oferta de feina demana brevetat.</string>
+    <string name="letter_length_comfortable">Una llargada còmoda i encaixa en una pàgina.</string>
+    <string name="letter_length_long">S\'està allargant. Retalleu el paràgraf menys concret.</string>
+    <string name="letter_design_linked">El disseny segueix el del currículum. Canvieu-ho a Disseny.</string>
+    <string name="letter_design_own">Aquesta carta té un disseny propi. Canvieu-lo a Disseny.</string>
+    <string name="letter_pair">currículum + carta</string>
+    <string name="letter_pair_hint">Dos PDF, amb noms coincidents.</string>
+    <string name="letter_pair_failed">No s\'han pogut exportar tots dos fitxers. Si el desament s\'ha completat en part, comproveu la carpeta triada abans de tornar-ho a provar.</string>
+</resources>

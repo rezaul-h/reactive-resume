@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Yaz</string>
+    <string name="ai_voice_speak">Danış</string>
+    <string name="ai_voice_record">Cavabınızı səsə yazın</string>
+    <string name="ai_voice_stop">Səs yazısını dayandır</string>
+    <string name="ai_voice_recording">Yazılır · %1$s</string>
+    <string name="ai_voice_recording_hint">Bitirəndə dayandırın. O vaxta qədər heç nə göndərilmir.</string>
+    <string name="ai_voice_hint">2 dəqiqəyə qədər.</string>
+    <string name="ai_voice_hint_device">2 dəqiqəyə qədər. Cihazınızın diktə funksiyası nitqinizi mətnə çevirir.</string>
+    <string name="ai_voice_choose_file">2 MB-a qədər audio fayl seçin</string>
+    <string name="ai_voice_started">Səs yazısı başladı</string>
+    <string name="ai_voice_stopped">%1$s anında dayandırıldı</string>
+    <string name="ai_voice_limit">Səs yazısı 2 dəqiqəlik limitdə dayandı. Dedikləriniz transkripsiya edilir.</string>
+    <string name="ai_voice_left_app">Tətbiqdən çıxdığınız üçün yazı dayandırıldı. Heç nə göndərilmədi.</string>
+    <string name="ai_voice_empty">Səs yazısı boş idi və ya 2 MB-dan böyük idi. Daha qısa cavab yoxlayın.</string>
+    <string name="ai_voice_nothing_heard">Heç nə eşidilmədi. Yenidən cəhd edin və ya cavabınızı yazın.</string>
+    <string name="ai_voice_no_dictation">Bu cihaz diktəni dəstəkləmir. Cavabınızı yazın və ya Parametrlərdə nitqi transkripsiya edə bilən AI bağlantısı əlavə edin.</string>
+    <string name="ai_voice_start_failed">Yazmağa başlamaq mümkün olmadı. Səs faylı seçin və ya cavabınızı yazın.</string>
+    <string name="ai_voice_file_type">2 MB-a qədər WebM, MP4, M4A, MP3, WAV və ya Ogg faylı seçin.</string>
+    <string name="ai_voice_blocked">Mikrofona giriş söndürülüb. Ona Parametrlərdə icazə verin və ya cavabınızı yazın.</string>
+    <string name="ai_voice_open_settings">Parametrləri aç</string>
+    <string name="ai_voice_type_instead">Yazaraq cavab ver</string>
+    <string name="ai_voice_transcribing">%1$s ilə transkripsiya edilir…</string>
+    <string name="ai_voice_transcribe_failed">Transkripsiya etmək mümkün olmadı. Səs yazınız hələ buradadır.</string>
+    <string name="ai_voice_transcribed">Transkripsiya edildi</string>
+    <string name="ai_voice_check">istifadə etməzdən əvvəl rəqəmləri və adları yoxlayın</string>
+    <string name="ai_voice_digits">Rəqəmləri rəqəmlə yazın</string>
+    <string name="ai_voice_again">Yenidən səs yaz</string>
+    <string name="ai_voice_privacy_device">Cihazınız nitqinizi mətnə çevirir. Onun nitq xidməti səsi emal edə bilər (əksər Android cihazlarında Google).</string>
+    <string name="ai_voice_privacy_server">Səs yazınız transkripsiya üçün %1$s xidmətinə gedir və bu, həmin hesabda tokenlərdən istifadə edə bilər.</string>
+    <string name="ai_voice_feedback_note">Rəy al funksiyası sualı, cavabınızı, bu iş elanını və hekayələrinizi AI bağlantınıza göndərir.</string>
+    <string name="ai_voice_stop_audio">Səsi dayandır</string>
+    <string name="ai_voice_speak_failed">Səsli oxuma əlçatan deyil. Mətn sualı ilə davam edin.</string>
+    <string name="ai_voice_settings">Səs parametrləri</string>
+    <string name="ai_voice_transcribe_with">Cavabları transkripsiya edən</string>
+    <string name="ai_voice_read_with">Sualları oxuyan</string>
+    <string name="ai_voice_device">Cihazınız</string>
+    <string name="ai_voice_keep">Saxlaya bilməyim üçün yazını bu ekranda saxla</string>
+    <string name="ai_voice_save_recording">Yadda saxla</string>
+    <string name="ai_voice_settings_note">Bağlantılar nitq üçün ayrıca ödəniş alır və hesabınızda tokenlərdən istifadə edə bilər. Cihazınızın nitq funksiyası pulsuzdur, lakin onun nitq xidməti səsi emal edə bilər. Server transkriptləri saxlayır, səs yazılarını isə heç vaxt.</string>
+</resources>

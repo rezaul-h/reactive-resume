@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">লিখুন</string>
+    <string name="letter_application">আবেদন</string>
+    <string name="letter_no_application">চাকরির আবেদন নেই</string>
+    <string name="letter_recipient_name">নাম বা দল</string>
+    <string name="letter_company">কোম্পানি</string>
+    <string name="letter_date">তারিখ</string>
+    <string name="letter_done">সম্পন্ন</string>
+    <string name="letter_clear_date">তারিখ মুছুন</string>
+    <string name="letter_recipient">প্রাপক</string>
+    <string name="letter_resume">জীবনবৃত্তান্ত</string>
+    <string name="letter_no_resume">জীবনবৃত্তান্ত নেই</string>
+    <string name="letter_sender_linked">জীবনবৃত্তান্তের তথ্য ব্যবহার করুন</string>
+    <string name="letter_sender_hint">যুক্ত তথ্য জীবনবৃত্তান্তের সাথে আপডেট হয়। এই চিঠিতে একটি কপি রাখতে বন্ধ করুন।</string>
+    <string name="letter_sender_no_resume">আপনার নাম এবং যোগাযোগের বিবরণ একটি জীবনবৃত্তান্ত থেকে আসে।</string>
+    <string name="letter_change_failed">সেই পরিবর্তন লোড বা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="letter_retry">পুনরায় চেষ্টা করুন</string>
+    <string name="letter_greeting_label">সম্ভাষণ</string>
+    <string name="letter_sign_off_label">সমাপনী</string>
+    <string name="letter_use_default">ডিফল্ট ব্যবহার করুন</string>
+    <string name="letter_framing_hint">সম্ভাষণ বা সমাপনী বাদ দিতে সেটি মুছে ফেলুন। সমাপনী মুছে ফেললে স্বয়ংক্রিয় স্বাক্ষরও সরে যায়।</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d শব্দ</item>
+        <item quantity="other">%1$d শব্দ</item>
+    </plurals>
+    <string name="letter_length_empty">বেশিরভাগ রিক্রুটার 180–320 শব্দ পড়েন।</string>
+    <string name="letter_length_short">সংক্ষিপ্ত এবং সরাসরি। চাকরির বিজ্ঞপ্তিতে সংক্ষিপ্ততা চাইলে এটি ভালো।</string>
+    <string name="letter_length_comfortable">একটি আরামদায়ক দৈর্ঘ্য, এবং এটি এক পৃষ্ঠায় ফিট করে।</string>
+    <string name="letter_length_long">লম্বা হয়ে যাচ্ছে। সবচেয়ে কম নির্দিষ্ট অনুচ্ছেদটি বাদ দিন।</string>
+    <string name="letter_design_linked">ডিজাইন জীবনবৃত্তান্ত অনুসরণ করে। ডিজাইনে এটি বদলান।</string>
+    <string name="letter_design_own">এই চিঠির নিজস্ব ডিজাইন আছে। ডিজাইনে এটি বদলান।</string>
+    <string name="letter_pair">জীবনবৃত্তান্ত + চিঠি</string>
+    <string name="letter_pair_hint">দুটি PDF, মিলিয়ে নাম দেওয়া।</string>
+    <string name="letter_pair_failed">দুটি ফাইল এক্সপোর্ট করা যায়নি। আংশিক সংরক্ষিত হলে আবার চেষ্টার আগে বেছে নেওয়া ফোল্ডারটি দেখুন।</string>
+</resources>

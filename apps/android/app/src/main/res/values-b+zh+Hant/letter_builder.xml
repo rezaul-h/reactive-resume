@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">撰寫</string>
+    <string name="letter_application">應徵紀錄</string>
+    <string name="letter_no_application">沒有應徵紀錄</string>
+    <string name="letter_recipient_name">姓名或團隊</string>
+    <string name="letter_company">公司</string>
+    <string name="letter_date">日期</string>
+    <string name="letter_done">完成</string>
+    <string name="letter_clear_date">清除日期</string>
+    <string name="letter_recipient">收件人</string>
+    <string name="letter_resume">履歷</string>
+    <string name="letter_no_resume">沒有履歷</string>
+    <string name="letter_sender_linked">使用履歷中的資料</string>
+    <string name="letter_sender_hint">連結的資料會隨履歷更新。關閉後將在這封求職信中保留一份副本。</string>
+    <string name="letter_sender_no_resume">您的姓名和聯絡方式來自履歷。</string>
+    <string name="letter_change_failed">無法載入或儲存該變更，請再試一次。</string>
+    <string name="letter_retry">重試</string>
+    <string name="letter_greeting_label">稱呼</string>
+    <string name="letter_sign_off_label">結尾敬語</string>
+    <string name="letter_use_default">使用預設值</string>
+    <string name="letter_framing_hint">清除稱呼或結尾敬語即可省略。清除結尾敬語也會移除自動簽名。</string>
+    <plurals name="letter_word_count">
+        <item quantity="other">%1$d 個字</item>
+    </plurals>
+    <string name="letter_length_empty">大多數招募人員會閱讀 180–320 個字。</string>
+    <string name="letter_length_short">簡短而直接。如果招募啟事要求簡潔，那就沒問題。</string>
+    <string name="letter_length_comfortable">長度舒適，適合一頁紙。</string>
+    <string name="letter_length_long">篇幅有點長了。請刪掉最不具體的段落。</string>
+    <string name="letter_design_linked">設計跟隨履歷。請在「設計」中變更。</string>
+    <string name="letter_design_own">這封求職信有自己的設計。請在「設計」中變更。</string>
+    <string name="letter_pair">履歷+信件</string>
+    <string name="letter_pair_hint">兩份 PDF，名稱相互對應。</string>
+    <string name="letter_pair_failed">無法匯出兩個檔案。若已部分儲存，請在重試前檢查所選的資料夾。</string>
+</resources>

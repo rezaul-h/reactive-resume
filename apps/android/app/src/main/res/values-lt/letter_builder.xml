@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Rašymas</string>
+    <string name="letter_application">Paraiška</string>
+    <string name="letter_no_application">Nėra darbo paraiškos</string>
+    <string name="letter_recipient_name">Vardas arba komanda</string>
+    <string name="letter_company">Įmonė</string>
+    <string name="letter_date">Data</string>
+    <string name="letter_done">Atlikta</string>
+    <string name="letter_clear_date">Išvalyti datą</string>
+    <string name="letter_recipient">Gavėjas</string>
+    <string name="letter_resume">Gyvenimo aprašymas</string>
+    <string name="letter_no_resume">Nėra gyvenimo aprašymo</string>
+    <string name="letter_sender_linked">Naudoti gyvenimo aprašymo duomenis</string>
+    <string name="letter_sender_hint">Susieti duomenys atnaujinami kartu su gyvenimo aprašymu. Išjunkite, kad šiame laiške liktų kopija.</string>
+    <string name="letter_sender_no_resume">Jūsų vardas ir kontaktiniai duomenys pateikti iš gyvenimo aprašymo.</string>
+    <string name="letter_change_failed">Nepavyko įkelti ar išsaugoti to pakeitimo. Bandykite dar kartą.</string>
+    <string name="letter_retry">Bandyti dar kartą</string>
+    <string name="letter_greeting_label">Kreipinys</string>
+    <string name="letter_sign_off_label">Atsisveikinimo frazė</string>
+    <string name="letter_use_default">Naudoti numatytąjį</string>
+    <string name="letter_framing_hint">Išvalykite kreipinį arba atsisveikinimo frazę, kad jų nebūtų. Išvalius atsisveikinimo frazę, pašalinamas ir automatinis parašas.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d žodis</item>
+        <item quantity="few">%1$d žodžiai</item>
+        <item quantity="many">%1$d žodžio</item>
+        <item quantity="other">%1$d žodžių</item>
+    </plurals>
+    <string name="letter_length_empty">Dauguma įdarbintojų skaito 180–320 žodžių.</string>
+    <string name="letter_length_short">Trumpas ir tiesioginis. Puiku, jei darbo skelbime prašoma trumpumo.</string>
+    <string name="letter_length_comfortable">Patogaus ilgio ir telpa viename puslapyje.</string>
+    <string name="letter_length_long">Darosi ilgas. Išbraukite mažiausiai konkrečią pastraipą.</string>
+    <string name="letter_design_linked">Dizainas atitinka gyvenimo aprašymą. Pakeiskite tai skiltyje „Dizainas“.</string>
+    <string name="letter_design_own">Šis laiškas turi savo dizainą. Pakeiskite jį skiltyje „Dizainas“.</string>
+    <string name="letter_pair">gyvenimo aprašymas + laiškas</string>
+    <string name="letter_pair_hint">Du PDF, pavadinti vienodai.</string>
+    <string name="letter_pair_failed">Nepavyko eksportuoti abiejų failų. Jei išsaugota dalinai, prieš bandydami dar kartą patikrinkite pasirinktą aplanką.</string>
+</resources>

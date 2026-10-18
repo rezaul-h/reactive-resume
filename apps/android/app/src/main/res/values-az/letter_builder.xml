@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Yaz</string>
+    <string name="letter_application">Müraciət</string>
+    <string name="letter_no_application">İş müraciəti yoxdur</string>
+    <string name="letter_recipient_name">Ad və ya komanda</string>
+    <string name="letter_company">Şirkət</string>
+    <string name="letter_date">Tarix</string>
+    <string name="letter_done">Bitdi</string>
+    <string name="letter_clear_date">Tarixi təmizlə</string>
+    <string name="letter_recipient">Alıcı</string>
+    <string name="letter_resume">CV</string>
+    <string name="letter_no_resume">CV yoxdur</string>
+    <string name="letter_sender_linked">CV-dəki məlumatlardan istifadə et</string>
+    <string name="letter_sender_hint">Əlaqələndirilmiş məlumatlar CV yeniləndikdə yenilənir. Bu məktubda surətini saxlamaq üçün söndürün.</string>
+    <string name="letter_sender_no_resume">Adınız və əlaqə məlumatlarınız rezyumedən gəlir.</string>
+    <string name="letter_change_failed">Bu dəyişikliyi yükləmək və ya saxlamaq mümkün olmadı. Yenidən cəhd edin.</string>
+    <string name="letter_retry">Təkrar cəhd edin</string>
+    <string name="letter_greeting_label">Salamlama</string>
+    <string name="letter_sign_off_label">Yekun ifadə</string>
+    <string name="letter_use_default">Defoltdan istifadə et</string>
+    <string name="letter_framing_hint">Müraciəti və ya yekun ifadəni çıxarmaq üçün onu təmizləyin. Yekun ifadəni təmizləmək avtomatik imzanı da silir.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d söz</item>
+        <item quantity="other">%1$d söz</item>
+    </plurals>
+    <string name="letter_length_empty">İşə götürənlərin çoxu 180–320 söz oxuyur.</string>
+    <string name="letter_length_short">Qısa və birbaşa. Əgər iş elanı qısalıq tələb edirsə, yaxşıdır.</string>
+    <string name="letter_length_comfortable">Rahat uzunluqdur və bir səhifəyə uyğundur.</string>
+    <string name="letter_length_long">Uzun olur. Ən az konkret abzası çıxarın.</string>
+    <string name="letter_design_linked">Dizayn CV-yə uyğundur. Bunu Dizayn bölməsində dəyişin.</string>
+    <string name="letter_design_own">Bu məktubun öz dizaynı var. Onu Dizayn bölməsində dəyişin.</string>
+    <string name="letter_pair">rezyume + məktub</string>
+    <string name="letter_pair_hint">Uyğun adlandırılmış iki PDF.</string>
+    <string name="letter_pair_failed">Hər iki faylı ixrac etmək mümkün olmadı. Saxlama qismən tamamlanıbsa, təkrar cəhddən əvvəl seçilmiş qovluğu yoxlayın.</string>
+</resources>

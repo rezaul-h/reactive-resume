@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Pilih</string>
+    <string name="write_06fb1a259b" formatted="false">Muat naik asal</string>
+    <string name="write_0a024e54cb" formatted="false">Muat naik gambar</string>
+    <string name="write_18f3427625" formatted="false">Cerita yang lebih kukuh, akan datang</string>
+    <string name="write_1b8593617e" formatted="false">Lagi pemformatan</string>
+    <string name="write_2211f8f0e6" formatted="false">Mac 2022, 03/2022, 2022-03 atau 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Alih ke bawah</string>
+    <string name="write_2cedac205b" formatted="false">Padam medan tersuai</string>
+    <string name="write_2d73af982f" formatted="false">Foto, pemangkasan, bentuk dan sempadan</string>
+    <string name="write_2ebb22b3bc" formatted="false">Alih keluar gambar</string>
+    <string name="write_404c66f0e4" formatted="false">Edit bahagian</string>
+    <string name="write_4055aab01e" formatted="false">Anda boleh memulihkannya dengan Buat asal.</string>
+    <string name="write_41c79292db" formatted="false">Alih keluar foto ini?</string>
+    <string name="write_5301648dcf" formatted="false">Sunting</string>
+    <string name="write_538b47ced8" formatted="false">Tambah pautan</string>
+    <string name="write_5fcebeefad" formatted="false">Asas</string>
+    <string name="write_61852524b8" formatted="false">Gambar</string>
+    <string name="write_61cc55aa04" formatted="false">Tambah</string>
+    <string name="write_64c72b0650" formatted="false">Tambah medan tersuai</string>
+    <string name="write_76eb2efe35" formatted="false">Cipta bahagian</string>
+    <string name="write_77dfd2135f" formatted="false">Batal</string>
+    <string name="write_832a800d51" formatted="false">Teruskan menulis</string>
+    <string name="write_884a4afe4e" formatted="false">Bahagian ini telah dialih keluar.</string>
+    <string name="write_8ae95d8612" formatted="false">Seret untuk mengubah kedudukan. Cubit untuk zum sebelum memuat naik.</string>
+    <string name="write_8c6a8ea298" formatted="false">Tambah entri</string>
+    <string name="write_8d48d1f9e7" formatted="false">Alih keluar pautan</string>
+    <string name="write_972d57379d" formatted="false">Duplikat</string>
+    <string name="write_a911f9eac3" formatted="false">Perbaiki dengan AI</string>
+    <string name="write_b0047cec1d" formatted="false">Pilih ikon</string>
+    <string name="write_b4383fdac3" formatted="false">Tambah kata kunci</string>
+    <string name="write_b4f57cd0cd" formatted="false">Alih ke atas</string>
+    <string name="write_bae451f8fe" formatted="false">Kosongkan format teks</string>
+    <string name="write_d0517071aa" formatted="false">Pautan</string>
+    <string name="write_d0a00499af" formatted="false">Guna bulan</string>
+    <string name="write_d4dc2f5d89" formatted="false">Belum ada entri. Tambah satu untuk mula menulis.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Tambah jawatan</string>
+    <string name="write_e1da9275bc" formatted="false">Serlah</string>
+    <string name="write_e963907dac" formatted="false">Alih keluar</string>
+    <string name="write_f2cd7c777e" formatted="false">Tambah bahagian</string>
+    <string name="write_f42ba6ce79" formatted="false">Padam kandungan ini?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Padam</string>
+    <string name="write_f9310bf74c" formatted="false">Padam bahagian tersuai</string>
+    <string name="write_f9b58557fc" formatted="false">Pangkas dan muat naik</string>
+    <string name="write_fbf0667eaa" formatted="false">Padam jawatan</string>
+    <string name="write_label_area" formatted="false">Bidang pengajian</string>
+    <string name="write_label_awarder" formatted="false">Pemberi anugerah</string>
+    <string name="write_label_awards" formatted="false">Anugerah</string>
+    <string name="write_label_certifications" formatted="false">Pensijilan</string>
+    <string name="write_label_company" formatted="false">Syarikat</string>
+    <string name="write_label_contain" formatted="false">Muat</string>
+    <string name="write_label_content" formatted="false">Kandungan</string>
+    <string name="write_label_cover" formatted="false">Penuhi</string>
+    <string name="write_label_customfields" formatted="false">Medan tersuai</string>
+    <string name="write_label_default" formatted="false">Lalai</string>
+    <string name="write_label_degree" formatted="false">Ijazah</string>
+    <string name="write_label_description" formatted="false">Penerangan</string>
+    <string name="write_label_education" formatted="false">Pendidikan</string>
+    <string name="write_label_email" formatted="false">E-mel</string>
+    <string name="write_label_end" formatted="false">Tamat</string>
+    <string name="write_label_experience" formatted="false">Pengalaman</string>
+    <string name="write_label_fluency" formatted="false">Tahap kefasihan</string>
+    <string name="write_label_grade" formatted="false">Gred</string>
+    <string name="write_label_headline" formatted="false">Tajuk Utama</string>
+    <string name="write_label_iconcolor" formatted="false">Warna ikon</string>
+    <string name="write_label_inline" formatted="false">Sebaris</string>
+    <string name="write_label_interests" formatted="false">Minat</string>
+    <string name="write_label_issuer" formatted="false">Pengeluar</string>
+    <string name="write_label_keeptogether" formatted="false">Kekal bersama</string>
+    <string name="write_label_language" formatted="false">Bahasa</string>
+    <string name="write_label_languages" formatted="false">Bahasa</string>
+    <string name="write_label_list" formatted="false">Senarai</string>
+    <string name="write_label_location" formatted="false">Lokasi</string>
+    <string name="write_label_main" formatted="false">Utama</string>
+    <string name="write_label_name" formatted="false">Nama</string>
+    <string name="write_label_network" formatted="false">Rangkaian</string>
+    <string name="write_label_organization" formatted="false">Organisasi</string>
+    <string name="write_label_phone" formatted="false">Telefon</string>
+    <string name="write_label_position" formatted="false">Jawatan</string>
+    <string name="write_label_proficiency" formatted="false">Kecekapan</string>
+    <string name="write_label_profiles" formatted="false">Profil</string>
+    <string name="write_label_projects" formatted="false">Projek</string>
+    <string name="write_label_publications" formatted="false">Penerbitan</string>
+    <string name="write_label_publisher" formatted="false">Penerbit</string>
+    <string name="write_label_recipient" formatted="false">Penerima</string>
+    <string name="write_label_references" formatted="false">Rujukan</string>
+    <string name="write_label_school" formatted="false">Sekolah</string>
+    <string name="write_label_showheading" formatted="false">Tunjukkan tajuk</string>
+    <string name="write_label_sidebar" formatted="false">Panel Sisi</string>
+    <string name="write_label_skills" formatted="false">Kemahiran</string>
+    <string name="write_label_start" formatted="false">Mula</string>
+    <string name="write_label_startonnewpage" formatted="false">Mulakan pada halaman baharu</string>
+    <string name="write_label_summary" formatted="false">Ringkasan</string>
+    <string name="write_label_title" formatted="false">Tajuk</string>
+    <string name="write_label_username" formatted="false">Nama pengguna</string>
+    <string name="write_label_volunteer" formatted="false">Sukarelawan</string>
+</resources>

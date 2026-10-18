@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">എഴുതുക</string>
+    <string name="letter_application">അപേക്ഷ</string>
+    <string name="letter_no_application">ജോലി അപേക്ഷയില്ല</string>
+    <string name="letter_recipient_name">പേര് അല്ലെങ്കിൽ ടീം</string>
+    <string name="letter_company">കമ്പനി</string>
+    <string name="letter_date">തീയതി</string>
+    <string name="letter_done">ചെയ്തു</string>
+    <string name="letter_clear_date">തീയതി മായ്ക്കുക</string>
+    <string name="letter_recipient">സ്വീകർത്താവ്</string>
+    <string name="letter_resume">റെസ്യൂമെ</string>
+    <string name="letter_no_resume">റെസ്യൂമെ ഇല്ല</string>
+    <string name="letter_sender_linked">റെസ്യൂമെയിലെ വിവരങ്ങൾ ഉപയോഗിക്കുക</string>
+    <string name="letter_sender_hint">ലിങ്ക് ചെയ്ത വിവരങ്ങൾ റെസ്യൂമെയോടൊപ്പം അപ്ഡേറ്റ് ആകും. ഈ കത്തിൽ ഒരു പകർപ്പ് സൂക്ഷിക്കാൻ ഓഫാക്കുക.</string>
+    <string name="letter_sender_no_resume">നിങ്ങളുടെ പേരും ബന്ധപ്പെടാനുള്ള വിശദാംശങ്ങളും ഒരു റെസ്യൂമെയിൽ നിന്നാണ്.</string>
+    <string name="letter_change_failed">ആ മാറ്റം ലോഡ് ചെയ്യാനോ സേവ് ചെയ്യാനോ ആയില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="letter_retry">വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="letter_greeting_label">അഭിസംബോധന</string>
+    <string name="letter_sign_off_label">സമാപന വാചകം</string>
+    <string name="letter_use_default">സ്ഥിരസ്ഥിതി ഉപയോഗിക്കുക</string>
+    <string name="letter_framing_hint">അഭിസംബോധനയോ സമാപന വാചകമോ ഒഴിവാക്കാൻ അത് മായ്ക്കുക. സമാപന വാചകം മായ്ച്ചാൽ സ്വയമേവയുള്ള ഒപ്പും നീക്കം ചെയ്യപ്പെടും.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d വാക്ക്</item>
+        <item quantity="other">%1$d വാക്കുകൾ</item>
+    </plurals>
+    <string name="letter_length_empty">മിക്ക റിക്രൂട്ടർമാരും 180–320 വാക്കുകൾ വായിക്കുന്നു.</string>
+    <string name="letter_length_short">ഹ്രസ്വവും നേരിട്ടും. ജോലി പോസ്‌റ്റിംഗിൽ സംക്ഷിപ്‌തത ആവശ്യപ്പെട്ടാൽ കൊള്ളാം.</string>
+    <string name="letter_length_comfortable">ഒരു സുഖപ്രദമായ നീളം, അത് ഒരു പേജിൽ യോജിക്കുന്നു.</string>
+    <string name="letter_length_long">നീളം കൂടുന്നു. ഏറ്റവും കുറച്ച് കൃത്യതയുള്ള ഖണ്ഡിക നീക്കുക.</string>
+    <string name="letter_design_linked">ഡിസൈൻ റെസ്യൂമെയെ പിന്തുടരുന്നു. ഇത് ഡിസൈനിൽ മാറ്റുക.</string>
+    <string name="letter_design_own">ഈ കത്തിന് സ്വന്തം ഡിസൈനുണ്ട്. അത് ഡിസൈനിൽ മാറ്റുക.</string>
+    <string name="letter_pair">റെസ്യൂമെ + കത്ത്</string>
+    <string name="letter_pair_hint">രണ്ട് PDF-കൾ, പൊരുത്തപ്പെടുന്ന പേരുകളോടെ.</string>
+    <string name="letter_pair_failed">രണ്ട് ഫയലുകളും എക്സ്പോർട്ട് ചെയ്യാനായില്ല. ഭാഗികമായി സേവ് ആയെങ്കിൽ, വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് തിരഞ്ഞെടുത്ത ഫോൾഡർ പരിശോധിക്കുക.</string>
+</resources>

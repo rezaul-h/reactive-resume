@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Escrever</string>
+    <string name="letter_application">Candidatura</string>
+    <string name="letter_no_application">Sem candidatura</string>
+    <string name="letter_recipient_name">Nome ou equipa</string>
+    <string name="letter_company">Empresa</string>
+    <string name="letter_date">Data</string>
+    <string name="letter_done">Concluído</string>
+    <string name="letter_clear_date">Limpar data</string>
+    <string name="letter_recipient">Destinatário</string>
+    <string name="letter_resume">Currículo</string>
+    <string name="letter_no_resume">Sem currículo</string>
+    <string name="letter_sender_linked">Usar os dados do currículo</string>
+    <string name="letter_sender_hint">Os dados associados atualizam quando o currículo muda. Desative para manter uma cópia nesta carta.</string>
+    <string name="letter_sender_no_resume">O seu nome e dados de contacto vêm de um currículo.</string>
+    <string name="letter_change_failed">Não foi possível carregar ou guardar essa alteração. Tente novamente.</string>
+    <string name="letter_retry">Tentar novamente</string>
+    <string name="letter_greeting_label">Saudação</string>
+    <string name="letter_sign_off_label">Despedida</string>
+    <string name="letter_use_default">Usar predefinição</string>
+    <string name="letter_framing_hint">Apague a saudação ou a despedida para as omitir. Apagar a despedida também remove a assinatura automática.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d palavra</item>
+        <item quantity="many">%1$d palavras</item>
+        <item quantity="other">%1$d palavras</item>
+    </plurals>
+    <string name="letter_length_empty">A maioria dos recrutadores lê 180–320 palavras.</string>
+    <string name="letter_length_short">Curto e direto. Tudo bem se o anúncio de emprego exigir brevidade.</string>
+    <string name="letter_length_comfortable">Um comprimento confortável e cabe numa página.</string>
+    <string name="letter_length_long">Está a ficar longa. Corte o parágrafo menos específico.</string>
+    <string name="letter_design_linked">O design segue o currículo. Altere isto em Design.</string>
+    <string name="letter_design_own">Esta carta tem o seu próprio design. Altere-o em Design.</string>
+    <string name="letter_pair">currículo + carta</string>
+    <string name="letter_pair_hint">Dois PDFs, com nomes correspondentes.</string>
+    <string name="letter_pair_failed">Não foi possível exportar ambos os ficheiros. Se a gravação ficou parcialmente concluída, verifique a pasta escolhida antes de tentar novamente.</string>
+</resources>

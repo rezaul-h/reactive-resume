@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">छान्नुहोस्</string>
+    <string name="write_06fb1a259b" formatted="false">मूल अपलोड गर्नुहोस्</string>
+    <string name="write_0a024e54cb" formatted="false">तस्बिर अपलोड गर्नुहोस्</string>
+    <string name="write_18f3427625" formatted="false">अझ बलियो कथा, छिट्टै आउँदैछ</string>
+    <string name="write_1b8593617e" formatted="false">थप ढाँचा</string>
+    <string name="write_2211f8f0e6" formatted="false">मार्च 2022, 03/2022, 2022-03 वा 2022</string>
+    <string name="write_260ff8ae71" formatted="false">तल सार्नुहोस्</string>
+    <string name="write_2cedac205b" formatted="false">अनुकूल फिल्ड मेटाउनुहोस्</string>
+    <string name="write_2d73af982f" formatted="false">फोटो, क्रप, आकार र बोर्डर</string>
+    <string name="write_2ebb22b3bc" formatted="false">तस्बिर हटाउनुहोस्</string>
+    <string name="write_404c66f0e4" formatted="false">खण्ड सम्पादन गर्नुहोस्</string>
+    <string name="write_4055aab01e" formatted="false">तपाईं पूर्ववत गरेर यसलाई फर्काउन सक्नुहुन्छ।</string>
+    <string name="write_41c79292db" formatted="false">यो तस्बिर हटाउने हो?</string>
+    <string name="write_5301648dcf" formatted="false">सम्पादन गर्नुहोस्</string>
+    <string name="write_538b47ced8" formatted="false">लिङ्क थप्नुहोस्</string>
+    <string name="write_5fcebeefad" formatted="false">आधारभूत विवरण</string>
+    <string name="write_61852524b8" formatted="false">तस्बिर</string>
+    <string name="write_61cc55aa04" formatted="false">थप्नुहोस्</string>
+    <string name="write_64c72b0650" formatted="false">अनुकूल फिल्ड थप्नुहोस्</string>
+    <string name="write_76eb2efe35" formatted="false">खण्ड बनाउनुहोस्</string>
+    <string name="write_77dfd2135f" formatted="false">रद्द गर्नुहोस्</string>
+    <string name="write_832a800d51" formatted="false">लेख्दै जानुहोस्</string>
+    <string name="write_884a4afe4e" formatted="false">यो खण्ड हटाइयो।</string>
+    <string name="write_8ae95d8612" formatted="false">स्थान बदल्न तान्नुहोस्। अपलोड गर्नुअघि जुम गर्न पिन्च गर्नुहोस्।</string>
+    <string name="write_8c6a8ea298" formatted="false">प्रविष्टि थप्नुहोस्</string>
+    <string name="write_8d48d1f9e7" formatted="false">लिङ्क हटाउनुहोस्</string>
+    <string name="write_972d57379d" formatted="false">नक्कल (Duplicate) गर्नुहोस्</string>
+    <string name="write_a911f9eac3" formatted="false">AI ले सुधार्नुहोस्</string>
+    <string name="write_b0047cec1d" formatted="false">आइकन छान्नुहोस्</string>
+    <string name="write_b4383fdac3" formatted="false">कुञ्जीशब्द थप्नुहोस्</string>
+    <string name="write_b4f57cd0cd" formatted="false">माथि सार्नुहोस्</string>
+    <string name="write_bae451f8fe" formatted="false">पाठको ढाँचा हटाउनुहोस्</string>
+    <string name="write_d0517071aa" formatted="false">लिङ्क</string>
+    <string name="write_d0a00499af" formatted="false">महिना प्रयोग गर्नुहोस्</string>
+    <string name="write_d4dc2f5d89" formatted="false">अझै कुनै प्रविष्टि छैन। लेख्न सुरु गर्न एउटा थप्नुहोस्।</string>
+    <string name="write_d8d5d55c4c" formatted="false">भूमिका थप्नुहोस्</string>
+    <string name="write_e1da9275bc" formatted="false">हाइलाइट</string>
+    <string name="write_e963907dac" formatted="false">हटाउनुहोस्</string>
+    <string name="write_f2cd7c777e" formatted="false">खण्ड थप्नुहोस्</string>
+    <string name="write_f42ba6ce79" formatted="false">यो सामग्री मेटाउने?</string>
+    <string name="write_f6fdbe48dc" formatted="false">मेटाउनुहोस्</string>
+    <string name="write_f9310bf74c" formatted="false">अनुकूल खण्ड मेटाउनुहोस्</string>
+    <string name="write_f9b58557fc" formatted="false">क्रप गरी अपलोड गर्नुहोस्</string>
+    <string name="write_fbf0667eaa" formatted="false">भूमिका मेटाउनुहोस्</string>
+    <string name="write_label_area" formatted="false">अध्ययन क्षेत्र</string>
+    <string name="write_label_awarder" formatted="false">पुरस्कार दिने</string>
+    <string name="write_label_awards" formatted="false">पुरस्कारहरू</string>
+    <string name="write_label_certifications" formatted="false">प्रमाणपत्रहरू</string>
+    <string name="write_label_company" formatted="false">कम्पनी</string>
+    <string name="write_label_contain" formatted="false">भित्र अटाउनुहोस्</string>
+    <string name="write_label_content" formatted="false">सामग्री</string>
+    <string name="write_label_cover" formatted="false">ढाक्नुहोस्</string>
+    <string name="write_label_customfields" formatted="false">अनुकूल फिल्डहरू</string>
+    <string name="write_label_default" formatted="false">पूर्वनिर्धारित</string>
+    <string name="write_label_degree" formatted="false">डिग्री</string>
+    <string name="write_label_description" formatted="false">विवरण</string>
+    <string name="write_label_education" formatted="false">शिक्षा</string>
+    <string name="write_label_email" formatted="false">इमेल</string>
+    <string name="write_label_end" formatted="false">अन्त्य</string>
+    <string name="write_label_experience" formatted="false">अनुभव</string>
+    <string name="write_label_fluency" formatted="false">भाषा दक्षता (Fluency)</string>
+    <string name="write_label_grade" formatted="false">ग्रेड</string>
+    <string name="write_label_headline" formatted="false">मुख्य शीर्षक (Headline)</string>
+    <string name="write_label_iconcolor" formatted="false">आइकनको रङ</string>
+    <string name="write_label_inline" formatted="false">इनलाइन</string>
+    <string name="write_label_interests" formatted="false">रुचिहरू</string>
+    <string name="write_label_issuer" formatted="false">जारी गर्ने संस्था/व्यक्ति (Issuer)</string>
+    <string name="write_label_keeptogether" formatted="false">सँगै राख्नुहोस्</string>
+    <string name="write_label_language" formatted="false">भाषा</string>
+    <string name="write_label_languages" formatted="false">भाषाहरू</string>
+    <string name="write_label_list" formatted="false">सूची</string>
+    <string name="write_label_location" formatted="false">स्थान</string>
+    <string name="write_label_main" formatted="false">मुख्य (Main)</string>
+    <string name="write_label_name" formatted="false">नाम</string>
+    <string name="write_label_network" formatted="false">नेटवर्क</string>
+    <string name="write_label_organization" formatted="false">संस्था</string>
+    <string name="write_label_phone" formatted="false">फोन</string>
+    <string name="write_label_position" formatted="false">पद</string>
+    <string name="write_label_proficiency" formatted="false">दक्षता (Proficiency)</string>
+    <string name="write_label_profiles" formatted="false">प्रोफाइलहरू</string>
+    <string name="write_label_projects" formatted="false">परियोजनाहरू</string>
+    <string name="write_label_publications" formatted="false">प्रकाशनहरू</string>
+    <string name="write_label_publisher" formatted="false">प्रकाशक</string>
+    <string name="write_label_recipient" formatted="false">प्राप्तकर्ता</string>
+    <string name="write_label_references" formatted="false">सन्दर्भहरू (References)</string>
+    <string name="write_label_school" formatted="false">विद्यालय/शैक्षिक संस्था</string>
+    <string name="write_label_showheading" formatted="false">हेडिङ देखाउनुहोस्</string>
+    <string name="write_label_sidebar" formatted="false">साइडबार</string>
+    <string name="write_label_skills" formatted="false">सीपहरू</string>
+    <string name="write_label_start" formatted="false">सुरु गर्नुहोस्</string>
+    <string name="write_label_startonnewpage" formatted="false">नयाँ पृष्ठबाट सुरु गर्नुहोस्</string>
+    <string name="write_label_summary" formatted="false">सारांश</string>
+    <string name="write_label_title" formatted="false">शीर्षक</string>
+    <string name="write_label_username" formatted="false">प्रयोगकर्तानाम (Username)</string>
+    <string name="write_label_volunteer" formatted="false">स्वयंसेवा</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">எழுதுங்கள்</string>
+    <string name="letter_application">விண்ணப்பம்</string>
+    <string name="letter_no_application">வேலை விண்ணப்பம் இல்லை</string>
+    <string name="letter_recipient_name">பெயர் அல்லது குழு</string>
+    <string name="letter_company">நிறுவனம்</string>
+    <string name="letter_date">தேதி</string>
+    <string name="letter_done">முடிந்தது</string>
+    <string name="letter_clear_date">தேதியை அழி</string>
+    <string name="letter_recipient">பெறுநர்</string>
+    <string name="letter_resume">ரெஸ்யூம்</string>
+    <string name="letter_no_resume">ரெஸ்யூம் இல்லை</string>
+    <string name="letter_sender_linked">ரெஸ்யூமில் உள்ள விவரங்களைப் பயன்படுத்து</string>
+    <string name="letter_sender_hint">இணைந்த விவரங்கள் ரெஸ்யூமுடன் புதுப்பிக்கப்படும். இந்தக் கடிதத்தில் நகலை வைக்க அணைக்கவும்.</string>
+    <string name="letter_sender_no_resume">உங்கள் பெயர் மற்றும் தொடர்பு விவரங்கள் ரெஸ்யூமில் இருந்து வருகிறது.</string>
+    <string name="letter_change_failed">அந்த மாற்றத்தை ஏற்றவோ சேமிக்கவோ முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="letter_retry">மீண்டும் முயற்சிக்கவும்</string>
+    <string name="letter_greeting_label">விளிப்பு</string>
+    <string name="letter_sign_off_label">நிறைவு வாசகம்</string>
+    <string name="letter_use_default">இயல்புநிலையைப் பயன்படுத்து</string>
+    <string name="letter_framing_hint">விளிப்பு அல்லது நிறைவு வாசகத்தைத் தவிர்க்க அதை அழிக்கவும். நிறைவு வாசகத்தை அழித்தால் தானியங்கு கையொப்பமும் நீக்கப்படும்.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d சொல்</item>
+        <item quantity="other">%1$d சொற்கள்</item>
+    </plurals>
+    <string name="letter_length_empty">பெரும்பாலான தேர்வாளர்கள் 180–320 சொற்கள் படிக்கிறார்கள்.</string>
+    <string name="letter_length_short">குறுகிய மற்றும் நேரடி. வேலை இடுகையில் சுருக்கம் கேட்டால் பரவாயில்லை.</string>
+    <string name="letter_length_comfortable">ஒரு வசதியான நீளம், அது ஒரு பக்கத்தில் பொருந்துகிறது.</string>
+    <string name="letter_length_long">நீளமாகிறது. மிகக் குறைவாகக் குறிப்பிட்ட பத்தியை நீக்கவும்.</string>
+    <string name="letter_design_linked">வடிவமைப்பு ரெஸ்யூமைப் பின்பற்றுகிறது. இதை வடிவமைப்பில் மாற்றவும்.</string>
+    <string name="letter_design_own">இந்தக் கடிதத்துக்குச் சொந்த வடிவமைப்பு உள்ளது. அதை வடிவமைப்பில் மாற்றவும்.</string>
+    <string name="letter_pair">ரெஸ்யூம் + கடிதம்</string>
+    <string name="letter_pair_hint">இரண்டு PDF-கள், பொருந்தும் பெயர்களுடன்.</string>
+    <string name="letter_pair_failed">இரண்டு கோப்புகளையும் ஏற்றுமதி செய்ய முடியவில்லை. பகுதியளவு சேமிக்கப்பட்டிருந்தால், மீண்டும் முயலும் முன் தேர்ந்தெடுத்த கோப்புறையைப் பாருங்கள்.</string>
+</resources>

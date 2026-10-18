@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Yozish</string>
+    <string name="ai_voice_speak">Gapirish</string>
+    <string name="ai_voice_record">Javobingizni yozib oling</string>
+    <string name="ai_voice_stop">Yozib olishni to\'xtatish</string>
+    <string name="ai_voice_recording">Yozilmoqda · %1$s</string>
+    <string name="ai_voice_recording_hint">Tugatgach, to\'xtating. Ungacha hech narsa yuborilmaydi.</string>
+    <string name="ai_voice_hint">2 daqiqagacha.</string>
+    <string name="ai_voice_hint_device">2 daqiqagacha. Qurilmangiz diktovkasi nutqingizni matnga aylantiradi.</string>
+    <string name="ai_voice_choose_file">2 MB gacha boʻlgan audio fayl tanlang</string>
+    <string name="ai_voice_started">Yozib olish boshlandi</string>
+    <string name="ai_voice_stopped">%1$s da toʻxtatildi</string>
+    <string name="ai_voice_limit">Yozib olish 2 daqiqalik chegarada to\'xtadi. Aytganlaringiz transkripsiya qilinmoqda.</string>
+    <string name="ai_voice_left_app">Ilovadan chiqqaningiz uchun yozuv toʻxtatildi. Hech narsa yuborilmadi.</string>
+    <string name="ai_voice_empty">Yozuv bo\'sh yoki 2 MB dan katta. Qisqaroq javob berib ko\'ring.</string>
+    <string name="ai_voice_nothing_heard">Hech narsa eshitilmadi. Qayta urinib ko\'ring yoki javobingizni yozing.</string>
+    <string name="ai_voice_no_dictation">Bu qurilma diktovkani qabul qila olmaydi. Javobingizni yozing yoki Sozlamalarda nutqni transkripsiya qila oladigan AI ulanishini qoʻshing.</string>
+    <string name="ai_voice_start_failed">Yozib olishni boshlab bo\'lmadi. Audio fayl tanlang yoki javobingizni yozing.</string>
+    <string name="ai_voice_file_type">2 MB gacha boʻlgan WebM, MP4, M4A, MP3, WAV yoki Ogg faylini tanlang.</string>
+    <string name="ai_voice_blocked">Mikrofonga ruxsat oʻchirilgan. Uni Sozlamalarda yoqing yoki javobingizni yozing.</string>
+    <string name="ai_voice_open_settings">Sozlamalarni ochish</string>
+    <string name="ai_voice_type_instead">Yozib kiritish</string>
+    <string name="ai_voice_transcribing">%1$s bilan transkripsiya qilinmoqda…</string>
+    <string name="ai_voice_transcribe_failed">Transkripsiya qilib bo\'lmadi. Yozuvingiz hali shu yerda.</string>
+    <string name="ai_voice_transcribed">Transkripsiya qilindi</string>
+    <string name="ai_voice_check">foydalanishdan oldin raqam va ismlarni tekshiring</string>
+    <string name="ai_voice_digits">Sonlarni raqam bilan yozish</string>
+    <string name="ai_voice_again">Qayta yozib olish</string>
+    <string name="ai_voice_privacy_device">Qurilmangiz nutqingizni matnga aylantiradi. Uning nutq xizmati audioni qayta ishlashi mumkin (koʻpchilik Android qurilmalarida Google).</string>
+    <string name="ai_voice_privacy_server">Yozuvingiz transkripsiya uchun %1$s ga yuboriladi, bu oʻsha hisobdagi tokenlarni sarflashi mumkin.</string>
+    <string name="ai_voice_feedback_note">Fikr olish savolni, javobingizni, ushbu ish e’lonini va hikoyalaringizni AI ulanishingizga yuboradi.</string>
+    <string name="ai_voice_stop_audio">Audioni to\'xtatish</string>
+    <string name="ai_voice_speak_failed">Ovozli audio mavjud emas. Matnli savol bilan davom eting.</string>
+    <string name="ai_voice_settings">Ovoz sozlamalari</string>
+    <string name="ai_voice_transcribe_with">Javoblarni transkripsiya qilish vositasi</string>
+    <string name="ai_voice_read_with">Savollarni o\'qish vositasi</string>
+    <string name="ai_voice_device">Qurilmangiz</string>
+    <string name="ai_voice_keep">Saqlay olishim uchun yozuvni shu ekranda qoldirish</string>
+    <string name="ai_voice_save_recording">Saqlash</string>
+    <string name="ai_voice_settings_note">Ulanishlar nutq uchun alohida haq oladi va hisobingizdagi tokenlarni sarflashi mumkin. Qurilmangiz nutqi bepul, lekin uning nutq xizmati audioni qayta ishlashi mumkin. Server yozuvlarni emas, faqat transkriptlarni saqlaydi.</string>
+</resources>

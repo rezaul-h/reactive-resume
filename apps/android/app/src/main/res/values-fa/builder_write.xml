@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">انتخاب</string>
+    <string name="write_06fb1a259b" formatted="false">بارگذاری نسخهٔ اصلی</string>
+    <string name="write_0a024e54cb" formatted="false">بارگذاری تصویر</string>
+    <string name="write_18f3427625" formatted="false">داستانی قوی‌تر، به‌زودی</string>
+    <string name="write_1b8593617e" formatted="false">قالب‌بندی بیشتر</string>
+    <string name="write_2211f8f0e6" formatted="false">Mar 2022، 03/2022، 2022-03 یا 2022</string>
+    <string name="write_260ff8ae71" formatted="false">انتقال به پایین</string>
+    <string name="write_2cedac205b" formatted="false">حذف فیلد سفارشی</string>
+    <string name="write_2d73af982f" formatted="false">عکس، برش، شکل و حاشیه</string>
+    <string name="write_2ebb22b3bc" formatted="false">حذف تصویر</string>
+    <string name="write_404c66f0e4" formatted="false">ویرایش بخش</string>
+    <string name="write_4055aab01e" formatted="false">می‌توانید با واگرد آن را بازگردانید.</string>
+    <string name="write_41c79292db" formatted="false">این عکس حذف شود؟</string>
+    <string name="write_5301648dcf" formatted="false">ویرایش</string>
+    <string name="write_538b47ced8" formatted="false">افزودن پیوند</string>
+    <string name="write_5fcebeefad" formatted="false">اطلاعات پایه</string>
+    <string name="write_61852524b8" formatted="false">تصویر</string>
+    <string name="write_61cc55aa04" formatted="false">افزودن</string>
+    <string name="write_64c72b0650" formatted="false">افزودن فیلد سفارشی</string>
+    <string name="write_76eb2efe35" formatted="false">ایجاد بخش</string>
+    <string name="write_77dfd2135f" formatted="false">انصراف</string>
+    <string name="write_832a800d51" formatted="false">ادامهٔ نوشتن</string>
+    <string name="write_884a4afe4e" formatted="false">این بخش حذف شد.</string>
+    <string name="write_8ae95d8612" formatted="false">برای جابه‌جایی بکشید. پیش از بارگذاری، برای بزرگ‌نمایی دو انگشت را باز کنید.</string>
+    <string name="write_8c6a8ea298" formatted="false">افزودن مورد</string>
+    <string name="write_8d48d1f9e7" formatted="false">حذف پیوند</string>
+    <string name="write_972d57379d" formatted="false">تکثیر</string>
+    <string name="write_a911f9eac3" formatted="false">بهبود با هوش مصنوعی</string>
+    <string name="write_b0047cec1d" formatted="false">انتخاب نماد</string>
+    <string name="write_b4383fdac3" formatted="false">افزودن کلیدواژه</string>
+    <string name="write_b4f57cd0cd" formatted="false">انتقال به بالا</string>
+    <string name="write_bae451f8fe" formatted="false">پاک کردن قالب‌بندی متن</string>
+    <string name="write_d0517071aa" formatted="false">پیوند</string>
+    <string name="write_d0a00499af" formatted="false">استفاده از ماه</string>
+    <string name="write_d4dc2f5d89" formatted="false">هنوز موردی نیست. برای شروع نوشتن یکی اضافه کنید.</string>
+    <string name="write_d8d5d55c4c" formatted="false">افزودن نقش</string>
+    <string name="write_e1da9275bc" formatted="false">برجسته‌سازی</string>
+    <string name="write_e963907dac" formatted="false">حذف کنید</string>
+    <string name="write_f2cd7c777e" formatted="false">افزودن بخش</string>
+    <string name="write_f42ba6ce79" formatted="false">این محتوا حذف شود؟</string>
+    <string name="write_f6fdbe48dc" formatted="false">حذف</string>
+    <string name="write_f9310bf74c" formatted="false">حذف بخش سفارشی</string>
+    <string name="write_f9b58557fc" formatted="false">برش و بارگذاری</string>
+    <string name="write_fbf0667eaa" formatted="false">حذف نقش</string>
+    <string name="write_label_area" formatted="false">حوزه تحصیلی</string>
+    <string name="write_label_awarder" formatted="false">جایزه دهنده</string>
+    <string name="write_label_awards" formatted="false">جوایز</string>
+    <string name="write_label_certifications" formatted="false">گواهینامه‌ها</string>
+    <string name="write_label_company" formatted="false">شرکت</string>
+    <string name="write_label_contain" formatted="false">گنجاندن</string>
+    <string name="write_label_content" formatted="false">محتوا</string>
+    <string name="write_label_cover" formatted="false">پوشاندن</string>
+    <string name="write_label_customfields" formatted="false">فیلدهای سفارشی</string>
+    <string name="write_label_default" formatted="false">پیش‌فرض</string>
+    <string name="write_label_degree" formatted="false">مدرک</string>
+    <string name="write_label_description" formatted="false">توضیحات</string>
+    <string name="write_label_education" formatted="false">تحصیلات</string>
+    <string name="write_label_email" formatted="false">ایمیل</string>
+    <string name="write_label_end" formatted="false">پایان</string>
+    <string name="write_label_experience" formatted="false">تجربه</string>
+    <string name="write_label_fluency" formatted="false">میزان تسلط</string>
+    <string name="write_label_grade" formatted="false">نمره</string>
+    <string name="write_label_headline" formatted="false">تیتر</string>
+    <string name="write_label_iconcolor" formatted="false">رنگ نماد</string>
+    <string name="write_label_inline" formatted="false">درون‌خطی</string>
+    <string name="write_label_interests" formatted="false">علاقه‌مندی‌ها</string>
+    <string name="write_label_issuer" formatted="false">صادرکننده</string>
+    <string name="write_label_keeptogether" formatted="false">یکجا نگه‌داشتن</string>
+    <string name="write_label_language" formatted="false">زبان</string>
+    <string name="write_label_languages" formatted="false">زبان‌ها</string>
+    <string name="write_label_list" formatted="false">لیست</string>
+    <string name="write_label_location" formatted="false">موقعیت مکانی</string>
+    <string name="write_label_main" formatted="false">اصلی</string>
+    <string name="write_label_name" formatted="false">نام</string>
+    <string name="write_label_network" formatted="false">شبکه</string>
+    <string name="write_label_organization" formatted="false">سازمان</string>
+    <string name="write_label_phone" formatted="false">تلفن</string>
+    <string name="write_label_position" formatted="false">موقعیت شغلی</string>
+    <string name="write_label_proficiency" formatted="false">سطح مهارت</string>
+    <string name="write_label_profiles" formatted="false">پروفایل‌ها</string>
+    <string name="write_label_projects" formatted="false">پروژه‌ها</string>
+    <string name="write_label_publications" formatted="false">انتشارها</string>
+    <string name="write_label_publisher" formatted="false">منتشرکننده</string>
+    <string name="write_label_recipient" formatted="false">گیرنده</string>
+    <string name="write_label_references" formatted="false">معرف‌ها</string>
+    <string name="write_label_school" formatted="false">مؤسسهٔ آموزشی</string>
+    <string name="write_label_showheading" formatted="false">نمایش عنوان</string>
+    <string name="write_label_sidebar" formatted="false">نوار کناری</string>
+    <string name="write_label_skills" formatted="false">مهارت‌ها</string>
+    <string name="write_label_start" formatted="false">شروع</string>
+    <string name="write_label_startonnewpage" formatted="false">شروع در صفحه جدید</string>
+    <string name="write_label_summary" formatted="false">خلاصه</string>
+    <string name="write_label_title" formatted="false">عنوان</string>
+    <string name="write_label_username" formatted="false">نام کاربری</string>
+    <string name="write_label_volunteer" formatted="false">داوطلبی</string>
+</resources>

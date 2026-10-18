@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">టైప్ చేసినది</string>
+    <string name="ai_voice_speak">మాట్లాడు</string>
+    <string name="ai_voice_record">మీ సమాధానాన్ని రికార్డ్ చేయండి</string>
+    <string name="ai_voice_stop">రికార్డింగ్‌ను ఆపు</string>
+    <string name="ai_voice_recording">రికార్డ్ అవుతోంది · %1$s</string>
+    <string name="ai_voice_recording_hint">పూర్తయ్యాక ఆపండి. అప్పటివరకు ఏదీ పంపబడదు.</string>
+    <string name="ai_voice_hint">2 నిమిషాల వరకు.</string>
+    <string name="ai_voice_hint_device">2 నిమిషాల వరకు. మీ పరికరం డిక్టేషన్ మీ మాటను వచనంగా మారుస్తుంది.</string>
+    <string name="ai_voice_choose_file">2 MB వరకు ఉన్న ఆడియో ఫైల్‌ను ఎంచుకోండి</string>
+    <string name="ai_voice_started">రికార్డింగ్ ప్రారంభమైంది</string>
+    <string name="ai_voice_stopped">%1$s వద్ద ఆగింది</string>
+    <string name="ai_voice_limit">2 నిమిషాల పరిమితి వద్ద రికార్డింగ్ ఆగిపోయింది. మీరు చెప్పినదాన్ని టెక్స్ట్‌గా మారుస్తోంది.</string>
+    <string name="ai_voice_left_app">మీరు యాప్ వదిలి వెళ్లినందున రికార్డింగ్ ఆగింది. ఏమీ పంపబడలేదు.</string>
+    <string name="ai_voice_empty">ఆ రికార్డింగ్ ఖాళీగా ఉంది లేదా 2 MB కంటే ఎక్కువ. చిన్న సమాధానాన్ని ప్రయత్నించండి.</string>
+    <string name="ai_voice_nothing_heard">ఏమీ వినిపించలేదు. మళ్లీ ప్రయత్నించండి, లేదా మీ సమాధానాన్ని టైప్ చేయండి.</string>
+    <string name="ai_voice_no_dictation">ఈ పరికరం డిక్టేషన్ తీసుకోలేదు. మీ సమాధానాన్ని టైప్ చేయండి, లేదా సెట్టింగులలో మాటను ట్రాన్స్‌క్రైబ్ చేయగల AI కనెక్షన్ జోడించండి.</string>
+    <string name="ai_voice_start_failed">రికార్డింగ్ ప్రారంభించడం సాధ్యపడలేదు. ఆడియో ఫైల్‌ను ఎంచుకోండి, లేదా మీ సమాధానాన్ని టైప్ చేయండి.</string>
+    <string name="ai_voice_file_type">2 MB వరకు ఉన్న WebM, MP4, M4A, MP3, WAV లేదా Ogg ఫైల్‌ను ఎంచుకోండి.</string>
+    <string name="ai_voice_blocked">మైక్రోఫోన్ యాక్సెస్ ఆఫ్‌లో ఉంది. సెట్టింగులలో అనుమతించండి, లేదా మీ సమాధానాన్ని టైప్ చేయండి.</string>
+    <string name="ai_voice_open_settings">సెట్టింగులు తెరువు</string>
+    <string name="ai_voice_type_instead">బదులుగా టైప్ చేయి</string>
+    <string name="ai_voice_transcribing">%1$sతో ట్రాన్స్‌క్రైబ్ చేస్తోంది…</string>
+    <string name="ai_voice_transcribe_failed">టెక్స్ట్‌గా మార్చడం సాధ్యపడలేదు. మీ రికార్డింగ్ ఇంకా ఇక్కడే ఉంది.</string>
+    <string name="ai_voice_transcribed">టెక్స్ట్‌గా మార్చబడింది</string>
+    <string name="ai_voice_check">ఉపయోగించే ముందు సంఖ్యలు, పేర్లను తనిఖీ చేయండి</string>
+    <string name="ai_voice_digits">సంఖ్యలను అంకెల్లో రాయి</string>
+    <string name="ai_voice_again">మళ్లీ రికార్డ్ చేయి</string>
+    <string name="ai_voice_privacy_device">మీ పరికరం మీ మాటను వచనంగా మారుస్తుంది. దాని స్పీచ్ సేవ ఆడియోను ప్రాసెస్ చేయవచ్చు (చాలా Android పరికరాల్లో Google).</string>
+    <string name="ai_voice_privacy_server">మీ రికార్డింగ్ ట్రాన్స్‌క్రైబ్ కావడానికి %1$sకి వెళ్తుంది, ఇది ఆ ఖాతాలో టోకెన్‌లను ఉపయోగించవచ్చు.</string>
+    <string name="ai_voice_feedback_note">అభిప్రాయం పొందు ప్రశ్న, మీ సమాధానం, ఈ ప్రకటన మరియు మీ కథలను మీ AI కనెక్షన్‌కు పంపుతుంది.</string>
+    <string name="ai_voice_stop_audio">ఆడియోను ఆపు</string>
+    <string name="ai_voice_speak_failed">వినిపించే ఆడియో అందుబాటులో లేదు. టెక్స్ట్ ప్రశ్నతో కొనసాగండి.</string>
+    <string name="ai_voice_settings">వాయిస్ సెట్టింగులు</string>
+    <string name="ai_voice_transcribe_with">సమాధానాలను టెక్స్ట్‌గా మార్చే సేవ</string>
+    <string name="ai_voice_read_with">ప్రశ్నలను చదివే వాయిస్</string>
+    <string name="ai_voice_device">మీ పరికరం</string>
+    <string name="ai_voice_keep">నేను సేవ్ చేయగలిగేలా రికార్డింగ్‌ను ఈ స్క్రీన్‌లో ఉంచు</string>
+    <string name="ai_voice_save_recording">సేవ్ చేయి</string>
+    <string name="ai_voice_settings_note">కనెక్షన్‌లు స్పీచ్‌కు విడిగా బిల్ చేస్తాయి, మీ ఖాతాలో టోకెన్‌లను ఉపయోగించవచ్చు. మీ పరికరం స్పీచ్ ఉచితం, కానీ దాని స్పీచ్ సేవ ఆడియోను ప్రాసెస్ చేయవచ్చు. సర్వర్ ట్రాన్స్‌క్రిప్ట్‌లను ఉంచుతుంది, రికార్డింగ్‌లను ఎప్పుడూ కాదు.</string>
+</resources>

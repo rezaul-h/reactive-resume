@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Написання</string>
+    <string name="letter_application">Заявка</string>
+    <string name="letter_no_application">Без заявки</string>
+    <string name="letter_recipient_name">Назва або команда</string>
+    <string name="letter_company">Компанія</string>
+    <string name="letter_date">Дата</string>
+    <string name="letter_done">Готово</string>
+    <string name="letter_clear_date">Очистити дату</string>
+    <string name="letter_recipient">Одержувач</string>
+    <string name="letter_resume">Резюме</string>
+    <string name="letter_no_resume">Без резюме</string>
+    <string name="letter_sender_linked">Використовувати дані з резюме</string>
+    <string name="letter_sender_hint">Пов’язані дані оновлюються разом із резюме. Вимкніть, щоб зберегти копію в цьому листі.</string>
+    <string name="letter_sender_no_resume">Ваше ім\'я та контактна інформація взяті з резюме.</string>
+    <string name="letter_change_failed">Не вдалося завантажити або зберегти цю зміну. Спробуйте ще раз.</string>
+    <string name="letter_retry">Повторити спробу</string>
+    <string name="letter_greeting_label">Звертання</string>
+    <string name="letter_sign_off_label">Завершальна фраза</string>
+    <string name="letter_use_default">Використовувати типове</string>
+    <string name="letter_framing_hint">Очистьте звертання або завершальну фразу, щоб їх не включати. Очищення завершальної фрази також вилучає автоматичний підпис.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d слово</item>
+        <item quantity="few">%1$d слова</item>
+        <item quantity="many">%1$d слів</item>
+        <item quantity="other">%1$d слова</item>
+    </plurals>
+    <string name="letter_length_empty">Більшість рекрутерів читають 180–320 слів.</string>
+    <string name="letter_length_short">Коротко і прямо. Добре, якщо оголошення про роботу вимагає стислості.</string>
+    <string name="letter_length_comfortable">Зручна довжина, і вона поміщається на одній сторінці.</string>
+    <string name="letter_length_long">Задовго. Приберіть найменш конкретний абзац.</string>
+    <string name="letter_design_linked">Дизайн відповідає резюме. Змініть це в розділі «Дизайн».</string>
+    <string name="letter_design_own">Цей лист має власний дизайн. Змініть його в розділі «Дизайн».</string>
+    <string name="letter_pair">резюме + лист</string>
+    <string name="letter_pair_hint">Два PDF з відповідними назвами.</string>
+    <string name="letter_pair_failed">Не вдалося експортувати обидва файли. Якщо збереження частково виконано, перевірте вибрану папку перед повторною спробою.</string>
+</resources>

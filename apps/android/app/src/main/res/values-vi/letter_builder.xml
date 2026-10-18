@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Viết</string>
+    <string name="letter_application">Hồ sơ ứng tuyển</string>
+    <string name="letter_no_application">Không có hồ sơ ứng tuyển</string>
+    <string name="letter_recipient_name">Tên hoặc đội</string>
+    <string name="letter_company">Công ty</string>
+    <string name="letter_date">Ngày</string>
+    <string name="letter_done">Xong</string>
+    <string name="letter_clear_date">Xóa ngày</string>
+    <string name="letter_recipient">Người nhận</string>
+    <string name="letter_resume">Sơ yếu lý lịch</string>
+    <string name="letter_no_resume">Không có sơ yếu lý lịch</string>
+    <string name="letter_sender_linked">Dùng thông tin từ sơ yếu lý lịch</string>
+    <string name="letter_sender_hint">Thông tin liên kết sẽ cập nhật khi sơ yếu lý lịch thay đổi. Tắt để giữ một bản sao trong thư này.</string>
+    <string name="letter_sender_no_resume">Tên và chi tiết liên lạc của bạn đến từ một bản lý lịch.</string>
+    <string name="letter_change_failed">Không thể tải hoặc lưu thay đổi đó. Hãy thử lại.</string>
+    <string name="letter_retry">Thử lại</string>
+    <string name="letter_greeting_label">Lời chào</string>
+    <string name="letter_sign_off_label">Lời kết</string>
+    <string name="letter_use_default">Dùng mặc định</string>
+    <string name="letter_framing_hint">Xóa lời chào hoặc lời kết để bỏ qua. Xóa lời kết cũng sẽ xóa chữ ký tự động.</string>
+    <plurals name="letter_word_count">
+        <item quantity="other">%1$d từ</item>
+    </plurals>
+    <string name="letter_length_empty">Hầu hết nhà tuyển dụng đọc 180–320 từ.</string>
+    <string name="letter_length_short">Ngắn gọn và trực tiếp. Tốt thôi nếu tin tuyển dụng yêu cầu ngắn gọn.</string>
+    <string name="letter_length_comfortable">Độ dài vừa phải và vừa vặn trên một trang.</string>
+    <string name="letter_length_long">Thư hơi dài. Hãy cắt đoạn kém cụ thể nhất.</string>
+    <string name="letter_design_linked">Thiết kế theo sơ yếu lý lịch. Thay đổi trong Thiết kế.</string>
+    <string name="letter_design_own">Thư này có thiết kế riêng. Thay đổi trong Thiết kế.</string>
+    <string name="letter_pair">sơ yếu lý lịch + thư</string>
+    <string name="letter_pair_hint">Hai tệp PDF, đặt tên tương ứng.</string>
+    <string name="letter_pair_failed">Không thể xuất cả hai tệp. Nếu việc lưu đã hoàn tất một phần, hãy kiểm tra thư mục đã chọn trước khi thử lại.</string>
+</resources>

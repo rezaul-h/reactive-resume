@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Συγγραφή</string>
+    <string name="letter_application">Αίτηση</string>
+    <string name="letter_no_application">Καμία αίτηση εργασίας</string>
+    <string name="letter_recipient_name">Όνομα ή ομάδα</string>
+    <string name="letter_company">Εταιρεία</string>
+    <string name="letter_date">Ημερομηνία</string>
+    <string name="letter_done">Τέλος</string>
+    <string name="letter_clear_date">Απαλοιφή ημερομηνίας</string>
+    <string name="letter_recipient">Παραλήπτης</string>
+    <string name="letter_resume">Βιογραφικό σημείωμα</string>
+    <string name="letter_no_resume">Χωρίς βιογραφικό</string>
+    <string name="letter_sender_linked">Χρήση στοιχείων από το βιογραφικό</string>
+    <string name="letter_sender_hint">Τα συνδεδεμένα στοιχεία ενημερώνονται όταν ενημερώνεται το βιογραφικό. Απενεργοποιήστε το για να κρατήσετε ένα αντίγραφο σε αυτήν την επιστολή.</string>
+    <string name="letter_sender_no_resume">Το όνομα και τα στοιχεία επικοινωνίας σας προέρχονται από ένα βιογραφικό.</string>
+    <string name="letter_change_failed">Δεν ήταν δυνατή η φόρτωση ή η αποθήκευση αυτής της αλλαγής. Δοκιμάστε ξανά.</string>
+    <string name="letter_retry">Επανάληψη</string>
+    <string name="letter_greeting_label">Προσφώνηση</string>
+    <string name="letter_sign_off_label">Αποχαιρετισμός</string>
+    <string name="letter_use_default">Χρήση προεπιλογής</string>
+    <string name="letter_framing_hint">Διαγράψτε την προσφώνηση ή τον αποχαιρετισμό για να παραλειφθεί. Η διαγραφή του αποχαιρετισμού αφαιρεί και την αυτόματη υπογραφή.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d λέξη</item>
+        <item quantity="other">%1$d λέξεις</item>
+    </plurals>
+    <string name="letter_length_empty">Οι περισσότεροι υπεύθυνοι προσλήψεων διαβάζουν 180–320 λέξεις.</string>
+    <string name="letter_length_short">Σύντομο και άμεσο. Ωραία εάν η αγγελία εργασίας ζητά συντομία.</string>
+    <string name="letter_length_comfortable">Άνετο μήκος και χωράει σε μία σελίδα.</string>
+    <string name="letter_length_long">Γίνεται μεγάλη. Κόψτε την πιο γενική παράγραφο.</string>
+    <string name="letter_design_linked">Η σχεδίαση ακολουθεί το βιογραφικό. Αλλάξτε το στον Σχεδιασμό.</string>
+    <string name="letter_design_own">Αυτή η επιστολή έχει δική της σχεδίαση. Αλλάξτε την στον Σχεδιασμό.</string>
+    <string name="letter_pair">βιογραφικό + επιστολή</string>
+    <string name="letter_pair_hint">Δύο PDF, με αντίστοιχα ονόματα.</string>
+    <string name="letter_pair_failed">Δεν ήταν δυνατή η εξαγωγή και των δύο αρχείων. Αν η αποθήκευση ολοκληρώθηκε εν μέρει, ελέγξτε τον επιλεγμένο φάκελο πριν δοκιμάσετε ξανά.</string>
+</resources>

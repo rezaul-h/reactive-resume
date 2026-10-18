@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Gépelés</string>
+    <string name="ai_voice_speak">Beszéd</string>
+    <string name="ai_voice_record">Vedd fel a válaszod</string>
+    <string name="ai_voice_stop">Felvétel leállítása</string>
+    <string name="ai_voice_recording">Felvétel · %1$s</string>
+    <string name="ai_voice_recording_hint">Állítsd le, ha végeztél. Addig semmit sem küldünk el.</string>
+    <string name="ai_voice_hint">Legfeljebb 2 perc.</string>
+    <string name="ai_voice_hint_device">Legfeljebb 2 perc. Az eszközöd diktálási funkciója szöveggé alakítja a beszédedet.</string>
+    <string name="ai_voice_choose_file">Válassz egy legfeljebb 2 MB-os hangfájlt</string>
+    <string name="ai_voice_started">Felvétel elindult</string>
+    <string name="ai_voice_stopped">Leállítva: %1$s</string>
+    <string name="ai_voice_limit">A felvétel leállt a 2 perces korlátnál. Az elmondottak átírása folyamatban.</string>
+    <string name="ai_voice_left_app">A felvétel leállt, mert kiléptél az appból. Semmi sem került elküldésre.</string>
+    <string name="ai_voice_empty">A felvétel üres volt vagy 2 MB-nál nagyobb. Próbálj rövidebb választ.</string>
+    <string name="ai_voice_nothing_heard">Nem hallottunk semmit. Próbáld újra, vagy írd be a válaszod.</string>
+    <string name="ai_voice_no_dictation">Ez az eszköz nem támogatja a diktálást. Gépeld be a válaszodat, vagy adj hozzá a Beállításokban egy beszédet átírni képes AI-kapcsolatot.</string>
+    <string name="ai_voice_start_failed">Nem sikerült elindítani a felvételt. Válassz hangfájlt, vagy írd be a válaszod.</string>
+    <string name="ai_voice_file_type">Válassz egy legfeljebb 2 MB-os WebM, MP4, M4A, MP3, WAV vagy Ogg fájlt.</string>
+    <string name="ai_voice_blocked">A mikrofonhozzáférés ki van kapcsolva. Engedélyezd a Beállításokban, vagy gépeld be a válaszodat.</string>
+    <string name="ai_voice_open_settings">Beállítások megnyitása</string>
+    <string name="ai_voice_type_instead">Inkább begépelem</string>
+    <string name="ai_voice_transcribing">Átírás ezzel: %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Nem sikerült az átírás. A felvételed még itt van.</string>
+    <string name="ai_voice_transcribed">Átírva</string>
+    <string name="ai_voice_check">használat előtt ellenőrizd a számokat és a neveket</string>
+    <string name="ai_voice_digits">Számokat számjegyekkel írj</string>
+    <string name="ai_voice_again">Újrafelvétel</string>
+    <string name="ai_voice_privacy_device">Az eszközöd alakítja szöveggé a beszédedet. A beszédszolgáltatása feldolgozhatja a hangot (a legtöbb Android-eszközön a Google).</string>
+    <string name="ai_voice_privacy_server">A felvételed ide kerül átírásra: %1$s, ami tokeneket használhat azon a fiókon.</string>
+    <string name="ai_voice_feedback_note">A Visszajelzés kérése elküldi a kérdést, a válaszodat, ezt az álláshirdetést és a történeteidet az AI-kapcsolatodnak.</string>
+    <string name="ai_voice_stop_audio">Hang leállítása</string>
+    <string name="ai_voice_speak_failed">A felolvasott hang nem érhető el. Folytasd az írott kérdéssel.</string>
+    <string name="ai_voice_settings">Hangbeállítások</string>
+    <string name="ai_voice_transcribe_with">Válaszok átírása ezzel</string>
+    <string name="ai_voice_read_with">Kérdések felolvasása ezzel</string>
+    <string name="ai_voice_device">A te eszközöd</string>
+    <string name="ai_voice_keep">Maradjon a felvétel ezen a képernyőn, hogy elmenthessem</string>
+    <string name="ai_voice_save_recording">Mentés</string>
+    <string name="ai_voice_settings_note">A kapcsolatok külön számlázzák a beszédet, és tokeneket használhatnak a fiókodon. Az eszközöd beszédfelismerése ingyenes, de a beszédszolgáltatása feldolgozhatja a hangot. A szerver az átiratokat tárolja, a felvételeket soha.</string>
+</resources>

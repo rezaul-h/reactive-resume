@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Vtipkaj</string>
+    <string name="ai_voice_speak">Govori</string>
+    <string name="ai_voice_record">Posnemite svoj odgovor</string>
+    <string name="ai_voice_stop">Ustavi snemanje</string>
+    <string name="ai_voice_recording">Snemanje · %1$s</string>
+    <string name="ai_voice_recording_hint">Ustavite, ko končate. Do takrat se nič ne pošlje.</string>
+    <string name="ai_voice_hint">Do 2 minuti.</string>
+    <string name="ai_voice_hint_device">Do 2 minuti. Narekovanje v vaši napravi pretvori govor v besedilo.</string>
+    <string name="ai_voice_choose_file">Izberite zvočno datoteko do 2 MB</string>
+    <string name="ai_voice_started">Snemanje se je začelo</string>
+    <string name="ai_voice_stopped">Ustavljeno pri %1$s</string>
+    <string name="ai_voice_limit">Snemanje se je ustavilo pri omejitvi 2 minut. Prepisujem, kar ste povedali.</string>
+    <string name="ai_voice_left_app">Snemanje se je ustavilo, ker ste zapustili aplikacijo. Nič ni bilo poslano.</string>
+    <string name="ai_voice_empty">Posnetek je bil prazen ali večji od 2 MB. Poskusite s krajšim odgovorom.</string>
+    <string name="ai_voice_nothing_heard">Nič ni bilo slišati. Poskusite znova ali vtipkajte odgovor.</string>
+    <string name="ai_voice_no_dictation">Ta naprava ne podpira narekovanja. Vtipkajte odgovor ali v Nastavitvah dodajte povezavo AI, ki zna prepisati govor.</string>
+    <string name="ai_voice_start_failed">Snemanja ni bilo mogoče začeti. Izberite zvočno datoteko ali vtipkajte odgovor.</string>
+    <string name="ai_voice_file_type">Izberite datoteko WebM, MP4, M4A, MP3, WAV ali Ogg do 2 MB.</string>
+    <string name="ai_voice_blocked">Dostop do mikrofona je izklopljen. Dovolite ga v Nastavitvah ali vtipkajte odgovor.</string>
+    <string name="ai_voice_open_settings">Odpri Nastavitve</string>
+    <string name="ai_voice_type_instead">Raje vtipkaj</string>
+    <string name="ai_voice_transcribing">Prepisovanje s ponudnikom %1$s …</string>
+    <string name="ai_voice_transcribe_failed">Prepis ni uspel. Vaš posnetek je še vedno tukaj.</string>
+    <string name="ai_voice_transcribed">Prepisano</string>
+    <string name="ai_voice_check">pred uporabo preverite številke in imena</string>
+    <string name="ai_voice_digits">Številke piši s števkami</string>
+    <string name="ai_voice_again">Posnemi znova</string>
+    <string name="ai_voice_privacy_device">Vaša naprava pretvori govor v besedilo. Njena govorna storitev lahko obdela zvok (na večini naprav Android Google).</string>
+    <string name="ai_voice_privacy_server">Vaš posnetek gre za prepis k %1$s, kar lahko porabi žetone v tem računu.</string>
+    <string name="ai_voice_feedback_note">Pridobi povratne informacije pošlje vprašanje, vaš odgovor, ta oglas in vaše zgodbe vaši povezavi AI.</string>
+    <string name="ai_voice_stop_audio">Ustavi zvok</string>
+    <string name="ai_voice_speak_failed">Govorjeni zvok ni na voljo. Nadaljujte z besedilnim vprašanjem.</string>
+    <string name="ai_voice_settings">Nastavitve glasu</string>
+    <string name="ai_voice_transcribe_with">Odgovore prepisuje</string>
+    <string name="ai_voice_read_with">Vprašanja bere</string>
+    <string name="ai_voice_device">Vaša naprava</string>
+    <string name="ai_voice_keep">Obdrži posnetek na tem zaslonu, da ga lahko shranim</string>
+    <string name="ai_voice_save_recording">Shrani</string>
+    <string name="ai_voice_settings_note">Povezave govor obračunajo posebej in lahko porabijo žetone v vašem računu. Govor v vaši napravi je brezplačen, vendar lahko njena govorna storitev obdela zvok. Strežnik hrani prepise, nikoli posnetkov.</string>
+</resources>

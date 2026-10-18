@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">เขียน</string>
+    <string name="letter_application">ใบสมัคร</string>
+    <string name="letter_no_application">ไม่มีใบสมัคร</string>
+    <string name="letter_recipient_name">ชื่อหรือทีม</string>
+    <string name="letter_company">บริษัท</string>
+    <string name="letter_date">วันที่</string>
+    <string name="letter_done">เสร็จแล้ว</string>
+    <string name="letter_clear_date">ล้างวันที่</string>
+    <string name="letter_recipient">ผู้รับ</string>
+    <string name="letter_resume">ประวัติย่อ</string>
+    <string name="letter_no_resume">ไม่มีเรซูเม่</string>
+    <string name="letter_sender_linked">ใช้ข้อมูลจากเรซูเม่</string>
+    <string name="letter_sender_hint">ข้อมูลที่เชื่อมโยงจะอัปเดตตามเรซูเม่ ปิดเพื่อเก็บสำเนาไว้ในจดหมายนี้</string>
+    <string name="letter_sender_no_resume">ชื่อและรายละเอียดการติดต่อของคุณมาจากประวัติย่อ</string>
+    <string name="letter_change_failed">โหลดหรือบันทึกการเปลี่ยนแปลงนั้นไม่ได้ ลองอีกครั้ง</string>
+    <string name="letter_retry">ลองใหม่อีกครั้ง</string>
+    <string name="letter_greeting_label">คำขึ้นต้น</string>
+    <string name="letter_sign_off_label">คำลงท้าย</string>
+    <string name="letter_use_default">ใช้ค่าเริ่มต้น</string>
+    <string name="letter_framing_hint">ล้างคำขึ้นต้นหรือคำลงท้ายเพื่อละไว้ การล้างคำลงท้ายจะลบลายเซ็นอัตโนมัติด้วย</string>
+    <plurals name="letter_word_count">
+        <item quantity="other">%1$d คำ</item>
+    </plurals>
+    <string name="letter_length_empty">ผู้สรรหาส่วนใหญ่อ่าน 180–320 คำ</string>
+    <string name="letter_length_short">สั้นและตรง. ก็ได้ถ้าประกาศรับสมัครงานขอความกระชับ</string>
+    <string name="letter_length_comfortable">ความยาวพอดีและพอดีกับหน้าเดียว</string>
+    <string name="letter_length_long">เริ่มยาวแล้ว ตัดย่อหน้าที่เจาะจงน้อยที่สุดออก</string>
+    <string name="letter_design_linked">การออกแบบตามเรซูเม่ เปลี่ยนได้ในการออกแบบ</string>
+    <string name="letter_design_own">จดหมายนี้มีการออกแบบของตัวเอง เปลี่ยนได้ในการออกแบบ</string>
+    <string name="letter_pair">ประวัติย่อ + จดหมาย</string>
+    <string name="letter_pair_hint">PDF สองไฟล์ ตั้งชื่อให้ตรงกัน</string>
+    <string name="letter_pair_failed">ส่งออกทั้งสองไฟล์ไม่ได้ หากบันทึกไปบางส่วนแล้ว ให้ตรวจสอบโฟลเดอร์ที่เลือกก่อนลองใหม่</string>
+</resources>

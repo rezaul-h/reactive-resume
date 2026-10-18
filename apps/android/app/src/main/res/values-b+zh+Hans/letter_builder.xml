@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">撰写</string>
+    <string name="letter_application">申请</string>
+    <string name="letter_no_application">无申请</string>
+    <string name="letter_recipient_name">姓名或团队</string>
+    <string name="letter_company">公司</string>
+    <string name="letter_date">日期</string>
+    <string name="letter_done">完成</string>
+    <string name="letter_clear_date">清除日期</string>
+    <string name="letter_recipient">收件人</string>
+    <string name="letter_resume">简历</string>
+    <string name="letter_no_resume">没有简历</string>
+    <string name="letter_sender_linked">使用简历中的信息</string>
+    <string name="letter_sender_hint">关联的信息会随简历更新。关闭后将在这封求职信中保留一份副本。</string>
+    <string name="letter_sender_no_resume">您的姓名和联系方式来自简历。</string>
+    <string name="letter_change_failed">无法加载或保存该更改，请重试。</string>
+    <string name="letter_retry">重试</string>
+    <string name="letter_greeting_label">称呼</string>
+    <string name="letter_sign_off_label">结束语</string>
+    <string name="letter_use_default">使用默认值</string>
+    <string name="letter_framing_hint">清空称呼或结束语即可省略。清空结束语也会移除自动签名。</string>
+    <plurals name="letter_word_count">
+        <item quantity="other">%1$d 个字</item>
+    </plurals>
+    <string name="letter_length_empty">大多数招聘人员会阅读 180–320 个词。</string>
+    <string name="letter_length_short">简短而直接。如果招聘启事要求简洁，那没问题。</string>
+    <string name="letter_length_comfortable">长度舒适，适合一页纸。</string>
+    <string name="letter_length_long">篇幅有点长了。请删掉最不具体的段落。</string>
+    <string name="letter_design_linked">设计跟随简历。请在“设计”中更改。</string>
+    <string name="letter_design_own">这封求职信有自己的设计。请在“设计”中更改。</string>
+    <string name="letter_pair">简历+信件</string>
+    <string name="letter_pair_hint">两份 PDF，名称相互对应。</string>
+    <string name="letter_pair_failed">无法导出两个文件。如果已部分保存，请在重试前检查所选的文件夹。</string>
+</resources>

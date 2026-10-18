@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">लेख्नुहोस्</string>
+    <string name="letter_application">आवेदन</string>
+    <string name="letter_no_application">जागिरको आवेदन छैन</string>
+    <string name="letter_recipient_name">नाम वा टोली</string>
+    <string name="letter_company">कम्पनी</string>
+    <string name="letter_date">मिति</string>
+    <string name="letter_done">सकियो</string>
+    <string name="letter_clear_date">मिति हटाउनुहोस्</string>
+    <string name="letter_recipient">प्राप्तकर्ता</string>
+    <string name="letter_resume">बायोडाटा</string>
+    <string name="letter_no_resume">बायोडाटा छैन</string>
+    <string name="letter_sender_linked">बायोडाटाको विवरण प्रयोग गर्नुहोस्</string>
+    <string name="letter_sender_hint">जोडिएको विवरण बायोडाटासँगै अद्यावधिक हुन्छ। यो पत्रमा प्रतिलिपि राख्न बन्द गर्नुहोस्।</string>
+    <string name="letter_sender_no_resume">तपाईंको नाम र सम्पर्क विवरण बायोडाटाबाट आउँछन्।</string>
+    <string name="letter_change_failed">त्यो परिवर्तन लोड वा सुरक्षित गर्न सकिएन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="letter_retry">पुन: प्रयास गर्नुहोस्</string>
+    <string name="letter_greeting_label">अभिवादन</string>
+    <string name="letter_sign_off_label">समापन</string>
+    <string name="letter_use_default">पूर्वनिर्धारित प्रयोग गर्नुहोस्</string>
+    <string name="letter_framing_hint">अभिवादन वा समापन हटाउन त्यसलाई खाली गर्नुहोस्। समापन खाली गर्दा स्वचालित हस्ताक्षर पनि हट्छ।</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d शब्द</item>
+        <item quantity="other">%1$d शब्द</item>
+    </plurals>
+    <string name="letter_length_empty">धेरैजसो भर्तीकर्ताहरू 180–320 शब्द पढ्छन्।</string>
+    <string name="letter_length_short">छोटो र प्रत्यक्ष। काम पोस्टिङले संक्षिप्तताको लागि सोध्यो भने ठीक छ।</string>
+    <string name="letter_length_comfortable">एक आरामदायक लम्बाइ, र यो एक पृष्ठ मा फिट हुन्छ।</string>
+    <string name="letter_length_long">लामो हुँदैछ। सबैभन्दा कम विशिष्ट अनुच्छेद हटाउनुहोस्।</string>
+    <string name="letter_design_linked">डिजाइन बायोडाटाअनुसार छ। यसलाई डिजाइनमा बदल्नुहोस्।</string>
+    <string name="letter_design_own">यो पत्रको आफ्नै डिजाइन छ। यसलाई डिजाइनमा बदल्नुहोस्।</string>
+    <string name="letter_pair">रिज्युम + अक्षर</string>
+    <string name="letter_pair_hint">दुई PDF, मिल्दो नाम सहित।</string>
+    <string name="letter_pair_failed">दुवै फाइल निर्यात गर्न सकिएन। आंशिक रूपमा सुरक्षित भएको भए, फेरि प्रयास गर्नुअघि छानिएको फोल्डर जाँच गर्नुहोस्।</string>
+</resources>

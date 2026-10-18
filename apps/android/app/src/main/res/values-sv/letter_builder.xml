@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Skriv</string>
+    <string name="letter_application">Ansökan</string>
+    <string name="letter_no_application">Ingen ansökan</string>
+    <string name="letter_recipient_name">Namn eller lag</string>
+    <string name="letter_company">Företag</string>
+    <string name="letter_date">Datum</string>
+    <string name="letter_done">Klar</string>
+    <string name="letter_clear_date">Rensa datum</string>
+    <string name="letter_recipient">Mottagare</string>
+    <string name="letter_resume">CV</string>
+    <string name="letter_no_resume">Inget CV</string>
+    <string name="letter_sender_linked">Använd uppgifter från CV:t</string>
+    <string name="letter_sender_hint">Länkade uppgifter uppdateras när CV:t gör det. Stäng av för att behålla en kopia i det här brevet.</string>
+    <string name="letter_sender_no_resume">Ditt namn och kontaktuppgifter kommer från ett CV.</string>
+    <string name="letter_change_failed">Kunde inte läsa in eller spara ändringen. Försök igen.</string>
+    <string name="letter_retry">Försök igen</string>
+    <string name="letter_greeting_label">Hälsningsfras</string>
+    <string name="letter_sign_off_label">Avslutningsfras</string>
+    <string name="letter_use_default">Använd standard</string>
+    <string name="letter_framing_hint">Töm hälsningsfrasen eller avslutningsfrasen för att utelämna den. Om du tömmer avslutningsfrasen tas även den automatiska signaturen bort.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d ord</item>
+        <item quantity="other">%1$d ord</item>
+    </plurals>
+    <string name="letter_length_empty">De flesta rekryterare läser 180–320 ord.</string>
+    <string name="letter_length_short">Kort och direkt. Bra om platsannonsen ber om korthet.</string>
+    <string name="letter_length_comfortable">En bekväm längd, och den passar på en sida.</string>
+    <string name="letter_length_long">Det börjar bli långt. Stryk det minst specifika stycket.</string>
+    <string name="letter_design_linked">Designen följer CV:t. Ändra detta i Design.</string>
+    <string name="letter_design_own">Det här brevet har en egen design. Ändra den i Design.</string>
+    <string name="letter_pair">CV + bokstav</string>
+    <string name="letter_pair_hint">Två PDF:er, namngivna så att de matchar.</string>
+    <string name="letter_pair_failed">Kunde inte exportera båda filerna. Om sparandet delvis slutfördes, kontrollera den valda mappen innan du försöker igen.</string>
+</resources>

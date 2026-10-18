@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Vybrať</string>
+    <string name="write_06fb1a259b" formatted="false">Nahrať originál</string>
+    <string name="write_0a024e54cb" formatted="false">Nahrať obrázok</string>
+    <string name="write_18f3427625" formatted="false">Silnejší príbeh už čoskoro</string>
+    <string name="write_1b8593617e" formatted="false">Ďalšie formátovanie</string>
+    <string name="write_2211f8f0e6" formatted="false">mar 2022, 03/2022, 2022-03 alebo 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Presunúť nadol</string>
+    <string name="write_2cedac205b" formatted="false">Vymazať vlastné pole</string>
+    <string name="write_2d73af982f" formatted="false">Fotka, orezanie, tvar a okraj</string>
+    <string name="write_2ebb22b3bc" formatted="false">Odstrániť fotografiu</string>
+    <string name="write_404c66f0e4" formatted="false">Upraviť sekciu</string>
+    <string name="write_4055aab01e" formatted="false">Môžete to obnoviť pomocou Späť.</string>
+    <string name="write_41c79292db" formatted="false">Odstrániť túto fotku?</string>
+    <string name="write_5301648dcf" formatted="false">Upraviť</string>
+    <string name="write_538b47ced8" formatted="false">Pridať odkaz</string>
+    <string name="write_5fcebeefad" formatted="false">Základy</string>
+    <string name="write_61852524b8" formatted="false">Fotografia</string>
+    <string name="write_61cc55aa04" formatted="false">Pridať</string>
+    <string name="write_64c72b0650" formatted="false">Pridať vlastné pole</string>
+    <string name="write_76eb2efe35" formatted="false">Vytvoriť sekciu</string>
+    <string name="write_77dfd2135f" formatted="false">Zrušiť</string>
+    <string name="write_832a800d51" formatted="false">Písať ďalej</string>
+    <string name="write_884a4afe4e" formatted="false">Táto sekcia bola odstránená.</string>
+    <string name="write_8ae95d8612" formatted="false">Potiahnutím zmeníte polohu. Pred nahratím priblížte roztiahnutím prstov.</string>
+    <string name="write_8c6a8ea298" formatted="false">Pridať záznam</string>
+    <string name="write_8d48d1f9e7" formatted="false">Odstrániť odkaz</string>
+    <string name="write_972d57379d" formatted="false">Duplikovať</string>
+    <string name="write_a911f9eac3" formatted="false">Vylepšiť pomocou AI</string>
+    <string name="write_b0047cec1d" formatted="false">Vybrať ikonu</string>
+    <string name="write_b4383fdac3" formatted="false">Pridať kľúčové slovo</string>
+    <string name="write_b4f57cd0cd" formatted="false">Presunúť nahor</string>
+    <string name="write_bae451f8fe" formatted="false">Vymazať formátovanie textu</string>
+    <string name="write_d0517071aa" formatted="false">Odkaz</string>
+    <string name="write_d0a00499af" formatted="false">Použiť mesiac</string>
+    <string name="write_d4dc2f5d89" formatted="false">Zatiaľ žiadne položky. Pridajte jednu a začnite písať.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Pridať pozíciu</string>
+    <string name="write_e1da9275bc" formatted="false">Zvýraznenie</string>
+    <string name="write_e963907dac" formatted="false">Odstrániť</string>
+    <string name="write_f2cd7c777e" formatted="false">Pridať sekciu</string>
+    <string name="write_f42ba6ce79" formatted="false">Vymazať tento obsah?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Vymazať</string>
+    <string name="write_f9310bf74c" formatted="false">Vymazať vlastnú sekciu</string>
+    <string name="write_f9b58557fc" formatted="false">Orezať a nahrať</string>
+    <string name="write_fbf0667eaa" formatted="false">Vymazať pozíciu</string>
+    <string name="write_label_area" formatted="false">Oblasť štúdia</string>
+    <string name="write_label_awarder" formatted="false">Udeľovateľ</string>
+    <string name="write_label_awards" formatted="false">Ocenenia</string>
+    <string name="write_label_certifications" formatted="false">Certifikácie</string>
+    <string name="write_label_company" formatted="false">Spoločnosť</string>
+    <string name="write_label_contain" formatted="false">Prispôsobiť</string>
+    <string name="write_label_content" formatted="false">Obsah</string>
+    <string name="write_label_cover" formatted="false">Vyplniť</string>
+    <string name="write_label_customfields" formatted="false">Vlastné polia</string>
+    <string name="write_label_default" formatted="false">Predvolené</string>
+    <string name="write_label_degree" formatted="false">Titul</string>
+    <string name="write_label_description" formatted="false">Popis</string>
+    <string name="write_label_education" formatted="false">Vzdelanie</string>
+    <string name="write_label_email" formatted="false">E‑mail</string>
+    <string name="write_label_end" formatted="false">Koniec</string>
+    <string name="write_label_experience" formatted="false">Skúsenosti</string>
+    <string name="write_label_fluency" formatted="false">Jazyková úroveň</string>
+    <string name="write_label_grade" formatted="false">Známka</string>
+    <string name="write_label_headline" formatted="false">Titulok</string>
+    <string name="write_label_iconcolor" formatted="false">Farba ikony</string>
+    <string name="write_label_inline" formatted="false">V texte</string>
+    <string name="write_label_interests" formatted="false">Záujmy</string>
+    <string name="write_label_issuer" formatted="false">Vydavateľ</string>
+    <string name="write_label_keeptogether" formatted="false">Držať pohromade</string>
+    <string name="write_label_language" formatted="false">Jazyk</string>
+    <string name="write_label_languages" formatted="false">Jazyky</string>
+    <string name="write_label_list" formatted="false">Zoznam</string>
+    <string name="write_label_location" formatted="false">Lokalita</string>
+    <string name="write_label_main" formatted="false">Hlavná</string>
+    <string name="write_label_name" formatted="false">Názov</string>
+    <string name="write_label_network" formatted="false">Sieť</string>
+    <string name="write_label_organization" formatted="false">Organizácia</string>
+    <string name="write_label_phone" formatted="false">Telefón</string>
+    <string name="write_label_position" formatted="false">Pozícia</string>
+    <string name="write_label_proficiency" formatted="false">Úroveň znalosti</string>
+    <string name="write_label_profiles" formatted="false">Profily</string>
+    <string name="write_label_projects" formatted="false">Projekty</string>
+    <string name="write_label_publications" formatted="false">Publikácie</string>
+    <string name="write_label_publisher" formatted="false">Vydavateľ</string>
+    <string name="write_label_recipient" formatted="false">Príjemca</string>
+    <string name="write_label_references" formatted="false">Referencie</string>
+    <string name="write_label_school" formatted="false">Škola</string>
+    <string name="write_label_showheading" formatted="false">Zobraziť nadpis</string>
+    <string name="write_label_sidebar" formatted="false">Bočný panel</string>
+    <string name="write_label_skills" formatted="false">Zručnosti</string>
+    <string name="write_label_start" formatted="false">Začiatok</string>
+    <string name="write_label_startonnewpage" formatted="false">Začať na novej stránke</string>
+    <string name="write_label_summary" formatted="false">Zhrnutie</string>
+    <string name="write_label_title" formatted="false">Názov</string>
+    <string name="write_label_username" formatted="false">Používateľské meno</string>
+    <string name="write_label_volunteer" formatted="false">Dobrovoľníctvo</string>
+</resources>

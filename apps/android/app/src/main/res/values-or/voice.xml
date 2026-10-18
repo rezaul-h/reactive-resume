@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">ଟାଇପ୍ କରନ୍ତୁ</string>
+    <string name="ai_voice_speak">କୁହନ୍ତୁ</string>
+    <string name="ai_voice_record">ଆପଣଙ୍କ ଉତ୍ତର ରେକର୍ଡ କରନ୍ତୁ</string>
+    <string name="ai_voice_stop">ରେକର୍ଡିଂ ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="ai_voice_recording">ରେକର୍ଡିଂ · %1$s</string>
+    <string name="ai_voice_recording_hint">ଶେଷ ହେଲେ ବନ୍ଦ କରନ୍ତୁ। ସେପର୍ଯ୍ୟନ୍ତ କିଛି ପଠାଯାଏ ନାହିଁ।</string>
+    <string name="ai_voice_hint">2 ମିନିଟ୍ ପର୍ଯ୍ୟନ୍ତ।</string>
+    <string name="ai_voice_hint_device">2 ମିନିଟ୍ ପର୍ଯ୍ୟନ୍ତ। ଆପଣଙ୍କ ଡିଭାଇସର ଡିକ୍ଟେସନ୍ ଆପଣଙ୍କ କଥାକୁ ଲେଖାରେ ପରିଣତ କରେ।</string>
+    <string name="ai_voice_choose_file">2 MB ପର୍ଯ୍ୟନ୍ତ ଏକ ଅଡିଓ ଫାଇଲ୍ ବାଛନ୍ତୁ</string>
+    <string name="ai_voice_started">ରେକର୍ଡିଂ ଆରମ୍ଭ ହେଲା</string>
+    <string name="ai_voice_stopped">%1$s ରେ ବନ୍ଦ ହେଲା</string>
+    <string name="ai_voice_limit">2 ମିନିଟ୍ ସୀମାରେ ରେକର୍ଡିଂ ବନ୍ଦ ହେଲା। ଆପଣ ଯାହା କହିଲେ ତାହା ଟ୍ରାନ୍ସକ୍ରାଇବ୍ କରୁଛି।</string>
+    <string name="ai_voice_left_app">ଆପଣ ଆପ୍ ଛାଡ଼ିଥିବାରୁ ରେକର୍ଡିଂ ବନ୍ଦ ହେଲା। କିଛି ପଠାଯାଇନାହିଁ।</string>
+    <string name="ai_voice_empty">ସେହି ରେକର୍ଡିଂ ଖାଲି ଥିଲା କିମ୍ବା 2 MBରୁ ଅଧିକ ଥିଲା। ଏକ ଛୋଟ ଉତ୍ତର ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="ai_voice_nothing_heard">କିଛି ଶୁଣାଗଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା ଆପଣଙ୍କ ଉତ୍ତର ଟାଇପ୍ କରନ୍ତୁ।</string>
+    <string name="ai_voice_no_dictation">ଏହି ଡିଭାଇସ୍ ଡିକ୍ଟେସନ୍ ନେଇପାରେ ନାହିଁ। ଆପଣଙ୍କ ଉତ୍ତର ଟାଇପ୍ କରନ୍ତୁ, କିମ୍ବା ସେଟିଂସ୍‌ରେ କଥାକୁ ଲେଖାରେ ପରିଣତ କରିପାରୁଥିବା ଏକ AI ସଂଯୋଗ ଯୋଡ଼ନ୍ତୁ।</string>
+    <string name="ai_voice_start_failed">ରେକର୍ଡିଂ ଆରମ୍ଭ କରିହେଲା ନାହିଁ। ଏକ ଅଡିଓ ଫାଇଲ୍ ବାଛନ୍ତୁ, କିମ୍ବା ଆପଣଙ୍କ ଉତ୍ତର ଟାଇପ୍ କରନ୍ତୁ।</string>
+    <string name="ai_voice_file_type">2 MB ପର୍ଯ୍ୟନ୍ତ ଏକ WebM, MP4, M4A, MP3, WAV କିମ୍ବା Ogg ଫାଇଲ୍ ବାଛନ୍ତୁ।</string>
+    <string name="ai_voice_blocked">ମାଇକ୍ରୋଫୋନ୍ ଆକ୍ସେସ୍ ବନ୍ଦ ଅଛି। ସେଟିଂସ୍‌ରେ ଅନୁମତି ଦିଅନ୍ତୁ, କିମ୍ବା ଆପଣଙ୍କ ଉତ୍ତର ଟାଇପ୍ କରନ୍ତୁ।</string>
+    <string name="ai_voice_open_settings">ସେଟିଂସ୍ ଖୋଲନ୍ତୁ</string>
+    <string name="ai_voice_type_instead">ବଦଳରେ ଟାଇପ୍ କରନ୍ତୁ</string>
+    <string name="ai_voice_transcribing">%1$s ସହ ଟ୍ରାନ୍ସକ୍ରାଇବ୍ ହେଉଛି…</string>
+    <string name="ai_voice_transcribe_failed">ଟ୍ରାନ୍ସକ୍ରାଇବ୍ କରିହେଲା ନାହିଁ। ଆପଣଙ୍କ ରେକର୍ଡିଂ ଏବେ ବି ଏଠାରେ ଅଛି।</string>
+    <string name="ai_voice_transcribed">ଟ୍ରାନ୍ସକ୍ରାଇବ୍ ହେଲା</string>
+    <string name="ai_voice_check">ବ୍ୟବହାର କରିବା ପୂର୍ବରୁ ସଂଖ୍ୟା ଓ ନାମ ଯାଞ୍ଚ କରନ୍ତୁ</string>
+    <string name="ai_voice_digits">ସଂଖ୍ୟାକୁ ଅଙ୍କରେ ଲେଖନ୍ତୁ</string>
+    <string name="ai_voice_again">ପୁଣି ରେକର୍ଡ କରନ୍ତୁ</string>
+    <string name="ai_voice_privacy_device">ଆପଣଙ୍କ ଡିଭାଇସ୍ ଆପଣଙ୍କ କଥାକୁ ଲେଖାରେ ପରିଣତ କରେ। ଏହାର ସ୍ପିଚ୍ ସେବା ଅଡିଓ ପ୍ରକ୍ରିୟାକରଣ କରିପାରେ (ଅଧିକାଂଶ Android ଡିଭାଇସରେ Google)।</string>
+    <string name="ai_voice_privacy_server">ଆପଣଙ୍କ ରେକର୍ଡିଂ ଟ୍ରାନ୍ସକ୍ରାଇବ୍ ପାଇଁ %1$s କୁ ଯାଏ, ଯାହା ସେହି ଆକାଉଣ୍ଟରେ ଟୋକେନ୍ ବ୍ୟବହାର କରିପାରେ।</string>
+    <string name="ai_voice_feedback_note">ମତାମତ ପାଆନ୍ତୁ ପ୍ରଶ୍ନ, ଆପଣଙ୍କ ଉତ୍ତର, ଏହି ବିଜ୍ଞାପନ ଏବଂ ଆପଣଙ୍କ କାହାଣୀ ଆପଣଙ୍କ AI ସଂଯୋଗକୁ ପଠାଏ।</string>
+    <string name="ai_voice_stop_audio">ଅଡିଓ ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="ai_voice_speak_failed">କଥିତ ଅଡିଓ ଉପଲବ୍ଧ ନାହିଁ। ଟେକ୍ସଟ୍ ପ୍ରଶ୍ନ ସହ ଜାରି ରଖନ୍ତୁ।</string>
+    <string name="ai_voice_settings">ସ୍ୱର ସେଟିଂସ୍</string>
+    <string name="ai_voice_transcribe_with">ଉତ୍ତର ଟ୍ରାନ୍ସକ୍ରାଇବ୍ କରିବା ପାଇଁ</string>
+    <string name="ai_voice_read_with">ପ୍ରଶ୍ନ ପଢ଼ିବା ପାଇଁ</string>
+    <string name="ai_voice_device">ଆପଣଙ୍କ ଡିଭାଇସ୍</string>
+    <string name="ai_voice_keep">ରେକର୍ଡିଂ ଏହି ସ୍କ୍ରିନରେ ରଖନ୍ତୁ ଯାହାଦ୍ୱାରା ମୁଁ ସଞ୍ଚୟ କରିପାରିବି</string>
+    <string name="ai_voice_save_recording">ସଞ୍ଚୟ କରନ୍ତୁ</string>
+    <string name="ai_voice_settings_note">ସଂଯୋଗଗୁଡ଼ିକ ସ୍ପିଚ୍ ପାଇଁ ଅଲଗା ବିଲ୍ କରେ ଏବଂ ଆପଣଙ୍କ ଆକାଉଣ୍ଟରେ ଟୋକେନ୍ ବ୍ୟବହାର କରିପାରେ। ଆପଣଙ୍କ ଡିଭାଇସର ସ୍ପିଚ୍ ମାଗଣା, କିନ୍ତୁ ଏହାର ସ୍ପିଚ୍ ସେବା ଅଡିଓ ପ୍ରକ୍ରିୟାକରଣ କରିପାରେ। ସର୍ଭର ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ ରଖେ, ରେକର୍ଡିଂ କେବେ ନୁହେଁ।</string>
+</resources>

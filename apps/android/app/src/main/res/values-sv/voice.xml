@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Skriv</string>
+    <string name="ai_voice_speak">Tala</string>
+    <string name="ai_voice_record">Spela in ditt svar</string>
+    <string name="ai_voice_stop">Stoppa inspelningen</string>
+    <string name="ai_voice_recording">Spelar in · %1$s</string>
+    <string name="ai_voice_recording_hint">Stoppa när du är klar. Inget skickas förrän dess.</string>
+    <string name="ai_voice_hint">Upp till 2 minuter.</string>
+    <string name="ai_voice_hint_device">Upp till 2 minuter. Enhetens diktering omvandlar ditt tal till text.</string>
+    <string name="ai_voice_choose_file">Välj en ljudfil på högst 2 MB</string>
+    <string name="ai_voice_started">Inspelningen startade</string>
+    <string name="ai_voice_stopped">Stoppade vid %1$s</string>
+    <string name="ai_voice_limit">Inspelningen stoppades vid gränsen på 2 minuter. Transkriberar det du sa.</string>
+    <string name="ai_voice_left_app">Inspelningen stoppades eftersom du lämnade appen. Inget skickades.</string>
+    <string name="ai_voice_empty">Inspelningen var tom eller större än 2 MB. Prova ett kortare svar.</string>
+    <string name="ai_voice_nothing_heard">Inget hördes. Försök igen eller skriv ditt svar.</string>
+    <string name="ai_voice_no_dictation">Den här enheten kan inte ta diktamen. Skriv ditt svar eller lägg till en AI-anslutning som kan transkribera tal i Inställningar.</string>
+    <string name="ai_voice_start_failed">Det gick inte att starta inspelningen. Välj en ljudfil eller skriv ditt svar.</string>
+    <string name="ai_voice_file_type">Välj en WebM-, MP4-, M4A-, MP3-, WAV- eller Ogg-fil på högst 2 MB.</string>
+    <string name="ai_voice_blocked">Mikrofonåtkomst är avstängd. Tillåt den i Inställningar eller skriv ditt svar.</string>
+    <string name="ai_voice_open_settings">Öppna Inställningar</string>
+    <string name="ai_voice_type_instead">Skriv i stället</string>
+    <string name="ai_voice_transcribing">Transkriberar med %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Det gick inte att transkribera. Din inspelning finns kvar här.</string>
+    <string name="ai_voice_transcribed">Transkriberat</string>
+    <string name="ai_voice_check">kontrollera siffror och namn innan du använder det</string>
+    <string name="ai_voice_digits">Skriv tal med siffror</string>
+    <string name="ai_voice_again">Spela in igen</string>
+    <string name="ai_voice_privacy_device">Din enhet omvandlar ditt tal till text. Dess taltjänst kan bearbeta ljudet (Google på de flesta Android-enheter).</string>
+    <string name="ai_voice_privacy_server">Din inspelning skickas till %1$s för att transkriberas, vilket kan förbruka tokens på det kontot.</string>
+    <string name="ai_voice_feedback_note">Få feedback skickar frågan, ditt svar, den här jobbannonsen och dina berättelser till din AI-anslutning.</string>
+    <string name="ai_voice_stop_audio">Stoppa ljudet</string>
+    <string name="ai_voice_speak_failed">Uppläst ljud är inte tillgängligt. Fortsätt med textfrågan.</string>
+    <string name="ai_voice_settings">Röstinställningar</string>
+    <string name="ai_voice_transcribe_with">Transkribera svar med</string>
+    <string name="ai_voice_read_with">Läs upp frågor med</string>
+    <string name="ai_voice_device">Din enhet</string>
+    <string name="ai_voice_keep">Behåll inspelningen på den här skärmen så att jag kan spara den</string>
+    <string name="ai_voice_save_recording">Spara</string>
+    <string name="ai_voice_settings_note">Anslutningar debiterar tal separat och kan förbruka tokens på ditt konto. Enhetens tal är gratis, men dess taltjänst kan bearbeta ljudet. Servern behåller transkriptioner, aldrig inspelningar.</string>
+</resources>

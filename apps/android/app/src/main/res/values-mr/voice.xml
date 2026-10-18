@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">टाइप केलेले</string>
+    <string name="ai_voice_speak">बोला</string>
+    <string name="ai_voice_record">तुमचे उत्तर रेकॉर्ड करा</string>
+    <string name="ai_voice_stop">रेकॉर्डिंग थांबवा</string>
+    <string name="ai_voice_recording">रेकॉर्डिंग · %1$s</string>
+    <string name="ai_voice_recording_hint">पूर्ण झाल्यावर थांबवा. तोपर्यंत काहीही पाठवले जात नाही.</string>
+    <string name="ai_voice_hint">2 मिनिटांपर्यंत.</string>
+    <string name="ai_voice_hint_device">2 मिनिटांपर्यंत. तुमच्या डिव्हाइसचे डिक्टेशन तुमचे बोलणे मजकुरात बदलते.</string>
+    <string name="ai_voice_choose_file">2 MB पर्यंतची ऑडिओ फाइल निवडा</string>
+    <string name="ai_voice_started">रेकॉर्डिंग सुरू झाले</string>
+    <string name="ai_voice_stopped">%1$s वर थांबले</string>
+    <string name="ai_voice_limit">2 मिनिटांच्या मर्यादेवर रेकॉर्डिंग थांबले. तुम्ही जे बोललात ते ट्रान्सक्राइब करत आहे.</string>
+    <string name="ai_voice_left_app">तुम्ही ॲप सोडल्यामुळे रेकॉर्डिंग थांबले. काहीही पाठवले नाही.</string>
+    <string name="ai_voice_empty">ते रेकॉर्डिंग रिकामे होते किंवा 2 MB पेक्षा मोठे होते. लहान उत्तर वापरून पाहा.</string>
+    <string name="ai_voice_nothing_heard">काहीही ऐकू आले नाही. पुन्हा प्रयत्न करा, किंवा तुमचे उत्तर टाइप करा.</string>
+    <string name="ai_voice_no_dictation">हे डिव्हाइस डिक्टेशन घेऊ शकत नाही. तुमचे उत्तर टाइप करा, किंवा सेटिंगमध्ये बोलणे ट्रान्सक्राइब करू शकणारे AI कनेक्शन जोडा.</string>
+    <string name="ai_voice_start_failed">रेकॉर्डिंग सुरू करता आले नाही. ऑडिओ फाइल निवडा किंवा तुमचे उत्तर टाइप करा.</string>
+    <string name="ai_voice_file_type">2 MB पर्यंतची WebM, MP4, M4A, MP3, WAV किंवा Ogg फाइल निवडा.</string>
+    <string name="ai_voice_blocked">मायक्रोफोन ॲक्सेस बंद आहे. सेटिंगमध्ये परवानगी द्या, किंवा तुमचे उत्तर टाइप करा.</string>
+    <string name="ai_voice_open_settings">सेटिंग उघडा</string>
+    <string name="ai_voice_type_instead">त्याऐवजी टाइप करा</string>
+    <string name="ai_voice_transcribing">%1$s ने ट्रान्सक्राइब करत आहे…</string>
+    <string name="ai_voice_transcribe_failed">ट्रान्सक्राइब करता आले नाही. तुमचे रेकॉर्डिंग अजूनही येथे आहे.</string>
+    <string name="ai_voice_transcribed">ट्रान्सक्राइब केले</string>
+    <string name="ai_voice_check">वापरण्यापूर्वी आकडे आणि नावे तपासा</string>
+    <string name="ai_voice_digits">संख्या अंकांमध्ये लिहा</string>
+    <string name="ai_voice_again">पुन्हा रेकॉर्ड करा</string>
+    <string name="ai_voice_privacy_device">तुमचे डिव्हाइस तुमचे बोलणे मजकुरात बदलते. त्याची स्पीच सेवा ऑडिओवर प्रक्रिया करू शकते (बहुतेक Android डिव्हाइसवर Google).</string>
+    <string name="ai_voice_privacy_server">तुमचे रेकॉर्डिंग ट्रान्सक्राइब करण्यासाठी %1$s ला जाते, ज्यामुळे त्या खात्यावरील टोकन वापरले जाऊ शकतात.</string>
+    <string name="ai_voice_feedback_note">अभिप्राय मिळवा प्रश्न, तुमचे उत्तर, हे पोस्टिंग आणि तुमच्या कथा तुमच्या AI कनेक्शनला पाठवते.</string>
+    <string name="ai_voice_stop_audio">ऑडिओ थांबवा</string>
+    <string name="ai_voice_speak_failed">बोललेला ऑडिओ उपलब्ध नाही. मजकूर प्रश्नासह सुरू ठेवा.</string>
+    <string name="ai_voice_settings">आवाज सेटिंग्ज</string>
+    <string name="ai_voice_transcribe_with">उत्तरे ट्रान्सक्राइब करण्यासाठी</string>
+    <string name="ai_voice_read_with">प्रश्न वाचणारा आवाज</string>
+    <string name="ai_voice_device">तुमचे डिव्हाइस</string>
+    <string name="ai_voice_keep">रेकॉर्डिंग या स्क्रीनवर ठेवा म्हणजे मी ते जतन करू शकेन</string>
+    <string name="ai_voice_save_recording">जतन करा</string>
+    <string name="ai_voice_settings_note">कनेक्शन स्पीचसाठी स्वतंत्र बिल करतात आणि तुमच्या खात्यावरील टोकन वापरू शकतात. तुमच्या डिव्हाइसचे स्पीच मोफत आहे, पण त्याची स्पीच सेवा ऑडिओवर प्रक्रिया करू शकते. सर्व्हर ट्रान्सक्रिप्ट ठेवतो, रेकॉर्डिंग कधीच नाही.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Skryf</string>
+    <string name="letter_application">Aansoek</string>
+    <string name="letter_no_application">Geen werksaansoek nie</string>
+    <string name="letter_recipient_name">Naam of span</string>
+    <string name="letter_company">Maatskappy</string>
+    <string name="letter_date">Datum</string>
+    <string name="letter_done">Klaar</string>
+    <string name="letter_clear_date">Vee datum uit</string>
+    <string name="letter_recipient">Ontvanger</string>
+    <string name="letter_resume">CV</string>
+    <string name="letter_no_resume">Geen CV nie</string>
+    <string name="letter_sender_linked">Gebruik besonderhede uit die CV</string>
+    <string name="letter_sender_hint">Gekoppelde besonderhede word bygewerk wanneer die CV verander. Skakel af om ’n kopie in hierdie brief te hou.</string>
+    <string name="letter_sender_no_resume">Jou naam en kontakbesonderhede kom uit \'n CV.</string>
+    <string name="letter_change_failed">Kon nie daardie verandering laai of stoor nie. Probeer weer.</string>
+    <string name="letter_retry">Probeer weer</string>
+    <string name="letter_greeting_label">Aanhef</string>
+    <string name="letter_sign_off_label">Afsluiting</string>
+    <string name="letter_use_default">Gebruik verstek</string>
+    <string name="letter_framing_hint">Maak die aanhef of afsluiting leeg om dit weg te laat. As jy die afsluiting leegmaak, word die outomatiese handtekening ook verwyder.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d woord</item>
+        <item quantity="other">%1$d woorde</item>
+    </plurals>
+    <string name="letter_length_empty">Die meeste werwers lees 180–320 woorde.</string>
+    <string name="letter_length_short">Kort en direk. Goed as die posplasing kortheid vra.</string>
+    <string name="letter_length_comfortable">\'n Gemaklike lengte, en dit pas op een bladsy.</string>
+    <string name="letter_length_long">Raak lank. Sny die minste spesifieke paragraaf.</string>
+    <string name="letter_design_linked">Ontwerp volg die CV. Verander dit in Ontwerp.</string>
+    <string name="letter_design_own">Hierdie brief het sy eie ontwerp. Verander dit in Ontwerp.</string>
+    <string name="letter_pair">CV + brief</string>
+    <string name="letter_pair_hint">Twee PDF’s, bypassend benoem.</string>
+    <string name="letter_pair_failed">Kon nie albei lêers uitvoer nie. As stoor gedeeltelik voltooi is, kontroleer die gekose vouer voordat jy weer probeer.</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Yaz</string>
+    <string name="ai_voice_speak">Konuş</string>
+    <string name="ai_voice_record">Cevabınızı kaydedin</string>
+    <string name="ai_voice_stop">Kaydı durdur</string>
+    <string name="ai_voice_recording">Kaydediliyor · %1$s</string>
+    <string name="ai_voice_recording_hint">Bitirdiğinizde durdurun. O zamana kadar hiçbir şey gönderilmez.</string>
+    <string name="ai_voice_hint">En fazla 2 dakika.</string>
+    <string name="ai_voice_hint_device">En fazla 2 dakika. Cihazınızın dikte özelliği konuşmanızı metne dönüştürür.</string>
+    <string name="ai_voice_choose_file">En fazla 2 MB boyutunda bir ses dosyası seçin</string>
+    <string name="ai_voice_started">Kayıt başladı</string>
+    <string name="ai_voice_stopped">%1$s noktasında durduruldu</string>
+    <string name="ai_voice_limit">Kayıt 2 dakikalık sınırda durdu. Söyledikleriniz yazıya dökülüyor.</string>
+    <string name="ai_voice_left_app">Uygulamadan çıktığınız için kayıt durduruldu. Hiçbir şey gönderilmedi.</string>
+    <string name="ai_voice_empty">Bu kayıt boştu veya 2 MB\'tan büyüktü. Daha kısa bir cevap deneyin.</string>
+    <string name="ai_voice_nothing_heard">Hiçbir şey duyulmadı. Tekrar deneyin veya cevabınızı yazın.</string>
+    <string name="ai_voice_no_dictation">Bu cihaz dikte alamıyor. Yanıtınızı yazın veya Ayarlar\'da konuşmayı yazıya dökebilen bir yapay zekâ bağlantısı ekleyin.</string>
+    <string name="ai_voice_start_failed">Kayıt başlatılamadı. Bir ses dosyası seçin veya cevabınızı yazın.</string>
+    <string name="ai_voice_file_type">En fazla 2 MB boyutunda bir WebM, MP4, M4A, MP3, WAV veya Ogg dosyası seçin.</string>
+    <string name="ai_voice_blocked">Mikrofon erişimi kapalı. Ayarlar\'dan izin verin veya yanıtınızı yazın.</string>
+    <string name="ai_voice_open_settings">Ayarları aç</string>
+    <string name="ai_voice_type_instead">Bunun yerine yaz</string>
+    <string name="ai_voice_transcribing">%1$s ile yazıya dökülüyor…</string>
+    <string name="ai_voice_transcribe_failed">Yazıya dökülemedi. Kaydınız hâlâ burada.</string>
+    <string name="ai_voice_transcribed">Yazıya döküldü</string>
+    <string name="ai_voice_check">kullanmadan önce sayıları ve adları kontrol edin</string>
+    <string name="ai_voice_digits">Sayıları rakamla yaz</string>
+    <string name="ai_voice_again">Tekrar kaydet</string>
+    <string name="ai_voice_privacy_device">Cihazınız konuşmanızı metne dönüştürür. Cihazın konuşma hizmeti sesi işleyebilir (çoğu Android cihazda Google).</string>
+    <string name="ai_voice_privacy_server">Kaydınız yazıya dökülmek üzere %1$s hizmetine gider; bu, o hesapta token kullanabilir.</string>
+    <string name="ai_voice_feedback_note">Geri bildirim al; soruyu, yanıtınızı, bu iş ilanını ve hikayelerinizi yapay zekâ bağlantınıza gönderir.</string>
+    <string name="ai_voice_stop_audio">Sesi durdur</string>
+    <string name="ai_voice_speak_failed">Sesli okuma kullanılamıyor. Yazılı soruyla devam edin.</string>
+    <string name="ai_voice_settings">Ses ayarları</string>
+    <string name="ai_voice_transcribe_with">Cevapları yazıya döken hizmet</string>
+    <string name="ai_voice_read_with">Soruları okuyan ses</string>
+    <string name="ai_voice_device">Cihazınız</string>
+    <string name="ai_voice_keep">Kaydedebilmem için kaydı bu ekranda tut</string>
+    <string name="ai_voice_save_recording">Kaydet</string>
+    <string name="ai_voice_settings_note">Bağlantılar konuşmayı ayrıca ücretlendirir ve hesabınızda token kullanabilir. Cihazınızın konuşma özelliği ücretsizdir, ancak konuşma hizmeti sesi işleyebilir. Sunucu kayıtları değil, yalnızca transkriptleri saklar.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Писане</string>
+    <string name="letter_application">Кандидатура</string>
+    <string name="letter_no_application">Няма кандидатура</string>
+    <string name="letter_recipient_name">Име или екип</string>
+    <string name="letter_company">Компания</string>
+    <string name="letter_date">Дата</string>
+    <string name="letter_done">Готово</string>
+    <string name="letter_clear_date">Изчистване на датата</string>
+    <string name="letter_recipient">Получател</string>
+    <string name="letter_resume">Автобиография</string>
+    <string name="letter_no_resume">Без автобиография</string>
+    <string name="letter_sender_linked">Използване на данните от автобиографията</string>
+    <string name="letter_sender_hint">Свързаните данни се обновяват заедно с автобиографията. Изключете, за да запазите копие в това писмо.</string>
+    <string name="letter_sender_no_resume">Вашето име и данни за контакт идват от автобиография.</string>
+    <string name="letter_change_failed">Тази промяна не можа да бъде заредена или запазена. Опитайте отново.</string>
+    <string name="letter_retry">Опитай отново</string>
+    <string name="letter_greeting_label">Обръщение</string>
+    <string name="letter_sign_off_label">Заключителна фраза</string>
+    <string name="letter_use_default">Използване на стандартното</string>
+    <string name="letter_framing_hint">Изчистете обръщението или заключителната фраза, за да ги пропуснете. Изчистването на заключителната фраза премахва и автоматичния подпис.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d дума</item>
+        <item quantity="other">%1$d думи</item>
+    </plurals>
+    <string name="letter_length_empty">Повечето рекрутъри четат 180–320 думи.</string>
+    <string name="letter_length_short">Кратко и директно. Добре, ако обявата за работа изисква краткост.</string>
+    <string name="letter_length_comfortable">Удобна дължина и се побира на една страница.</string>
+    <string name="letter_length_long">Става дълго. Съкратете най-малко конкретния абзац.</string>
+    <string name="letter_design_linked">Дизайнът следва автобиографията. Променете го в Дизайн.</string>
+    <string name="letter_design_own">Това писмо има собствен дизайн. Променете го в Дизайн.</string>
+    <string name="letter_pair">резюме + писмо</string>
+    <string name="letter_pair_hint">Два PDF файла с еднакви имена.</string>
+    <string name="letter_pair_failed">Двата файла не можаха да бъдат експортирани. Ако запазването е частично завършено, проверете избраната папка, преди да опитате отново.</string>
+</resources>

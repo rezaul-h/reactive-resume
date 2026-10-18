@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Pisanie</string>
+    <string name="letter_application">Podanie o pracę</string>
+    <string name="letter_no_application">Brak podania o pracę</string>
+    <string name="letter_recipient_name">Imię lub zespół</string>
+    <string name="letter_company">Firma</string>
+    <string name="letter_date">Data</string>
+    <string name="letter_done">Zrobione</string>
+    <string name="letter_clear_date">Wyczyść datę</string>
+    <string name="letter_recipient">Odbiorca</string>
+    <string name="letter_resume">CV</string>
+    <string name="letter_no_resume">Brak CV</string>
+    <string name="letter_sender_linked">Użyj danych z CV</string>
+    <string name="letter_sender_hint">Powiązane dane aktualizują się razem z CV. Wyłącz, aby zachować ich kopię w tym liście.</string>
+    <string name="letter_sender_no_resume">Twoje imię i nazwisko oraz dane kontaktowe pochodzą z CV.</string>
+    <string name="letter_change_failed">Nie udało się wczytać ani zapisać tej zmiany. Spróbuj ponownie.</string>
+    <string name="letter_retry">Ponów</string>
+    <string name="letter_greeting_label">Zwrot grzecznościowy</string>
+    <string name="letter_sign_off_label">Formuła pożegnalna</string>
+    <string name="letter_use_default">Użyj domyślnego</string>
+    <string name="letter_framing_hint">Wyczyść zwrot grzecznościowy lub formułę pożegnalną, aby je pominąć. Wyczyszczenie formuły pożegnalnej usuwa też automatyczny podpis.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d słowo</item>
+        <item quantity="few">%1$d słowa</item>
+        <item quantity="many">%1$d słów</item>
+        <item quantity="other">%1$d słowa</item>
+    </plurals>
+    <string name="letter_length_empty">Większość rekruterów czyta 180–320 słów.</string>
+    <string name="letter_length_short">Krótko i bezpośrednio. Dobrze, jeśli w ogłoszeniu o pracę wymagana jest zwięzłość.</string>
+    <string name="letter_length_comfortable">Wygodna długość i mieści się na jednej stronie.</string>
+    <string name="letter_length_long">Robi się długo. Wytnij najmniej konkretny akapit.</string>
+    <string name="letter_design_linked">Wygląd jest zgodny z CV. Zmień to w zakładce Projekt.</string>
+    <string name="letter_design_own">Ten list ma własny wygląd. Zmień go w zakładce Projekt.</string>
+    <string name="letter_pair">CV + list</string>
+    <string name="letter_pair_hint">Dwa pliki PDF o pasujących nazwach.</string>
+    <string name="letter_pair_failed">Nie udało się wyeksportować obu plików. Jeśli zapis częściowo się udał, sprawdź wybrany folder przed ponowną próbą.</string>
+</resources>

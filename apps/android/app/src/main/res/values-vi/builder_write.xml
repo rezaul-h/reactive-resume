@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Chọn</string>
+    <string name="write_06fb1a259b" formatted="false">Tải lên ảnh gốc</string>
+    <string name="write_0a024e54cb" formatted="false">Tải ảnh lên</string>
+    <string name="write_18f3427625" formatted="false">Câu chuyện mạnh hơn, sắp ra mắt</string>
+    <string name="write_1b8593617e" formatted="false">Định dạng khác</string>
+    <string name="write_2211f8f0e6" formatted="false">Mar 2022, 03/2022, 2022-03 hoặc 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Di chuyển xuống</string>
+    <string name="write_2cedac205b" formatted="false">Xóa trường tùy chỉnh</string>
+    <string name="write_2d73af982f" formatted="false">Ảnh, cắt, hình dạng và viền</string>
+    <string name="write_2ebb22b3bc" formatted="false">Xóa ảnh</string>
+    <string name="write_404c66f0e4" formatted="false">Sửa mục</string>
+    <string name="write_4055aab01e" formatted="false">Bạn có thể khôi phục bằng Hoàn tác.</string>
+    <string name="write_41c79292db" formatted="false">Xóa ảnh này?</string>
+    <string name="write_5301648dcf" formatted="false">Sửa</string>
+    <string name="write_538b47ced8" formatted="false">Thêm liên kết</string>
+    <string name="write_5fcebeefad" formatted="false">Cơ bản</string>
+    <string name="write_61852524b8" formatted="false">Hình ảnh</string>
+    <string name="write_61cc55aa04" formatted="false">Thêm</string>
+    <string name="write_64c72b0650" formatted="false">Thêm trường tùy chỉnh</string>
+    <string name="write_76eb2efe35" formatted="false">Tạo mục</string>
+    <string name="write_77dfd2135f" formatted="false">Hủy</string>
+    <string name="write_832a800d51" formatted="false">Viết tiếp</string>
+    <string name="write_884a4afe4e" formatted="false">Mục này đã bị xóa.</string>
+    <string name="write_8ae95d8612" formatted="false">Kéo để đổi vị trí. Chụm để thu phóng trước khi tải lên.</string>
+    <string name="write_8c6a8ea298" formatted="false">Thêm mục</string>
+    <string name="write_8d48d1f9e7" formatted="false">Xóa liên kết</string>
+    <string name="write_972d57379d" formatted="false">Tạo bản sao</string>
+    <string name="write_a911f9eac3" formatted="false">Cải thiện bằng AI</string>
+    <string name="write_b0047cec1d" formatted="false">Chọn biểu tượng</string>
+    <string name="write_b4383fdac3" formatted="false">Thêm từ khóa</string>
+    <string name="write_b4f57cd0cd" formatted="false">Di chuyển lên</string>
+    <string name="write_bae451f8fe" formatted="false">Xóa định dạng văn bản</string>
+    <string name="write_d0517071aa" formatted="false">Liên kết</string>
+    <string name="write_d0a00499af" formatted="false">Dùng tháng</string>
+    <string name="write_d4dc2f5d89" formatted="false">Chưa có mục nào. Thêm một mục để bắt đầu viết.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Thêm vị trí</string>
+    <string name="write_e1da9275bc" formatted="false">Tô sáng</string>
+    <string name="write_e963907dac" formatted="false">Xóa</string>
+    <string name="write_f2cd7c777e" formatted="false">Thêm mục</string>
+    <string name="write_f42ba6ce79" formatted="false">Xóa nội dung này?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Xóa</string>
+    <string name="write_f9310bf74c" formatted="false">Xóa mục tùy chỉnh</string>
+    <string name="write_f9b58557fc" formatted="false">Cắt và tải lên</string>
+    <string name="write_fbf0667eaa" formatted="false">Xóa vị trí</string>
+    <string name="write_label_area" formatted="false">Khu vực nghiên cứu</string>
+    <string name="write_label_awarder" formatted="false">Người trao giải</string>
+    <string name="write_label_awards" formatted="false">Giải thưởng</string>
+    <string name="write_label_certifications" formatted="false">Chứng chỉ</string>
+    <string name="write_label_company" formatted="false">Công ty</string>
+    <string name="write_label_contain" formatted="false">Vừa khung</string>
+    <string name="write_label_content" formatted="false">Nội dung</string>
+    <string name="write_label_cover" formatted="false">Lấp đầy</string>
+    <string name="write_label_customfields" formatted="false">Trường tùy chỉnh</string>
+    <string name="write_label_default" formatted="false">Mặc định</string>
+    <string name="write_label_degree" formatted="false">Bằng cấp</string>
+    <string name="write_label_description" formatted="false">Mô tả</string>
+    <string name="write_label_education" formatted="false">Giáo dục</string>
+    <string name="write_label_email" formatted="false">Email</string>
+    <string name="write_label_end" formatted="false">Kết thúc</string>
+    <string name="write_label_experience" formatted="false">Kinh nghiệm</string>
+    <string name="write_label_fluency" formatted="false">Trình độ thành thạo</string>
+    <string name="write_label_grade" formatted="false">Điểm số</string>
+    <string name="write_label_headline" formatted="false">Tiêu đề</string>
+    <string name="write_label_iconcolor" formatted="false">Màu biểu tượng</string>
+    <string name="write_label_inline" formatted="false">Nội tuyến</string>
+    <string name="write_label_interests" formatted="false">Sở thích</string>
+    <string name="write_label_issuer" formatted="false">Bên phát hành</string>
+    <string name="write_label_keeptogether" formatted="false">Giữ liền khối</string>
+    <string name="write_label_language" formatted="false">Ngôn ngữ</string>
+    <string name="write_label_languages" formatted="false">Ngôn ngữ</string>
+    <string name="write_label_list" formatted="false">Danh sách</string>
+    <string name="write_label_location" formatted="false">Địa điểm</string>
+    <string name="write_label_main" formatted="false">Chính</string>
+    <string name="write_label_name" formatted="false">Tên</string>
+    <string name="write_label_network" formatted="false">Mạng</string>
+    <string name="write_label_organization" formatted="false">Tổ chức</string>
+    <string name="write_label_phone" formatted="false">Điện thoại</string>
+    <string name="write_label_position" formatted="false">Vị trí</string>
+    <string name="write_label_proficiency" formatted="false">Trình độ</string>
+    <string name="write_label_profiles" formatted="false">Hồ sơ</string>
+    <string name="write_label_projects" formatted="false">Dự án</string>
+    <string name="write_label_publications" formatted="false">Ấn phẩm</string>
+    <string name="write_label_publisher" formatted="false">Nhà xuất bản</string>
+    <string name="write_label_recipient" formatted="false">Người nhận</string>
+    <string name="write_label_references" formatted="false">Người tham khảo</string>
+    <string name="write_label_school" formatted="false">Trường</string>
+    <string name="write_label_showheading" formatted="false">Hiển thị tiêu đề</string>
+    <string name="write_label_sidebar" formatted="false">Thanh bên</string>
+    <string name="write_label_skills" formatted="false">Kỹ năng</string>
+    <string name="write_label_start" formatted="false">Bắt đầu</string>
+    <string name="write_label_startonnewpage" formatted="false">Bắt đầu trên trang mới</string>
+    <string name="write_label_summary" formatted="false">Tóm tắt</string>
+    <string name="write_label_title" formatted="false">Tiêu đề</string>
+    <string name="write_label_username" formatted="false">Tên người dùng</string>
+    <string name="write_label_volunteer" formatted="false">Tình nguyện</string>
+</resources>

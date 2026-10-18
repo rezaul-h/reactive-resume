@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">ടൈപ്പ് ചെയ്തത്</string>
+    <string name="ai_voice_speak">സംസാരിക്കുക</string>
+    <string name="ai_voice_record">നിങ്ങളുടെ ഉത്തരം റെക്കോർഡ് ചെയ്യുക</string>
+    <string name="ai_voice_stop">റെക്കോർഡിംഗ് നിർത്തുക</string>
+    <string name="ai_voice_recording">റെക്കോർഡ് ചെയ്യുന്നു · %1$s</string>
+    <string name="ai_voice_recording_hint">കഴിയുമ്പോൾ നിർത്തുക. അതുവരെ ഒന്നും അയയ്ക്കില്ല.</string>
+    <string name="ai_voice_hint">2 മിനിറ്റ് വരെ.</string>
+    <string name="ai_voice_hint_device">2 മിനിറ്റ് വരെ. നിങ്ങളുടെ ഉപകരണത്തിന്റെ ഡിക്റ്റേഷൻ നിങ്ങളുടെ സംസാരം ടെക്സ്റ്റാക്കുന്നു.</string>
+    <string name="ai_voice_choose_file">2 MB വരെയുള്ള ഓഡിയോ ഫയൽ തിരഞ്ഞെടുക്കുക</string>
+    <string name="ai_voice_started">റെക്കോർഡിംഗ് തുടങ്ങി</string>
+    <string name="ai_voice_stopped">%1$s-ൽ നിർത്തി</string>
+    <string name="ai_voice_limit">2 മിനിറ്റ് പരിധിയിൽ റെക്കോർഡിംഗ് നിർത്തി. നിങ്ങൾ പറഞ്ഞത് ട്രാൻസ്ക്രൈബ് ചെയ്യുന്നു.</string>
+    <string name="ai_voice_left_app">നിങ്ങൾ ആപ്പ് വിട്ടതിനാൽ റെക്കോർഡിംഗ് നിർത്തി. ഒന്നും അയച്ചില്ല.</string>
+    <string name="ai_voice_empty">ആ റെക്കോർഡിംഗ് ശൂന്യമായിരുന്നു അല്ലെങ്കിൽ 2 MB-യിൽ കൂടുതലായിരുന്നു. ചെറിയ ഉത്തരം പരീക്ഷിക്കുക.</string>
+    <string name="ai_voice_nothing_heard">ഒന്നും കേട്ടില്ല. വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ ഉത്തരം ടൈപ്പ് ചെയ്യുക.</string>
+    <string name="ai_voice_no_dictation">ഈ ഉപകരണത്തിന് ഡിക്റ്റേഷൻ എടുക്കാനാകില്ല. നിങ്ങളുടെ ഉത്തരം ടൈപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ സെറ്റിംഗ്സിൽ സംസാരം ട്രാൻസ്ക്രൈബ് ചെയ്യാനാകുന്ന AI കണക്ഷൻ ചേർക്കുക.</string>
+    <string name="ai_voice_start_failed">റെക്കോർഡിംഗ് തുടങ്ങാനായില്ല. ഒരു ഓഡിയോ ഫയൽ തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ ഉത്തരം ടൈപ്പ് ചെയ്യുക.</string>
+    <string name="ai_voice_file_type">2 MB വരെയുള്ള WebM, MP4, M4A, MP3, WAV അല്ലെങ്കിൽ Ogg ഫയൽ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="ai_voice_blocked">മൈക്രോഫോൺ ആക്സസ് ഓഫാണ്. സെറ്റിംഗ്സിൽ അനുവദിക്കുക, അല്ലെങ്കിൽ നിങ്ങളുടെ ഉത്തരം ടൈപ്പ് ചെയ്യുക.</string>
+    <string name="ai_voice_open_settings">സെറ്റിംഗ്സ് തുറക്കുക</string>
+    <string name="ai_voice_type_instead">പകരം ടൈപ്പ് ചെയ്യുക</string>
+    <string name="ai_voice_transcribing">%1$s ഉപയോഗിച്ച് ട്രാൻസ്ക്രൈബ് ചെയ്യുന്നു…</string>
+    <string name="ai_voice_transcribe_failed">ട്രാൻസ്ക്രൈബ് ചെയ്യാനായില്ല. നിങ്ങളുടെ റെക്കോർഡിംഗ് ഇപ്പോഴും ഇവിടെയുണ്ട്.</string>
+    <string name="ai_voice_transcribed">ട്രാൻസ്ക്രൈബ് ചെയ്തു</string>
+    <string name="ai_voice_check">ഉപയോഗിക്കുന്നതിന് മുമ്പ് സംഖ്യകളും പേരുകളും പരിശോധിക്കുക</string>
+    <string name="ai_voice_digits">സംഖ്യകൾ അക്കങ്ങളിൽ എഴുതുക</string>
+    <string name="ai_voice_again">വീണ്ടും റെക്കോർഡ് ചെയ്യുക</string>
+    <string name="ai_voice_privacy_device">നിങ്ങളുടെ ഉപകരണം നിങ്ങളുടെ സംസാരം ടെക്സ്റ്റാക്കുന്നു. അതിന്റെ സ്പീച്ച് സേവനം ഓഡിയോ പ്രോസസ്സ് ചെയ്തേക്കാം (മിക്ക Android ഉപകരണങ്ങളിലും Google).</string>
+    <string name="ai_voice_privacy_server">നിങ്ങളുടെ റെക്കോർഡിംഗ് ട്രാൻസ്ക്രൈബ് ചെയ്യാൻ %1$s-ലേക്ക് പോകുന്നു, ഇത് ആ അക്കൗണ്ടിലെ ടോക്കണുകൾ ഉപയോഗിച്ചേക്കാം.</string>
+    <string name="ai_voice_feedback_note">ഫീഡ്‌ബാക്ക് നേടുക ചോദ്യം, നിങ്ങളുടെ ഉത്തരം, ഈ പോസ്റ്റിംഗ്, നിങ്ങളുടെ കഥകൾ എന്നിവ നിങ്ങളുടെ AI കണക്ഷനിലേക്ക് അയയ്ക്കുന്നു.</string>
+    <string name="ai_voice_stop_audio">ഓഡിയോ നിർത്തുക</string>
+    <string name="ai_voice_speak_failed">ശബ്ദ ഓഡിയോ ലഭ്യമല്ല. ടെക്സ്റ്റ് ചോദ്യവുമായി തുടരുക.</string>
+    <string name="ai_voice_settings">ശബ്ദ സെറ്റിംഗ്സ്</string>
+    <string name="ai_voice_transcribe_with">ഉത്തരങ്ങൾ ട്രാൻസ്ക്രൈബ് ചെയ്യേണ്ടത്</string>
+    <string name="ai_voice_read_with">ചോദ്യങ്ങൾ വായിക്കേണ്ടത്</string>
+    <string name="ai_voice_device">നിങ്ങളുടെ ഉപകരണം</string>
+    <string name="ai_voice_keep">എനിക്ക് സേവ് ചെയ്യാൻ റെക്കോർഡിംഗ് ഈ സ്ക്രീനിൽ സൂക്ഷിക്കുക</string>
+    <string name="ai_voice_save_recording">സേവ് ചെയ്യുക</string>
+    <string name="ai_voice_settings_note">കണക്ഷനുകൾ സ്പീച്ചിന് പ്രത്യേകം ബിൽ ചെയ്യുന്നു, നിങ്ങളുടെ അക്കൗണ്ടിലെ ടോക്കണുകൾ ഉപയോഗിച്ചേക്കാം. നിങ്ങളുടെ ഉപകരണത്തിന്റെ സ്പീച്ച് സൗജന്യമാണ്, പക്ഷേ അതിന്റെ സ്പീച്ച് സേവനം ഓഡിയോ പ്രോസസ്സ് ചെയ്തേക്കാം. സെർവർ ട്രാൻസ്ക്രിപ്റ്റുകൾ സൂക്ഷിക്കുന്നു, റെക്കോർഡിംഗുകൾ ഒരിക്കലുമില്ല.</string>
+</resources>

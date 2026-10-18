@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">ఎంచుకో</string>
+    <string name="write_06fb1a259b" formatted="false">అసలుది అప్‌లోడ్ చేయి</string>
+    <string name="write_0a024e54cb" formatted="false">చిత్రాన్ని అప్‌లోడ్ చేయండి</string>
+    <string name="write_18f3427625" formatted="false">మరింత బలమైన కథ, త్వరలో</string>
+    <string name="write_1b8593617e" formatted="false">మరిన్ని ఆకృతీకరణలు</string>
+    <string name="write_2211f8f0e6" formatted="false">మార్చి 2022, 03/2022, 2022-03 లేదా 2022</string>
+    <string name="write_260ff8ae71" formatted="false">క్రిందికి తరలించు</string>
+    <string name="write_2cedac205b" formatted="false">అనుకూల ఫీల్డ్‌ను తొలగించు</string>
+    <string name="write_2d73af982f" formatted="false">ఫోటో, క్రాప్, ఆకారం మరియు అంచు</string>
+    <string name="write_2ebb22b3bc" formatted="false">పిక్చర్ తీసివేయి</string>
+    <string name="write_404c66f0e4" formatted="false">విభాగాన్ని సవరించు</string>
+    <string name="write_4055aab01e" formatted="false">రద్దు చేయి ద్వారా దీన్ని తిరిగి పొందవచ్చు.</string>
+    <string name="write_41c79292db" formatted="false">ఈ ఫోటోను తీసివేయాలా?</string>
+    <string name="write_5301648dcf" formatted="false">సవరించు</string>
+    <string name="write_538b47ced8" formatted="false">లింక్ జోడించు</string>
+    <string name="write_5fcebeefad" formatted="false">ప్రాథమికాలు</string>
+    <string name="write_61852524b8" formatted="false">పిక్చర్</string>
+    <string name="write_61cc55aa04" formatted="false">జోడించు</string>
+    <string name="write_64c72b0650" formatted="false">అనుకూల ఫీల్డ్ జోడించు</string>
+    <string name="write_76eb2efe35" formatted="false">విభాగాన్ని సృష్టించు</string>
+    <string name="write_77dfd2135f" formatted="false">రద్దు చేయండి</string>
+    <string name="write_832a800d51" formatted="false">రాస్తూ ఉండండి</string>
+    <string name="write_884a4afe4e" formatted="false">ఈ విభాగం తీసివేయబడింది.</string>
+    <string name="write_8ae95d8612" formatted="false">స్థానం మార్చడానికి లాగండి. అప్‌లోడ్ చేసే ముందు జూమ్ చేయడానికి పించ్ చేయండి.</string>
+    <string name="write_8c6a8ea298" formatted="false">ఎంట్రీని జోడించండి</string>
+    <string name="write_8d48d1f9e7" formatted="false">లింక్ తీసివేయి</string>
+    <string name="write_972d57379d" formatted="false">నకిలీ</string>
+    <string name="write_a911f9eac3" formatted="false">AIతో మెరుగుపరచు</string>
+    <string name="write_b0047cec1d" formatted="false">ఐకాన్ ఎంచుకో</string>
+    <string name="write_b4383fdac3" formatted="false">కీవర్డ్ జోడించండి</string>
+    <string name="write_b4f57cd0cd" formatted="false">పైకి తరలించు</string>
+    <string name="write_bae451f8fe" formatted="false">వచన ఫార్మాటింగ్ క్లియర్ చేయి</string>
+    <string name="write_d0517071aa" formatted="false">లింక్</string>
+    <string name="write_d0a00499af" formatted="false">నెలను ఉపయోగించు</string>
+    <string name="write_d4dc2f5d89" formatted="false">ఇంకా ఎంట్రీలు లేవు. రాయడం ప్రారంభించడానికి ఒకటి జోడించండి.</string>
+    <string name="write_d8d5d55c4c" formatted="false">పాత్రను జోడించండి</string>
+    <string name="write_e1da9275bc" formatted="false">హైలైట్</string>
+    <string name="write_e963907dac" formatted="false">తొలగించు</string>
+    <string name="write_f2cd7c777e" formatted="false">విభాగాన్ని జోడించండి</string>
+    <string name="write_f42ba6ce79" formatted="false">ఈ కంటెంట్‌ను తొలగించాలా?</string>
+    <string name="write_f6fdbe48dc" formatted="false">తొలగించు</string>
+    <string name="write_f9310bf74c" formatted="false">అనుకూల విభాగాన్ని తొలగించు</string>
+    <string name="write_f9b58557fc" formatted="false">క్రాప్ చేసి అప్‌లోడ్ చేయి</string>
+    <string name="write_fbf0667eaa" formatted="false">పాత్రను తొలగించు</string>
+    <string name="write_label_area" formatted="false">అధ్యయనం యొక్క ప్రాంతం</string>
+    <string name="write_label_awarder" formatted="false">అవార్డర్</string>
+    <string name="write_label_awards" formatted="false">పురస్కారాలు</string>
+    <string name="write_label_certifications" formatted="false">సర్టిఫికేషన్‌లు</string>
+    <string name="write_label_company" formatted="false">కంపెనీ</string>
+    <string name="write_label_contain" formatted="false">లోపల సరిపెట్టు</string>
+    <string name="write_label_content" formatted="false">విషయం</string>
+    <string name="write_label_cover" formatted="false">నింపు</string>
+    <string name="write_label_customfields" formatted="false">అనుకూల ఫీల్డ్‌లు</string>
+    <string name="write_label_default" formatted="false">డిఫాల్ట్</string>
+    <string name="write_label_degree" formatted="false">డిగ్రీ</string>
+    <string name="write_label_description" formatted="false">వివరణ</string>
+    <string name="write_label_education" formatted="false">విద్య</string>
+    <string name="write_label_email" formatted="false">ఇమెయిల్</string>
+    <string name="write_label_end" formatted="false">ముగింపు</string>
+    <string name="write_label_experience" formatted="false">అనుభవం</string>
+    <string name="write_label_fluency" formatted="false">పరిజ్ఞానం</string>
+    <string name="write_label_grade" formatted="false">గ్రేడ్</string>
+    <string name="write_label_headline" formatted="false">హెడ్లైన్</string>
+    <string name="write_label_iconcolor" formatted="false">ఐకాన్ రంగు</string>
+    <string name="write_label_inline" formatted="false">ఇన్లైన్</string>
+    <string name="write_label_interests" formatted="false">అభిరుచులు</string>
+    <string name="write_label_issuer" formatted="false">ఇష్యూర్</string>
+    <string name="write_label_keeptogether" formatted="false">కలిపి ఉంచు</string>
+    <string name="write_label_language" formatted="false">భాష</string>
+    <string name="write_label_languages" formatted="false">భాషలు</string>
+    <string name="write_label_list" formatted="false">జాబితా</string>
+    <string name="write_label_location" formatted="false">స్థలం</string>
+    <string name="write_label_main" formatted="false">ప్రధానం</string>
+    <string name="write_label_name" formatted="false">పేరు</string>
+    <string name="write_label_network" formatted="false">నెట్‌వర్క్</string>
+    <string name="write_label_organization" formatted="false">ఆర్గనైజేషన్</string>
+    <string name="write_label_phone" formatted="false">ఫోన్</string>
+    <string name="write_label_position" formatted="false">పాజిషన్</string>
+    <string name="write_label_proficiency" formatted="false">నైపుణ్యం స్థాయి</string>
+    <string name="write_label_profiles" formatted="false">ప్రొఫైల్స్</string>
+    <string name="write_label_projects" formatted="false">ప్రాజెక్ట్స్</string>
+    <string name="write_label_publications" formatted="false">పబ్లికేషన్స్</string>
+    <string name="write_label_publisher" formatted="false">పబ్లిషర్</string>
+    <string name="write_label_recipient" formatted="false">గ్రహీత</string>
+    <string name="write_label_references" formatted="false">రిఫరెన్స్లు</string>
+    <string name="write_label_school" formatted="false">పాఠశాల</string>
+    <string name="write_label_showheading" formatted="false">శీర్షికను చూపు</string>
+    <string name="write_label_sidebar" formatted="false">సైడ్‌బార్</string>
+    <string name="write_label_skills" formatted="false">స్కిల్స్</string>
+    <string name="write_label_start" formatted="false">ప్రారంభించండి</string>
+    <string name="write_label_startonnewpage" formatted="false">కొత్త పేజీలో ప్రారంభించండి</string>
+    <string name="write_label_summary" formatted="false">సమ్మరీ</string>
+    <string name="write_label_title" formatted="false">టైటిల్</string>
+    <string name="write_label_username" formatted="false">యూజర్‌నేమ్</string>
+    <string name="write_label_volunteer" formatted="false">వాలంటియర్</string>
+</resources>

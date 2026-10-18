@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">ಟೈಪ್ ಮಾಡಿದ್ದು</string>
+    <string name="ai_voice_speak">ಮಾತನಾಡಿ</string>
+    <string name="ai_voice_record">ನಿಮ್ಮ ಉತ್ತರವನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
+    <string name="ai_voice_stop">ರೆಕಾರ್ಡಿಂಗ್ ನಿಲ್ಲಿಸಿ</string>
+    <string name="ai_voice_recording">ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ · %1$s</string>
+    <string name="ai_voice_recording_hint">ಮುಗಿದಾಗ ನಿಲ್ಲಿಸಿ. ಅಲ್ಲಿಯವರೆಗೆ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="ai_voice_hint">2 ನಿಮಿಷಗಳವರೆಗೆ.</string>
+    <string name="ai_voice_hint_device">2 ನಿಮಿಷಗಳವರೆಗೆ. ನಿಮ್ಮ ಸಾಧನದ ಡಿಕ್ಟೇಷನ್ ನಿಮ್ಮ ಮಾತನ್ನು ಪಠ್ಯವಾಗಿ ಬದಲಿಸುತ್ತದೆ.</string>
+    <string name="ai_voice_choose_file">2 MB ವರೆಗಿನ ಆಡಿಯೋ ಫೈಲ್ ಆರಿಸಿ</string>
+    <string name="ai_voice_started">ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭವಾಗಿದೆ</string>
+    <string name="ai_voice_stopped">%1$s ನಲ್ಲಿ ನಿಂತಿದೆ</string>
+    <string name="ai_voice_limit">2 ನಿಮಿಷಗಳ ಮಿತಿಯಲ್ಲಿ ರೆಕಾರ್ಡಿಂಗ್ ನಿಂತಿದೆ. ನೀವು ಹೇಳಿದ್ದನ್ನು ಪ್ರತಿಲೇಖಿಸಲಾಗುತ್ತಿದೆ.</string>
+    <string name="ai_voice_left_app">ನೀವು ಆ್ಯಪ್ ಬಿಟ್ಟಿದ್ದರಿಂದ ರೆಕಾರ್ಡಿಂಗ್ ನಿಂತಿತು. ಏನನ್ನೂ ಕಳುಹಿಸಿಲ್ಲ.</string>
+    <string name="ai_voice_empty">ಆ ರೆಕಾರ್ಡಿಂಗ್ ಖಾಲಿಯಾಗಿತ್ತು ಅಥವಾ 2 MB ಗಿಂತ ಹೆಚ್ಚಿತ್ತು. ಚಿಕ್ಕ ಉತ್ತರವನ್ನು ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="ai_voice_nothing_heard">ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ನಿಮ್ಮ ಉತ್ತರವನ್ನು ಟೈಪ್ ಮಾಡಿ.</string>
+    <string name="ai_voice_no_dictation">ಈ ಸಾಧನ ಡಿಕ್ಟೇಷನ್ ತೆಗೆದುಕೊಳ್ಳಲಾರದು. ನಿಮ್ಮ ಉತ್ತರವನ್ನು ಟೈಪ್ ಮಾಡಿ, ಅಥವಾ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಮಾತನ್ನು ಪ್ರತಿಲೇಖಿಸಬಲ್ಲ AI ಸಂಪರ್ಕ ಸೇರಿಸಿ.</string>
+    <string name="ai_voice_start_failed">ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಆಡಿಯೊ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ ನಿಮ್ಮ ಉತ್ತರವನ್ನು ಟೈಪ್ ಮಾಡಿ.</string>
+    <string name="ai_voice_file_type">2 MB ವರೆಗಿನ WebM, MP4, M4A, MP3, WAV ಅಥವಾ Ogg ಫೈಲ್ ಆರಿಸಿ.</string>
+    <string name="ai_voice_blocked">ಮೈಕ್ರೊಫೋನ್ ಪ್ರವೇಶ ಆಫ್ ಆಗಿದೆ. ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಅನುಮತಿಸಿ, ಅಥವಾ ನಿಮ್ಮ ಉತ್ತರ ಟೈಪ್ ಮಾಡಿ.</string>
+    <string name="ai_voice_open_settings">ಸೆಟ್ಟಿಂಗ್ಸ್ ತೆರೆಯಿರಿ</string>
+    <string name="ai_voice_type_instead">ಬದಲಿಗೆ ಟೈಪ್ ಮಾಡಿ</string>
+    <string name="ai_voice_transcribing">%1$s ಮೂಲಕ ಪ್ರತಿಲೇಖಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="ai_voice_transcribe_failed">ಪ್ರತಿಲೇಖಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ರೆಕಾರ್ಡಿಂಗ್ ಇನ್ನೂ ಇಲ್ಲಿದೆ.</string>
+    <string name="ai_voice_transcribed">ಪ್ರತಿಲೇಖಿಸಲಾಗಿದೆ</string>
+    <string name="ai_voice_check">ಬಳಸುವ ಮೊದಲು ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಹೆಸರುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ</string>
+    <string name="ai_voice_digits">ಸಂಖ್ಯೆಗಳನ್ನು ಅಂಕಿಗಳಲ್ಲಿ ಬರೆಯಿರಿ</string>
+    <string name="ai_voice_again">ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
+    <string name="ai_voice_privacy_device">ನಿಮ್ಮ ಸಾಧನ ನಿಮ್ಮ ಮಾತನ್ನು ಪಠ್ಯವಾಗಿ ಬದಲಿಸುತ್ತದೆ. ಅದರ ಸ್ಪೀಚ್ ಸೇವೆ ಆಡಿಯೋವನ್ನು ಸಂಸ್ಕರಿಸಬಹುದು (ಹೆಚ್ಚಿನ Android ಸಾಧನಗಳಲ್ಲಿ Google).</string>
+    <string name="ai_voice_privacy_server">ನಿಮ್ಮ ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರತಿಲೇಖನಕ್ಕಾಗಿ %1$s ಗೆ ಹೋಗುತ್ತದೆ, ಇದು ಆ ಖಾತೆಯ ಟೋಕನ್‌ಗಳನ್ನು ಬಳಸಬಹುದು.</string>
+    <string name="ai_voice_feedback_note">ಪ್ರತಿಕ್ರಿಯೆ ಪಡೆಯಿರಿ ಪ್ರಶ್ನೆ, ನಿಮ್ಮ ಉತ್ತರ, ಈ ಜಾಹೀರಾತು ಮತ್ತು ನಿಮ್ಮ ಕಥೆಗಳನ್ನು ನಿಮ್ಮ AI ಸಂಪರ್ಕಕ್ಕೆ ಕಳುಹಿಸುತ್ತದೆ.</string>
+    <string name="ai_voice_stop_audio">ಆಡಿಯೊ ನಿಲ್ಲಿಸಿ</string>
+    <string name="ai_voice_speak_failed">ಮಾತನಾಡುವ ಆಡಿಯೊ ಲಭ್ಯವಿಲ್ಲ. ಪಠ್ಯ ಪ್ರಶ್ನೆಯೊಂದಿಗೆ ಮುಂದುವರಿಯಿರಿ.</string>
+    <string name="ai_voice_settings">ಧ್ವನಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="ai_voice_transcribe_with">ಉತ್ತರಗಳನ್ನು ಇದರೊಂದಿಗೆ ಪ್ರತಿಲೇಖಿಸಿ</string>
+    <string name="ai_voice_read_with">ಪ್ರಶ್ನೆಗಳನ್ನು ಇದರೊಂದಿಗೆ ಓದಿ</string>
+    <string name="ai_voice_device">ನಿಮ್ಮ ಸಾಧನ</string>
+    <string name="ai_voice_keep">ನಾನು ಉಳಿಸುವಂತೆ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಈ ಪರದೆಯಲ್ಲಿ ಇರಿಸಿ</string>
+    <string name="ai_voice_save_recording">ಉಳಿಸಿ</string>
+    <string name="ai_voice_settings_note">ಸಂಪರ್ಕಗಳು ಸ್ಪೀಚ್‌ಗೆ ಪ್ರತ್ಯೇಕವಾಗಿ ಶುಲ್ಕ ವಿಧಿಸುತ್ತವೆ ಮತ್ತು ನಿಮ್ಮ ಖಾತೆಯ ಟೋಕನ್‌ಗಳನ್ನು ಬಳಸಬಹುದು. ನಿಮ್ಮ ಸಾಧನದ ಸ್ಪೀಚ್ ಉಚಿತ, ಆದರೆ ಅದರ ಸ್ಪೀಚ್ ಸೇವೆ ಆಡಿಯೋವನ್ನು ಸಂಸ್ಕರಿಸಬಹುದು. ಸರ್ವರ್ ಪ್ರತಿಲೇಖನಗಳನ್ನು ಇರಿಸುತ್ತದೆ, ರೆಕಾರ್ಡಿಂಗ್‌ಗಳನ್ನು ಎಂದಿಗೂ ಅಲ್ಲ.</string>
+</resources>

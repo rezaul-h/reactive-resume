@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Psát</string>
+    <string name="ai_voice_speak">Mluvit</string>
+    <string name="ai_voice_record">Nahrajte svou odpověď</string>
+    <string name="ai_voice_stop">Zastavit nahrávání</string>
+    <string name="ai_voice_recording">Nahrávání · %1$s</string>
+    <string name="ai_voice_recording_hint">Až skončíte, zastavte. Do té doby se nic neodešle.</string>
+    <string name="ai_voice_hint">Až 2 minuty.</string>
+    <string name="ai_voice_hint_device">Až 2 minuty. Diktování ve vašem zařízení převede řeč na text.</string>
+    <string name="ai_voice_choose_file">Vyberte zvukový soubor do 2 MB</string>
+    <string name="ai_voice_started">Nahrávání zahájeno</string>
+    <string name="ai_voice_stopped">Zastaveno v %1$s</string>
+    <string name="ai_voice_limit">Nahrávání se zastavilo na limitu 2 minut. Přepisuje se, co jste řekli.</string>
+    <string name="ai_voice_left_app">Nahrávání se zastavilo, protože jste opustili aplikaci. Nic nebylo odesláno.</string>
+    <string name="ai_voice_empty">Nahrávka byla prázdná nebo větší než 2 MB. Zkuste kratší odpověď.</string>
+    <string name="ai_voice_nothing_heard">Nic nebylo slyšet. Zkuste to znovu nebo odpověď napište.</string>
+    <string name="ai_voice_no_dictation">Toto zařízení neumí diktování. Napište odpověď, nebo v Nastavení přidejte připojení AI, které umí přepisovat řeč.</string>
+    <string name="ai_voice_start_failed">Nahrávání se nepodařilo spustit. Vyberte zvukový soubor nebo odpověď napište.</string>
+    <string name="ai_voice_file_type">Vyberte soubor WebM, MP4, M4A, MP3, WAV nebo Ogg do 2 MB.</string>
+    <string name="ai_voice_blocked">Přístup k mikrofonu je vypnutý. Povolte ho v Nastavení, nebo odpověď napište.</string>
+    <string name="ai_voice_open_settings">Otevřít Nastavení</string>
+    <string name="ai_voice_type_instead">Raději psát</string>
+    <string name="ai_voice_transcribing">Přepisuji pomocí %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Přepis se nezdařil. Vaše nahrávka tu stále je.</string>
+    <string name="ai_voice_transcribed">Přepsáno</string>
+    <string name="ai_voice_check">před použitím zkontrolujte čísla a jména</string>
+    <string name="ai_voice_digits">Čísla pište číslicemi</string>
+    <string name="ai_voice_again">Nahrát znovu</string>
+    <string name="ai_voice_privacy_device">Vaše zařízení převádí řeč na text. Jeho řečová služba může zvuk zpracovat (na většině zařízení s Androidem Google).</string>
+    <string name="ai_voice_privacy_server">Vaše nahrávka půjde k přepisu do %1$s, což může na tomto účtu spotřebovat tokeny.</string>
+    <string name="ai_voice_feedback_note">Získat zpětnou vazbu odešle otázku, vaši odpověď, tento inzerát a vaše příběhy do vašeho připojení AI.</string>
+    <string name="ai_voice_stop_audio">Zastavit zvuk</string>
+    <string name="ai_voice_speak_failed">Mluvené audio není k dispozici. Pokračujte s textovou otázkou.</string>
+    <string name="ai_voice_settings">Nastavení hlasu</string>
+    <string name="ai_voice_transcribe_with">Přepisovat odpovědi pomocí</string>
+    <string name="ai_voice_read_with">Číst otázky pomocí</string>
+    <string name="ai_voice_device">Vaše zařízení</string>
+    <string name="ai_voice_keep">Ponechat nahrávku na této obrazovce, abych ji mohl/a uložit</string>
+    <string name="ai_voice_save_recording">Uložit</string>
+    <string name="ai_voice_settings_note">Připojení účtují řeč zvlášť a mohou na vašem účtu spotřebovat tokeny. Řeč ve vašem zařízení je zdarma, ale jeho řečová služba může zvuk zpracovat. Server uchovává přepisy, nikdy nahrávky.</string>
+</resources>

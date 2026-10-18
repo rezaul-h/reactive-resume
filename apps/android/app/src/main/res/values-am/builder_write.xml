@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">ምረጥ</string>
+    <string name="write_06fb1a259b" formatted="false">ዋናውን ስቀል</string>
+    <string name="write_0a024e54cb" formatted="false">ምስል ስቀል</string>
+    <string name="write_18f3427625" formatted="false">ጠንካራ ታሪክ፣ በቅርቡ ይመጣል</string>
+    <string name="write_1b8593617e" formatted="false">ተጨማሪ ቅርጸት</string>
+    <string name="write_2211f8f0e6" formatted="false">Mar 2022፣ 03/2022፣ 2022-03 ወይም 2022</string>
+    <string name="write_260ff8ae71" formatted="false">ወደ ታች ውሰድ</string>
+    <string name="write_2cedac205b" formatted="false">ብጁ መስክ ሰርዝ</string>
+    <string name="write_2d73af982f" formatted="false">ፎቶ፣ መከርከም፣ ቅርጽ እና ድንበር</string>
+    <string name="write_2ebb22b3bc" formatted="false">ፎቶ አስወግድ</string>
+    <string name="write_404c66f0e4" formatted="false">ክፍል አርትዕ</string>
+    <string name="write_4055aab01e" formatted="false">በቀልብስ መመለስ ይችላሉ።</string>
+    <string name="write_41c79292db" formatted="false">ይህ ፎቶ ይወገድ?</string>
+    <string name="write_5301648dcf" formatted="false">አርትዕ</string>
+    <string name="write_538b47ced8" formatted="false">አገናኝ ያክሉ</string>
+    <string name="write_5fcebeefad" formatted="false">መሰረታዊ</string>
+    <string name="write_61852524b8" formatted="false">ፎቶ</string>
+    <string name="write_61cc55aa04" formatted="false">ያክሉ</string>
+    <string name="write_64c72b0650" formatted="false">ብጁ መስክ ያክሉ</string>
+    <string name="write_76eb2efe35" formatted="false">ክፍል ፍጠር</string>
+    <string name="write_77dfd2135f" formatted="false">ሰርዝ</string>
+    <string name="write_832a800d51" formatted="false">መጻፍዎን ይቀጥሉ</string>
+    <string name="write_884a4afe4e" formatted="false">ይህ ክፍል ተወግዷል።</string>
+    <string name="write_8ae95d8612" formatted="false">ቦታ ለመቀየር ይጎትቱ። ከመስቀልዎ በፊት ለማጉላት ይቆንጥጡ።</string>
+    <string name="write_8c6a8ea298" formatted="false">ግቤት ጨምር</string>
+    <string name="write_8d48d1f9e7" formatted="false">አገናኝ አስወግድ</string>
+    <string name="write_972d57379d" formatted="false">ቅጂ ፍጠር</string>
+    <string name="write_a911f9eac3" formatted="false">በAI አሻሽል</string>
+    <string name="write_b0047cec1d" formatted="false">አዶ ምረጥ</string>
+    <string name="write_b4383fdac3" formatted="false">ቁልፍ ቃል ያክሉ</string>
+    <string name="write_b4f57cd0cd" formatted="false">ወደ ላይ ውሰድ</string>
+    <string name="write_bae451f8fe" formatted="false">የጽሑፍ ቅርጸትን አጽዳ</string>
+    <string name="write_d0517071aa" formatted="false">አገናኝ</string>
+    <string name="write_d0a00499af" formatted="false">ወር ተጠቀም</string>
+    <string name="write_d4dc2f5d89" formatted="false">እስካሁን ምንም ግቤቶች የሉም። መጻፍ ለመጀመር አንድ ያክሉ።</string>
+    <string name="write_d8d5d55c4c" formatted="false">ሚና ጨምር</string>
+    <string name="write_e1da9275bc" formatted="false">ማድመቂያ</string>
+    <string name="write_e963907dac" formatted="false">አስወግድ</string>
+    <string name="write_f2cd7c777e" formatted="false">ክፍል ጨምር</string>
+    <string name="write_f42ba6ce79" formatted="false">ይህ ይዘት ይሰረዝ?</string>
+    <string name="write_f6fdbe48dc" formatted="false">ሰርዝ</string>
+    <string name="write_f9310bf74c" formatted="false">ብጁ ክፍል ሰርዝ</string>
+    <string name="write_f9b58557fc" formatted="false">ከርክመህ ስቀል</string>
+    <string name="write_fbf0667eaa" formatted="false">ሚና ሰርዝ</string>
+    <string name="write_label_area" formatted="false">የጥናት አካባቢ</string>
+    <string name="write_label_awarder" formatted="false">ሸላሚ</string>
+    <string name="write_label_awards" formatted="false">ሽልማቶች</string>
+    <string name="write_label_certifications" formatted="false">የምስክር ወረቀቶች</string>
+    <string name="write_label_company" formatted="false">ኩባንያ</string>
+    <string name="write_label_contain" formatted="false">አስገባ</string>
+    <string name="write_label_content" formatted="false">ይዘት</string>
+    <string name="write_label_cover" formatted="false">ሸፍን</string>
+    <string name="write_label_customfields" formatted="false">ብጁ መስኮች</string>
+    <string name="write_label_default" formatted="false">ነባሪ</string>
+    <string name="write_label_degree" formatted="false">ዲግሪ</string>
+    <string name="write_label_description" formatted="false">መግለጫ</string>
+    <string name="write_label_education" formatted="false">ትምህርት</string>
+    <string name="write_label_email" formatted="false">ኢሜል</string>
+    <string name="write_label_end" formatted="false">መጨረሻ</string>
+    <string name="write_label_experience" formatted="false">ልምድ</string>
+    <string name="write_label_fluency" formatted="false">የቋንቋ ችሎታ</string>
+    <string name="write_label_grade" formatted="false">ውጤት</string>
+    <string name="write_label_headline" formatted="false">ርዕሰ ነጥብ</string>
+    <string name="write_label_iconcolor" formatted="false">የአዶ ቀለም</string>
+    <string name="write_label_inline" formatted="false">መስመር ውስጥ</string>
+    <string name="write_label_interests" formatted="false">ፍላጎቶች</string>
+    <string name="write_label_issuer" formatted="false">አውጪ</string>
+    <string name="write_label_keeptogether" formatted="false">አንድ ላይ አቆይ</string>
+    <string name="write_label_language" formatted="false">ቋንቋ</string>
+    <string name="write_label_languages" formatted="false">ቋንቋዎች</string>
+    <string name="write_label_list" formatted="false">ዝርዝር</string>
+    <string name="write_label_location" formatted="false">ቦታ</string>
+    <string name="write_label_main" formatted="false">ዋና</string>
+    <string name="write_label_name" formatted="false">ስም</string>
+    <string name="write_label_network" formatted="false">ኔትዎርክ</string>
+    <string name="write_label_organization" formatted="false">ድርጅት</string>
+    <string name="write_label_phone" formatted="false">ስልክ</string>
+    <string name="write_label_position" formatted="false">የሥራ መደብ</string>
+    <string name="write_label_proficiency" formatted="false">ችሎታ</string>
+    <string name="write_label_profiles" formatted="false">ፕሮፋይሎች</string>
+    <string name="write_label_projects" formatted="false">ፕሮጀክቶች</string>
+    <string name="write_label_publications" formatted="false">ህትመቶች</string>
+    <string name="write_label_publisher" formatted="false">አታሚ</string>
+    <string name="write_label_recipient" formatted="false">ተቀባይ</string>
+    <string name="write_label_references" formatted="false">ማጣቀሻዎች</string>
+    <string name="write_label_school" formatted="false">ት/ቤት</string>
+    <string name="write_label_showheading" formatted="false">ርዕስ አሳይ</string>
+    <string name="write_label_sidebar" formatted="false">የጎን አሞሌ</string>
+    <string name="write_label_skills" formatted="false">ችሎታዎች</string>
+    <string name="write_label_start" formatted="false">መጀመሪያ</string>
+    <string name="write_label_startonnewpage" formatted="false">በአዲስ ገጽ ይጀምሩ</string>
+    <string name="write_label_summary" formatted="false">ማጠቃለያ</string>
+    <string name="write_label_title" formatted="false">ርዕስ</string>
+    <string name="write_label_username" formatted="false">የተጠቃሚ ስም</string>
+    <string name="write_label_volunteer" formatted="false">በጎ ፈቃደኝነት</string>
+</resources>

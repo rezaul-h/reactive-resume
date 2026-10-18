@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Tulis</string>
+    <string name="letter_application">Lamaran</string>
+    <string name="letter_no_application">Tidak ada lamaran kerja</string>
+    <string name="letter_recipient_name">Nama atau tim</string>
+    <string name="letter_company">Perusahaan</string>
+    <string name="letter_date">Tanggal</string>
+    <string name="letter_done">Selesai</string>
+    <string name="letter_clear_date">Hapus tanggal</string>
+    <string name="letter_recipient">Penerima</string>
+    <string name="letter_resume">CV</string>
+    <string name="letter_no_resume">Tidak ada CV</string>
+    <string name="letter_sender_linked">Gunakan detail dari CV</string>
+    <string name="letter_sender_hint">Detail yang ditautkan ikut diperbarui saat CV berubah. Matikan untuk menyimpan salinan di surat ini.</string>
+    <string name="letter_sender_no_resume">Nama dan detail kontak Anda berasal dari resume.</string>
+    <string name="letter_change_failed">Tidak dapat memuat atau menyimpan perubahan itu. Coba lagi.</string>
+    <string name="letter_retry">Coba lagi</string>
+    <string name="letter_greeting_label">Salam pembuka</string>
+    <string name="letter_sign_off_label">Salam penutup</string>
+    <string name="letter_use_default">Gunakan default</string>
+    <string name="letter_framing_hint">Kosongkan salam pembuka atau salam penutup untuk menghilangkannya. Mengosongkan salam penutup juga menghapus tanda tangan otomatis.</string>
+    <plurals name="letter_word_count">
+        <item quantity="other">%1$d kata</item>
+    </plurals>
+    <string name="letter_length_empty">Sebagian besar perekrut membaca 180–320 kata.</string>
+    <string name="letter_length_short">Singkat dan langsung. Baik jika lowongan pekerjaan meminta singkatnya.</string>
+    <string name="letter_length_comfortable">Panjangnya nyaman, dan muat di satu halaman.</string>
+    <string name="letter_length_long">Mulai terlalu panjang. Hapus paragraf yang paling tidak spesifik.</string>
+    <string name="letter_design_linked">Desain mengikuti CV. Ubah ini di Desain.</string>
+    <string name="letter_design_own">Surat ini memiliki desainnya sendiri. Ubah di Desain.</string>
+    <string name="letter_pair">resume + surat</string>
+    <string name="letter_pair_hint">Dua PDF, dengan nama yang serasi.</string>
+    <string name="letter_pair_failed">Tidak dapat mengekspor kedua file. Jika penyimpanan sebagian berhasil, periksa folder yang dipilih sebelum mencoba lagi.</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">כתיבה</string>
+    <string name="letter_application">מועמדות</string>
+    <string name="letter_no_application">אין מועמדות לעבודה</string>
+    <string name="letter_recipient_name">שם או צוות</string>
+    <string name="letter_company">חברה</string>
+    <string name="letter_date">תאריך</string>
+    <string name="letter_done">סיום</string>
+    <string name="letter_clear_date">נקה תאריך</string>
+    <string name="letter_recipient">נמען</string>
+    <string name="letter_resume">קורות חיים</string>
+    <string name="letter_no_resume">אין קורות חיים</string>
+    <string name="letter_sender_linked">השתמש בפרטים מקורות החיים</string>
+    <string name="letter_sender_hint">פרטים מקושרים מתעדכנים כשקורות החיים מתעדכנים. כבה כדי לשמור עותק במכתב הזה.</string>
+    <string name="letter_sender_no_resume">שמך ופרטי ההתקשרות שלך מגיעים מקורות חיים.</string>
+    <string name="letter_change_failed">לא ניתן לטעון או לשמור את השינוי. נסה שוב.</string>
+    <string name="letter_retry">נסה שוב</string>
+    <string name="letter_greeting_label">פנייה</string>
+    <string name="letter_sign_off_label">משפט סיום</string>
+    <string name="letter_use_default">שימוש בברירת המחדל</string>
+    <string name="letter_framing_hint">נקו את הפנייה או את משפט הסיום כדי להשמיט אותם. ניקוי משפט הסיום מסיר גם את החתימה האוטומטית.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">מילה %1$d</item>
+        <item quantity="two">%1$d מילים</item>
+        <item quantity="other">%1$d מילים</item>
+    </plurals>
+    <string name="letter_length_empty">רוב המגייסים קוראים 180–320 מילים.</string>
+    <string name="letter_length_short">קצר וישיר. בסדר אם פרסום המשרה מבקש קיצור.</string>
+    <string name="letter_length_comfortable">אורך נוח, והוא מתאים לדף אחד.</string>
+    <string name="letter_length_long">זה מתארך. קצץ את הפסקה הכי פחות ספציפית.</string>
+    <string name="letter_design_linked">העיצוב תואם לקורות החיים. שנה זאת בעיצוב.</string>
+    <string name="letter_design_own">למכתב הזה יש עיצוב משלו. שנה אותו בעיצוב.</string>
+    <string name="letter_pair">קורות חיים + מכתב</string>
+    <string name="letter_pair_hint">שני קובצי PDF, עם שמות תואמים.</string>
+    <string name="letter_pair_failed">לא ניתן לייצא את שני הקבצים. אם השמירה הושלמה חלקית, בדוק את התיקייה שנבחרה לפני ניסיון חוזר.</string>
+</resources>

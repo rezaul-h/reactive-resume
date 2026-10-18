@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Изабери</string>
+    <string name="write_06fb1a259b" formatted="false">Отпреми оригинал</string>
+    <string name="write_0a024e54cb" formatted="false">Отпреми фотографију</string>
+    <string name="write_18f3427625" formatted="false">Јача прича, ускоро</string>
+    <string name="write_1b8593617e" formatted="false">Још форматирања</string>
+    <string name="write_2211f8f0e6" formatted="false">мар 2022, 03/2022, 2022-03 или 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Помери доле</string>
+    <string name="write_2cedac205b" formatted="false">Обриши прилагођено поље</string>
+    <string name="write_2d73af982f" formatted="false">Фотографија, исецање, облик и ивица</string>
+    <string name="write_2ebb22b3bc" formatted="false">Уклони слику</string>
+    <string name="write_404c66f0e4" formatted="false">Уреди одељак</string>
+    <string name="write_4055aab01e" formatted="false">Можете га вратити помоћу Поништи.</string>
+    <string name="write_41c79292db" formatted="false">Желите ли да уклоните ову слику?</string>
+    <string name="write_5301648dcf" formatted="false">Измени</string>
+    <string name="write_538b47ced8" formatted="false">Додај линк</string>
+    <string name="write_5fcebeefad" formatted="false">Основне информације</string>
+    <string name="write_61852524b8" formatted="false">Слика</string>
+    <string name="write_61cc55aa04" formatted="false">Додај</string>
+    <string name="write_64c72b0650" formatted="false">Додај прилагођено поље</string>
+    <string name="write_76eb2efe35" formatted="false">Направи одељак</string>
+    <string name="write_77dfd2135f" formatted="false">Откажи</string>
+    <string name="write_832a800d51" formatted="false">Наставите писање</string>
+    <string name="write_884a4afe4e" formatted="false">Овај одељак је уклоњен.</string>
+    <string name="write_8ae95d8612" formatted="false">Превуците да промените положај. Раширите прсте да зумирате пре отпремања.</string>
+    <string name="write_8c6a8ea298" formatted="false">Додајте унос</string>
+    <string name="write_8d48d1f9e7" formatted="false">Уклони линк</string>
+    <string name="write_972d57379d" formatted="false">Дуплирај</string>
+    <string name="write_a911f9eac3" formatted="false">Побољшај помоћу АИ</string>
+    <string name="write_b0047cec1d" formatted="false">Изабери иконицу</string>
+    <string name="write_b4383fdac3" formatted="false">Додајте кључну реч</string>
+    <string name="write_b4f57cd0cd" formatted="false">Помери горе</string>
+    <string name="write_bae451f8fe" formatted="false">Обриши форматирање текста</string>
+    <string name="write_d0517071aa" formatted="false">Линк</string>
+    <string name="write_d0a00499af" formatted="false">Користи месец</string>
+    <string name="write_d4dc2f5d89" formatted="false">Још нема уноса. Додајте један да почнете са писањем.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Додајте улогу</string>
+    <string name="write_e1da9275bc" formatted="false">Истицање</string>
+    <string name="write_e963907dac" formatted="false">Уклони</string>
+    <string name="write_f2cd7c777e" formatted="false">Додај одељак</string>
+    <string name="write_f42ba6ce79" formatted="false">Обрисати овај садржај?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Обриши</string>
+    <string name="write_f9310bf74c" formatted="false">Обриши прилагођени одељак</string>
+    <string name="write_f9b58557fc" formatted="false">Исеци и отпреми</string>
+    <string name="write_fbf0667eaa" formatted="false">Обриши улогу</string>
+    <string name="write_label_area" formatted="false">Област студија</string>
+    <string name="write_label_awarder" formatted="false">Додељивач</string>
+    <string name="write_label_awards" formatted="false">Награде</string>
+    <string name="write_label_certifications" formatted="false">Сертификације</string>
+    <string name="write_label_company" formatted="false">Компанија</string>
+    <string name="write_label_contain" formatted="false">Прикажи целу</string>
+    <string name="write_label_content" formatted="false">Садржај</string>
+    <string name="write_label_cover" formatted="false">Попуни</string>
+    <string name="write_label_customfields" formatted="false">Прилагођена поља</string>
+    <string name="write_label_default" formatted="false">Подразумевано</string>
+    <string name="write_label_degree" formatted="false">Степен</string>
+    <string name="write_label_description" formatted="false">Опис</string>
+    <string name="write_label_education" formatted="false">Образовање</string>
+    <string name="write_label_email" formatted="false">Е-пошта</string>
+    <string name="write_label_end" formatted="false">Крај</string>
+    <string name="write_label_experience" formatted="false">Искуство</string>
+    <string name="write_label_fluency" formatted="false">Течност</string>
+    <string name="write_label_grade" formatted="false">Оцена</string>
+    <string name="write_label_headline" formatted="false">Наслов</string>
+    <string name="write_label_iconcolor" formatted="false">Боја иконице</string>
+    <string name="write_label_inline" formatted="false">У низу</string>
+    <string name="write_label_interests" formatted="false">Интересовања</string>
+    <string name="write_label_issuer" formatted="false">Издавач сертификата</string>
+    <string name="write_label_keeptogether" formatted="false">Држи заједно</string>
+    <string name="write_label_language" formatted="false">Језик</string>
+    <string name="write_label_languages" formatted="false">Језици</string>
+    <string name="write_label_list" formatted="false">Листа</string>
+    <string name="write_label_location" formatted="false">Локација</string>
+    <string name="write_label_main" formatted="false">Главно</string>
+    <string name="write_label_name" formatted="false">Име</string>
+    <string name="write_label_network" formatted="false">Мрежа</string>
+    <string name="write_label_organization" formatted="false">Организација</string>
+    <string name="write_label_phone" formatted="false">Телефон</string>
+    <string name="write_label_position" formatted="false">Позиција</string>
+    <string name="write_label_proficiency" formatted="false">Степен познавања</string>
+    <string name="write_label_profiles" formatted="false">Профили</string>
+    <string name="write_label_projects" formatted="false">Пројекти</string>
+    <string name="write_label_publications" formatted="false">Публикације</string>
+    <string name="write_label_publisher" formatted="false">Издавач</string>
+    <string name="write_label_recipient" formatted="false">Прималац</string>
+    <string name="write_label_references" formatted="false">Референце</string>
+    <string name="write_label_school" formatted="false">Школа</string>
+    <string name="write_label_showheading" formatted="false">Прикажи наслов</string>
+    <string name="write_label_sidebar" formatted="false">Бочна трака</string>
+    <string name="write_label_skills" formatted="false">Вештине</string>
+    <string name="write_label_start" formatted="false">Почетак</string>
+    <string name="write_label_startonnewpage" formatted="false">Почни на новој страници</string>
+    <string name="write_label_summary" formatted="false">Сажетак</string>
+    <string name="write_label_title" formatted="false">Наслов</string>
+    <string name="write_label_username" formatted="false">Корисничко име</string>
+    <string name="write_label_volunteer" formatted="false">Волонтерски рад</string>
+</resources>

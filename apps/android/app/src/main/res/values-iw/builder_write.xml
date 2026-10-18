@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">בחר</string>
+    <string name="write_06fb1a259b" formatted="false">העלה מקור</string>
+    <string name="write_0a024e54cb" formatted="false">העלה תמונה</string>
+    <string name="write_18f3427625" formatted="false">סיפור חזק יותר, בקרוב</string>
+    <string name="write_1b8593617e" formatted="false">עוד אפשרויות עיצוב</string>
+    <string name="write_2211f8f0e6" formatted="false">מרץ 2022, ‏03/2022, ‏2022-03 או 2022</string>
+    <string name="write_260ff8ae71" formatted="false">הזז למטה</string>
+    <string name="write_2cedac205b" formatted="false">מחק שדה מותאם אישית</string>
+    <string name="write_2d73af982f" formatted="false">תמונה, חיתוך, צורה ומסגרת</string>
+    <string name="write_2ebb22b3bc" formatted="false">הסר תמונה</string>
+    <string name="write_404c66f0e4" formatted="false">ערוך מקטע</string>
+    <string name="write_4055aab01e" formatted="false">אפשר לשחזר עם ביטול פעולה.</string>
+    <string name="write_41c79292db" formatted="false">להסיר את התמונה הזו?</string>
+    <string name="write_5301648dcf" formatted="false">ערוך</string>
+    <string name="write_538b47ced8" formatted="false">הוסף קישור</string>
+    <string name="write_5fcebeefad" formatted="false">פרטים בסיסיים</string>
+    <string name="write_61852524b8" formatted="false">תמונה</string>
+    <string name="write_61cc55aa04" formatted="false">הוספה</string>
+    <string name="write_64c72b0650" formatted="false">הוסף שדה מותאם אישית</string>
+    <string name="write_76eb2efe35" formatted="false">צור מקטע</string>
+    <string name="write_77dfd2135f" formatted="false">ביטול</string>
+    <string name="write_832a800d51" formatted="false">המשך לכתוב</string>
+    <string name="write_884a4afe4e" formatted="false">המקטע הזה הוסר.</string>
+    <string name="write_8ae95d8612" formatted="false">גרור כדי למקם מחדש. צבוט כדי להתקרב לפני ההעלאה.</string>
+    <string name="write_8c6a8ea298" formatted="false">הוסף ערך</string>
+    <string name="write_8d48d1f9e7" formatted="false">הסר קישור</string>
+    <string name="write_972d57379d" formatted="false">שכפול</string>
+    <string name="write_a911f9eac3" formatted="false">שפר עם AI</string>
+    <string name="write_b0047cec1d" formatted="false">בחר סמל</string>
+    <string name="write_b4383fdac3" formatted="false">הוסף מילת מפתח</string>
+    <string name="write_b4f57cd0cd" formatted="false">הזז למעלה</string>
+    <string name="write_bae451f8fe" formatted="false">נקה עיצוב טקסט</string>
+    <string name="write_d0517071aa" formatted="false">קישור</string>
+    <string name="write_d0a00499af" formatted="false">השתמש בחודש</string>
+    <string name="write_d4dc2f5d89" formatted="false">עדיין אין רשומות. הוסף אחת כדי להתחיל לכתוב.</string>
+    <string name="write_d8d5d55c4c" formatted="false">הוסף תפקיד</string>
+    <string name="write_e1da9275bc" formatted="false">סימון</string>
+    <string name="write_e963907dac" formatted="false">הסר</string>
+    <string name="write_f2cd7c777e" formatted="false">הוסף מקטע</string>
+    <string name="write_f42ba6ce79" formatted="false">למחוק את התוכן הזה?</string>
+    <string name="write_f6fdbe48dc" formatted="false">מחיקה</string>
+    <string name="write_f9310bf74c" formatted="false">מחק מקטע מותאם אישית</string>
+    <string name="write_f9b58557fc" formatted="false">חתוך והעלה</string>
+    <string name="write_fbf0667eaa" formatted="false">מחק תפקיד</string>
+    <string name="write_label_area" formatted="false">תחום לימוד</string>
+    <string name="write_label_awarder" formatted="false">מעניק הפרס</string>
+    <string name="write_label_awards" formatted="false">פרסים</string>
+    <string name="write_label_certifications" formatted="false">הסמכות</string>
+    <string name="write_label_company" formatted="false">חברה</string>
+    <string name="write_label_contain" formatted="false">הכלה</string>
+    <string name="write_label_content" formatted="false">תוכן</string>
+    <string name="write_label_cover" formatted="false">כיסוי</string>
+    <string name="write_label_customfields" formatted="false">שדות מותאמים אישית</string>
+    <string name="write_label_default" formatted="false">ברירת מחדל</string>
+    <string name="write_label_degree" formatted="false">תואר</string>
+    <string name="write_label_description" formatted="false">תיאור</string>
+    <string name="write_label_education" formatted="false">השכלה</string>
+    <string name="write_label_email" formatted="false">דוא״ל</string>
+    <string name="write_label_end" formatted="false">סיום</string>
+    <string name="write_label_experience" formatted="false">ניסיון</string>
+    <string name="write_label_fluency" formatted="false">שטף</string>
+    <string name="write_label_grade" formatted="false">ציון</string>
+    <string name="write_label_headline" formatted="false">כותרת עליונה</string>
+    <string name="write_label_iconcolor" formatted="false">צבע סמל</string>
+    <string name="write_label_inline" formatted="false">בשורה</string>
+    <string name="write_label_interests" formatted="false">תחביבים</string>
+    <string name="write_label_issuer" formatted="false">מנפיק</string>
+    <string name="write_label_keeptogether" formatted="false">שמור יחד</string>
+    <string name="write_label_language" formatted="false">שפה</string>
+    <string name="write_label_languages" formatted="false">שפות</string>
+    <string name="write_label_list" formatted="false">רשימה</string>
+    <string name="write_label_location" formatted="false">מקום</string>
+    <string name="write_label_main" formatted="false">ראשי</string>
+    <string name="write_label_name" formatted="false">שם</string>
+    <string name="write_label_network" formatted="false">רשת</string>
+    <string name="write_label_organization" formatted="false">ארגון</string>
+    <string name="write_label_phone" formatted="false">טלפון</string>
+    <string name="write_label_position" formatted="false">תפקיד</string>
+    <string name="write_label_proficiency" formatted="false">רמת מיומנות</string>
+    <string name="write_label_profiles" formatted="false">פרופילים</string>
+    <string name="write_label_projects" formatted="false">פרויקטים</string>
+    <string name="write_label_publications" formatted="false">פרסומים</string>
+    <string name="write_label_publisher" formatted="false">מוציא לאור</string>
+    <string name="write_label_recipient" formatted="false">נמען</string>
+    <string name="write_label_references" formatted="false">ממליצים</string>
+    <string name="write_label_school" formatted="false">בית ספר</string>
+    <string name="write_label_showheading" formatted="false">הצג כותרת</string>
+    <string name="write_label_sidebar" formatted="false">סרגל צד</string>
+    <string name="write_label_skills" formatted="false">מיומנויות</string>
+    <string name="write_label_start" formatted="false">התחלה</string>
+    <string name="write_label_startonnewpage" formatted="false">התחל בעמוד חדש</string>
+    <string name="write_label_summary" formatted="false">תקציר</string>
+    <string name="write_label_title" formatted="false">כותרת</string>
+    <string name="write_label_username" formatted="false">שם משתמש</string>
+    <string name="write_label_volunteer" formatted="false">התנדבות</string>
+</resources>

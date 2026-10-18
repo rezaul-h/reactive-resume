@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">தட்டச்சு செய்தது</string>
+    <string name="ai_voice_speak">பேசு</string>
+    <string name="ai_voice_record">உங்கள் பதிலைப் பதிவு செய்யுங்கள்</string>
+    <string name="ai_voice_stop">பதிவை நிறுத்து</string>
+    <string name="ai_voice_recording">பதிவாகிறது · %1$s</string>
+    <string name="ai_voice_recording_hint">முடிந்ததும் நிறுத்துங்கள். அதுவரை எதுவும் அனுப்பப்படாது.</string>
+    <string name="ai_voice_hint">2 நிமிடங்கள் வரை.</string>
+    <string name="ai_voice_hint_device">2 நிமிடங்கள் வரை. உங்கள் சாதனத்தின் டிக்டேஷன் உங்கள் பேச்சை உரையாக மாற்றும்.</string>
+    <string name="ai_voice_choose_file">2 MB வரையிலான ஆடியோ கோப்பைத் தேர்வு செய்யவும்</string>
+    <string name="ai_voice_started">பதிவு தொடங்கியது</string>
+    <string name="ai_voice_stopped">%1$s-இல் நின்றது</string>
+    <string name="ai_voice_limit">2 நிமிட வரம்பில் பதிவு நின்றது. நீங்கள் சொன்னதை எழுத்தாக்குகிறது.</string>
+    <string name="ai_voice_left_app">நீங்கள் ஆப்பை விட்டு வெளியேறியதால் பதிவு நின்றது. எதுவும் அனுப்பப்படவில்லை.</string>
+    <string name="ai_voice_empty">அந்தப் பதிவு காலியாக இருந்தது அல்லது 2 MB-ஐ விட அதிகமாக இருந்தது. சுருக்கமான பதிலை முயற்சிக்கவும்.</string>
+    <string name="ai_voice_nothing_heard">எதுவும் கேட்கவில்லை. மீண்டும் முயற்சிக்கவும், அல்லது உங்கள் பதிலைத் தட்டச்சு செய்யவும்.</string>
+    <string name="ai_voice_no_dictation">இந்தச் சாதனத்தால் டிக்டேஷன் எடுக்க முடியாது. உங்கள் பதிலைத் தட்டச்சு செய்யவும், அல்லது அமைப்புகளில் பேச்சை எழுத்தாக்கக்கூடிய AI இணைப்பைச் சேர்க்கவும்.</string>
+    <string name="ai_voice_start_failed">பதிவைத் தொடங்க முடியவில்லை. ஒலிக் கோப்பைத் தேர்ந்தெடுக்கவும், அல்லது உங்கள் பதிலைத் தட்டச்சு செய்யவும்.</string>
+    <string name="ai_voice_file_type">2 MB வரையிலான WebM, MP4, M4A, MP3, WAV அல்லது Ogg கோப்பைத் தேர்வு செய்யவும்.</string>
+    <string name="ai_voice_blocked">மைக்ரோஃபோன் அணுகல் முடக்கப்பட்டுள்ளது. அமைப்புகளில் அனுமதிக்கவும், அல்லது உங்கள் பதிலைத் தட்டச்சு செய்யவும்.</string>
+    <string name="ai_voice_open_settings">அமைப்புகளைத் திற</string>
+    <string name="ai_voice_type_instead">பதிலாகத் தட்டச்சு செய்</string>
+    <string name="ai_voice_transcribing">%1$s மூலம் எழுத்தாக்குகிறது…</string>
+    <string name="ai_voice_transcribe_failed">எழுத்தாக்க முடியவில்லை. உங்கள் பதிவு இன்னும் இங்கே உள்ளது.</string>
+    <string name="ai_voice_transcribed">எழுத்தாக்கப்பட்டது</string>
+    <string name="ai_voice_check">பயன்படுத்தும் முன் எண்களையும் பெயர்களையும் சரிபார்க்கவும்</string>
+    <string name="ai_voice_digits">எண்களை இலக்கங்களாக எழுது</string>
+    <string name="ai_voice_again">மீண்டும் பதிவு செய்</string>
+    <string name="ai_voice_privacy_device">உங்கள் சாதனம் உங்கள் பேச்சை உரையாக மாற்றும். அதன் பேச்சுச் சேவை ஆடியோவைச் செயலாக்கலாம் (பெரும்பாலான Android சாதனங்களில் Google).</string>
+    <string name="ai_voice_privacy_server">உங்கள் பதிவு எழுத்தாக்கத்துக்காக %1$s-க்குச் செல்லும், இது அந்தக் கணக்கில் டோக்கன்களைப் பயன்படுத்தலாம்.</string>
+    <string name="ai_voice_feedback_note">கருத்தைப் பெறு கேள்வி, உங்கள் பதில், இந்த அறிவிப்பு மற்றும் உங்கள் கதைகளை உங்கள் AI இணைப்புக்கு அனுப்பும்.</string>
+    <string name="ai_voice_stop_audio">ஒலியை நிறுத்து</string>
+    <string name="ai_voice_speak_failed">பேச்சு ஒலி கிடைக்கவில்லை. உரைக் கேள்வியுடன் தொடரவும்.</string>
+    <string name="ai_voice_settings">குரல் அமைப்புகள்</string>
+    <string name="ai_voice_transcribe_with">பதில்களை எழுத்தாக்கும் சேவை</string>
+    <string name="ai_voice_read_with">கேள்விகளைப் படிக்கும் குரல்</string>
+    <string name="ai_voice_device">உங்கள் சாதனம்</string>
+    <string name="ai_voice_keep">நான் சேமிக்கும்படி பதிவை இந்தத் திரையில் வை</string>
+    <string name="ai_voice_save_recording">சேமி</string>
+    <string name="ai_voice_settings_note">இணைப்புகள் பேச்சுக்குத் தனியாகக் கட்டணம் வசூலிக்கும், உங்கள் கணக்கில் டோக்கன்களைப் பயன்படுத்தலாம். உங்கள் சாதனத்தின் பேச்சு இலவசம், ஆனால் அதன் பேச்சுச் சேவை ஆடியோவைச் செயலாக்கலாம். சர்வர் எழுத்துப்படிகளை வைத்திருக்கும், பதிவுகளை ஒருபோதும் அல்ல.</string>
+</resources>

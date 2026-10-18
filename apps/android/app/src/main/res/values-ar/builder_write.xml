@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">اختر</string>
+    <string name="write_06fb1a259b" formatted="false">رفع الأصلية</string>
+    <string name="write_0a024e54cb" formatted="false">رفع صورة</string>
+    <string name="write_18f3427625" formatted="false">قصة أقوى، قريبًا</string>
+    <string name="write_1b8593617e" formatted="false">مزيد من التنسيق</string>
+    <string name="write_2211f8f0e6" formatted="false">مارس 2022 أو 03/2022 أو 2022-03 أو 2022</string>
+    <string name="write_260ff8ae71" formatted="false">نقل لأسفل</string>
+    <string name="write_2cedac205b" formatted="false">حذف الحقل المخصص</string>
+    <string name="write_2d73af982f" formatted="false">الصورة والقص والشكل والإطار</string>
+    <string name="write_2ebb22b3bc" formatted="false">إزالة الصورة</string>
+    <string name="write_404c66f0e4" formatted="false">تعديل القسم</string>
+    <string name="write_4055aab01e" formatted="false">يمكنك استعادته عبر التراجع.</string>
+    <string name="write_41c79292db" formatted="false">هل تريد إزالة هذه الصورة؟</string>
+    <string name="write_5301648dcf" formatted="false">تعديل</string>
+    <string name="write_538b47ced8" formatted="false">إضافة رابط</string>
+    <string name="write_5fcebeefad" formatted="false">الأساسيات</string>
+    <string name="write_61852524b8" formatted="false">الصورة</string>
+    <string name="write_61cc55aa04" formatted="false">إضافة</string>
+    <string name="write_64c72b0650" formatted="false">إضافة حقل مخصص</string>
+    <string name="write_76eb2efe35" formatted="false">إنشاء قسم</string>
+    <string name="write_77dfd2135f" formatted="false">إلغاء</string>
+    <string name="write_832a800d51" formatted="false">تابع الكتابة</string>
+    <string name="write_884a4afe4e" formatted="false">تمت إزالة هذا القسم.</string>
+    <string name="write_8ae95d8612" formatted="false">اسحب لتغيير الموضع. قرّب بإصبعين للتكبير قبل الرفع.</string>
+    <string name="write_8c6a8ea298" formatted="false">إضافة إدخال</string>
+    <string name="write_8d48d1f9e7" formatted="false">إزالة الرابط</string>
+    <string name="write_972d57379d" formatted="false">استنساخ</string>
+    <string name="write_a911f9eac3" formatted="false">تحسين بالذكاء الاصطناعي</string>
+    <string name="write_b0047cec1d" formatted="false">اختر أيقونة</string>
+    <string name="write_b4383fdac3" formatted="false">إضافة كلمة مفتاحية</string>
+    <string name="write_b4f57cd0cd" formatted="false">نقل لأعلى</string>
+    <string name="write_bae451f8fe" formatted="false">مسح تنسيق النص</string>
+    <string name="write_d0517071aa" formatted="false">رابط</string>
+    <string name="write_d0a00499af" formatted="false">استخدام الشهر</string>
+    <string name="write_d4dc2f5d89" formatted="false">لا توجد إدخالات بعد. أضف واحدًا لبدء الكتابة.</string>
+    <string name="write_d8d5d55c4c" formatted="false">إضافة دور</string>
+    <string name="write_e1da9275bc" formatted="false">تمييز</string>
+    <string name="write_e963907dac" formatted="false">إزالة</string>
+    <string name="write_f2cd7c777e" formatted="false">إضافة قسم</string>
+    <string name="write_f42ba6ce79" formatted="false">حذف هذا المحتوى؟</string>
+    <string name="write_f6fdbe48dc" formatted="false">حذف</string>
+    <string name="write_f9310bf74c" formatted="false">حذف القسم المخصص</string>
+    <string name="write_f9b58557fc" formatted="false">قص ورفع</string>
+    <string name="write_fbf0667eaa" formatted="false">حذف الدور</string>
+    <string name="write_label_area" formatted="false">مجال الدراسة</string>
+    <string name="write_label_awarder" formatted="false">الجهة المانحة</string>
+    <string name="write_label_awards" formatted="false">الجوائز</string>
+    <string name="write_label_certifications" formatted="false">الشهادات</string>
+    <string name="write_label_company" formatted="false">الشركة</string>
+    <string name="write_label_contain" formatted="false">احتواء</string>
+    <string name="write_label_content" formatted="false">المحتوى</string>
+    <string name="write_label_cover" formatted="false">تغطية</string>
+    <string name="write_label_customfields" formatted="false">حقول مخصصة</string>
+    <string name="write_label_default" formatted="false">الافتراضي</string>
+    <string name="write_label_degree" formatted="false">الدرجة</string>
+    <string name="write_label_description" formatted="false">الوصف</string>
+    <string name="write_label_education" formatted="false">التعليم</string>
+    <string name="write_label_email" formatted="false">البريد الإلكتروني</string>
+    <string name="write_label_end" formatted="false">نهاية</string>
+    <string name="write_label_experience" formatted="false">الخبرة</string>
+    <string name="write_label_fluency" formatted="false">الطلاقة</string>
+    <string name="write_label_grade" formatted="false">التقدير</string>
+    <string name="write_label_headline" formatted="false">العنوان</string>
+    <string name="write_label_iconcolor" formatted="false">لون الأيقونة</string>
+    <string name="write_label_inline" formatted="false">مضمنة</string>
+    <string name="write_label_interests" formatted="false">الاهتمامات</string>
+    <string name="write_label_issuer" formatted="false">الجهة المُصدِّرة</string>
+    <string name="write_label_keeptogether" formatted="false">إبقاء معًا</string>
+    <string name="write_label_language" formatted="false">اللّغة</string>
+    <string name="write_label_languages" formatted="false">اللغات</string>
+    <string name="write_label_list" formatted="false">قائمة</string>
+    <string name="write_label_location" formatted="false">الموقع</string>
+    <string name="write_label_main" formatted="false">رئيسي</string>
+    <string name="write_label_name" formatted="false">الاسم</string>
+    <string name="write_label_network" formatted="false">الشبكة</string>
+    <string name="write_label_organization" formatted="false">المنظمة</string>
+    <string name="write_label_phone" formatted="false">الهاتف</string>
+    <string name="write_label_position" formatted="false">المنصب</string>
+    <string name="write_label_proficiency" formatted="false">مدى الإتقان</string>
+    <string name="write_label_profiles" formatted="false">الملفات الشخصية</string>
+    <string name="write_label_projects" formatted="false">المشاريع</string>
+    <string name="write_label_publications" formatted="false">المنشورات</string>
+    <string name="write_label_publisher" formatted="false">الناشر</string>
+    <string name="write_label_recipient" formatted="false">المستلم</string>
+    <string name="write_label_references" formatted="false">المراجعون</string>
+    <string name="write_label_school" formatted="false">المدرسة</string>
+    <string name="write_label_showheading" formatted="false">إظهار العنوان</string>
+    <string name="write_label_sidebar" formatted="false">الشريط الجانبي</string>
+    <string name="write_label_skills" formatted="false">المهارات</string>
+    <string name="write_label_start" formatted="false">البداية</string>
+    <string name="write_label_startonnewpage" formatted="false">ابدأ في صفحة جديدة</string>
+    <string name="write_label_summary" formatted="false">الملخّص</string>
+    <string name="write_label_title" formatted="false">العنوان</string>
+    <string name="write_label_username" formatted="false">اسم المستخدم</string>
+    <string name="write_label_volunteer" formatted="false">التطوع</string>
+</resources>

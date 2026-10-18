@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Επιλογή</string>
+    <string name="write_06fb1a259b" formatted="false">Μεταφόρτωση πρωτοτύπου</string>
+    <string name="write_0a024e54cb" formatted="false">Ανέβασμα εικόνας</string>
+    <string name="write_18f3427625" formatted="false">Μια πιο δυνατή ιστορία, σε λίγο</string>
+    <string name="write_1b8593617e" formatted="false">Περισσότερη μορφοποίηση</string>
+    <string name="write_2211f8f0e6" formatted="false">Μαρ 2022, 03/2022, 2022-03 ή 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Μετακίνηση προς τα κάτω</string>
+    <string name="write_2cedac205b" formatted="false">Διαγραφή προσαρμοσμένου πεδίου</string>
+    <string name="write_2d73af982f" formatted="false">Φωτογραφία, περικοπή, σχήμα και περίγραμμα</string>
+    <string name="write_2ebb22b3bc" formatted="false">Αφαίρεση φωτογραφίας</string>
+    <string name="write_404c66f0e4" formatted="false">Επεξεργασία ενότητας</string>
+    <string name="write_4055aab01e" formatted="false">Μπορείτε να το επαναφέρετε με την Αναίρεση.</string>
+    <string name="write_41c79292db" formatted="false">Κατάργηση αυτής της φωτογραφίας;</string>
+    <string name="write_5301648dcf" formatted="false">Επεξεργασία</string>
+    <string name="write_538b47ced8" formatted="false">Προσθήκη συνδέσμου</string>
+    <string name="write_5fcebeefad" formatted="false">Βασικά στοιχεία</string>
+    <string name="write_61852524b8" formatted="false">Φωτογραφία</string>
+    <string name="write_61cc55aa04" formatted="false">Προσθήκη</string>
+    <string name="write_64c72b0650" formatted="false">Προσθήκη προσαρμοσμένου πεδίου</string>
+    <string name="write_76eb2efe35" formatted="false">Δημιουργία ενότητας</string>
+    <string name="write_77dfd2135f" formatted="false">Ακύρωση</string>
+    <string name="write_832a800d51" formatted="false">Συνεχίστε να γράφετε</string>
+    <string name="write_884a4afe4e" formatted="false">Αυτή η ενότητα αφαιρέθηκε.</string>
+    <string name="write_8ae95d8612" formatted="false">Σύρετε για αλλαγή θέσης. Τσιμπήστε για μεγέθυνση πριν από τη μεταφόρτωση.</string>
+    <string name="write_8c6a8ea298" formatted="false">Προσθήκη καταχώρισης</string>
+    <string name="write_8d48d1f9e7" formatted="false">Αφαίρεση συνδέσμου</string>
+    <string name="write_972d57379d" formatted="false">Δημιουργία αντιγράφου</string>
+    <string name="write_a911f9eac3" formatted="false">Βελτίωση με AI</string>
+    <string name="write_b0047cec1d" formatted="false">Επιλογή εικονιδίου</string>
+    <string name="write_b4383fdac3" formatted="false">Προσθήκη λέξης-κλειδιού</string>
+    <string name="write_b4f57cd0cd" formatted="false">Μετακίνηση προς τα πάνω</string>
+    <string name="write_bae451f8fe" formatted="false">Απαλοιφή μορφοποίησης κειμένου</string>
+    <string name="write_d0517071aa" formatted="false">Σύνδεσμος</string>
+    <string name="write_d0a00499af" formatted="false">Χρήση μήνα</string>
+    <string name="write_d4dc2f5d89" formatted="false">Δεν υπάρχουν καταχωρίσεις ακόμη. Προσθέστε μία για να ξεκινήσετε.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Προσθήκη ρόλου</string>
+    <string name="write_e1da9275bc" formatted="false">Επισήμανση</string>
+    <string name="write_e963907dac" formatted="false">Αφαίρεση</string>
+    <string name="write_f2cd7c777e" formatted="false">Προσθήκη ενότητας</string>
+    <string name="write_f42ba6ce79" formatted="false">Διαγραφή αυτού του περιεχομένου;</string>
+    <string name="write_f6fdbe48dc" formatted="false">Διαγραφή</string>
+    <string name="write_f9310bf74c" formatted="false">Διαγραφή προσαρμοσμένης ενότητας</string>
+    <string name="write_f9b58557fc" formatted="false">Περικοπή και μεταφόρτωση</string>
+    <string name="write_fbf0667eaa" formatted="false">Διαγραφή ρόλου</string>
+    <string name="write_label_area" formatted="false">Τομέας μελέτης</string>
+    <string name="write_label_awarder" formatted="false">Φορέας απονομής</string>
+    <string name="write_label_awards" formatted="false">Βραβεία</string>
+    <string name="write_label_certifications" formatted="false">Πιστοποιήσεις</string>
+    <string name="write_label_company" formatted="false">Εταιρεία</string>
+    <string name="write_label_contain" formatted="false">Προσαρμογή</string>
+    <string name="write_label_content" formatted="false">Περιεχόμενο</string>
+    <string name="write_label_cover" formatted="false">Κάλυψη</string>
+    <string name="write_label_customfields" formatted="false">Προσαρμοσμένα πεδία</string>
+    <string name="write_label_default" formatted="false">Προεπιλογή</string>
+    <string name="write_label_degree" formatted="false">Πτυχίο</string>
+    <string name="write_label_description" formatted="false">Περιγραφή</string>
+    <string name="write_label_education" formatted="false">Εκπαίδευση</string>
+    <string name="write_label_email" formatted="false">Ηλ. ταχυδρομείο</string>
+    <string name="write_label_end" formatted="false">Τέλος</string>
+    <string name="write_label_experience" formatted="false">Εμπειρία</string>
+    <string name="write_label_fluency" formatted="false">Ευχέρεια</string>
+    <string name="write_label_grade" formatted="false">Βαθμός</string>
+    <string name="write_label_headline" formatted="false">Επικεφαλίδα θέσης</string>
+    <string name="write_label_iconcolor" formatted="false">Χρώμα εικονιδίου</string>
+    <string name="write_label_inline" formatted="false">Ενσωματωμένη</string>
+    <string name="write_label_interests" formatted="false">Ενδιαφέροντα</string>
+    <string name="write_label_issuer" formatted="false">Φορέας πιστοποίησης</string>
+    <string name="write_label_keeptogether" formatted="false">Διατήρηση μαζί</string>
+    <string name="write_label_language" formatted="false">Γλώσσα</string>
+    <string name="write_label_languages" formatted="false">Γλώσσες</string>
+    <string name="write_label_list" formatted="false">Λίστα</string>
+    <string name="write_label_location" formatted="false">Τοποθεσία</string>
+    <string name="write_label_main" formatted="false">Κύρια</string>
+    <string name="write_label_name" formatted="false">Όνομα</string>
+    <string name="write_label_network" formatted="false">Δίκτυο</string>
+    <string name="write_label_organization" formatted="false">Οργανισμός</string>
+    <string name="write_label_phone" formatted="false">Τηλέφωνο</string>
+    <string name="write_label_position" formatted="false">Θέση</string>
+    <string name="write_label_proficiency" formatted="false">Επάρκεια</string>
+    <string name="write_label_profiles" formatted="false">Προφίλ</string>
+    <string name="write_label_projects" formatted="false">Έργα</string>
+    <string name="write_label_publications" formatted="false">Δημοσιεύσεις</string>
+    <string name="write_label_publisher" formatted="false">Εκδότης</string>
+    <string name="write_label_recipient" formatted="false">Παραλήπτης</string>
+    <string name="write_label_references" formatted="false">Συστάσεις</string>
+    <string name="write_label_school" formatted="false">Σχολείο</string>
+    <string name="write_label_showheading" formatted="false">Εμφάνιση επικεφαλίδας</string>
+    <string name="write_label_sidebar" formatted="false">Πλαϊνή μπάρα</string>
+    <string name="write_label_skills" formatted="false">Δεξιότητες</string>
+    <string name="write_label_start" formatted="false">Αρχή</string>
+    <string name="write_label_startonnewpage" formatted="false">Έναρξη σε νέα σελίδα</string>
+    <string name="write_label_summary" formatted="false">Σύνοψη</string>
+    <string name="write_label_title" formatted="false">Τίτλος</string>
+    <string name="write_label_username" formatted="false">Όνομα χρήστη</string>
+    <string name="write_label_volunteer" formatted="false">Εθελοντική εργασία</string>
+</resources>

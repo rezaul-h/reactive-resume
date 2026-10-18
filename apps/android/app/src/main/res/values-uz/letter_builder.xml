@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Yozish</string>
+    <string name="letter_application">Ariza</string>
+    <string name="letter_no_application">Ariza yoʻq</string>
+    <string name="letter_recipient_name">Ism yoki jamoa</string>
+    <string name="letter_company">Tashkilot</string>
+    <string name="letter_date">Sana</string>
+    <string name="letter_done">Bajarildi</string>
+    <string name="letter_clear_date">Sanani tozalash</string>
+    <string name="letter_recipient">Qabul qiluvchi</string>
+    <string name="letter_resume">Rezyume</string>
+    <string name="letter_no_resume">Rezyume yo\'q</string>
+    <string name="letter_sender_linked">Rezyumedagi ma’lumotlardan foydalanish</string>
+    <string name="letter_sender_hint">Bogʻlangan ma’lumotlar rezyume yangilanganda yangilanadi. Bu xatda nusxasini saqlash uchun oʻchiring.</string>
+    <string name="letter_sender_no_resume">Ismingiz va aloqa ma\'lumotlaringiz rezyumedan olingan.</string>
+    <string name="letter_change_failed">Bu oʻzgarishni yuklab yoki saqlab boʻlmadi. Qayta urinib koʻring.</string>
+    <string name="letter_retry">Qayta urinish</string>
+    <string name="letter_greeting_label">Murojaat</string>
+    <string name="letter_sign_off_label">Yakuniy ibora</string>
+    <string name="letter_use_default">Standartdan foydalanish</string>
+    <string name="letter_framing_hint">Murojaat yoki yakuniy iborani olib tashlash uchun uni tozalang. Yakuniy iborani tozalash avtomatik imzoni ham olib tashlaydi.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d ta soʻz</item>
+        <item quantity="other">%1$d ta soʻz</item>
+    </plurals>
+    <string name="letter_length_empty">Koʻpchilik rekruterlar 180–320 soʻz oʻqiydi.</string>
+    <string name="letter_length_short">Qisqa va to\'g\'ridan-to\'g\'ri. Agar ish e\'lonida qisqalik so\'ralsa, yaxshi.</string>
+    <string name="letter_length_comfortable">Qulay uzunlik va u bir sahifaga to\'g\'ri keladi.</string>
+    <string name="letter_length_long">Uzun boʻlib ketyapti. Eng umumiy xatboshini qisqartiring.</string>
+    <string name="letter_design_linked">Dizayn rezyumega ergashadi. Buni Dizayn boʻlimida oʻzgartiring.</string>
+    <string name="letter_design_own">Bu xatning oʻz dizayni bor. Uni Dizayn boʻlimida oʻzgartiring.</string>
+    <string name="letter_pair">rezyume + xat</string>
+    <string name="letter_pair_hint">Mos nomlangan ikkita PDF.</string>
+    <string name="letter_pair_failed">Ikkala faylni eksport qilib boʻlmadi. Agar saqlash qisman bajarilgan boʻlsa, qayta urinishdan oldin tanlangan jildni tekshiring.</string>
+</resources>

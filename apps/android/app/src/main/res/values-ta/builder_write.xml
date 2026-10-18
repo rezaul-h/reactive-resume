@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">தேர்வு செய்</string>
+    <string name="write_06fb1a259b" formatted="false">மூலத்தைப் பதிவேற்று</string>
+    <string name="write_0a024e54cb" formatted="false">படத்தைப் பதிவேற்றவும்</string>
+    <string name="write_18f3427625" formatted="false">இன்னும் வலுவான கதை, விரைவில்</string>
+    <string name="write_1b8593617e" formatted="false">மேலும் வடிவமைப்பு விருப்பங்கள்</string>
+    <string name="write_2211f8f0e6" formatted="false">மார்ச் 2022, 03/2022, 2022-03 அல்லது 2022</string>
+    <string name="write_260ff8ae71" formatted="false">கீழே நகர்த்தவும்</string>
+    <string name="write_2cedac205b" formatted="false">தனிப்பயன் புலத்தை நீக்கு</string>
+    <string name="write_2d73af982f" formatted="false">புகைப்படம், செதுக்கல், வடிவம் மற்றும் விளிம்பு</string>
+    <string name="write_2ebb22b3bc" formatted="false">படத்தை நீக்கு</string>
+    <string name="write_404c66f0e4" formatted="false">பிரிவைத் திருத்து</string>
+    <string name="write_4055aab01e" formatted="false">செயல்தவிர் மூலம் இதை மீட்கலாம்.</string>
+    <string name="write_41c79292db" formatted="false">இந்தப் படத்தை அகற்றவா?</string>
+    <string name="write_5301648dcf" formatted="false">திருத்து</string>
+    <string name="write_538b47ced8" formatted="false">இணைப்பைச் சேர்</string>
+    <string name="write_5fcebeefad" formatted="false">அடிப்படைத் தகவல்கள்</string>
+    <string name="write_61852524b8" formatted="false">படம்</string>
+    <string name="write_61cc55aa04" formatted="false">சேர்</string>
+    <string name="write_64c72b0650" formatted="false">தனிப்பயன் புலத்தைச் சேர்</string>
+    <string name="write_76eb2efe35" formatted="false">பிரிவை உருவாக்கு</string>
+    <string name="write_77dfd2135f" formatted="false">ரத்து செய்</string>
+    <string name="write_832a800d51" formatted="false">தொடர்ந்து எழுதுங்கள்</string>
+    <string name="write_884a4afe4e" formatted="false">இந்தப் பிரிவு நீக்கப்பட்டது.</string>
+    <string name="write_8ae95d8612" formatted="false">இடம் மாற்ற இழுக்கவும். பதிவேற்றும் முன் பெரிதாக்க பிஞ்ச் செய்யவும்.</string>
+    <string name="write_8c6a8ea298" formatted="false">பதிவைச் சேர்</string>
+    <string name="write_8d48d1f9e7" formatted="false">இணைப்பை நீக்கு</string>
+    <string name="write_972d57379d" formatted="false">நகல் உருவாக்கு</string>
+    <string name="write_a911f9eac3" formatted="false">AI மூலம் மேம்படுத்து</string>
+    <string name="write_b0047cec1d" formatted="false">ஐகானைத் தேர்வு செய்</string>
+    <string name="write_b4383fdac3" formatted="false">முக்கியச்சொல்லைச் சேர்க்கவும்</string>
+    <string name="write_b4f57cd0cd" formatted="false">மேலே நகர்த்து</string>
+    <string name="write_bae451f8fe" formatted="false">உரை வடிவமைப்பை அழி</string>
+    <string name="write_d0517071aa" formatted="false">இணைப்பு</string>
+    <string name="write_d0a00499af" formatted="false">மாதத்தைப் பயன்படுத்து</string>
+    <string name="write_d4dc2f5d89" formatted="false">இன்னும் பதிவுகள் இல்லை. எழுதத் தொடங்க ஒன்றைச் சேர்க்கவும்.</string>
+    <string name="write_d8d5d55c4c" formatted="false">பணியைச் சேர்</string>
+    <string name="write_e1da9275bc" formatted="false">ஹைலைட்</string>
+    <string name="write_e963907dac" formatted="false">அகற்று</string>
+    <string name="write_f2cd7c777e" formatted="false">பகுதியைச் சேர்க்கவும்</string>
+    <string name="write_f42ba6ce79" formatted="false">இந்த உள்ளடக்கத்தை நீக்கவா?</string>
+    <string name="write_f6fdbe48dc" formatted="false">நீக்கு</string>
+    <string name="write_f9310bf74c" formatted="false">தனிப்பயன் பிரிவை நீக்கு</string>
+    <string name="write_f9b58557fc" formatted="false">செதுக்கிப் பதிவேற்று</string>
+    <string name="write_fbf0667eaa" formatted="false">பணியை நீக்கு</string>
+    <string name="write_label_area" formatted="false">ஆய்வுப் பகுதி</string>
+    <string name="write_label_awarder" formatted="false">விருது வழங்குபவர்</string>
+    <string name="write_label_awards" formatted="false">விருதுகள்</string>
+    <string name="write_label_certifications" formatted="false">சான்றிதழ்கள்</string>
+    <string name="write_label_company" formatted="false">நிறுவனம்</string>
+    <string name="write_label_contain" formatted="false">உள்ளடக்கு</string>
+    <string name="write_label_content" formatted="false">உள்ளடக்கம்</string>
+    <string name="write_label_cover" formatted="false">நிரப்பு</string>
+    <string name="write_label_customfields" formatted="false">தனிப்பயன் புலங்கள்</string>
+    <string name="write_label_default" formatted="false">இயல்புநிலை</string>
+    <string name="write_label_degree" formatted="false">பட்டம்</string>
+    <string name="write_label_description" formatted="false">விளக்கம்</string>
+    <string name="write_label_education" formatted="false">கல்வி</string>
+    <string name="write_label_email" formatted="false">மின்னஞ்சல்</string>
+    <string name="write_label_end" formatted="false">முடிவு</string>
+    <string name="write_label_experience" formatted="false">அனுபவம்</string>
+    <string name="write_label_fluency" formatted="false">வழக்காற்றுத் திறன்</string>
+    <string name="write_label_grade" formatted="false">மதிப்பெண்</string>
+    <string name="write_label_headline" formatted="false">தலைவரி</string>
+    <string name="write_label_iconcolor" formatted="false">ஐகான் நிறம்</string>
+    <string name="write_label_inline" formatted="false">வரிசைப்பூர்வமான</string>
+    <string name="write_label_interests" formatted="false">விருப்பங்கள்</string>
+    <string name="write_label_issuer" formatted="false">வெளியீட்டாளர்</string>
+    <string name="write_label_keeptogether" formatted="false">ஒன்றாக வைத்திருங்கள்</string>
+    <string name="write_label_language" formatted="false">மொழி</string>
+    <string name="write_label_languages" formatted="false">மொழிகள்</string>
+    <string name="write_label_list" formatted="false">பட்டியல்</string>
+    <string name="write_label_location" formatted="false">இடம்</string>
+    <string name="write_label_main" formatted="false">முதன்மை</string>
+    <string name="write_label_name" formatted="false">பெயர்</string>
+    <string name="write_label_network" formatted="false">நெட்வொர்க்</string>
+    <string name="write_label_organization" formatted="false">நிறுவனம் / அமைப்பு</string>
+    <string name="write_label_phone" formatted="false">தொலைபேசி</string>
+    <string name="write_label_position" formatted="false">பதவி</string>
+    <string name="write_label_proficiency" formatted="false">திறமைத் தரம்</string>
+    <string name="write_label_profiles" formatted="false">சுயவிவரங்கள்</string>
+    <string name="write_label_projects" formatted="false">திட்டங்கள்</string>
+    <string name="write_label_publications" formatted="false">வெளியீடுகள்</string>
+    <string name="write_label_publisher" formatted="false">பதிப்பாளர்</string>
+    <string name="write_label_recipient" formatted="false">பெறுநர்</string>
+    <string name="write_label_references" formatted="false">பரிந்துரைகள்</string>
+    <string name="write_label_school" formatted="false">பள்ளி</string>
+    <string name="write_label_showheading" formatted="false">தலைப்பைக் காட்டு</string>
+    <string name="write_label_sidebar" formatted="false">சைட்பார்</string>
+    <string name="write_label_skills" formatted="false">திறன்கள்</string>
+    <string name="write_label_start" formatted="false">தொடங்கு</string>
+    <string name="write_label_startonnewpage" formatted="false">புதிய பக்கத்தில் தொடங்கு</string>
+    <string name="write_label_summary" formatted="false">சுருக்கம்</string>
+    <string name="write_label_title" formatted="false">தலைப்பு</string>
+    <string name="write_label_username" formatted="false">பயனர் பெயர்</string>
+    <string name="write_label_volunteer" formatted="false">தன்னார்வம்</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Yaz</string>
+    <string name="letter_application">Başvuru</string>
+    <string name="letter_no_application">İş başvurusu yok</string>
+    <string name="letter_recipient_name">İsim veya takım</string>
+    <string name="letter_company">Şirket</string>
+    <string name="letter_date">Tarih</string>
+    <string name="letter_done">Bitti</string>
+    <string name="letter_clear_date">Tarihi temizle</string>
+    <string name="letter_recipient">Alıcı</string>
+    <string name="letter_resume">Özgeçmiş</string>
+    <string name="letter_no_resume">Özgeçmiş yok</string>
+    <string name="letter_sender_linked">Özgeçmişteki bilgileri kullan</string>
+    <string name="letter_sender_hint">Bağlı bilgiler özgeçmiş güncellendiğinde güncellenir. Bu ön yazıda bir kopya tutmak için kapatın.</string>
+    <string name="letter_sender_no_resume">Adınız ve iletişim bilgileriniz bir özgeçmişten alınmıştır.</string>
+    <string name="letter_change_failed">Bu değişiklik yüklenemedi veya kaydedilemedi. Tekrar deneyin.</string>
+    <string name="letter_retry">Tekrar dene</string>
+    <string name="letter_greeting_label">Hitap</string>
+    <string name="letter_sign_off_label">Kapanış ifadesi</string>
+    <string name="letter_use_default">Varsayılanı kullan</string>
+    <string name="letter_framing_hint">Hitabı veya kapanış ifadesini çıkarmak için içeriğini temizleyin. Kapanış ifadesini temizlemek otomatik imzayı da kaldırır.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d kelime</item>
+        <item quantity="other">%1$d kelime</item>
+    </plurals>
+    <string name="letter_length_empty">Çoğu işe alım uzmanı 180–320 kelime okur.</string>
+    <string name="letter_length_short">Kısa ve doğrudan. İş ilanının kısa olması isteniyorsa sorun yok.</string>
+    <string name="letter_length_comfortable">Rahat bir uzunluk ve bir sayfaya sığıyor.</string>
+    <string name="letter_length_long">Uzamaya başladı. En az somut paragrafı çıkarın.</string>
+    <string name="letter_design_linked">Tasarım özgeçmişi takip ediyor. Bunu Tasarım\'da değiştirin.</string>
+    <string name="letter_design_own">Bu ön yazının kendi tasarımı var. Tasarım\'da değiştirin.</string>
+    <string name="letter_pair">özgeçmiş + mektup</string>
+    <string name="letter_pair_hint">Eşleşecek şekilde adlandırılmış iki PDF.</string>
+    <string name="letter_pair_failed">İki dosya da dışa aktarılamadı. Kaydetme kısmen tamamlandıysa, yeniden denemeden önce seçilen klasörü kontrol edin.</string>
+</resources>

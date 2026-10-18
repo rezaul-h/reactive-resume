@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Tik</string>
+    <string name="ai_voice_speak">Praat</string>
+    <string name="ai_voice_record">Neem jou antwoord op</string>
+    <string name="ai_voice_stop">Stop opname</string>
+    <string name="ai_voice_recording">Neem op · %1$s</string>
+    <string name="ai_voice_recording_hint">Stop wanneer jy klaar is. Niks word tot dan gestuur nie.</string>
+    <string name="ai_voice_hint">Tot 2 minute.</string>
+    <string name="ai_voice_hint_device">Tot 2 minute. Jou toestel se diktering verander jou spraak in teks.</string>
+    <string name="ai_voice_choose_file">Kies ’n klanklêer van tot 2 MB</string>
+    <string name="ai_voice_started">Opname het begin</string>
+    <string name="ai_voice_stopped">Gestop by %1$s</string>
+    <string name="ai_voice_limit">Opname het by die limiet van 2 minute gestop. Transkribeer wat jy gesê het.</string>
+    <string name="ai_voice_left_app">Opname het gestop omdat jy die program verlaat het. Niks is gestuur nie.</string>
+    <string name="ai_voice_empty">Daardie opname was leeg of groter as 2 MB. Probeer \'n korter antwoord.</string>
+    <string name="ai_voice_nothing_heard">Niks is gehoor nie. Probeer weer, of tik jou antwoord.</string>
+    <string name="ai_voice_no_dictation">Hierdie toestel kan nie diktering neem nie. Tik jou antwoord, of voeg in Instellings ’n KI-verbinding by wat spraak kan transkribeer.</string>
+    <string name="ai_voice_start_failed">Kon nie begin opneem nie. Kies \'n klanklêer, of tik jou antwoord.</string>
+    <string name="ai_voice_file_type">Kies ’n WebM-, MP4-, M4A-, MP3-, WAV- of Ogg-lêer van tot 2 MB.</string>
+    <string name="ai_voice_blocked">Mikrofoontoegang is af. Laat dit in Instellings toe, of tik jou antwoord.</string>
+    <string name="ai_voice_open_settings">Maak Instellings oop</string>
+    <string name="ai_voice_type_instead">Tik eerder</string>
+    <string name="ai_voice_transcribing">Transkribeer met %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Kon nie transkribeer nie. Jou opname is steeds hier.</string>
+    <string name="ai_voice_transcribed">Getranskribeer</string>
+    <string name="ai_voice_check">kontroleer getalle en name voordat jy dit gebruik</string>
+    <string name="ai_voice_digits">Skryf getalle as syfers</string>
+    <string name="ai_voice_again">Neem weer op</string>
+    <string name="ai_voice_privacy_device">Jou toestel verander jou spraak in teks. Sy spraakdiens kan die klank verwerk (Google op die meeste Android-toestelle).</string>
+    <string name="ai_voice_privacy_server">Jou opname gaan na %1$s om getranskribeer te word, wat tokens op daardie rekening kan gebruik.</string>
+    <string name="ai_voice_feedback_note">Kry terugvoer stuur die vraag, jou antwoord, hierdie plasing en jou stories na jou KI-verbinding.</string>
+    <string name="ai_voice_stop_audio">Stop klank</string>
+    <string name="ai_voice_speak_failed">Gesproke klank is nie beskikbaar nie. Gaan voort met die teksvraag.</string>
+    <string name="ai_voice_settings">Steminstellings</string>
+    <string name="ai_voice_transcribe_with">Transkribeer antwoorde met</string>
+    <string name="ai_voice_read_with">Lees vrae met</string>
+    <string name="ai_voice_device">Jou toestel</string>
+    <string name="ai_voice_keep">Hou die opname op hierdie skerm sodat ek dit kan stoor</string>
+    <string name="ai_voice_save_recording">Stoor</string>
+    <string name="ai_voice_settings_note">Verbindings faktureer spraak apart en kan tokens op jou rekening gebruik. Jou toestel se spraak is gratis, maar sy spraakdiens kan die klank verwerk. Die bediener hou transkripsies, nooit opnames nie.</string>
+</resources>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Kiválasztás</string>
+    <string name="write_06fb1a259b" formatted="false">Eredeti feltöltése</string>
+    <string name="write_0a024e54cb" formatted="false">Kép feltöltése</string>
+    <string name="write_18f3427625" formatted="false">Erősebb történet, hamarosan</string>
+    <string name="write_1b8593617e" formatted="false">További formázás</string>
+    <string name="write_2211f8f0e6" formatted="false">2022. márc., 03/2022, 2022-03 vagy 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Mozgatás le</string>
+    <string name="write_2cedac205b" formatted="false">Egyéni mező törlése</string>
+    <string name="write_2d73af982f" formatted="false">Fotó, vágás, forma és keret</string>
+    <string name="write_2ebb22b3bc" formatted="false">Kép eltávolítása</string>
+    <string name="write_404c66f0e4" formatted="false">Szakasz szerkesztése</string>
+    <string name="write_4055aab01e" formatted="false">A Visszavonással visszaállíthatod.</string>
+    <string name="write_41c79292db" formatted="false">Eltávolítja ezt a fotót?</string>
+    <string name="write_5301648dcf" formatted="false">Szerkesztés</string>
+    <string name="write_538b47ced8" formatted="false">Link hozzáadása</string>
+    <string name="write_5fcebeefad" formatted="false">Alapadatok</string>
+    <string name="write_61852524b8" formatted="false">Fénykép</string>
+    <string name="write_61cc55aa04" formatted="false">Hozzáadás</string>
+    <string name="write_64c72b0650" formatted="false">Egyéni mező hozzáadása</string>
+    <string name="write_76eb2efe35" formatted="false">Szakasz létrehozása</string>
+    <string name="write_77dfd2135f" formatted="false">Mégsem</string>
+    <string name="write_832a800d51" formatted="false">Írj tovább</string>
+    <string name="write_884a4afe4e" formatted="false">Ez a szakasz el lett távolítva.</string>
+    <string name="write_8ae95d8612" formatted="false">Húzd az áthelyezéshez. Feltöltés előtt csippentve nagyíts.</string>
+    <string name="write_8c6a8ea298" formatted="false">Bejegyzés hozzáadása</string>
+    <string name="write_8d48d1f9e7" formatted="false">Link eltávolítása</string>
+    <string name="write_972d57379d" formatted="false">Duplikálás</string>
+    <string name="write_a911f9eac3" formatted="false">Javítás AI-jal</string>
+    <string name="write_b0047cec1d" formatted="false">Ikon kiválasztása</string>
+    <string name="write_b4383fdac3" formatted="false">Kulcsszó hozzáadása</string>
+    <string name="write_b4f57cd0cd" formatted="false">Mozgatás fel</string>
+    <string name="write_bae451f8fe" formatted="false">Szövegformázás törlése</string>
+    <string name="write_d0517071aa" formatted="false">Link</string>
+    <string name="write_d0a00499af" formatted="false">Hónap használata</string>
+    <string name="write_d4dc2f5d89" formatted="false">Még nincsenek bejegyzések. Adj hozzá egyet az íráshoz.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Pozíció hozzáadása</string>
+    <string name="write_e1da9275bc" formatted="false">Kiemelés</string>
+    <string name="write_e963907dac" formatted="false">Eltávolítás</string>
+    <string name="write_f2cd7c777e" formatted="false">Szakasz hozzáadása</string>
+    <string name="write_f42ba6ce79" formatted="false">Törlöd ezt a tartalmat?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Törlés</string>
+    <string name="write_f9310bf74c" formatted="false">Egyéni szakasz törlése</string>
+    <string name="write_f9b58557fc" formatted="false">Vágás és feltöltés</string>
+    <string name="write_fbf0667eaa" formatted="false">Pozíció törlése</string>
+    <string name="write_label_area" formatted="false">Tanulmányi terület</string>
+    <string name="write_label_awarder" formatted="false">Díjazó</string>
+    <string name="write_label_awards" formatted="false">Díjak</string>
+    <string name="write_label_certifications" formatted="false">Tanúsítványok</string>
+    <string name="write_label_company" formatted="false">Cég</string>
+    <string name="write_label_contain" formatted="false">Teljes kép</string>
+    <string name="write_label_content" formatted="false">Tartalom</string>
+    <string name="write_label_cover" formatted="false">Kitöltés</string>
+    <string name="write_label_customfields" formatted="false">Egyéni mezők</string>
+    <string name="write_label_default" formatted="false">Alapértelmezett</string>
+    <string name="write_label_degree" formatted="false">Fokozat</string>
+    <string name="write_label_description" formatted="false">Leírás</string>
+    <string name="write_label_education" formatted="false">Tanulmányok</string>
+    <string name="write_label_email" formatted="false">E‑mail</string>
+    <string name="write_label_end" formatted="false">Vége</string>
+    <string name="write_label_experience" formatted="false">Tapasztalat</string>
+    <string name="write_label_fluency" formatted="false">Folyékonyság</string>
+    <string name="write_label_grade" formatted="false">Osztályzat</string>
+    <string name="write_label_headline" formatted="false">Főcím</string>
+    <string name="write_label_iconcolor" formatted="false">Ikonszín</string>
+    <string name="write_label_inline" formatted="false">Soron belül</string>
+    <string name="write_label_interests" formatted="false">Érdeklődési körök</string>
+    <string name="write_label_issuer" formatted="false">Kiállító</string>
+    <string name="write_label_keeptogether" formatted="false">Egyben tartás</string>
+    <string name="write_label_language" formatted="false">Nyelv</string>
+    <string name="write_label_languages" formatted="false">Nyelvek</string>
+    <string name="write_label_list" formatted="false">Lista</string>
+    <string name="write_label_location" formatted="false">Helyszín</string>
+    <string name="write_label_main" formatted="false">Fő</string>
+    <string name="write_label_name" formatted="false">Név</string>
+    <string name="write_label_network" formatted="false">Hálózat</string>
+    <string name="write_label_organization" formatted="false">Szervezet</string>
+    <string name="write_label_phone" formatted="false">Telefonszám</string>
+    <string name="write_label_position" formatted="false">Pozíció</string>
+    <string name="write_label_proficiency" formatted="false">Jártasság</string>
+    <string name="write_label_profiles" formatted="false">Profilok</string>
+    <string name="write_label_projects" formatted="false">Projektek</string>
+    <string name="write_label_publications" formatted="false">Publikációk</string>
+    <string name="write_label_publisher" formatted="false">Kiadó</string>
+    <string name="write_label_recipient" formatted="false">Címzett</string>
+    <string name="write_label_references" formatted="false">Referenciák</string>
+    <string name="write_label_school" formatted="false">Iskola</string>
+    <string name="write_label_showheading" formatted="false">Címsor megjelenítése</string>
+    <string name="write_label_sidebar" formatted="false">Oldalsáv</string>
+    <string name="write_label_skills" formatted="false">Készségek</string>
+    <string name="write_label_start" formatted="false">Kezdés</string>
+    <string name="write_label_startonnewpage" formatted="false">Kezdés új oldalon</string>
+    <string name="write_label_summary" formatted="false">Összegzés</string>
+    <string name="write_label_title" formatted="false">Cím</string>
+    <string name="write_label_username" formatted="false">Felhasználónév</string>
+    <string name="write_label_volunteer" formatted="false">Önkéntesség</string>
+</resources>

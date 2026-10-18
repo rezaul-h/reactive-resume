@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">টাইপ করা</string>
+    <string name="ai_voice_speak">বলুন</string>
+    <string name="ai_voice_record">আপনার উত্তর রেকর্ড করুন</string>
+    <string name="ai_voice_stop">রেকর্ডিং থামান</string>
+    <string name="ai_voice_recording">রেকর্ড হচ্ছে · %1$s</string>
+    <string name="ai_voice_recording_hint">শেষ হলে থামান। ততক্ষণ কিছুই পাঠানো হয় না।</string>
+    <string name="ai_voice_hint">সর্বোচ্চ 2 মিনিট।</string>
+    <string name="ai_voice_hint_device">সর্বোচ্চ 2 মিনিট। আপনার ডিভাইসের ডিক্টেশন আপনার কথাকে লেখায় রূপ দেয়।</string>
+    <string name="ai_voice_choose_file">2 MB পর্যন্ত একটি অডিও ফাইল বেছে নিন</string>
+    <string name="ai_voice_started">রেকর্ডিং শুরু হয়েছে</string>
+    <string name="ai_voice_stopped">%1$s-এ থেমেছে</string>
+    <string name="ai_voice_limit">2 মিনিটের সীমায় রেকর্ডিং থেমে গেছে। আপনি যা বলেছেন তা ট্রান্সক্রাইব করা হচ্ছে।</string>
+    <string name="ai_voice_left_app">আপনি অ্যাপ ছেড়ে যাওয়ায় রেকর্ডিং থেমে গেছে। কিছুই পাঠানো হয়নি।</string>
+    <string name="ai_voice_empty">রেকর্ডিংটি খালি ছিল বা 2 MB-এর বেশি ছিল। একটি ছোট উত্তর চেষ্টা করুন।</string>
+    <string name="ai_voice_nothing_heard">কিছু শোনা যায়নি। আবার চেষ্টা করুন, অথবা আপনার উত্তর টাইপ করুন।</string>
+    <string name="ai_voice_no_dictation">এই ডিভাইস ডিক্টেশন নিতে পারে না। আপনার উত্তর টাইপ করুন, বা সেটিংসে কথা ট্রান্সক্রাইব করতে পারে এমন AI সংযোগ যোগ করুন।</string>
+    <string name="ai_voice_start_failed">রেকর্ডিং শুরু করা যায়নি। একটি অডিও ফাইল বেছে নিন, অথবা আপনার উত্তর টাইপ করুন।</string>
+    <string name="ai_voice_file_type">2 MB পর্যন্ত একটি WebM, MP4, M4A, MP3, WAV বা Ogg ফাইল বেছে নিন।</string>
+    <string name="ai_voice_blocked">মাইক্রোফোন অ্যাক্সেস বন্ধ। সেটিংসে অনুমতি দিন, বা আপনার উত্তর টাইপ করুন।</string>
+    <string name="ai_voice_open_settings">সেটিংস খুলুন</string>
+    <string name="ai_voice_type_instead">বরং টাইপ করুন</string>
+    <string name="ai_voice_transcribing">%1$s দিয়ে ট্রান্সক্রাইব করা হচ্ছে…</string>
+    <string name="ai_voice_transcribe_failed">ট্রান্সক্রাইব করা যায়নি। আপনার রেকর্ডিং এখনও এখানে আছে।</string>
+    <string name="ai_voice_transcribed">ট্রান্সক্রাইব করা</string>
+    <string name="ai_voice_check">ব্যবহারের আগে সংখ্যা ও নাম যাচাই করুন</string>
+    <string name="ai_voice_digits">সংখ্যাগুলো অঙ্কে লিখুন</string>
+    <string name="ai_voice_again">আবার রেকর্ড করুন</string>
+    <string name="ai_voice_privacy_device">আপনার ডিভাইস আপনার কথাকে লেখায় রূপ দেয়। এর স্পিচ সেবা অডিও প্রক্রিয়া করতে পারে (বেশিরভাগ Android ডিভাইসে Google)।</string>
+    <string name="ai_voice_privacy_server">আপনার রেকর্ডিং ট্রান্সক্রাইবের জন্য %1$s-এ যায়, যাতে সেই অ্যাকাউন্টের টোকেন খরচ হতে পারে।</string>
+    <string name="ai_voice_feedback_note">মতামত নিন প্রশ্ন, আপনার উত্তর, এই বিজ্ঞপ্তি ও আপনার গল্পগুলো আপনার AI সংযোগে পাঠায়।</string>
+    <string name="ai_voice_stop_audio">অডিও থামান</string>
+    <string name="ai_voice_speak_failed">কথ্য অডিও উপলব্ধ নেই। লেখা প্রশ্ন দিয়ে চালিয়ে যান।</string>
+    <string name="ai_voice_settings">কণ্ঠের সেটিংস</string>
+    <string name="ai_voice_transcribe_with">উত্তর ট্রান্সক্রাইবের মাধ্যম</string>
+    <string name="ai_voice_read_with">প্রশ্ন পড়ার মাধ্যম</string>
+    <string name="ai_voice_device">আপনার ডিভাইস</string>
+    <string name="ai_voice_keep">রেকর্ডিংটি এই স্ক্রিনে রাখুন যাতে আমি সংরক্ষণ করতে পারি</string>
+    <string name="ai_voice_save_recording">সংরক্ষণ করুন</string>
+    <string name="ai_voice_settings_note">সংযোগগুলো স্পিচের জন্য আলাদা বিল করে এবং আপনার অ্যাকাউন্টের টোকেন খরচ করতে পারে। আপনার ডিভাইসের স্পিচ বিনামূল্যে, তবে এর স্পিচ সেবা অডিও প্রক্রিয়া করতে পারে। সার্ভার ট্রান্সক্রিপ্ট রাখে, রেকর্ডিং কখনো নয়।</string>
+</resources>

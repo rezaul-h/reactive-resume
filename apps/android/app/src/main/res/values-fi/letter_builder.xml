@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Kirjoita</string>
+    <string name="letter_application">Hakemus</string>
+    <string name="letter_no_application">Ei työhakemusta</string>
+    <string name="letter_recipient_name">Nimi tai joukkue</string>
+    <string name="letter_company">Yritys</string>
+    <string name="letter_date">Päivämäärä</string>
+    <string name="letter_done">Valmis</string>
+    <string name="letter_clear_date">Tyhjennä päivämäärä</string>
+    <string name="letter_recipient">Vastaanottaja</string>
+    <string name="letter_resume">Ansioluettelo</string>
+    <string name="letter_no_resume">Ei ansioluetteloa</string>
+    <string name="letter_sender_linked">Käytä ansioluettelon tietoja</string>
+    <string name="letter_sender_hint">Linkitetyt tiedot päivittyvät, kun ansioluettelo päivittyy. Kytke pois säilyttääksesi kopion tässä kirjeessä.</string>
+    <string name="letter_sender_no_resume">Nimesi ja yhteystietosi ovat ansioluettelosta.</string>
+    <string name="letter_change_failed">Muutosta ei voitu ladata tai tallentaa. Yritä uudelleen.</string>
+    <string name="letter_retry">Yritä uudelleen</string>
+    <string name="letter_greeting_label">Tervehdys</string>
+    <string name="letter_sign_off_label">Lopputervehdys</string>
+    <string name="letter_use_default">Käytä oletusta</string>
+    <string name="letter_framing_hint">Tyhjennä tervehdys tai lopputervehdys, jos haluat jättää sen pois. Lopputervehdyksen tyhjentäminen poistaa myös automaattisen allekirjoituksen.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d sana</item>
+        <item quantity="other">%1$d sanaa</item>
+    </plurals>
+    <string name="letter_length_empty">Useimmat rekrytoijat lukevat 180–320 sanaa.</string>
+    <string name="letter_length_short">Lyhyt ja suora. Hienoa, jos työpaikkailmoitus vaatii lyhyyttä.</string>
+    <string name="letter_length_comfortable">Mukava pituus ja mahtuu yhdelle sivulle.</string>
+    <string name="letter_length_long">Alkaa venyä. Poista vähiten konkreettinen kappale.</string>
+    <string name="letter_design_linked">Ulkoasu seuraa ansioluetteloa. Muuta tätä Ulkoasussa.</string>
+    <string name="letter_design_own">Tällä kirjeellä on oma ulkoasunsa. Muuta sitä Ulkoasussa.</string>
+    <string name="letter_pair">ansioluettelo + kirje</string>
+    <string name="letter_pair_hint">Kaksi PDF-tiedostoa yhteensopivin nimin.</string>
+    <string name="letter_pair_failed">Molempia tiedostoja ei voitu viedä. Jos tallennus onnistui osittain, tarkista valittu kansio ennen uutta yritystä.</string>
+</resources>

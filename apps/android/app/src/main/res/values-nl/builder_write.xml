@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Kiezen</string>
+    <string name="write_06fb1a259b" formatted="false">Origineel uploaden</string>
+    <string name="write_0a024e54cb" formatted="false">Afbeelding uploaden</string>
+    <string name="write_18f3427625" formatted="false">Een sterker verhaal, binnenkort</string>
+    <string name="write_1b8593617e" formatted="false">Meer opmaak</string>
+    <string name="write_2211f8f0e6" formatted="false">mrt 2022, 03/2022, 2022-03 of 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Omlaag verplaatsen</string>
+    <string name="write_2cedac205b" formatted="false">Aangepast veld verwijderen</string>
+    <string name="write_2d73af982f" formatted="false">Foto, bijsnijden, vorm en rand</string>
+    <string name="write_2ebb22b3bc" formatted="false">Foto verwijderen</string>
+    <string name="write_404c66f0e4" formatted="false">Sectie bewerken</string>
+    <string name="write_4055aab01e" formatted="false">U kunt het herstellen met Ongedaan maken.</string>
+    <string name="write_41c79292db" formatted="false">Deze foto verwijderen?</string>
+    <string name="write_5301648dcf" formatted="false">Bewerken</string>
+    <string name="write_538b47ced8" formatted="false">Link toevoegen</string>
+    <string name="write_5fcebeefad" formatted="false">Basisgegevens</string>
+    <string name="write_61852524b8" formatted="false">Foto</string>
+    <string name="write_61cc55aa04" formatted="false">Toevoegen</string>
+    <string name="write_64c72b0650" formatted="false">Aangepast veld toevoegen</string>
+    <string name="write_76eb2efe35" formatted="false">Sectie maken</string>
+    <string name="write_77dfd2135f" formatted="false">Annuleren</string>
+    <string name="write_832a800d51" formatted="false">Verder schrijven</string>
+    <string name="write_884a4afe4e" formatted="false">Deze sectie is verwijderd.</string>
+    <string name="write_8ae95d8612" formatted="false">Sleep om te verplaatsen. Knijp om te zoomen voor het uploaden.</string>
+    <string name="write_8c6a8ea298" formatted="false">Vermelding toevoegen</string>
+    <string name="write_8d48d1f9e7" formatted="false">Link verwijderen</string>
+    <string name="write_972d57379d" formatted="false">Dupliceren</string>
+    <string name="write_a911f9eac3" formatted="false">Verbeteren met AI</string>
+    <string name="write_b0047cec1d" formatted="false">Pictogram kiezen</string>
+    <string name="write_b4383fdac3" formatted="false">Trefwoord toevoegen</string>
+    <string name="write_b4f57cd0cd" formatted="false">Omhoog verplaatsen</string>
+    <string name="write_bae451f8fe" formatted="false">Tekstopmaak wissen</string>
+    <string name="write_d0517071aa" formatted="false">Link</string>
+    <string name="write_d0a00499af" formatted="false">Maand gebruiken</string>
+    <string name="write_d4dc2f5d89" formatted="false">Nog geen items. Voeg er een toe om te beginnen met schrijven.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Functie toevoegen</string>
+    <string name="write_e1da9275bc" formatted="false">Markeren</string>
+    <string name="write_e963907dac" formatted="false">Verwijderen</string>
+    <string name="write_f2cd7c777e" formatted="false">Sectie toevoegen</string>
+    <string name="write_f42ba6ce79" formatted="false">Deze inhoud verwijderen?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Verwijderen</string>
+    <string name="write_f9310bf74c" formatted="false">Aangepaste sectie verwijderen</string>
+    <string name="write_f9b58557fc" formatted="false">Bijsnijden en uploaden</string>
+    <string name="write_fbf0667eaa" formatted="false">Functie verwijderen</string>
+    <string name="write_label_area" formatted="false">Studiegebied</string>
+    <string name="write_label_awarder" formatted="false">Uitgereikt door</string>
+    <string name="write_label_awards" formatted="false">Prijzen</string>
+    <string name="write_label_certifications" formatted="false">Certificeringen</string>
+    <string name="write_label_company" formatted="false">Bedrijf</string>
+    <string name="write_label_contain" formatted="false">Passend</string>
+    <string name="write_label_content" formatted="false">Inhoud</string>
+    <string name="write_label_cover" formatted="false">Vullend</string>
+    <string name="write_label_customfields" formatted="false">Aangepaste velden</string>
+    <string name="write_label_default" formatted="false">Standaard</string>
+    <string name="write_label_degree" formatted="false">Diploma</string>
+    <string name="write_label_description" formatted="false">Beschrijving</string>
+    <string name="write_label_education" formatted="false">Opleiding</string>
+    <string name="write_label_email" formatted="false">E-mail</string>
+    <string name="write_label_end" formatted="false">Einde</string>
+    <string name="write_label_experience" formatted="false">Ervaring</string>
+    <string name="write_label_fluency" formatted="false">Beheersing</string>
+    <string name="write_label_grade" formatted="false">Cijfer</string>
+    <string name="write_label_headline" formatted="false">Kopregel</string>
+    <string name="write_label_iconcolor" formatted="false">Pictogramkleur</string>
+    <string name="write_label_inline" formatted="false">Doorlopend</string>
+    <string name="write_label_interests" formatted="false">Interesses</string>
+    <string name="write_label_issuer" formatted="false">Uitgever</string>
+    <string name="write_label_keeptogether" formatted="false">Bij elkaar houden</string>
+    <string name="write_label_language" formatted="false">Taal</string>
+    <string name="write_label_languages" formatted="false">Talen</string>
+    <string name="write_label_list" formatted="false">Lijst</string>
+    <string name="write_label_location" formatted="false">Locatie</string>
+    <string name="write_label_main" formatted="false">Hoofdkolom</string>
+    <string name="write_label_name" formatted="false">Naam</string>
+    <string name="write_label_network" formatted="false">Netwerk</string>
+    <string name="write_label_organization" formatted="false">Organisatie</string>
+    <string name="write_label_phone" formatted="false">Telefoon</string>
+    <string name="write_label_position" formatted="false">Functie</string>
+    <string name="write_label_proficiency" formatted="false">Vaardigheid</string>
+    <string name="write_label_profiles" formatted="false">Profielen</string>
+    <string name="write_label_projects" formatted="false">Projecten</string>
+    <string name="write_label_publications" formatted="false">Publicaties</string>
+    <string name="write_label_publisher" formatted="false">Uitgever</string>
+    <string name="write_label_recipient" formatted="false">Ontvanger</string>
+    <string name="write_label_references" formatted="false">Referenties</string>
+    <string name="write_label_school" formatted="false">School</string>
+    <string name="write_label_showheading" formatted="false">Kop weergeven</string>
+    <string name="write_label_sidebar" formatted="false">Zijbalk</string>
+    <string name="write_label_skills" formatted="false">Vaardigheden</string>
+    <string name="write_label_start" formatted="false">Begin</string>
+    <string name="write_label_startonnewpage" formatted="false">Begin op een nieuwe pagina</string>
+    <string name="write_label_summary" formatted="false">Overzicht</string>
+    <string name="write_label_title" formatted="false">Titel</string>
+    <string name="write_label_username" formatted="false">Gebruikersnaam</string>
+    <string name="write_label_volunteer" formatted="false">Vrijwilligerswerk</string>
+</resources>

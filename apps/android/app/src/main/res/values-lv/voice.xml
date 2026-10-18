@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Rakstīt</string>
+    <string name="ai_voice_speak">Runāt</string>
+    <string name="ai_voice_record">Ierakstiet savu atbildi</string>
+    <string name="ai_voice_stop">Apturēt ierakstīšanu</string>
+    <string name="ai_voice_recording">Ieraksta · %1$s</string>
+    <string name="ai_voice_recording_hint">Kad pabeidzat, apturiet. Līdz tam nekas netiek sūtīts.</string>
+    <string name="ai_voice_hint">Līdz 2 minūtēm.</string>
+    <string name="ai_voice_hint_device">Līdz 2 minūtēm. Jūsu ierīces diktēšana pārvērš runu tekstā.</string>
+    <string name="ai_voice_choose_file">Izvēlieties audio failu līdz 2 MB</string>
+    <string name="ai_voice_started">Ierakstīšana sākta</string>
+    <string name="ai_voice_stopped">Apturēts pie %1$s</string>
+    <string name="ai_voice_limit">Ierakstīšana apturēta, sasniedzot 2 minūšu ierobežojumu. Atšifrē teikto.</string>
+    <string name="ai_voice_left_app">Ierakstīšana apturēta, jo jūs izgājāt no lietotnes. Nekas netika nosūtīts.</string>
+    <string name="ai_voice_empty">Ieraksts bija tukšs vai lielāks par 2 MB. Mēģiniet atbildēt īsāk.</string>
+    <string name="ai_voice_nothing_heard">Nekas netika sadzirdēts. Mēģiniet vēlreiz vai ievadiet atbildi.</string>
+    <string name="ai_voice_no_dictation">Šī ierīce neatbalsta diktēšanu. Ierakstiet atbildi vai iestatījumos pievienojiet AI savienojumu, kas var transkribēt runu.</string>
+    <string name="ai_voice_start_failed">Nevarēja sākt ierakstīšanu. Izvēlieties audio failu vai ievadiet atbildi.</string>
+    <string name="ai_voice_file_type">Izvēlieties WebM, MP4, M4A, MP3, WAV vai Ogg failu līdz 2 MB.</string>
+    <string name="ai_voice_blocked">Piekļuve mikrofonam ir izslēgta. Atļaujiet to iestatījumos vai ierakstiet atbildi.</string>
+    <string name="ai_voice_open_settings">Atvērt iestatījumus</string>
+    <string name="ai_voice_type_instead">Rakstīt tā vietā</string>
+    <string name="ai_voice_transcribing">Transkribē ar %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Nevarēja atšifrēt. Jūsu ieraksts joprojām ir šeit.</string>
+    <string name="ai_voice_transcribed">Atšifrēts</string>
+    <string name="ai_voice_check">pirms izmantošanas pārbaudiet skaitļus un vārdus</string>
+    <string name="ai_voice_digits">Rakstīt skaitļus ar cipariem</string>
+    <string name="ai_voice_again">Ierakstīt vēlreiz</string>
+    <string name="ai_voice_privacy_device">Jūsu ierīce pārvērš runu tekstā. Tās runas pakalpojums var apstrādāt audio (lielākajā daļā Android ierīču – Google).</string>
+    <string name="ai_voice_privacy_server">Jūsu ieraksts tiek nosūtīts uz %1$s transkribēšanai, kas var izmantot žetonus šajā kontā.</string>
+    <string name="ai_voice_feedback_note">“Saņemt atsauksmes” nosūta jautājumu, jūsu atbildi, šo sludinājumu un jūsu stāstus uz jūsu AI savienojumu.</string>
+    <string name="ai_voice_stop_audio">Apturēt audio</string>
+    <string name="ai_voice_speak_failed">Audio nav pieejams. Turpiniet ar teksta jautājumu.</string>
+    <string name="ai_voice_settings">Balss iestatījumi</string>
+    <string name="ai_voice_transcribe_with">Atbildes atšifrēt ar</string>
+    <string name="ai_voice_read_with">Jautājumus lasīt ar</string>
+    <string name="ai_voice_device">Jūsu ierīce</string>
+    <string name="ai_voice_keep">Paturēt ierakstu šajā ekrānā, lai es varētu to saglabāt</string>
+    <string name="ai_voice_save_recording">Saglabāt</string>
+    <string name="ai_voice_settings_note">Savienojumi par runu iekasē atsevišķi un var izmantot žetonus jūsu kontā. Jūsu ierīces runas funkcija ir bez maksas, taču tās runas pakalpojums var apstrādāt audio. Serveris glabā transkripcijas, nekad ierakstus.</string>
+</resources>

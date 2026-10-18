@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">ಬರೆಯಿರಿ</string>
+    <string name="letter_application">ಅರ್ಜಿ</string>
+    <string name="letter_no_application">ಉದ್ಯೋಗ ಅರ್ಜಿ ಇಲ್ಲ</string>
+    <string name="letter_recipient_name">ಹೆಸರು ಅಥವಾ ತಂಡ</string>
+    <string name="letter_company">ಕಂಪನಿ</string>
+    <string name="letter_date">ದಿನಾಂಕ</string>
+    <string name="letter_done">ಮುಗಿದಿದೆ</string>
+    <string name="letter_clear_date">ದಿನಾಂಕ ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="letter_recipient">ಸ್ವೀಕೃತದಾರ</string>
+    <string name="letter_resume">ರೆಸ್ಯೂಮ್</string>
+    <string name="letter_no_resume">ರೆಸ್ಯೂಮ್ ಇಲ್ಲ</string>
+    <string name="letter_sender_linked">ರೆಸ್ಯೂಮ್‌ನ ವಿವರಗಳನ್ನು ಬಳಸಿ</string>
+    <string name="letter_sender_hint">ಲಿಂಕ್ ಮಾಡಿದ ವಿವರಗಳು ರೆಸ್ಯೂಮ್ ಜೊತೆಗೆ ನವೀಕರಿಸುತ್ತವೆ. ಈ ಪತ್ರದಲ್ಲಿ ಪ್ರತಿಯನ್ನು ಇರಿಸಲು ಆಫ್ ಮಾಡಿ.</string>
+    <string name="letter_sender_no_resume">ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಸಂಪರ್ಕ ವಿವರಗಳು ರೆಸ್ಯೂಮೆಯಿಂದ ಬಂದಿವೆ.</string>
+    <string name="letter_change_failed">ಆ ಬದಲಾವಣೆಯನ್ನು ಲೋಡ್ ಅಥವಾ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="letter_retry">ಮರುಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="letter_greeting_label">ಸಂಬೋಧನೆ</string>
+    <string name="letter_sign_off_label">ಸಮಾರೋಪ</string>
+    <string name="letter_use_default">ಡೀಫಾಲ್ಟ್ ಬಳಸಿ</string>
+    <string name="letter_framing_hint">ಸಂಬೋಧನೆ ಅಥವಾ ಸಮಾರೋಪವನ್ನು ಬಿಟ್ಟುಬಿಡಲು ಅದನ್ನು ತೆರವುಗೊಳಿಸಿ. ಸಮಾರೋಪವನ್ನು ತೆರವುಗೊಳಿಸಿದರೆ ಸ್ವಯಂಚಾಲಿತ ಸಹಿಯೂ ತೆಗೆದುಹಾಕಲ್ಪಡುತ್ತದೆ.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d ಪದ</item>
+        <item quantity="other">%1$d ಪದಗಳು</item>
+    </plurals>
+    <string name="letter_length_empty">ಹೆಚ್ಚಿನ ನೇಮಕಾತಿದಾರರು 180–320 ಪದಗಳನ್ನು ಓದುತ್ತಾರೆ.</string>
+    <string name="letter_length_short">ಸಂಕ್ಷಿಪ್ತ ಮತ್ತು ನೇರ. ಜಾಬ್ ಪೋಸ್ಟ್ ಮಾಡುವಿಕೆಯು ಸಂಕ್ಷಿಪ್ತತೆಯನ್ನು ಕೇಳಿದರೆ ಒಳ್ಳೆಯದು.</string>
+    <string name="letter_length_comfortable">ಆರಾಮದಾಯಕ ಉದ್ದ, ಮತ್ತು ಇದು ಒಂದು ಪುಟದಲ್ಲಿ ಹಿಡಿಸುತ್ತದೆ.</string>
+    <string name="letter_length_long">ಉದ್ದವಾಗುತ್ತಿದೆ. ಅತ್ಯಂತ ಕಡಿಮೆ ನಿರ್ದಿಷ್ಟವಾದ ಪ್ಯಾರಾಗ್ರಾಫ್ ತೆಗೆದುಹಾಕಿ.</string>
+    <string name="letter_design_linked">ವಿನ್ಯಾಸ ರೆಸ್ಯೂಮ್ ಅನುಸರಿಸುತ್ತದೆ. ಇದನ್ನು ವಿನ್ಯಾಸದಲ್ಲಿ ಬದಲಾಯಿಸಿ.</string>
+    <string name="letter_design_own">ಈ ಪತ್ರಕ್ಕೆ ತನ್ನದೇ ವಿನ್ಯಾಸವಿದೆ. ಅದನ್ನು ವಿನ್ಯಾಸದಲ್ಲಿ ಬದಲಾಯಿಸಿ.</string>
+    <string name="letter_pair">ರೆಸ್ಯೂಮ್ + ಪತ್ರ</string>
+    <string name="letter_pair_hint">ಎರಡು PDF ಗಳು, ಹೊಂದುವ ಹೆಸರುಗಳೊಂದಿಗೆ.</string>
+    <string name="letter_pair_failed">ಎರಡೂ ಫೈಲ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಲಾಗಲಿಲ್ಲ. ಭಾಗಶಃ ಉಳಿಸಿದ್ದರೆ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುವ ಮೊದಲು ಆರಿಸಿದ ಫೋಲ್ಡರ್ ಪರಿಶೀಲಿಸಿ.</string>
+</resources>

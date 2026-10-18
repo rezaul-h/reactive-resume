@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Rakstīšana</string>
+    <string name="letter_application">Pieteikums</string>
+    <string name="letter_no_application">Nav darba pieteikuma</string>
+    <string name="letter_recipient_name">Vārds vai komanda</string>
+    <string name="letter_company">Uzņēmums</string>
+    <string name="letter_date">Datums</string>
+    <string name="letter_done">Gatavs</string>
+    <string name="letter_clear_date">Notīrīt datumu</string>
+    <string name="letter_recipient">Saņēmējs</string>
+    <string name="letter_resume">CV</string>
+    <string name="letter_no_resume">Nav CV</string>
+    <string name="letter_sender_linked">Izmantot datus no CV</string>
+    <string name="letter_sender_hint">Piesaistītie dati atjaunojas, kad mainās CV. Izslēdziet, lai paturētu kopiju šajā vēstulē.</string>
+    <string name="letter_sender_no_resume">Jūsu vārds un kontaktinformācija nāk no CV.</string>
+    <string name="letter_change_failed">Neizdevās ielādēt vai saglabāt šīs izmaiņas. Mēģiniet vēlreiz.</string>
+    <string name="letter_retry">Mēģināt vēlreiz</string>
+    <string name="letter_greeting_label">Uzruna</string>
+    <string name="letter_sign_off_label">Noslēguma frāze</string>
+    <string name="letter_use_default">Izmantot noklusējumu</string>
+    <string name="letter_framing_hint">Notīriet uzrunu vai noslēguma frāzi, lai to izlaistu. Notīrot noslēguma frāzi, tiek noņemts arī automātiskais paraksts.</string>
+    <plurals name="letter_word_count">
+        <item quantity="zero">%1$d vārdu</item>
+        <item quantity="one">%1$d vārds</item>
+        <item quantity="other">%1$d vārdi</item>
+    </plurals>
+    <string name="letter_length_empty">Lielākā daļa personāla atlases speciālistu izlasa 180–320 vārdus.</string>
+    <string name="letter_length_short">Īsi un tieši. Labi, ja darba sludinājums prasa īsumu.</string>
+    <string name="letter_length_comfortable">Ērts garums, un tas ietilpst vienā lapā.</string>
+    <string name="letter_length_long">Kļūst gari. Izsvītrojiet vismazāk konkrēto rindkopu.</string>
+    <string name="letter_design_linked">Dizains seko CV. Mainiet to sadaļā Dizains.</string>
+    <string name="letter_design_own">Šai vēstulei ir savs dizains. Mainiet to sadaļā Dizains.</string>
+    <string name="letter_pair">CV + vēstule</string>
+    <string name="letter_pair_hint">Divi PDF ar saskaņotiem nosaukumiem.</string>
+    <string name="letter_pair_failed">Neizdevās eksportēt abus failus. Ja saglabāšana daļēji izdevās, pirms atkārtošanas pārbaudiet izvēlēto mapi.</string>
+</resources>

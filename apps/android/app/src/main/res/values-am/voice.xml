@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">ተይብ</string>
+    <string name="ai_voice_speak">ተናገር</string>
+    <string name="ai_voice_record">መልስዎን ይቅዱ</string>
+    <string name="ai_voice_stop">መቅዳት አቁም</string>
+    <string name="ai_voice_recording">በመቅዳት ላይ · %1$s</string>
+    <string name="ai_voice_recording_hint">ሲጨርሱ ያቁሙ። እስከዚያ ድረስ ምንም ነገር አይላክም።</string>
+    <string name="ai_voice_hint">እስከ 2 ደቂቃ።</string>
+    <string name="ai_voice_hint_device">እስከ 2 ደቂቃ። የመሣሪያዎ የቃል መጻፊያ ንግግርዎን ወደ ጽሑፍ ይቀይራል።</string>
+    <string name="ai_voice_choose_file">እስከ 2 MB የሆነ የድምጽ ፋይል ይምረጡ</string>
+    <string name="ai_voice_started">መቅዳት ተጀምሯል</string>
+    <string name="ai_voice_stopped">በ%1$s ላይ ቆሟል</string>
+    <string name="ai_voice_limit">መቅዳት በ2 ደቂቃ ገደብ ላይ ቆሟል። ያሉትን ወደ ጽሑፍ በመገልበጥ ላይ።</string>
+    <string name="ai_voice_left_app">ከመተግበሪያው ስለወጡ መቅዳቱ ቆሟል። ምንም አልተላከም።</string>
+    <string name="ai_voice_empty">ያ ቅጂ ባዶ ነበር ወይም ከ2 MB በላይ ነበር። አጠር ያለ መልስ ይሞክሩ።</string>
+    <string name="ai_voice_nothing_heard">ምንም አልተሰማም። እንደገና ይሞክሩ፣ ወይም መልስዎን ይተይቡ።</string>
+    <string name="ai_voice_no_dictation">ይህ መሣሪያ የቃል መጻፊያ መቀበል አይችልም። መልስዎን ይተይቡ፣ ወይም በቅንብሮች ውስጥ ንግግርን ወደ ጽሑፍ መገልበጥ የሚችል የAI ግንኙነት ያክሉ።</string>
+    <string name="ai_voice_start_failed">መቅዳት መጀመር አልተቻለም። የድምፅ ፋይል ይምረጡ፣ ወይም መልስዎን ይተይቡ።</string>
+    <string name="ai_voice_file_type">እስከ 2 MB የሆነ WebM፣ MP4፣ M4A፣ MP3፣ WAV ወይም Ogg ፋይል ይምረጡ።</string>
+    <string name="ai_voice_blocked">የማይክሮፎን መዳረሻ ጠፍቷል። በቅንብሮች ውስጥ ይፍቀዱት፣ ወይም መልስዎን ይተይቡ።</string>
+    <string name="ai_voice_open_settings">ቅንብሮችን ክፈት</string>
+    <string name="ai_voice_type_instead">በምትኩ ተይብ</string>
+    <string name="ai_voice_transcribing">በ%1$s በመገልበጥ ላይ…</string>
+    <string name="ai_voice_transcribe_failed">ወደ ጽሑፍ መገልበጥ አልተቻለም። ቅጂዎ አሁንም እዚህ አለ።</string>
+    <string name="ai_voice_transcribed">ወደ ጽሑፍ ተገልብጧል</string>
+    <string name="ai_voice_check">ከመጠቀምዎ በፊት ቁጥሮችን እና ስሞችን ያረጋግጡ</string>
+    <string name="ai_voice_digits">ቁጥሮችን በአሃዝ ይጻፉ</string>
+    <string name="ai_voice_again">እንደገና ቅዳ</string>
+    <string name="ai_voice_privacy_device">መሣሪያዎ ንግግርዎን ወደ ጽሑፍ ይቀይራል። የንግግር አገልግሎቱ ድምጹን ሊያስኬድ ይችላል (በአብዛኞቹ የAndroid መሣሪያዎች ላይ Google)።</string>
+    <string name="ai_voice_privacy_server">ቅጂዎ እንዲገለበጥ ወደ %1$s ይሄዳል፤ ይህም በዚያ መለያ ላይ ቶከኖችን ሊጠቀም ይችላል።</string>
+    <string name="ai_voice_feedback_note">ግብረመልስ ማግኘት ጥያቄውን፣ መልስዎን፣ ይህን የሥራ ማስታወቂያ እና ታሪኮችዎን ወደ AI ግንኙነትዎ ይልካል።</string>
+    <string name="ai_voice_stop_audio">ድምፁን አቁም</string>
+    <string name="ai_voice_speak_failed">የድምፅ ንባብ አይገኝም። በጽሑፍ ጥያቄው ይቀጥሉ።</string>
+    <string name="ai_voice_settings">የድምፅ ቅንብሮች</string>
+    <string name="ai_voice_transcribe_with">መልሶችን ወደ ጽሑፍ የሚገለብጠው</string>
+    <string name="ai_voice_read_with">ጥያቄዎችን የሚያነበው</string>
+    <string name="ai_voice_device">የእርስዎ መሣሪያ</string>
+    <string name="ai_voice_keep">እንዳስቀምጠው ቅጂውን በዚህ ማያ ገጽ ላይ አቆይ</string>
+    <string name="ai_voice_save_recording">አስቀምጥ</string>
+    <string name="ai_voice_settings_note">ግንኙነቶች ለንግግር ለየብቻ ያስከፍላሉ፤ በመለያዎ ላይ ቶከኖችን ሊጠቀሙ ይችላሉ። የመሣሪያዎ ንግግር ነጻ ነው፣ ግን የንግግር አገልግሎቱ ድምጹን ሊያስኬድ ይችላል። አገልጋዩ ግልባጮችን ያቆያል፣ ቅጂዎችን በፍጹም አያቆይም።</string>
+</resources>

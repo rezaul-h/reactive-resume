@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Type</string>
+    <string name="ai_voice_speak">Spreken</string>
+    <string name="ai_voice_record">Uw antwoord opnemen</string>
+    <string name="ai_voice_stop">Opname stoppen</string>
+    <string name="ai_voice_recording">Opnemen · %1$s</string>
+    <string name="ai_voice_recording_hint">Stop wanneer u klaar bent. Tot dan wordt er niets verstuurd.</string>
+    <string name="ai_voice_hint">Maximaal 2 minuten.</string>
+    <string name="ai_voice_hint_device">Maximaal 2 minuten. De dicteerfunctie van uw apparaat zet uw spraak om in tekst.</string>
+    <string name="ai_voice_choose_file">Kies een audiobestand van maximaal 2 MB</string>
+    <string name="ai_voice_started">Opname gestart</string>
+    <string name="ai_voice_stopped">Gestopt op %1$s</string>
+    <string name="ai_voice_limit">Opname gestopt bij de limiet van 2 minuten. Wat u zei wordt getranscribeerd.</string>
+    <string name="ai_voice_left_app">Opname gestopt omdat u de app verliet. Er is niets verstuurd.</string>
+    <string name="ai_voice_empty">Die opname was leeg of groter dan 2 MB. Probeer een korter antwoord.</string>
+    <string name="ai_voice_nothing_heard">Er werd niets gehoord. Probeer het opnieuw, of typ uw antwoord.</string>
+    <string name="ai_voice_no_dictation">Dit apparaat kan niet dicteren. Typ uw antwoord of voeg in Instellingen een AI-verbinding toe die spraak kan transcriberen.</string>
+    <string name="ai_voice_start_failed">Kan de opname niet starten. Kies een audiobestand of typ uw antwoord.</string>
+    <string name="ai_voice_file_type">Kies een WebM-, MP4-, M4A-, MP3-, WAV- of Ogg-bestand van maximaal 2 MB.</string>
+    <string name="ai_voice_blocked">Microfoontoegang staat uit. Sta deze toe in Instellingen of typ uw antwoord.</string>
+    <string name="ai_voice_open_settings">Instellingen openen</string>
+    <string name="ai_voice_type_instead">Liever typen</string>
+    <string name="ai_voice_transcribing">Transcriberen met %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Kan niet transcriberen. Uw opname staat er nog.</string>
+    <string name="ai_voice_transcribed">Getranscribeerd</string>
+    <string name="ai_voice_check">controleer getallen en namen voordat u het gebruikt</string>
+    <string name="ai_voice_digits">Schrijf getallen in cijfers</string>
+    <string name="ai_voice_again">Opnieuw opnemen</string>
+    <string name="ai_voice_privacy_device">Uw apparaat zet uw spraak om in tekst. De spraakdienst ervan kan de audio verwerken (Google op de meeste Android-apparaten).</string>
+    <string name="ai_voice_privacy_server">Uw opname gaat naar %1$s om te worden getranscribeerd, wat tokens op dat account kan kosten.</string>
+    <string name="ai_voice_feedback_note">Feedback vragen stuurt de vraag, uw antwoord, deze vacature en uw verhalen naar uw AI-verbinding.</string>
+    <string name="ai_voice_stop_audio">Audio stoppen</string>
+    <string name="ai_voice_speak_failed">Gesproken audio is niet beschikbaar. Ga verder met de tekstvraag.</string>
+    <string name="ai_voice_settings">Steminstellingen</string>
+    <string name="ai_voice_transcribe_with">Antwoorden transcriberen met</string>
+    <string name="ai_voice_read_with">Vragen voorlezen met</string>
+    <string name="ai_voice_device">Uw apparaat</string>
+    <string name="ai_voice_keep">Bewaar de opname op dit scherm zodat ik hem kan opslaan</string>
+    <string name="ai_voice_save_recording">Opslaan</string>
+    <string name="ai_voice_settings_note">Verbindingen rekenen spraak apart af en kunnen tokens op uw account gebruiken. Spraak op uw apparaat is gratis, maar de spraakdienst ervan kan de audio verwerken. De server bewaart transcripties, nooit opnamen.</string>
+</resources>

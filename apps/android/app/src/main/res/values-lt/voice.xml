@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Įvesti</string>
+    <string name="ai_voice_speak">Kalbėti</string>
+    <string name="ai_voice_record">Įrašykite atsakymą</string>
+    <string name="ai_voice_stop">Sustabdyti įrašymą</string>
+    <string name="ai_voice_recording">Įrašoma · %1$s</string>
+    <string name="ai_voice_recording_hint">Baigę sustabdykite. Iki tol niekas nesiunčiama.</string>
+    <string name="ai_voice_hint">Iki 2 minučių.</string>
+    <string name="ai_voice_hint_device">Iki 2 minučių. Jūsų įrenginio diktavimas paverčia kalbą tekstu.</string>
+    <string name="ai_voice_choose_file">Pasirinkite garso failą iki 2 MB</string>
+    <string name="ai_voice_started">Įrašymas pradėtas</string>
+    <string name="ai_voice_stopped">Sustabdyta ties %1$s</string>
+    <string name="ai_voice_limit">Įrašymas sustabdytas pasiekus 2 minučių ribą. Transkribuojama, ką pasakėte.</string>
+    <string name="ai_voice_left_app">Įrašymas sustabdytas, nes išėjote iš programėlės. Niekas neišsiųsta.</string>
+    <string name="ai_voice_empty">Įrašas buvo tuščias arba didesnis nei 2 MB. Pabandykite atsakyti trumpiau.</string>
+    <string name="ai_voice_nothing_heard">Nieko neišgirsta. Bandykite dar kartą arba įveskite atsakymą.</string>
+    <string name="ai_voice_no_dictation">Šis įrenginys nepalaiko diktavimo. Įveskite atsakymą arba nustatymuose pridėkite AI ryšį, galintį transkribuoti kalbą.</string>
+    <string name="ai_voice_start_failed">Nepavyko pradėti įrašymo. Pasirinkite garso failą arba įveskite atsakymą.</string>
+    <string name="ai_voice_file_type">Pasirinkite WebM, MP4, M4A, MP3, WAV arba Ogg failą iki 2 MB.</string>
+    <string name="ai_voice_blocked">Prieiga prie mikrofono išjungta. Leiskite ją nustatymuose arba įveskite atsakymą.</string>
+    <string name="ai_voice_open_settings">Atidaryti nustatymus</string>
+    <string name="ai_voice_type_instead">Verčiau įvesti tekstu</string>
+    <string name="ai_voice_transcribing">Transkribuojama su %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Nepavyko transkribuoti. Jūsų įrašas vis dar čia.</string>
+    <string name="ai_voice_transcribed">Transkribuota</string>
+    <string name="ai_voice_check">prieš naudodami patikrinkite skaičius ir vardus</string>
+    <string name="ai_voice_digits">Skaičius rašyti skaitmenimis</string>
+    <string name="ai_voice_again">Įrašyti iš naujo</string>
+    <string name="ai_voice_privacy_device">Jūsų įrenginys paverčia kalbą tekstu. Jo kalbos paslauga gali apdoroti garsą (daugumoje Android įrenginių – Google).</string>
+    <string name="ai_voice_privacy_server">Jūsų įrašas siunčiamas į %1$s transkribuoti, todėl gali būti naudojami tos paskyros žetonai.</string>
+    <string name="ai_voice_feedback_note">„Gauti atsiliepimą“ siunčia klausimą, jūsų atsakymą, šį skelbimą ir jūsų istorijas jūsų AI ryšiui.</string>
+    <string name="ai_voice_stop_audio">Sustabdyti garsą</string>
+    <string name="ai_voice_speak_failed">Garso įrašas nepasiekiamas. Tęskite su tekstiniu klausimu.</string>
+    <string name="ai_voice_settings">Balso nustatymai</string>
+    <string name="ai_voice_transcribe_with">Atsakymus transkribuoti naudojant</string>
+    <string name="ai_voice_read_with">Klausimus skaityti naudojant</string>
+    <string name="ai_voice_device">Jūsų įrenginys</string>
+    <string name="ai_voice_keep">Palikti įrašą šiame ekrane, kad galėčiau jį išsaugoti</string>
+    <string name="ai_voice_save_recording">Išsaugoti</string>
+    <string name="ai_voice_settings_note">Ryšiai už kalbą apmokestina atskirai ir gali naudoti jūsų paskyros žetonus. Jūsų įrenginio kalbos atpažinimas nemokamas, bet jo kalbos paslauga gali apdoroti garsą. Serveris saugo transkripcijas, niekada ne įrašus.</string>
+</resources>

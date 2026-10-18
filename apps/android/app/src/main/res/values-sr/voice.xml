@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Откуцај</string>
+    <string name="ai_voice_speak">Говори</string>
+    <string name="ai_voice_record">Снимите свој одговор</string>
+    <string name="ai_voice_stop">Заустави снимање</string>
+    <string name="ai_voice_recording">Снимање · %1$s</string>
+    <string name="ai_voice_recording_hint">Зауставите када завршите. До тада се ништа не шаље.</string>
+    <string name="ai_voice_hint">До 2 минута.</string>
+    <string name="ai_voice_hint_device">До 2 минута. Диктирање на Вашем уређају претвара говор у текст.</string>
+    <string name="ai_voice_choose_file">Изаберите аудио датотеку до 2 MB</string>
+    <string name="ai_voice_started">Снимање је почело</string>
+    <string name="ai_voice_stopped">Заустављено на %1$s</string>
+    <string name="ai_voice_limit">Снимање је заустављено на ограничењу од 2 минута. Транскрибујем оно што сте рекли.</string>
+    <string name="ai_voice_left_app">Снимање је заустављено јер сте напустили апликацију. Ништа није послато.</string>
+    <string name="ai_voice_empty">Тај снимак је био празан или већи од 2 MB. Покушајте са краћим одговором.</string>
+    <string name="ai_voice_nothing_heard">Ништа се није чуло. Покушајте поново или откуцајте одговор.</string>
+    <string name="ai_voice_no_dictation">Овај уређај не подржава диктирање. Откуцајте одговор или у Подешавањима додајте АИ везу која може да транскрибује говор.</string>
+    <string name="ai_voice_start_failed">Није могуће покренути снимање. Изаберите аудио датотеку или откуцајте одговор.</string>
+    <string name="ai_voice_file_type">Изаберите WebM, MP4, M4A, MP3, WAV или Ogg датотеку до 2 MB.</string>
+    <string name="ai_voice_blocked">Приступ микрофону је искључен. Дозволите га у Подешавањима или откуцајте одговор.</string>
+    <string name="ai_voice_open_settings">Отвори Подешавања</string>
+    <string name="ai_voice_type_instead">Радије откуцај</string>
+    <string name="ai_voice_transcribing">Транскрибује се помоћу %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Транскрипција није успела. Ваш снимак је и даље овде.</string>
+    <string name="ai_voice_transcribed">Транскрибовано</string>
+    <string name="ai_voice_check">проверите бројеве и имена пре коришћења</string>
+    <string name="ai_voice_digits">Пиши бројеве цифрама</string>
+    <string name="ai_voice_again">Сними поново</string>
+    <string name="ai_voice_privacy_device">Ваш уређај претвара говор у текст. Његова услуга говора може обрађивати звук (Google на већини Android уређаја).</string>
+    <string name="ai_voice_privacy_server">Ваш снимак иде ка %1$s ради транскрипције, што може трошити токене на том налогу.</string>
+    <string name="ai_voice_feedback_note">Добијање повратних информација шаље питање, Ваш одговор, овај оглас и Ваше приче Вашој АИ вези.</string>
+    <string name="ai_voice_stop_audio">Заустави звук</string>
+    <string name="ai_voice_speak_failed">Изговорени звук није доступан. Наставите са текстуалним питањем.</string>
+    <string name="ai_voice_settings">Подешавања гласа</string>
+    <string name="ai_voice_transcribe_with">Транскрибуј одговоре помоћу</string>
+    <string name="ai_voice_read_with">Питања чита</string>
+    <string name="ai_voice_device">Ваш уређај</string>
+    <string name="ai_voice_keep">Задржи снимак на овом екрану да бих могао да га сачувам</string>
+    <string name="ai_voice_save_recording">Сачувај</string>
+    <string name="ai_voice_settings_note">Везе наплаћују говор засебно и могу трошити токене на Вашем налогу. Говор на уређају је бесплатан, али његова услуга говора може обрађивати звук. Сервер чува транскрипте, никад снимке.</string>
+</resources>

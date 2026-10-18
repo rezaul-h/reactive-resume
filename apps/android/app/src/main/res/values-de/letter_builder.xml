@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Schreiben</string>
+    <string name="letter_application">Bewerbung</string>
+    <string name="letter_no_application">Keine Bewerbung</string>
+    <string name="letter_recipient_name">Name oder Team</string>
+    <string name="letter_company">Unternehmen</string>
+    <string name="letter_date">Datum</string>
+    <string name="letter_done">Erledigt</string>
+    <string name="letter_clear_date">Datum entfernen</string>
+    <string name="letter_recipient">Empfänger</string>
+    <string name="letter_resume">Lebenslauf</string>
+    <string name="letter_no_resume">Kein Lebenslauf</string>
+    <string name="letter_sender_linked">Angaben aus dem Lebenslauf verwenden</string>
+    <string name="letter_sender_hint">Verknüpfte Angaben werden mit dem Lebenslauf aktualisiert. Ausschalten, um eine Kopie in diesem Anschreiben zu behalten.</string>
+    <string name="letter_sender_no_resume">Ihr Name und Ihre Kontaktdaten stammen aus einem Lebenslauf.</string>
+    <string name="letter_change_failed">Diese Änderung konnte nicht geladen oder gespeichert werden. Versuchen Sie es erneut.</string>
+    <string name="letter_retry">Wiederholen</string>
+    <string name="letter_greeting_label">Anrede</string>
+    <string name="letter_sign_off_label">Grußformel</string>
+    <string name="letter_use_default">Standard verwenden</string>
+    <string name="letter_framing_hint">Leere die Anrede oder Grußformel, um sie wegzulassen. Eine leere Grußformel entfernt auch die automatische Unterschrift.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d Wort</item>
+        <item quantity="other">%1$d Wörter</item>
+    </plurals>
+    <string name="letter_length_empty">Die meisten Personalverantwortlichen lesen 180–320 Wörter.</string>
+    <string name="letter_length_short">Kurz und direkt. Gut, wenn in der Stellenausschreibung nach Kürze gefragt wird.</string>
+    <string name="letter_length_comfortable">Eine angenehme Länge, und es passt auf eine Seite.</string>
+    <string name="letter_length_long">Wird lang. Kürzen Sie den am wenigsten konkreten Absatz.</string>
+    <string name="letter_design_linked">Das Design folgt dem Lebenslauf. Ändern Sie dies unter Design.</string>
+    <string name="letter_design_own">Dieses Anschreiben hat ein eigenes Design. Ändern Sie es unter Design.</string>
+    <string name="letter_pair">Lebenslauf + Anschreiben</string>
+    <string name="letter_pair_hint">Zwei PDFs mit passenden Namen.</string>
+    <string name="letter_pair_failed">Beide Dateien konnten nicht exportiert werden. Falls das Speichern teilweise erfolgte, prüfen Sie den gewählten Ordner, bevor Sie es erneut versuchen.</string>
+</resources>

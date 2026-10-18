@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">ଲେଖନ୍ତୁ</string>
+    <string name="letter_application">ଆବେଦନ</string>
+    <string name="letter_no_application">କୌଣସି ଚାକିରି ଆବେଦନ ନାହିଁ</string>
+    <string name="letter_recipient_name">ନାମ କିମ୍ବା ଦଳ।</string>
+    <string name="letter_company">କମ୍ପାନୀ</string>
+    <string name="letter_date">ତାରିଖ</string>
+    <string name="letter_done">ସମାପ୍ତ</string>
+    <string name="letter_clear_date">ତାରିଖ ସଫା କରନ୍ତୁ</string>
+    <string name="letter_recipient">ପ୍ରାପ୍ତକର୍ତ୍ତା</string>
+    <string name="letter_resume">ରେଜ୍ୟୁମେ</string>
+    <string name="letter_no_resume">କୌଣସି ରେଜ୍ୟୁମେ ନାହିଁ</string>
+    <string name="letter_sender_linked">ରେଜ୍ୟୁମେରୁ ବିବରଣୀ ବ୍ୟବହାର କରନ୍ତୁ</string>
+    <string name="letter_sender_hint">ରେଜ୍ୟୁମେ ବଦଳିଲେ ଲିଙ୍କ ହୋଇଥିବା ବିବରଣୀ ଅପଡେଟ୍ ହୁଏ। ଏହି ଚିଠିରେ ଏକ କପି ରଖିବାକୁ ବନ୍ଦ କରନ୍ତୁ।</string>
+    <string name="letter_sender_no_resume">ତୁମର ନାମ ଏବଂ ଯୋଗାଯୋଗ ବିବରଣୀ ଏକ ରେଜୁମାରୁ ଆସିଛି।</string>
+    <string name="letter_change_failed">ସେହି ପରିବର୍ତ୍ତନ ଲୋଡ୍ କିମ୍ବା ସଞ୍ଚୟ କରିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="letter_retry">ପୁନଃଚେଷ୍ଟା କରନ୍ତୁ</string>
+    <string name="letter_greeting_label">ସମ୍ବୋଧନ</string>
+    <string name="letter_sign_off_label">ସମାପ୍ତି</string>
+    <string name="letter_use_default">ଡିଫଲ୍ଟ ବ୍ୟବହାର କରନ୍ତୁ</string>
+    <string name="letter_framing_hint">ସମ୍ବୋଧନ କିମ୍ବା ସମାପ୍ତି ବାଦ ଦେବା ପାଇଁ ଏହାକୁ ଖାଲି କରନ୍ତୁ। ସମାପ୍ତି ଖାଲି କଲେ ସ୍ୱୟଂଚାଳିତ ଦସ୍ତଖତ ମଧ୍ୟ ହଟିଯାଏ।</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d ଶବ୍ଦ</item>
+        <item quantity="other">%1$d ଶବ୍ଦ</item>
+    </plurals>
+    <string name="letter_length_empty">ଅଧିକାଂଶ ନିଯୁକ୍ତିକର୍ତ୍ତା 180–320 ଶବ୍ଦ ପଢ଼ନ୍ତି।</string>
+    <string name="letter_length_short">ସଂକ୍ଷିପ୍ତ ଏବଂ ପ୍ରତ୍ୟକ୍ଷ। ଯଦି ଚାକିରି ପୋଷ୍ଟିଂ କ୍ଷୁଦ୍ରତା ମାଗେ ଭଲ।</string>
+    <string name="letter_length_comfortable">ଏକ ଆରାମଦାୟକ ଲମ୍ବ, ଏବଂ ଏହା ଗୋଟିଏ ପୃଷ୍ଠାରେ ଫିଟ୍ ହୁଏ।</string>
+    <string name="letter_length_long">ଲମ୍ବା ହେଉଛି। ସବୁଠୁ କମ୍ ନିର୍ଦ୍ଦିଷ୍ଟ ଅନୁଚ୍ଛେଦ କାଟନ୍ତୁ।</string>
+    <string name="letter_design_linked">ଡିଜାଇନ୍ ରେଜ୍ୟୁମେକୁ ଅନୁସରଣ କରେ। ଡିଜାଇନରେ ଏହା ବଦଳାନ୍ତୁ।</string>
+    <string name="letter_design_own">ଏହି ଚିଠିର ନିଜସ୍ୱ ଡିଜାଇନ୍ ଅଛି। ଡିଜାଇନରେ ଏହା ବଦଳାନ୍ତୁ।</string>
+    <string name="letter_pair">ରେଜୁମ୍ + ଅକ୍ଷର</string>
+    <string name="letter_pair_hint">ଦୁଇଟି PDF, ମେଳ ଖାଉଥିବା ନାମ ସହ।</string>
+    <string name="letter_pair_failed">ଉଭୟ ଫାଇଲ୍ ଏକ୍ସପୋର୍ଟ କରିହେଲା ନାହିଁ। ସଞ୍ଚୟ ଆଂଶିକ ହୋଇଥିଲେ, ପୁଣି ଚେଷ୍ଟା ପୂର୍ବରୁ ବଛାଯାଇଥିବା ଫୋଲ୍ଡର୍ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+</resources>

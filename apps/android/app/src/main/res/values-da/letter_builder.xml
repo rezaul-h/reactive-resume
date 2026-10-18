@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Skriv</string>
+    <string name="letter_application">Ansøgning</string>
+    <string name="letter_no_application">Ingen jobansøgning</string>
+    <string name="letter_recipient_name">Navn eller hold</string>
+    <string name="letter_company">Virksomhed</string>
+    <string name="letter_date">Dato</string>
+    <string name="letter_done">Færdig</string>
+    <string name="letter_clear_date">Ryd dato</string>
+    <string name="letter_recipient">Modtager</string>
+    <string name="letter_resume">CV</string>
+    <string name="letter_no_resume">Intet CV</string>
+    <string name="letter_sender_linked">Brug oplysninger fra CV\'et</string>
+    <string name="letter_sender_hint">Linkede oplysninger opdateres, når CV\'et gør. Slå fra for at beholde en kopi i dette brev.</string>
+    <string name="letter_sender_no_resume">Dit navn og dine kontaktoplysninger stammer fra et CV.</string>
+    <string name="letter_change_failed">Kunne ikke indlæse eller gemme den ændring. Prøv igen.</string>
+    <string name="letter_retry">Prøv igen</string>
+    <string name="letter_greeting_label">Hilsen</string>
+    <string name="letter_sign_off_label">Afslutning</string>
+    <string name="letter_use_default">Brug standard</string>
+    <string name="letter_framing_hint">Ryd hilsenen eller afslutningen for at udelade den. Hvis du rydder afslutningen, fjernes den automatiske signatur også.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d ord</item>
+        <item quantity="other">%1$d ord</item>
+    </plurals>
+    <string name="letter_length_empty">De fleste rekrutterere læser 180–320 ord.</string>
+    <string name="letter_length_short">Kort og direkte. Fint, hvis stillingsopslaget beder om korthed.</string>
+    <string name="letter_length_comfortable">En behagelig længde, og den passer på én side.</string>
+    <string name="letter_length_long">Det bliver langt. Skær det mindst specifikke afsnit væk.</string>
+    <string name="letter_design_linked">Designet følger CV\'et. Skift det under Design.</string>
+    <string name="letter_design_own">Dette brev har sit eget design. Skift det under Design.</string>
+    <string name="letter_pair">CV + brev</string>
+    <string name="letter_pair_hint">To PDF\'er med matchende navne.</string>
+    <string name="letter_pair_failed">Kunne ikke eksportere begge filer. Hvis gemningen delvist lykkedes, så tjek den valgte mappe, før du prøver igen.</string>
+</resources>

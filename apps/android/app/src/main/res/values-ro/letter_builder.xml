@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Scriere</string>
+    <string name="letter_application">Candidatură</string>
+    <string name="letter_no_application">Nicio candidatură</string>
+    <string name="letter_recipient_name">Nume sau echipa</string>
+    <string name="letter_company">Companie</string>
+    <string name="letter_date">Dată</string>
+    <string name="letter_done">Gata</string>
+    <string name="letter_clear_date">Șterge data</string>
+    <string name="letter_recipient">Destinatar</string>
+    <string name="letter_resume">CV</string>
+    <string name="letter_no_resume">Fără CV</string>
+    <string name="letter_sender_linked">Folosește datele din CV</string>
+    <string name="letter_sender_hint">Datele legate se actualizează odată cu CV-ul. Dezactivează pentru a păstra o copie în această scrisoare.</string>
+    <string name="letter_sender_no_resume">Numele și datele dvs. de contact provin dintr-un CV.</string>
+    <string name="letter_change_failed">Modificarea nu a putut fi încărcată sau salvată. Încearcă din nou.</string>
+    <string name="letter_retry">Reîncercați</string>
+    <string name="letter_greeting_label">Formulă de adresare</string>
+    <string name="letter_sign_off_label">Formulă de încheiere</string>
+    <string name="letter_use_default">Folosește valoarea implicită</string>
+    <string name="letter_framing_hint">Ștergeți formula de adresare sau formula de încheiere pentru a o omite. Ștergerea formulei de încheiere elimină și semnătura automată.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d cuvânt</item>
+        <item quantity="few">%1$d cuvinte</item>
+        <item quantity="other">%1$d de cuvinte</item>
+    </plurals>
+    <string name="letter_length_empty">Majoritatea recrutorilor citesc 180–320 de cuvinte.</string>
+    <string name="letter_length_short">Scurt și direct. Bine dacă postarea de locuri de muncă cere concizie.</string>
+    <string name="letter_length_comfortable">O lungime confortabilă și se potrivește pe o singură pagină.</string>
+    <string name="letter_length_long">Devine lungă. Taie paragraful cel mai puțin specific.</string>
+    <string name="letter_design_linked">Designul urmează CV-ul. Schimbă asta în Design.</string>
+    <string name="letter_design_own">Această scrisoare are propriul design. Schimbă-l în Design.</string>
+    <string name="letter_pair">CV + scrisoare</string>
+    <string name="letter_pair_hint">Două PDF-uri, cu nume asortate.</string>
+    <string name="letter_pair_failed">Nu s-au putut exporta ambele fișiere. Dacă salvarea s-a încheiat parțial, verifică folderul ales înainte să reîncerci.</string>
+</resources>

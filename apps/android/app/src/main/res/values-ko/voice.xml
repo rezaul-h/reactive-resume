@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">입력</string>
+    <string name="ai_voice_speak">말하기</string>
+    <string name="ai_voice_record">답변 녹음</string>
+    <string name="ai_voice_stop">녹음 중지</string>
+    <string name="ai_voice_recording">녹음 중 · %1$s</string>
+    <string name="ai_voice_recording_hint">끝나면 중지하세요. 그전까지는 아무것도 전송되지 않습니다.</string>
+    <string name="ai_voice_hint">최대 2분.</string>
+    <string name="ai_voice_hint_device">최대 2분. 기기의 받아쓰기 기능이 음성을 텍스트로 변환합니다.</string>
+    <string name="ai_voice_choose_file">2MB 이하의 오디오 파일 선택</string>
+    <string name="ai_voice_started">녹음 시작됨</string>
+    <string name="ai_voice_stopped">%1$s에서 중지됨</string>
+    <string name="ai_voice_limit">2분 제한에 도달해 녹음이 중지되었습니다. 말한 내용을 텍스트로 변환하는 중입니다.</string>
+    <string name="ai_voice_left_app">앱을 벗어나 녹음이 중지되었습니다. 아무것도 전송되지 않았습니다.</string>
+    <string name="ai_voice_empty">녹음이 비어 있거나 2MB를 초과합니다. 더 짧게 답변해 보세요.</string>
+    <string name="ai_voice_nothing_heard">아무 소리도 들리지 않았습니다. 다시 시도하거나 답변을 입력하세요.</string>
+    <string name="ai_voice_no_dictation">이 기기는 받아쓰기를 지원하지 않습니다. 답변을 입력하거나 설정에서 음성을 텍스트로 변환할 수 있는 AI 연결을 추가하세요.</string>
+    <string name="ai_voice_start_failed">녹음을 시작할 수 없습니다. 오디오 파일을 선택하거나 답변을 입력하세요.</string>
+    <string name="ai_voice_file_type">2MB 이하의 WebM, MP4, M4A, MP3, WAV 또는 Ogg 파일을 선택하세요.</string>
+    <string name="ai_voice_blocked">마이크 액세스가 꺼져 있습니다. 설정에서 허용하거나 답변을 입력하세요.</string>
+    <string name="ai_voice_open_settings">설정 열기</string>
+    <string name="ai_voice_type_instead">대신 입력하기</string>
+    <string name="ai_voice_transcribing">%1$s(으)로 변환 중…</string>
+    <string name="ai_voice_transcribe_failed">텍스트로 변환할 수 없습니다. 녹음은 그대로 남아 있습니다.</string>
+    <string name="ai_voice_transcribed">텍스트 변환됨</string>
+    <string name="ai_voice_check">사용하기 전에 숫자와 이름을 확인하세요</string>
+    <string name="ai_voice_digits">숫자는 아라비아 숫자로 쓰기</string>
+    <string name="ai_voice_again">다시 녹음</string>
+    <string name="ai_voice_privacy_device">기기가 음성을 텍스트로 변환합니다. 기기의 음성 서비스가 오디오를 처리할 수 있습니다(대부분의 Android 기기에서는 Google).</string>
+    <string name="ai_voice_privacy_server">녹음은 텍스트 변환을 위해 %1$s(으)로 전송되며, 해당 계정의 토큰을 사용할 수 있습니다.</string>
+    <string name="ai_voice_feedback_note">피드백 받기는 질문, 내 답변, 이 채용 공고, 내 이야기를 AI 연결로 보냅니다.</string>
+    <string name="ai_voice_stop_audio">오디오 중지</string>
+    <string name="ai_voice_speak_failed">음성을 사용할 수 없습니다. 텍스트 질문으로 계속하세요.</string>
+    <string name="ai_voice_settings">음성 설정</string>
+    <string name="ai_voice_transcribe_with">답변 텍스트 변환 방식</string>
+    <string name="ai_voice_read_with">질문 읽기 음성</string>
+    <string name="ai_voice_device">내 기기</string>
+    <string name="ai_voice_keep">저장할 수 있도록 이 화면에 녹음 유지</string>
+    <string name="ai_voice_save_recording">저장</string>
+    <string name="ai_voice_settings_note">연결 서비스는 음성에 대해 별도로 요금을 청구하며 계정의 토큰을 사용할 수 있습니다. 기기의 음성 기능은 무료이지만 음성 서비스가 오디오를 처리할 수 있습니다. 서버는 녹음이 아닌 텍스트만 보관합니다.</string>
+</resources>

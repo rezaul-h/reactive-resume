@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Выбрать</string>
+    <string name="write_06fb1a259b" formatted="false">Загрузить оригинал</string>
+    <string name="write_0a024e54cb" formatted="false">Загрузить фото</string>
+    <string name="write_18f3427625" formatted="false">Более сильная история — далее</string>
+    <string name="write_1b8593617e" formatted="false">Другое форматирование</string>
+    <string name="write_2211f8f0e6" formatted="false">мар. 2022, 03/2022, 2022-03 или 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Вниз</string>
+    <string name="write_2cedac205b" formatted="false">Удалить своё поле</string>
+    <string name="write_2d73af982f" formatted="false">Фото, обрезка, форма и рамка</string>
+    <string name="write_2ebb22b3bc" formatted="false">Удалить фотографию</string>
+    <string name="write_404c66f0e4" formatted="false">Изменить раздел</string>
+    <string name="write_4055aab01e" formatted="false">Это можно вернуть кнопкой «Отменить».</string>
+    <string name="write_41c79292db" formatted="false">Удалить это фото?</string>
+    <string name="write_5301648dcf" formatted="false">Редактировать</string>
+    <string name="write_538b47ced8" formatted="false">Добавить ссылку</string>
+    <string name="write_5fcebeefad" formatted="false">Основное</string>
+    <string name="write_61852524b8" formatted="false">Фотография</string>
+    <string name="write_61cc55aa04" formatted="false">Добавить</string>
+    <string name="write_64c72b0650" formatted="false">Добавить своё поле</string>
+    <string name="write_76eb2efe35" formatted="false">Создать раздел</string>
+    <string name="write_77dfd2135f" formatted="false">Отмена</string>
+    <string name="write_832a800d51" formatted="false">Продолжить писать</string>
+    <string name="write_884a4afe4e" formatted="false">Этот раздел удалён.</string>
+    <string name="write_8ae95d8612" formatted="false">Перетащите, чтобы сместить. Сведите пальцы для масштаба перед загрузкой.</string>
+    <string name="write_8c6a8ea298" formatted="false">Добавить запись</string>
+    <string name="write_8d48d1f9e7" formatted="false">Удалить ссылку</string>
+    <string name="write_972d57379d" formatted="false">Дублировать</string>
+    <string name="write_a911f9eac3" formatted="false">Улучшить с ИИ</string>
+    <string name="write_b0047cec1d" formatted="false">Выбрать значок</string>
+    <string name="write_b4383fdac3" formatted="false">Добавить ключевое слово</string>
+    <string name="write_b4f57cd0cd" formatted="false">Вверх</string>
+    <string name="write_bae451f8fe" formatted="false">Очистить форматирование</string>
+    <string name="write_d0517071aa" formatted="false">Ссылка</string>
+    <string name="write_d0a00499af" formatted="false">Указать месяц</string>
+    <string name="write_d4dc2f5d89" formatted="false">Записей пока нет. Добавьте первую, чтобы начать.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Добавить должность</string>
+    <string name="write_e1da9275bc" formatted="false">Выделение цветом</string>
+    <string name="write_e963907dac" formatted="false">Удалить</string>
+    <string name="write_f2cd7c777e" formatted="false">Добавить раздел</string>
+    <string name="write_f42ba6ce79" formatted="false">Удалить это содержимое?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Удалить</string>
+    <string name="write_f9310bf74c" formatted="false">Удалить свой раздел</string>
+    <string name="write_f9b58557fc" formatted="false">Обрезать и загрузить</string>
+    <string name="write_fbf0667eaa" formatted="false">Удалить должность</string>
+    <string name="write_label_area" formatted="false">Область исследования</string>
+    <string name="write_label_awarder" formatted="false">Кем вручено</string>
+    <string name="write_label_awards" formatted="false">Награды</string>
+    <string name="write_label_certifications" formatted="false">Сертификаты</string>
+    <string name="write_label_company" formatted="false">Компания</string>
+    <string name="write_label_contain" formatted="false">Вписать</string>
+    <string name="write_label_content" formatted="false">Содержание</string>
+    <string name="write_label_cover" formatted="false">Заполнить</string>
+    <string name="write_label_customfields" formatted="false">Свои поля</string>
+    <string name="write_label_default" formatted="false">По умолчанию</string>
+    <string name="write_label_degree" formatted="false">Степень</string>
+    <string name="write_label_description" formatted="false">Описание</string>
+    <string name="write_label_education" formatted="false">Образование</string>
+    <string name="write_label_email" formatted="false">Эл. почта</string>
+    <string name="write_label_end" formatted="false">Окончание</string>
+    <string name="write_label_experience" formatted="false">Опыт</string>
+    <string name="write_label_fluency" formatted="false">Уровень владения</string>
+    <string name="write_label_grade" formatted="false">Оценка</string>
+    <string name="write_label_headline" formatted="false">Подзаголовок</string>
+    <string name="write_label_iconcolor" formatted="false">Цвет значка</string>
+    <string name="write_label_inline" formatted="false">В строку</string>
+    <string name="write_label_interests" formatted="false">Интересы</string>
+    <string name="write_label_issuer" formatted="false">Кем выдано</string>
+    <string name="write_label_keeptogether" formatted="false">Не разрывать</string>
+    <string name="write_label_language" formatted="false">Язык</string>
+    <string name="write_label_languages" formatted="false">Языки</string>
+    <string name="write_label_list" formatted="false">Список</string>
+    <string name="write_label_location" formatted="false">Местоположение</string>
+    <string name="write_label_main" formatted="false">Основная</string>
+    <string name="write_label_name" formatted="false">Название</string>
+    <string name="write_label_network" formatted="false">Сеть</string>
+    <string name="write_label_organization" formatted="false">Организация</string>
+    <string name="write_label_phone" formatted="false">Телефон</string>
+    <string name="write_label_position" formatted="false">Должность</string>
+    <string name="write_label_proficiency" formatted="false">Уровень</string>
+    <string name="write_label_profiles" formatted="false">Профили</string>
+    <string name="write_label_projects" formatted="false">Проекты</string>
+    <string name="write_label_publications" formatted="false">Публикации</string>
+    <string name="write_label_publisher" formatted="false">Издатель</string>
+    <string name="write_label_recipient" formatted="false">Получатель</string>
+    <string name="write_label_references" formatted="false">Рекомендации</string>
+    <string name="write_label_school" formatted="false">Учебное заведение</string>
+    <string name="write_label_showheading" formatted="false">Показать заголовок</string>
+    <string name="write_label_sidebar" formatted="false">Боковая панель</string>
+    <string name="write_label_skills" formatted="false">Навыки</string>
+    <string name="write_label_start" formatted="false">Начало</string>
+    <string name="write_label_startonnewpage" formatted="false">Начать с новой страницы</string>
+    <string name="write_label_summary" formatted="false">Краткое содержание</string>
+    <string name="write_label_title" formatted="false">Название</string>
+    <string name="write_label_username" formatted="false">Имя пользователя</string>
+    <string name="write_label_volunteer" formatted="false">Волонтерство</string>
+</resources>

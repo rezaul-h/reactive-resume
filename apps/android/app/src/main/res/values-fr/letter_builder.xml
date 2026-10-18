@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Rédaction</string>
+    <string name="letter_application">Candidature</string>
+    <string name="letter_no_application">Aucune candidature</string>
+    <string name="letter_recipient_name">Nom ou équipe</string>
+    <string name="letter_company">Entreprise</string>
+    <string name="letter_date">Date</string>
+    <string name="letter_done">Terminé</string>
+    <string name="letter_clear_date">Effacer la date</string>
+    <string name="letter_recipient">Destinataire</string>
+    <string name="letter_resume">CV</string>
+    <string name="letter_no_resume">Pas de CV</string>
+    <string name="letter_sender_linked">Utiliser les informations du CV</string>
+    <string name="letter_sender_hint">Les informations liées se mettent à jour avec le CV. Désactivez pour garder une copie dans cette lettre.</string>
+    <string name="letter_sender_no_resume">Votre nom et vos coordonnées proviennent d\'un curriculum vitae.</string>
+    <string name="letter_change_failed">Impossible de charger ou d’enregistrer cette modification. Réessayez.</string>
+    <string name="letter_retry">Réessayer</string>
+    <string name="letter_greeting_label">Formule d\'appel</string>
+    <string name="letter_sign_off_label">Formule de politesse</string>
+    <string name="letter_use_default">Utiliser la valeur par défaut</string>
+    <string name="letter_framing_hint">Effacez la formule d\'appel ou la formule de politesse pour l\'omettre. Effacer la formule de politesse supprime aussi la signature automatique.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d mot</item>
+        <item quantity="many">%1$d mots</item>
+        <item quantity="other">%1$d mots</item>
+    </plurals>
+    <string name="letter_length_empty">La plupart des recruteurs lisent 180 à 320 mots.</string>
+    <string name="letter_length_short">Court et direct. Très bien si l\'offre d\'emploi demande de la brièveté.</string>
+    <string name="letter_length_comfortable">Une longueur confortable et tient sur une seule page.</string>
+    <string name="letter_length_long">Cela devient long. Supprimez le paragraphe le moins précis.</string>
+    <string name="letter_design_linked">Le design suit le CV. Modifiez-le dans Apparence.</string>
+    <string name="letter_design_own">Cette lettre a son propre design. Modifiez-le dans Apparence.</string>
+    <string name="letter_pair">curriculum vitae + lettre</string>
+    <string name="letter_pair_hint">Deux PDF, nommés de façon assortie.</string>
+    <string name="letter_pair_failed">Impossible d’exporter les deux fichiers. Si l’enregistrement a partiellement abouti, vérifiez le dossier choisi avant de réessayer.</string>
+</resources>

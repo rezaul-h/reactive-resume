@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Velg</string>
+    <string name="write_06fb1a259b" formatted="false">Last opp original</string>
+    <string name="write_0a024e54cb" formatted="false">Last opp bilde</string>
+    <string name="write_18f3427625" formatted="false">En sterkere historie kommer snart</string>
+    <string name="write_1b8593617e" formatted="false">Mer formatering</string>
+    <string name="write_2211f8f0e6" formatted="false">mar. 2022, 03/2022, 2022-03 eller 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Flytt ned</string>
+    <string name="write_2cedac205b" formatted="false">Slett egendefinert felt</string>
+    <string name="write_2d73af982f" formatted="false">Bilde, beskjæring, form og kantlinje</string>
+    <string name="write_2ebb22b3bc" formatted="false">Fjern bilde</string>
+    <string name="write_404c66f0e4" formatted="false">Rediger seksjon</string>
+    <string name="write_4055aab01e" formatted="false">Du kan gjenopprette den med Angre.</string>
+    <string name="write_41c79292db" formatted="false">Vil du fjerne dette bildet?</string>
+    <string name="write_5301648dcf" formatted="false">Rediger</string>
+    <string name="write_538b47ced8" formatted="false">Legg til lenke</string>
+    <string name="write_5fcebeefad" formatted="false">Grunnleggende</string>
+    <string name="write_61852524b8" formatted="false">Bilde</string>
+    <string name="write_61cc55aa04" formatted="false">Legg til</string>
+    <string name="write_64c72b0650" formatted="false">Legg til egendefinert felt</string>
+    <string name="write_76eb2efe35" formatted="false">Opprett seksjon</string>
+    <string name="write_77dfd2135f" formatted="false">Avbryt</string>
+    <string name="write_832a800d51" formatted="false">Fortsett å skrive</string>
+    <string name="write_884a4afe4e" formatted="false">Denne seksjonen ble fjernet.</string>
+    <string name="write_8ae95d8612" formatted="false">Dra for å flytte. Knip for å zoome før opplasting.</string>
+    <string name="write_8c6a8ea298" formatted="false">Legg til oppføring</string>
+    <string name="write_8d48d1f9e7" formatted="false">Fjern lenke</string>
+    <string name="write_972d57379d" formatted="false">Dupliser</string>
+    <string name="write_a911f9eac3" formatted="false">Forbedre med AI</string>
+    <string name="write_b0047cec1d" formatted="false">Velg ikon</string>
+    <string name="write_b4383fdac3" formatted="false">Legg til nøkkelord</string>
+    <string name="write_b4f57cd0cd" formatted="false">Flytt opp</string>
+    <string name="write_bae451f8fe" formatted="false">Fjern tekstformatering</string>
+    <string name="write_d0517071aa" formatted="false">Lenke</string>
+    <string name="write_d0a00499af" formatted="false">Bruk måned</string>
+    <string name="write_d4dc2f5d89" formatted="false">Ingen oppføringer ennå. Legg til én for å begynne å skrive.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Legg til rolle</string>
+    <string name="write_e1da9275bc" formatted="false">Utheving</string>
+    <string name="write_e963907dac" formatted="false">Fjern</string>
+    <string name="write_f2cd7c777e" formatted="false">Legg til seksjon</string>
+    <string name="write_f42ba6ce79" formatted="false">Slette dette innholdet?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Slett</string>
+    <string name="write_f9310bf74c" formatted="false">Slett egendefinert seksjon</string>
+    <string name="write_f9b58557fc" formatted="false">Beskjær og last opp</string>
+    <string name="write_fbf0667eaa" formatted="false">Slett rolle</string>
+    <string name="write_label_area" formatted="false">Studieområde</string>
+    <string name="write_label_awarder" formatted="false">Utdelt av</string>
+    <string name="write_label_awards" formatted="false">Priser</string>
+    <string name="write_label_certifications" formatted="false">Sertifiseringer</string>
+    <string name="write_label_company" formatted="false">Firma</string>
+    <string name="write_label_contain" formatted="false">Tilpass</string>
+    <string name="write_label_content" formatted="false">Innhold</string>
+    <string name="write_label_cover" formatted="false">Fyll</string>
+    <string name="write_label_customfields" formatted="false">Egendefinerte felt</string>
+    <string name="write_label_default" formatted="false">Standard</string>
+    <string name="write_label_degree" formatted="false">Grad</string>
+    <string name="write_label_description" formatted="false">Beskrivelse</string>
+    <string name="write_label_education" formatted="false">Utdanning</string>
+    <string name="write_label_email" formatted="false">E-post</string>
+    <string name="write_label_end" formatted="false">Slutt</string>
+    <string name="write_label_experience" formatted="false">Erfaring</string>
+    <string name="write_label_fluency" formatted="false">Språkferdighet</string>
+    <string name="write_label_grade" formatted="false">Karakter</string>
+    <string name="write_label_headline" formatted="false">Overskrift</string>
+    <string name="write_label_iconcolor" formatted="false">Ikonfarge</string>
+    <string name="write_label_inline" formatted="false">På linje</string>
+    <string name="write_label_interests" formatted="false">Interesser</string>
+    <string name="write_label_issuer" formatted="false">Utsteder</string>
+    <string name="write_label_keeptogether" formatted="false">Hold sammen</string>
+    <string name="write_label_language" formatted="false">Språk</string>
+    <string name="write_label_languages" formatted="false">Språk</string>
+    <string name="write_label_list" formatted="false">Liste</string>
+    <string name="write_label_location" formatted="false">Sted</string>
+    <string name="write_label_main" formatted="false">Hoved</string>
+    <string name="write_label_name" formatted="false">Navn</string>
+    <string name="write_label_network" formatted="false">Nettverk</string>
+    <string name="write_label_organization" formatted="false">Organisasjon</string>
+    <string name="write_label_phone" formatted="false">Telefon</string>
+    <string name="write_label_position" formatted="false">Stilling</string>
+    <string name="write_label_proficiency" formatted="false">Ferdighetsnivå</string>
+    <string name="write_label_profiles" formatted="false">Profiler</string>
+    <string name="write_label_projects" formatted="false">Prosjekter</string>
+    <string name="write_label_publications" formatted="false">Publikasjoner</string>
+    <string name="write_label_publisher" formatted="false">Utgiver</string>
+    <string name="write_label_recipient" formatted="false">Mottaker</string>
+    <string name="write_label_references" formatted="false">Referanser</string>
+    <string name="write_label_school" formatted="false">Skole</string>
+    <string name="write_label_showheading" formatted="false">Vis overskrift</string>
+    <string name="write_label_sidebar" formatted="false">Sidepanel</string>
+    <string name="write_label_skills" formatted="false">Ferdigheter</string>
+    <string name="write_label_start" formatted="false">Start</string>
+    <string name="write_label_startonnewpage" formatted="false">Start på ny side</string>
+    <string name="write_label_summary" formatted="false">Sammendrag</string>
+    <string name="write_label_title" formatted="false">Tittel</string>
+    <string name="write_label_username" formatted="false">Brukernavn</string>
+    <string name="write_label_volunteer" formatted="false">Frivillig</string>
+</resources>

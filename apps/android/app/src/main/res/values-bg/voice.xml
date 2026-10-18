@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Писане</string>
+    <string name="ai_voice_speak">Говорене</string>
+    <string name="ai_voice_record">Запишете отговора си</string>
+    <string name="ai_voice_stop">Спиране на записа</string>
+    <string name="ai_voice_recording">Запис · %1$s</string>
+    <string name="ai_voice_recording_hint">Спрете, когато приключите. Дотогава нищо не се изпраща.</string>
+    <string name="ai_voice_hint">До 2 минути.</string>
+    <string name="ai_voice_hint_device">До 2 минути. Диктовката на устройството ви превръща речта ви в текст.</string>
+    <string name="ai_voice_choose_file">Изберете аудиофайл до 2 MB</string>
+    <string name="ai_voice_started">Записът започна</string>
+    <string name="ai_voice_stopped">Спряно на %1$s</string>
+    <string name="ai_voice_limit">Записът спря при лимита от 2 минути. Изготвя се препис на казаното.</string>
+    <string name="ai_voice_left_app">Записът спря, защото напуснахте приложението. Нищо не беше изпратено.</string>
+    <string name="ai_voice_empty">Записът беше празен или над 2 MB. Опитайте с по-кратък отговор.</string>
+    <string name="ai_voice_nothing_heard">Нищо не се чу. Опитайте отново или напишете отговора си.</string>
+    <string name="ai_voice_no_dictation">Това устройство не поддържа диктовка. Напишете отговора си или добавете в Настройки AI връзка, която може да преписва реч.</string>
+    <string name="ai_voice_start_failed">Записът не можа да започне. Изберете аудиофайл или напишете отговора си.</string>
+    <string name="ai_voice_file_type">Изберете файл WebM, MP4, M4A, MP3, WAV или Ogg до 2 MB.</string>
+    <string name="ai_voice_blocked">Достъпът до микрофона е изключен. Разрешете го в Настройки или напишете отговора си.</string>
+    <string name="ai_voice_open_settings">Отваряне на Настройки</string>
+    <string name="ai_voice_type_instead">Писане вместо това</string>
+    <string name="ai_voice_transcribing">Преписване с %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Преписът не беше успешен. Записът ви все още е тук.</string>
+    <string name="ai_voice_transcribed">Преписано</string>
+    <string name="ai_voice_check">проверете числата и имената, преди да го използвате</string>
+    <string name="ai_voice_digits">Пишете числата с цифри</string>
+    <string name="ai_voice_again">Нов запис</string>
+    <string name="ai_voice_privacy_device">Устройството ви превръща речта ви в текст. Неговата услуга за реч може да обработва аудиото (Google на повечето устройства с Android).</string>
+    <string name="ai_voice_privacy_server">Записът ви се изпраща до %1$s за препис, което може да изразходва токени от този акаунт.</string>
+    <string name="ai_voice_feedback_note">„Обратна връзка“ изпраща въпроса, отговора ви, тази обява и историите ви до вашата AI връзка.</string>
+    <string name="ai_voice_stop_audio">Спиране на аудиото</string>
+    <string name="ai_voice_speak_failed">Аудиото не е налично. Продължете с текстовия въпрос.</string>
+    <string name="ai_voice_settings">Настройки на гласа</string>
+    <string name="ai_voice_transcribe_with">Преписване на отговорите с</string>
+    <string name="ai_voice_read_with">Четене на въпросите с</string>
+    <string name="ai_voice_device">Вашето устройство</string>
+    <string name="ai_voice_keep">Запазете записа на този екран, за да мога да го запазя</string>
+    <string name="ai_voice_save_recording">Запазване</string>
+    <string name="ai_voice_settings_note">Връзките таксуват речта отделно и може да изразходват токени от акаунта ви. Речта на устройството ви е безплатна, но неговата услуга за реч може да обработва аудиото. Сървърът пази преписите, никога записите.</string>
+</resources>

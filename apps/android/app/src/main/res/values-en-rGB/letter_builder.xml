@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Write</string>
+    <string name="letter_application">Application</string>
+    <string name="letter_no_application">No application</string>
+    <string name="letter_recipient_name">Name or team</string>
+    <string name="letter_company">Company</string>
+    <string name="letter_date">Date</string>
+    <string name="letter_done">Done</string>
+    <string name="letter_clear_date">Clear date</string>
+    <string name="letter_recipient">Recipient</string>
+    <string name="letter_resume">Resume</string>
+    <string name="letter_no_resume">No resume</string>
+    <string name="letter_sender_linked">Use details from the resume</string>
+    <string name="letter_sender_hint">Linked details update when the resume does. Turn off to keep a copy in this letter.</string>
+    <string name="letter_sender_no_resume">Your name and contact details come from a resume.</string>
+    <string name="letter_change_failed">Could not load or save that change. Try again.</string>
+    <string name="letter_retry">Retry</string>
+    <string name="letter_greeting_label">Greeting</string>
+    <string name="letter_sign_off_label">Sign-off</string>
+    <string name="letter_use_default">Use default</string>
+    <string name="letter_framing_hint">Clear the greeting or sign-off to omit it. Clearing the sign-off also removes the automatic signature.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
+    <string name="letter_length_empty">Most recruiters read 180–320 words.</string>
+    <string name="letter_length_short">Short and direct. Fine if the posting asks for brevity.</string>
+    <string name="letter_length_comfortable">A comfortable length, and it fits on one page.</string>
+    <string name="letter_length_long">Getting long. Cut the least specific paragraph.</string>
+    <string name="letter_design_linked">Design follows the resume. Change this in Design.</string>
+    <string name="letter_design_own">This letter has its own design. Change it in Design.</string>
+    <string name="letter_pair">Resume + letter</string>
+    <string name="letter_pair_hint">Two PDFs, named to match.</string>
+    <string name="letter_pair_failed">Could not export both files. If saving partly completed, check the chosen folder before retrying.</string>
+</resources>

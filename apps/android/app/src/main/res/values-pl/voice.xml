@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Pisz</string>
+    <string name="ai_voice_speak">Mów</string>
+    <string name="ai_voice_record">Nagraj odpowiedź</string>
+    <string name="ai_voice_stop">Zatrzymaj nagrywanie</string>
+    <string name="ai_voice_recording">Nagrywanie · %1$s</string>
+    <string name="ai_voice_recording_hint">Zatrzymaj, gdy skończysz. Do tego czasu nic nie jest wysyłane.</string>
+    <string name="ai_voice_hint">Do 2 minut.</string>
+    <string name="ai_voice_hint_device">Do 2 minut. Dyktowanie na urządzeniu zamienia Twoją mowę na tekst.</string>
+    <string name="ai_voice_choose_file">Wybierz plik audio do 2 MB</string>
+    <string name="ai_voice_started">Rozpoczęto nagrywanie</string>
+    <string name="ai_voice_stopped">Zatrzymano przy %1$s</string>
+    <string name="ai_voice_limit">Nagrywanie zatrzymano po osiągnięciu limitu 2 minut. Trwa transkrypcja.</string>
+    <string name="ai_voice_left_app">Nagrywanie zatrzymane, bo opuściłeś aplikację. Nic nie zostało wysłane.</string>
+    <string name="ai_voice_empty">To nagranie było puste lub przekraczało 2 MB. Spróbuj krótszej odpowiedzi.</string>
+    <string name="ai_voice_nothing_heard">Nic nie usłyszano. Spróbuj ponownie lub wpisz odpowiedź.</string>
+    <string name="ai_voice_no_dictation">To urządzenie nie obsługuje dyktowania. Wpisz odpowiedź lub dodaj w Ustawieniach połączenie AI, które potrafi transkrybować mowę.</string>
+    <string name="ai_voice_start_failed">Nie udało się rozpocząć nagrywania. Wybierz plik audio lub wpisz odpowiedź.</string>
+    <string name="ai_voice_file_type">Wybierz plik WebM, MP4, M4A, MP3, WAV lub Ogg do 2 MB.</string>
+    <string name="ai_voice_blocked">Dostęp do mikrofonu jest wyłączony. Zezwól na niego w Ustawieniach lub wpisz odpowiedź.</string>
+    <string name="ai_voice_open_settings">Otwórz Ustawienia</string>
+    <string name="ai_voice_type_instead">Wpisz zamiast tego</string>
+    <string name="ai_voice_transcribing">Transkrypcja przez %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Nie udało się przepisać nagrania. Twoje nagranie wciąż tu jest.</string>
+    <string name="ai_voice_transcribed">Przepisano</string>
+    <string name="ai_voice_check">sprawdź liczby i nazwy przed użyciem</string>
+    <string name="ai_voice_digits">Zapisuj liczby cyframi</string>
+    <string name="ai_voice_again">Nagraj ponownie</string>
+    <string name="ai_voice_privacy_device">Twoje urządzenie zamienia mowę na tekst. Jego usługa rozpoznawania mowy może przetwarzać dźwięk (na większości urządzeń z Androidem jest to Google).</string>
+    <string name="ai_voice_privacy_server">Twoje nagranie trafia do %1$s w celu transkrypcji, co może zużywać tokeny na tym koncie.</string>
+    <string name="ai_voice_feedback_note">Uzyskanie opinii wysyła pytanie, Twoją odpowiedź, to ogłoszenie i Twoje historie do Twojego połączenia AI.</string>
+    <string name="ai_voice_stop_audio">Zatrzymaj dźwięk</string>
+    <string name="ai_voice_speak_failed">Dźwięk mowy jest niedostępny. Kontynuuj z pytaniem tekstowym.</string>
+    <string name="ai_voice_settings">Ustawienia głosu</string>
+    <string name="ai_voice_transcribe_with">Transkrybuj odpowiedzi za pomocą</string>
+    <string name="ai_voice_read_with">Czytaj pytania za pomocą</string>
+    <string name="ai_voice_device">Twoje urządzenie</string>
+    <string name="ai_voice_keep">Zachowaj nagranie na tym ekranie, abym mógł je zapisać</string>
+    <string name="ai_voice_save_recording">Zapisz</string>
+    <string name="ai_voice_settings_note">Połączenia rozliczają mowę osobno i mogą zużywać tokeny na Twoim koncie. Mowa na urządzeniu jest darmowa, ale jego usługa rozpoznawania mowy może przetwarzać dźwięk. Serwer przechowuje transkrypcje, nigdy nagrania.</string>
+</resources>

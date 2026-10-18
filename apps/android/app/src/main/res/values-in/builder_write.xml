@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Pilih</string>
+    <string name="write_06fb1a259b" formatted="false">Unggah asli</string>
+    <string name="write_0a024e54cb" formatted="false">Unggah gambar</string>
+    <string name="write_18f3427625" formatted="false">Cerita yang lebih kuat, segera hadir</string>
+    <string name="write_1b8593617e" formatted="false">Format lainnya</string>
+    <string name="write_2211f8f0e6" formatted="false">Mar 2022, 03/2022, 2022-03 atau 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Pindah ke bawah</string>
+    <string name="write_2cedac205b" formatted="false">Hapus kolom kustom</string>
+    <string name="write_2d73af982f" formatted="false">Foto, potong, bentuk, dan bingkai</string>
+    <string name="write_2ebb22b3bc" formatted="false">Hapus gambar</string>
+    <string name="write_404c66f0e4" formatted="false">Edit bagian</string>
+    <string name="write_4055aab01e" formatted="false">Anda bisa memulihkannya dengan Urungkan.</string>
+    <string name="write_41c79292db" formatted="false">Hapus foto ini?</string>
+    <string name="write_5301648dcf" formatted="false">Edit</string>
+    <string name="write_538b47ced8" formatted="false">Tambahkan tautan</string>
+    <string name="write_5fcebeefad" formatted="false">Dasar</string>
+    <string name="write_61852524b8" formatted="false">Gambar</string>
+    <string name="write_61cc55aa04" formatted="false">Tambah</string>
+    <string name="write_64c72b0650" formatted="false">Tambahkan kolom kustom</string>
+    <string name="write_76eb2efe35" formatted="false">Buat bagian</string>
+    <string name="write_77dfd2135f" formatted="false">Batalkan</string>
+    <string name="write_832a800d51" formatted="false">Lanjutkan menulis</string>
+    <string name="write_884a4afe4e" formatted="false">Bagian ini telah dihapus.</string>
+    <string name="write_8ae95d8612" formatted="false">Seret untuk mengatur posisi. Cubit untuk memperbesar sebelum mengunggah.</string>
+    <string name="write_8c6a8ea298" formatted="false">Tambahkan entri</string>
+    <string name="write_8d48d1f9e7" formatted="false">Hapus tautan</string>
+    <string name="write_972d57379d" formatted="false">Duplikat</string>
+    <string name="write_a911f9eac3" formatted="false">Perbaiki dengan AI</string>
+    <string name="write_b0047cec1d" formatted="false">Pilih ikon</string>
+    <string name="write_b4383fdac3" formatted="false">Tambahkan kata kunci</string>
+    <string name="write_b4f57cd0cd" formatted="false">Pindah ke atas</string>
+    <string name="write_bae451f8fe" formatted="false">Hapus format teks</string>
+    <string name="write_d0517071aa" formatted="false">Tautan</string>
+    <string name="write_d0a00499af" formatted="false">Gunakan bulan</string>
+    <string name="write_d4dc2f5d89" formatted="false">Belum ada entri. Tambahkan satu untuk mulai menulis.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Tambahkan peran</string>
+    <string name="write_e1da9275bc" formatted="false">Sorot</string>
+    <string name="write_e963907dac" formatted="false">Hapus</string>
+    <string name="write_f2cd7c777e" formatted="false">Tambahkan bagian</string>
+    <string name="write_f42ba6ce79" formatted="false">Hapus konten ini?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Hapus</string>
+    <string name="write_f9310bf74c" formatted="false">Hapus bagian kustom</string>
+    <string name="write_f9b58557fc" formatted="false">Potong dan unggah</string>
+    <string name="write_fbf0667eaa" formatted="false">Hapus peran</string>
+    <string name="write_label_area" formatted="false">Bidang studi</string>
+    <string name="write_label_awarder" formatted="false">Pemberi penghargaan</string>
+    <string name="write_label_awards" formatted="false">Penghargaan</string>
+    <string name="write_label_certifications" formatted="false">Sertifikasi</string>
+    <string name="write_label_company" formatted="false">Perusahaan</string>
+    <string name="write_label_contain" formatted="false">Tampilkan utuh</string>
+    <string name="write_label_content" formatted="false">Konten</string>
+    <string name="write_label_cover" formatted="false">Penuhi</string>
+    <string name="write_label_customfields" formatted="false">Kolom kustom</string>
+    <string name="write_label_default" formatted="false">Default</string>
+    <string name="write_label_degree" formatted="false">Gelar</string>
+    <string name="write_label_description" formatted="false">Deskripsi</string>
+    <string name="write_label_education" formatted="false">Pendidikan</string>
+    <string name="write_label_email" formatted="false">Email</string>
+    <string name="write_label_end" formatted="false">Akhir</string>
+    <string name="write_label_experience" formatted="false">Pengalaman</string>
+    <string name="write_label_fluency" formatted="false">Kelancaran</string>
+    <string name="write_label_grade" formatted="false">Nilai</string>
+    <string name="write_label_headline" formatted="false">Headline</string>
+    <string name="write_label_iconcolor" formatted="false">Warna ikon</string>
+    <string name="write_label_inline" formatted="false">Sebaris</string>
+    <string name="write_label_interests" formatted="false">Minat</string>
+    <string name="write_label_issuer" formatted="false">Penerbit</string>
+    <string name="write_label_keeptogether" formatted="false">Tetap bersama</string>
+    <string name="write_label_language" formatted="false">Bahasa</string>
+    <string name="write_label_languages" formatted="false">Bahasa</string>
+    <string name="write_label_list" formatted="false">Daftar</string>
+    <string name="write_label_location" formatted="false">Lokasi</string>
+    <string name="write_label_main" formatted="false">Utama</string>
+    <string name="write_label_name" formatted="false">Nama</string>
+    <string name="write_label_network" formatted="false">Jaringan</string>
+    <string name="write_label_organization" formatted="false">Organisasi</string>
+    <string name="write_label_phone" formatted="false">Telepon</string>
+    <string name="write_label_position" formatted="false">Posisi</string>
+    <string name="write_label_proficiency" formatted="false">Kemahiran</string>
+    <string name="write_label_profiles" formatted="false">Profil</string>
+    <string name="write_label_projects" formatted="false">Proyek</string>
+    <string name="write_label_publications" formatted="false">Publikasi</string>
+    <string name="write_label_publisher" formatted="false">Penerbit</string>
+    <string name="write_label_recipient" formatted="false">Penerima</string>
+    <string name="write_label_references" formatted="false">Referensi</string>
+    <string name="write_label_school" formatted="false">Sekolah</string>
+    <string name="write_label_showheading" formatted="false">Tampilkan judul</string>
+    <string name="write_label_sidebar" formatted="false">Bilah samping</string>
+    <string name="write_label_skills" formatted="false">Keahlian</string>
+    <string name="write_label_start" formatted="false">Awal</string>
+    <string name="write_label_startonnewpage" formatted="false">Mulai di halaman baru</string>
+    <string name="write_label_summary" formatted="false">Ringkasan</string>
+    <string name="write_label_title" formatted="false">Judul</string>
+    <string name="write_label_username" formatted="false">Nama Pengguna</string>
+    <string name="write_label_volunteer" formatted="false">Relawan</string>
+</resources>

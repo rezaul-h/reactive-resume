@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Πληκτρολόγηση</string>
+    <string name="ai_voice_speak">Ομιλία</string>
+    <string name="ai_voice_record">Ηχογραφήστε την απάντησή σας</string>
+    <string name="ai_voice_stop">Διακοπή ηχογράφησης</string>
+    <string name="ai_voice_recording">Ηχογράφηση · %1$s</string>
+    <string name="ai_voice_recording_hint">Σταματήστε όταν τελειώσετε. Δεν αποστέλλεται τίποτα μέχρι τότε.</string>
+    <string name="ai_voice_hint">Έως 2 λεπτά.</string>
+    <string name="ai_voice_hint_device">Έως 2 λεπτά. Η υπαγόρευση της συσκευής σας μετατρέπει την ομιλία σας σε κείμενο.</string>
+    <string name="ai_voice_choose_file">Επιλέξτε ένα αρχείο ήχου έως 2 MB</string>
+    <string name="ai_voice_started">Η ηχογράφηση ξεκίνησε</string>
+    <string name="ai_voice_stopped">Διακόπηκε στο %1$s</string>
+    <string name="ai_voice_limit">Η ηχογράφηση σταμάτησε στο όριο των 2 λεπτών. Γίνεται απομαγνητοφώνηση όσων είπατε.</string>
+    <string name="ai_voice_left_app">Η ηχογράφηση διακόπηκε επειδή βγήκατε από την εφαρμογή. Τίποτα δεν στάλθηκε.</string>
+    <string name="ai_voice_empty">Η ηχογράφηση ήταν κενή ή ξεπερνούσε τα 2 MB. Δοκιμάστε μια πιο σύντομη απάντηση.</string>
+    <string name="ai_voice_nothing_heard">Δεν ακούστηκε τίποτα. Δοκιμάστε ξανά ή πληκτρολογήστε την απάντησή σας.</string>
+    <string name="ai_voice_no_dictation">Αυτή η συσκευή δεν υποστηρίζει υπαγόρευση. Πληκτρολογήστε την απάντησή σας ή προσθέστε στις Ρυθμίσεις μια σύνδεση AI που μπορεί να μεταγράψει ομιλία.</string>
+    <string name="ai_voice_start_failed">Δεν ήταν δυνατή η έναρξη ηχογράφησης. Επιλέξτε ένα αρχείο ήχου ή πληκτρολογήστε την απάντησή σας.</string>
+    <string name="ai_voice_file_type">Επιλέξτε ένα αρχείο WebM, MP4, M4A, MP3, WAV ή Ogg έως 2 MB.</string>
+    <string name="ai_voice_blocked">Η πρόσβαση στο μικρόφωνο είναι απενεργοποιημένη. Επιτρέψτε την στις Ρυθμίσεις ή πληκτρολογήστε την απάντησή σας.</string>
+    <string name="ai_voice_open_settings">Άνοιγμα Ρυθμίσεων</string>
+    <string name="ai_voice_type_instead">Πληκτρολόγηση αντί για ομιλία</string>
+    <string name="ai_voice_transcribing">Μεταγραφή με %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Δεν ήταν δυνατή η απομαγνητοφώνηση. Η ηχογράφησή σας βρίσκεται ακόμη εδώ.</string>
+    <string name="ai_voice_transcribed">Μεταγράφηκε</string>
+    <string name="ai_voice_check">ελέγξτε αριθμούς και ονόματα πριν το χρησιμοποιήσετε</string>
+    <string name="ai_voice_digits">Γράψτε τους αριθμούς με ψηφία</string>
+    <string name="ai_voice_again">Νέα ηχογράφηση</string>
+    <string name="ai_voice_privacy_device">Η συσκευή σας μετατρέπει την ομιλία σας σε κείμενο. Η υπηρεσία ομιλίας της ενδέχεται να επεξεργαστεί τον ήχο (Google στις περισσότερες συσκευές Android).</string>
+    <string name="ai_voice_privacy_server">Η ηχογράφησή σας αποστέλλεται στο %1$s για μεταγραφή, κάτι που ενδέχεται να καταναλώσει tokens σε εκείνον τον λογαριασμό.</string>
+    <string name="ai_voice_feedback_note">Η λήψη σχολίων στέλνει την ερώτηση, την απάντησή σας, αυτήν την αγγελία και τις ιστορίες σας στη σύνδεση AI σας.</string>
+    <string name="ai_voice_stop_audio">Διακοπή ήχου</string>
+    <string name="ai_voice_speak_failed">Ο εκφωνημένος ήχος δεν είναι διαθέσιμος. Συνεχίστε με την ερώτηση σε κείμενο.</string>
+    <string name="ai_voice_settings">Ρυθμίσεις φωνής</string>
+    <string name="ai_voice_transcribe_with">Απομαγνητοφώνηση απαντήσεων με</string>
+    <string name="ai_voice_read_with">Εκφώνηση ερωτήσεων με</string>
+    <string name="ai_voice_device">Η συσκευή σας</string>
+    <string name="ai_voice_keep">Διατήρηση της ηχογράφησης σε αυτήν την οθόνη για να την αποθηκεύσω</string>
+    <string name="ai_voice_save_recording">Αποθήκευση</string>
+    <string name="ai_voice_settings_note">Οι συνδέσεις χρεώνουν την ομιλία ξεχωριστά και ενδέχεται να καταναλώνουν tokens στον λογαριασμό σας. Η ομιλία της συσκευής σας είναι δωρεάν, αλλά η υπηρεσία ομιλίας της ενδέχεται να επεξεργαστεί τον ήχο. Ο διακομιστής κρατά τις μεταγραφές, ποτέ τις ηχογραφήσεις.</string>
+</resources>

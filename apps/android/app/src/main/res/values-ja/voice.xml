@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">入力</string>
+    <string name="ai_voice_speak">話す</string>
+    <string name="ai_voice_record">回答を録音</string>
+    <string name="ai_voice_stop">録音を停止</string>
+    <string name="ai_voice_recording">録音中 · %1$s</string>
+    <string name="ai_voice_recording_hint">終わったら停止してください。それまで何も送信されません。</string>
+    <string name="ai_voice_hint">最大2分。</string>
+    <string name="ai_voice_hint_device">最大2分。端末の音声入力が音声をテキストに変換します。</string>
+    <string name="ai_voice_choose_file">2 MB以下の音声ファイルを選択</string>
+    <string name="ai_voice_started">録音を開始しました</string>
+    <string name="ai_voice_stopped">%1$sで停止</string>
+    <string name="ai_voice_limit">2分の上限に達したため録音を停止しました。話した内容を文字起こししています。</string>
+    <string name="ai_voice_left_app">アプリを離れたため録音を停止しました。何も送信されていません。</string>
+    <string name="ai_voice_empty">録音が空か、2 MBを超えていました。もっと短い回答でお試しください。</string>
+    <string name="ai_voice_nothing_heard">何も聞き取れませんでした。もう一度試すか、回答を入力してください。</string>
+    <string name="ai_voice_no_dictation">この端末では音声入力を使えません。回答を入力するか、設定で音声を文字起こしできるAI接続を追加してください。</string>
+    <string name="ai_voice_start_failed">録音を開始できませんでした。音声ファイルを選ぶか、回答を入力してください。</string>
+    <string name="ai_voice_file_type">2 MB以下のWebM、MP4、M4A、MP3、WAV、Oggファイルを選択してください。</string>
+    <string name="ai_voice_blocked">マイクへのアクセスがオフです。設定で許可するか、回答を入力してください。</string>
+    <string name="ai_voice_open_settings">設定を開く</string>
+    <string name="ai_voice_type_instead">代わりに入力する</string>
+    <string name="ai_voice_transcribing">%1$sで文字起こし中…</string>
+    <string name="ai_voice_transcribe_failed">文字起こしできませんでした。録音はまだ残っています。</string>
+    <string name="ai_voice_transcribed">文字起こし済み</string>
+    <string name="ai_voice_check">使う前に数字と名前を確認してください</string>
+    <string name="ai_voice_digits">数字は算用数字で書く</string>
+    <string name="ai_voice_again">もう一度録音</string>
+    <string name="ai_voice_privacy_device">端末が音声をテキストに変換します。端末の音声サービスが音声を処理する場合があります（ほとんどのAndroid端末ではGoogle）。</string>
+    <string name="ai_voice_privacy_server">録音は文字起こしのため%1$sに送信され、そのアカウントのトークンを消費する場合があります。</string>
+    <string name="ai_voice_feedback_note">「フィードバックを受ける」は、質問、回答、この求人情報、ストーリーをAI接続に送信します。</string>
+    <string name="ai_voice_stop_audio">音声を停止</string>
+    <string name="ai_voice_speak_failed">音声を利用できません。テキストの質問で続けてください。</string>
+    <string name="ai_voice_settings">音声設定</string>
+    <string name="ai_voice_transcribe_with">回答の文字起こし</string>
+    <string name="ai_voice_read_with">質問の読み上げ</string>
+    <string name="ai_voice_device">あなたの端末</string>
+    <string name="ai_voice_keep">保存できるよう、録音をこの画面に残す</string>
+    <string name="ai_voice_save_recording">保存</string>
+    <string name="ai_voice_settings_note">接続による音声処理は別途課金され、アカウントのトークンを消費する場合があります。端末の音声機能は無料ですが、その音声サービスが音声を処理する場合があります。サーバーには文字起こしのみが保存され、録音は保存されません。</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Текстом</string>
+    <string name="ai_voice_speak">Голосом</string>
+    <string name="ai_voice_record">Запишіть відповідь</string>
+    <string name="ai_voice_stop">Зупинити запис</string>
+    <string name="ai_voice_recording">Запис · %1$s</string>
+    <string name="ai_voice_recording_hint">Зупиніть, коли закінчите. До того нічого не надсилається.</string>
+    <string name="ai_voice_hint">До 2 хвилин.</string>
+    <string name="ai_voice_hint_device">До 2 хвилин. Диктування вашого пристрою перетворює мовлення на текст.</string>
+    <string name="ai_voice_choose_file">Виберіть аудіофайл розміром до 2 МБ</string>
+    <string name="ai_voice_started">Запис розпочато</string>
+    <string name="ai_voice_stopped">Зупинено на %1$s</string>
+    <string name="ai_voice_limit">Запис зупинено: досягнуто ліміту у 2 хвилини. Розшифровуємо сказане.</string>
+    <string name="ai_voice_left_app">Запис зупинено, бо ви вийшли із застосунку. Нічого не надіслано.</string>
+    <string name="ai_voice_empty">Запис порожній або більший за 2 МБ. Спробуйте коротшу відповідь.</string>
+    <string name="ai_voice_nothing_heard">Нічого не почуто. Спробуйте ще раз або введіть відповідь.</string>
+    <string name="ai_voice_no_dictation">Цей пристрій не підтримує диктування. Введіть відповідь або додайте в налаштуваннях підключення AI, яке вміє транскрибувати мовлення.</string>
+    <string name="ai_voice_start_failed">Не вдалося почати запис. Виберіть аудіофайл або введіть відповідь.</string>
+    <string name="ai_voice_file_type">Виберіть файл WebM, MP4, M4A, MP3, WAV або Ogg розміром до 2 МБ.</string>
+    <string name="ai_voice_blocked">Доступ до мікрофона вимкнено. Дозвольте його в налаштуваннях або введіть відповідь.</string>
+    <string name="ai_voice_open_settings">Відкрити налаштування</string>
+    <string name="ai_voice_type_instead">Ввести текстом</string>
+    <string name="ai_voice_transcribing">Транскрибування за допомогою %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Не вдалося розшифрувати. Ваш запис усе ще тут.</string>
+    <string name="ai_voice_transcribed">Розшифровано</string>
+    <string name="ai_voice_check">перевірте числа й імена перед використанням</string>
+    <string name="ai_voice_digits">Писати числа цифрами</string>
+    <string name="ai_voice_again">Записати знову</string>
+    <string name="ai_voice_privacy_device">Ваш пристрій перетворює мовлення на текст. Його мовний сервіс може обробляти аудіо (Google на більшості пристроїв Android).</string>
+    <string name="ai_voice_privacy_server">Ваш запис надсилається до %1$s для транскрибування, що може витрачати токени цього облікового запису.</string>
+    <string name="ai_voice_feedback_note">«Отримати відгук» надсилає запитання, вашу відповідь, це оголошення та ваші розповіді до вашого підключення AI.</string>
+    <string name="ai_voice_stop_audio">Зупинити аудіо</string>
+    <string name="ai_voice_speak_failed">Озвучення недоступне. Продовжуйте з текстовим запитанням.</string>
+    <string name="ai_voice_settings">Налаштування голосу</string>
+    <string name="ai_voice_transcribe_with">Розшифровувати відповіді через</string>
+    <string name="ai_voice_read_with">Озвучувати запитання через</string>
+    <string name="ai_voice_device">Ваш пристрій</string>
+    <string name="ai_voice_keep">Залишити запис на цьому екрані, щоб я міг його зберегти</string>
+    <string name="ai_voice_save_recording">Зберегти</string>
+    <string name="ai_voice_settings_note">Підключення тарифікують мовлення окремо й можуть витрачати токени вашого облікового запису. Мовлення пристрою безкоштовне, але його мовний сервіс може обробляти аудіо. Сервер зберігає транскрипти, але ніколи не записи.</string>
+</resources>

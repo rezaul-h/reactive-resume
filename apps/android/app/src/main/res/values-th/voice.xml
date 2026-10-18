@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">พิมพ์</string>
+    <string name="ai_voice_speak">พูด</string>
+    <string name="ai_voice_record">บันทึกเสียงคำตอบของคุณ</string>
+    <string name="ai_voice_stop">หยุดบันทึกเสียง</string>
+    <string name="ai_voice_recording">กำลังบันทึก · %1$s</string>
+    <string name="ai_voice_recording_hint">กดหยุดเมื่อพูดจบ จะไม่มีการส่งอะไรจนกว่าจะถึงตอนนั้น</string>
+    <string name="ai_voice_hint">สูงสุด 2 นาที</string>
+    <string name="ai_voice_hint_device">สูงสุด 2 นาที ระบบป้อนข้อความด้วยเสียงของอุปกรณ์จะแปลงเสียงพูดของคุณเป็นข้อความ</string>
+    <string name="ai_voice_choose_file">เลือกไฟล์เสียงขนาดไม่เกิน 2 MB</string>
+    <string name="ai_voice_started">เริ่มบันทึกเสียงแล้ว</string>
+    <string name="ai_voice_stopped">หยุดที่ %1$s</string>
+    <string name="ai_voice_limit">การบันทึกเสียงหยุดเมื่อครบ 2 นาที กำลังถอดเสียงสิ่งที่คุณพูด</string>
+    <string name="ai_voice_left_app">การบันทึกหยุดลงเพราะคุณออกจากแอป ไม่มีข้อมูลใดถูกส่ง</string>
+    <string name="ai_voice_empty">ไฟล์บันทึกเสียงว่างเปล่าหรือใหญ่เกิน 2 MB ลองตอบให้สั้นลง</string>
+    <string name="ai_voice_nothing_heard">ไม่ได้ยินเสียง ลองอีกครั้ง หรือพิมพ์คำตอบของคุณ</string>
+    <string name="ai_voice_no_dictation">อุปกรณ์นี้ป้อนข้อความด้วยเสียงไม่ได้ พิมพ์คำตอบของคุณ หรือเพิ่มการเชื่อมต่อ AI ที่ถอดเสียงได้ในการตั้งค่า</string>
+    <string name="ai_voice_start_failed">เริ่มบันทึกเสียงไม่ได้ เลือกไฟล์เสียง หรือพิมพ์คำตอบของคุณ</string>
+    <string name="ai_voice_file_type">เลือกไฟล์ WebM, MP4, M4A, MP3, WAV หรือ Ogg ขนาดไม่เกิน 2 MB</string>
+    <string name="ai_voice_blocked">การเข้าถึงไมโครโฟนปิดอยู่ อนุญาตในการตั้งค่า หรือพิมพ์คำตอบของคุณ</string>
+    <string name="ai_voice_open_settings">เปิดการตั้งค่า</string>
+    <string name="ai_voice_type_instead">พิมพ์แทน</string>
+    <string name="ai_voice_transcribing">กำลังถอดเสียงด้วย %1$s…</string>
+    <string name="ai_voice_transcribe_failed">ถอดเสียงไม่ได้ ไฟล์บันทึกเสียงของคุณยังอยู่ที่นี่</string>
+    <string name="ai_voice_transcribed">ถอดเสียงแล้ว</string>
+    <string name="ai_voice_check">ตรวจสอบตัวเลขและชื่อก่อนใช้</string>
+    <string name="ai_voice_digits">เขียนตัวเลขเป็นตัวเลขอารบิก</string>
+    <string name="ai_voice_again">บันทึกเสียงอีกครั้ง</string>
+    <string name="ai_voice_privacy_device">อุปกรณ์ของคุณแปลงเสียงพูดเป็นข้อความ บริการเสียงพูดของอุปกรณ์อาจประมวลผลเสียง (Google ในอุปกรณ์ Android ส่วนใหญ่)</string>
+    <string name="ai_voice_privacy_server">ไฟล์บันทึกเสียงของคุณจะถูกส่งไปยัง %1$s เพื่อถอดเสียง ซึ่งอาจใช้โทเค็นในบัญชีนั้น</string>
+    <string name="ai_voice_feedback_note">การขอความเห็นจะส่งคำถาม คำตอบของคุณ ประกาศงานนี้ และเรื่องราวของคุณไปยังการเชื่อมต่อ AI ของคุณ</string>
+    <string name="ai_voice_stop_audio">หยุดเสียง</string>
+    <string name="ai_voice_speak_failed">ไม่มีเสียงอ่านคำถาม ทำต่อด้วยคำถามแบบข้อความ</string>
+    <string name="ai_voice_settings">การตั้งค่าเสียง</string>
+    <string name="ai_voice_transcribe_with">ถอดเสียงคำตอบด้วย</string>
+    <string name="ai_voice_read_with">อ่านคำถามด้วย</string>
+    <string name="ai_voice_device">อุปกรณ์ของคุณ</string>
+    <string name="ai_voice_keep">เก็บไฟล์บันทึกเสียงไว้ในหน้าจอนี้เพื่อให้ฉันบันทึกได้</string>
+    <string name="ai_voice_save_recording">บันทึก</string>
+    <string name="ai_voice_settings_note">การเชื่อมต่อคิดค่าบริการเสียงพูดแยกต่างหากและอาจใช้โทเค็นในบัญชีของคุณ เสียงพูดของอุปกรณ์ใช้ฟรี แต่บริการเสียงพูดของอุปกรณ์อาจประมวลผลเสียง เซิร์ฟเวอร์จะเก็บข้อความถอดเสียง ไม่เก็บไฟล์บันทึกเสียง</string>
+</resources>

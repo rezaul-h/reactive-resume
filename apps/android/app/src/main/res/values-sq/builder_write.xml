@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Zgjidh</string>
+    <string name="write_06fb1a259b" formatted="false">Ngarko origjinalin</string>
+    <string name="write_0a024e54cb" formatted="false">Ngarko foton</string>
+    <string name="write_18f3427625" formatted="false">Një histori më e fortë, së shpejti</string>
+    <string name="write_1b8593617e" formatted="false">Më shumë formatim</string>
+    <string name="write_2211f8f0e6" formatted="false">Mar 2022, 03/2022, 2022-03 ose 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Lëvizni poshtë</string>
+    <string name="write_2cedac205b" formatted="false">Fshi fushën e personalizuar</string>
+    <string name="write_2d73af982f" formatted="false">Foto, prerja, forma dhe kufiri</string>
+    <string name="write_2ebb22b3bc" formatted="false">Hiq foton</string>
+    <string name="write_404c66f0e4" formatted="false">Ndrysho seksionin</string>
+    <string name="write_4055aab01e" formatted="false">Mund ta riktheni me Zhbëj.</string>
+    <string name="write_41c79292db" formatted="false">Të hiqet kjo foto?</string>
+    <string name="write_5301648dcf" formatted="false">Modifiko</string>
+    <string name="write_538b47ced8" formatted="false">Shto lidhje</string>
+    <string name="write_5fcebeefad" formatted="false">Bazat</string>
+    <string name="write_61852524b8" formatted="false">Foto</string>
+    <string name="write_61cc55aa04" formatted="false">Shtoni</string>
+    <string name="write_64c72b0650" formatted="false">Shto fushë të personalizuar</string>
+    <string name="write_76eb2efe35" formatted="false">Krijo seksion</string>
+    <string name="write_77dfd2135f" formatted="false">Anulo</string>
+    <string name="write_832a800d51" formatted="false">Vazhdo të shkruash</string>
+    <string name="write_884a4afe4e" formatted="false">Ky seksion u hoq.</string>
+    <string name="write_8ae95d8612" formatted="false">Tërhiqni për ta rivendosur. Zmadhoni me dy gishta para ngarkimit.</string>
+    <string name="write_8c6a8ea298" formatted="false">Shto hyrje</string>
+    <string name="write_8d48d1f9e7" formatted="false">Hiq lidhjen</string>
+    <string name="write_972d57379d" formatted="false">Dyfisho</string>
+    <string name="write_a911f9eac3" formatted="false">Përmirëso me AI</string>
+    <string name="write_b0047cec1d" formatted="false">Zgjidh ikonën</string>
+    <string name="write_b4383fdac3" formatted="false">Shto fjalë kyçe</string>
+    <string name="write_b4f57cd0cd" formatted="false">Lëvizni lart</string>
+    <string name="write_bae451f8fe" formatted="false">Pastro formatimin e tekstit</string>
+    <string name="write_d0517071aa" formatted="false">Lidhje</string>
+    <string name="write_d0a00499af" formatted="false">Përdor muajin</string>
+    <string name="write_d4dc2f5d89" formatted="false">Ende nuk ka hyrje. Shtoni një për të filluar të shkruani.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Shto rol</string>
+    <string name="write_e1da9275bc" formatted="false">Theksim</string>
+    <string name="write_e963907dac" formatted="false">Hiq</string>
+    <string name="write_f2cd7c777e" formatted="false">Shto seksion</string>
+    <string name="write_f42ba6ce79" formatted="false">Të fshihet kjo përmbajtje?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Fshi</string>
+    <string name="write_f9310bf74c" formatted="false">Fshi seksionin e personalizuar</string>
+    <string name="write_f9b58557fc" formatted="false">Prit dhe ngarko</string>
+    <string name="write_fbf0667eaa" formatted="false">Fshi rolin</string>
+    <string name="write_label_area" formatted="false">Fusha e studimit</string>
+    <string name="write_label_awarder" formatted="false">Dhënësi i çmimit</string>
+    <string name="write_label_awards" formatted="false">Çmime</string>
+    <string name="write_label_certifications" formatted="false">Certifikime</string>
+    <string name="write_label_company" formatted="false">Kompania</string>
+    <string name="write_label_contain" formatted="false">Përmbaj</string>
+    <string name="write_label_content" formatted="false">Përmbajtja</string>
+    <string name="write_label_cover" formatted="false">Mbulo</string>
+    <string name="write_label_customfields" formatted="false">Fusha të personalizuara</string>
+    <string name="write_label_default" formatted="false">Parazgjedhje</string>
+    <string name="write_label_degree" formatted="false">Diploma</string>
+    <string name="write_label_description" formatted="false">Përshkrimi</string>
+    <string name="write_label_education" formatted="false">Arsimimi</string>
+    <string name="write_label_email" formatted="false">Email</string>
+    <string name="write_label_end" formatted="false">Mbarimi</string>
+    <string name="write_label_experience" formatted="false">Eksperienca</string>
+    <string name="write_label_fluency" formatted="false">Rrjedhshmëri</string>
+    <string name="write_label_grade" formatted="false">Nota / Vlerësimi</string>
+    <string name="write_label_headline" formatted="false">Titulli</string>
+    <string name="write_label_iconcolor" formatted="false">Ngjyra e ikonës</string>
+    <string name="write_label_inline" formatted="false">Në vijë</string>
+    <string name="write_label_interests" formatted="false">Interesa</string>
+    <string name="write_label_issuer" formatted="false">Lëshuesi</string>
+    <string name="write_label_keeptogether" formatted="false">Mbajini së bashku</string>
+    <string name="write_label_language" formatted="false">Gjuha</string>
+    <string name="write_label_languages" formatted="false">Gjuhët</string>
+    <string name="write_label_list" formatted="false">Listë</string>
+    <string name="write_label_location" formatted="false">Vendndodhja</string>
+    <string name="write_label_main" formatted="false">Kryesore</string>
+    <string name="write_label_name" formatted="false">Emri</string>
+    <string name="write_label_network" formatted="false">Rrjeti</string>
+    <string name="write_label_organization" formatted="false">Organizata</string>
+    <string name="write_label_phone" formatted="false">Telefoni</string>
+    <string name="write_label_position" formatted="false">Pozicioni</string>
+    <string name="write_label_proficiency" formatted="false">Niveli i zotërimit</string>
+    <string name="write_label_profiles" formatted="false">Profile</string>
+    <string name="write_label_projects" formatted="false">Projekte</string>
+    <string name="write_label_publications" formatted="false">Publikime</string>
+    <string name="write_label_publisher" formatted="false">Botues</string>
+    <string name="write_label_recipient" formatted="false">Marrësi</string>
+    <string name="write_label_references" formatted="false">Referenca</string>
+    <string name="write_label_school" formatted="false">Shkolla</string>
+    <string name="write_label_showheading" formatted="false">Shfaq titullin</string>
+    <string name="write_label_sidebar" formatted="false">Shiriti anësor</string>
+    <string name="write_label_skills" formatted="false">Aftësi</string>
+    <string name="write_label_start" formatted="false">Fillimi</string>
+    <string name="write_label_startonnewpage" formatted="false">Filloni në faqe të re</string>
+    <string name="write_label_summary" formatted="false">Përmbledhja</string>
+    <string name="write_label_title" formatted="false">Titulli</string>
+    <string name="write_label_username" formatted="false">Emri i përdoruesit</string>
+    <string name="write_label_volunteer" formatted="false">Punë vullnetare</string>
+</resources>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Seç</string>
+    <string name="write_06fb1a259b" formatted="false">Orijinali yükle</string>
+    <string name="write_0a024e54cb" formatted="false">Resim yükle</string>
+    <string name="write_18f3427625" formatted="false">Daha güçlü bir hikaye, sırada</string>
+    <string name="write_1b8593617e" formatted="false">Diğer biçimlendirme</string>
+    <string name="write_2211f8f0e6" formatted="false">Mar 2022, 03/2022, 2022-03 veya 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Aşağı taşı</string>
+    <string name="write_2cedac205b" formatted="false">Özel alanı sil</string>
+    <string name="write_2d73af982f" formatted="false">Fotoğraf, kırpma, şekil ve kenarlık</string>
+    <string name="write_2ebb22b3bc" formatted="false">Resmi kaldır</string>
+    <string name="write_404c66f0e4" formatted="false">Bölümü düzenle</string>
+    <string name="write_4055aab01e" formatted="false">Geri al ile geri getirebilirsiniz.</string>
+    <string name="write_41c79292db" formatted="false">Bu fotoğraf kaldırılsın mı?</string>
+    <string name="write_5301648dcf" formatted="false">Düzenle</string>
+    <string name="write_538b47ced8" formatted="false">Bağlantı ekle</string>
+    <string name="write_5fcebeefad" formatted="false">Temel Bilgiler</string>
+    <string name="write_61852524b8" formatted="false">Resim</string>
+    <string name="write_61cc55aa04" formatted="false">Ekle</string>
+    <string name="write_64c72b0650" formatted="false">Özel alan ekle</string>
+    <string name="write_76eb2efe35" formatted="false">Bölüm oluştur</string>
+    <string name="write_77dfd2135f" formatted="false">İptal Et</string>
+    <string name="write_832a800d51" formatted="false">Yazmaya devam et</string>
+    <string name="write_884a4afe4e" formatted="false">Bu bölüm kaldırıldı.</string>
+    <string name="write_8ae95d8612" formatted="false">Konumlandırmak için sürükleyin. Yüklemeden önce yakınlaştırmak için iki parmakla sıkıştırın.</string>
+    <string name="write_8c6a8ea298" formatted="false">Kayıt ekle</string>
+    <string name="write_8d48d1f9e7" formatted="false">Bağlantıyı kaldır</string>
+    <string name="write_972d57379d" formatted="false">Çoğalt</string>
+    <string name="write_a911f9eac3" formatted="false">Yapay zekâ ile iyileştir</string>
+    <string name="write_b0047cec1d" formatted="false">Simge seç</string>
+    <string name="write_b4383fdac3" formatted="false">Anahtar kelime ekle</string>
+    <string name="write_b4f57cd0cd" formatted="false">Yukarı taşı</string>
+    <string name="write_bae451f8fe" formatted="false">Metin biçimlendirmesini temizle</string>
+    <string name="write_d0517071aa" formatted="false">Bağlantı</string>
+    <string name="write_d0a00499af" formatted="false">Ayı kullan</string>
+    <string name="write_d4dc2f5d89" formatted="false">Henüz kayıt yok. Yazmaya başlamak için bir tane ekleyin.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Rol ekle</string>
+    <string name="write_e1da9275bc" formatted="false">Vurgula</string>
+    <string name="write_e963907dac" formatted="false">Kaldır</string>
+    <string name="write_f2cd7c777e" formatted="false">Bölüm ekle</string>
+    <string name="write_f42ba6ce79" formatted="false">Bu içerik silinsin mi?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Sil</string>
+    <string name="write_f9310bf74c" formatted="false">Özel bölümü sil</string>
+    <string name="write_f9b58557fc" formatted="false">Kırp ve yükle</string>
+    <string name="write_fbf0667eaa" formatted="false">Rolü sil</string>
+    <string name="write_label_area" formatted="false">Çalışma alanı</string>
+    <string name="write_label_awarder" formatted="false">Ödüllendirici</string>
+    <string name="write_label_awards" formatted="false">Ödüller</string>
+    <string name="write_label_certifications" formatted="false">Sertifikalar</string>
+    <string name="write_label_company" formatted="false">Şirket</string>
+    <string name="write_label_contain" formatted="false">Sığdır</string>
+    <string name="write_label_content" formatted="false">İçerik</string>
+    <string name="write_label_cover" formatted="false">Kapla</string>
+    <string name="write_label_customfields" formatted="false">Özel alanlar</string>
+    <string name="write_label_default" formatted="false">Varsayılan</string>
+    <string name="write_label_degree" formatted="false">Derece</string>
+    <string name="write_label_description" formatted="false">Açıklama</string>
+    <string name="write_label_education" formatted="false">Eğitim</string>
+    <string name="write_label_email" formatted="false">E-Posta</string>
+    <string name="write_label_end" formatted="false">Bitiş</string>
+    <string name="write_label_experience" formatted="false">Deneyim</string>
+    <string name="write_label_fluency" formatted="false">Akıcılık</string>
+    <string name="write_label_grade" formatted="false">Not</string>
+    <string name="write_label_headline" formatted="false">Başlık</string>
+    <string name="write_label_iconcolor" formatted="false">Simge rengi</string>
+    <string name="write_label_inline" formatted="false">Satır içi</string>
+    <string name="write_label_interests" formatted="false">İlgi Alanları</string>
+    <string name="write_label_issuer" formatted="false">Veren</string>
+    <string name="write_label_keeptogether" formatted="false">Bir arada tut</string>
+    <string name="write_label_language" formatted="false">Dil</string>
+    <string name="write_label_languages" formatted="false">Diller</string>
+    <string name="write_label_list" formatted="false">Liste</string>
+    <string name="write_label_location" formatted="false">Konum</string>
+    <string name="write_label_main" formatted="false">Ana</string>
+    <string name="write_label_name" formatted="false">İsim</string>
+    <string name="write_label_network" formatted="false">Sosyal Ağ</string>
+    <string name="write_label_organization" formatted="false">Organizasyon</string>
+    <string name="write_label_phone" formatted="false">Telefon</string>
+    <string name="write_label_position" formatted="false">Pozisyon</string>
+    <string name="write_label_proficiency" formatted="false">Yeterlilik</string>
+    <string name="write_label_profiles" formatted="false">Profiller</string>
+    <string name="write_label_projects" formatted="false">Projeler</string>
+    <string name="write_label_publications" formatted="false">Yayınlar</string>
+    <string name="write_label_publisher" formatted="false">Yayınlayıcı</string>
+    <string name="write_label_recipient" formatted="false">Alıcı</string>
+    <string name="write_label_references" formatted="false">Referanslar</string>
+    <string name="write_label_school" formatted="false">Okul</string>
+    <string name="write_label_showheading" formatted="false">Başlığı göster</string>
+    <string name="write_label_sidebar" formatted="false">Kenar çubuğu</string>
+    <string name="write_label_skills" formatted="false">Yetenekler</string>
+    <string name="write_label_start" formatted="false">Başlangıç</string>
+    <string name="write_label_startonnewpage" formatted="false">Yeni sayfada başlayın</string>
+    <string name="write_label_summary" formatted="false">Özet</string>
+    <string name="write_label_title" formatted="false">Başlık</string>
+    <string name="write_label_username" formatted="false">Kullanıcı adı</string>
+    <string name="write_label_volunteer" formatted="false">Gönüllü</string>
+</resources>

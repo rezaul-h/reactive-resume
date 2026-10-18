@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_voice_type">Taip</string>
+    <string name="ai_voice_speak">Bercakap</string>
+    <string name="ai_voice_record">Rakam jawapan anda</string>
+    <string name="ai_voice_stop">Hentikan rakaman</string>
+    <string name="ai_voice_recording">Merakam · %1$s</string>
+    <string name="ai_voice_recording_hint">Hentikan apabila anda selesai. Tiada apa-apa dihantar sehingga itu.</string>
+    <string name="ai_voice_hint">Sehingga 2 minit.</string>
+    <string name="ai_voice_hint_device">Sehingga 2 minit. Imlak peranti anda menukar pertuturan anda kepada teks.</string>
+    <string name="ai_voice_choose_file">Pilih fail audio sehingga 2 MB</string>
+    <string name="ai_voice_started">Rakaman dimulakan</string>
+    <string name="ai_voice_stopped">Dihentikan pada %1$s</string>
+    <string name="ai_voice_limit">Rakaman berhenti pada had 2 minit. Mentranskripsi apa yang anda katakan.</string>
+    <string name="ai_voice_left_app">Rakaman dihentikan kerana anda meninggalkan apl. Tiada apa-apa dihantar.</string>
+    <string name="ai_voice_empty">Rakaman itu kosong atau melebihi 2 MB. Cuba jawapan yang lebih pendek.</string>
+    <string name="ai_voice_nothing_heard">Tiada apa-apa yang kedengaran. Cuba lagi, atau taip jawapan anda.</string>
+    <string name="ai_voice_no_dictation">Peranti ini tidak dapat menerima imlak. Taip jawapan anda, atau tambah sambungan AI yang boleh mentranskripsi pertuturan dalam Tetapan.</string>
+    <string name="ai_voice_start_failed">Tidak dapat mula merakam. Pilih fail audio, atau taip jawapan anda.</string>
+    <string name="ai_voice_file_type">Pilih fail WebM, MP4, M4A, MP3, WAV atau Ogg sehingga 2 MB.</string>
+    <string name="ai_voice_blocked">Akses mikrofon dimatikan. Benarkannya dalam Tetapan, atau taip jawapan anda.</string>
+    <string name="ai_voice_open_settings">Buka Tetapan</string>
+    <string name="ai_voice_type_instead">Taip sahaja</string>
+    <string name="ai_voice_transcribing">Mentranskripsi dengan %1$s…</string>
+    <string name="ai_voice_transcribe_failed">Tidak dapat mentranskripsi. Rakaman anda masih ada di sini.</string>
+    <string name="ai_voice_transcribed">Ditranskripsi</string>
+    <string name="ai_voice_check">semak nombor dan nama sebelum menggunakannya</string>
+    <string name="ai_voice_digits">Tulis nombor sebagai digit</string>
+    <string name="ai_voice_again">Rakam semula</string>
+    <string name="ai_voice_privacy_device">Peranti anda menukar pertuturan anda kepada teks. Perkhidmatan pertuturannya mungkin memproses audio (Google pada kebanyakan peranti Android).</string>
+    <string name="ai_voice_privacy_server">Rakaman anda dihantar kepada %1$s untuk ditranskripsi, yang mungkin menggunakan token pada akaun itu.</string>
+    <string name="ai_voice_feedback_note">Dapatkan maklum balas menghantar soalan, jawapan anda, siaran kerja ini dan cerita anda kepada sambungan AI anda.</string>
+    <string name="ai_voice_stop_audio">Hentikan audio</string>
+    <string name="ai_voice_speak_failed">Audio pertuturan tidak tersedia. Teruskan dengan soalan teks.</string>
+    <string name="ai_voice_settings">Tetapan suara</string>
+    <string name="ai_voice_transcribe_with">Transkripsi jawapan dengan</string>
+    <string name="ai_voice_read_with">Baca soalan dengan</string>
+    <string name="ai_voice_device">Peranti anda</string>
+    <string name="ai_voice_keep">Simpan rakaman pada skrin ini supaya saya boleh menyimpannya</string>
+    <string name="ai_voice_save_recording">Simpan</string>
+    <string name="ai_voice_settings_note">Sambungan mengenakan caj pertuturan secara berasingan dan mungkin menggunakan token pada akaun anda. Pertuturan peranti anda adalah percuma, tetapi perkhidmatan pertuturannya mungkin memproses audio. Pelayan menyimpan transkrip, bukan rakaman.</string>
+</resources>

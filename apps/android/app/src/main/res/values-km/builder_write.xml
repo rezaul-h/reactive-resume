@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">ជ្រើស</string>
+    <string name="write_06fb1a259b" formatted="false">ផ្ទុកឡើងរូបដើម</string>
+    <string name="write_0a024e54cb" formatted="false">អាប់ឡូដរូបភាព</string>
+    <string name="write_18f3427625" formatted="false">រឿងដែលខ្លាំងជាងមុន នឹងមកដល់បន្ទាប់</string>
+    <string name="write_1b8593617e" formatted="false">ទម្រង់បន្ថែម</string>
+    <string name="write_2211f8f0e6" formatted="false">Mar 2022, 03/2022, 2022-03 ឬ 2022</string>
+    <string name="write_260ff8ae71" formatted="false">ផ្លាស់ទីចុះក្រោម</string>
+    <string name="write_2cedac205b" formatted="false">លុបវាលផ្ទាល់ខ្លួន</string>
+    <string name="write_2d73af982f" formatted="false">រូបថត ការកាត់ រាង និងស៊ុម</string>
+    <string name="write_2ebb22b3bc" formatted="false">ដករូបភាពចេញ</string>
+    <string name="write_404c66f0e4" formatted="false">កែផ្នែក</string>
+    <string name="write_4055aab01e" formatted="false">អ្នកអាចស្ដារវាវិញដោយប្រើមិនធ្វើវិញ។</string>
+    <string name="write_41c79292db" formatted="false">លុបរូបថតនេះចេញ?</string>
+    <string name="write_5301648dcf" formatted="false">កែសម្រួល</string>
+    <string name="write_538b47ced8" formatted="false">បន្ថែមតំណ</string>
+    <string name="write_5fcebeefad" formatted="false">មូលដ្ឋាន</string>
+    <string name="write_61852524b8" formatted="false">រូបភាព</string>
+    <string name="write_61cc55aa04" formatted="false">បន្ថែម</string>
+    <string name="write_64c72b0650" formatted="false">បន្ថែមវាលផ្ទាល់ខ្លួន</string>
+    <string name="write_76eb2efe35" formatted="false">បង្កើតផ្នែក</string>
+    <string name="write_77dfd2135f" formatted="false">បោះបង់</string>
+    <string name="write_832a800d51" formatted="false">បន្តសរសេរ</string>
+    <string name="write_884a4afe4e" formatted="false">ផ្នែកនេះត្រូវបានដកចេញ។</string>
+    <string name="write_8ae95d8612" formatted="false">អូសដើម្បីប្ដូរទីតាំង។ ច្បិចដើម្បីពង្រីកមុនពេលផ្ទុកឡើង។</string>
+    <string name="write_8c6a8ea298" formatted="false">បន្ថែមធាតុ</string>
+    <string name="write_8d48d1f9e7" formatted="false">ដកតំណចេញ</string>
+    <string name="write_972d57379d" formatted="false">ស្ទួន</string>
+    <string name="write_a911f9eac3" formatted="false">កែលម្អដោយ AI</string>
+    <string name="write_b0047cec1d" formatted="false">ជ្រើសរូបតំណាង</string>
+    <string name="write_b4383fdac3" formatted="false">បន្ថែមពាក្យគន្លឹះ</string>
+    <string name="write_b4f57cd0cd" formatted="false">ផ្លាស់ទីឡើងលើ</string>
+    <string name="write_bae451f8fe" formatted="false">សម្អាតទម្រង់អត្ថបទ</string>
+    <string name="write_d0517071aa" formatted="false">តំណភ្ជាប់</string>
+    <string name="write_d0a00499af" formatted="false">ប្រើខែ</string>
+    <string name="write_d4dc2f5d89" formatted="false">មិនទាន់មានធាតុទេ។ បន្ថែមមួយដើម្បីចាប់ផ្ដើមសរសេរ។</string>
+    <string name="write_d8d5d55c4c" formatted="false">បន្ថែមតួនាទី</string>
+    <string name="write_e1da9275bc" formatted="false">បន្លិច</string>
+    <string name="write_e963907dac" formatted="false">ដកចេញ</string>
+    <string name="write_f2cd7c777e" formatted="false">បន្ថែមផ្នែក</string>
+    <string name="write_f42ba6ce79" formatted="false">លុបមាតិកានេះ?</string>
+    <string name="write_f6fdbe48dc" formatted="false">លុប</string>
+    <string name="write_f9310bf74c" formatted="false">លុបផ្នែកផ្ទាល់ខ្លួន</string>
+    <string name="write_f9b58557fc" formatted="false">កាត់ និងផ្ទុកឡើង</string>
+    <string name="write_fbf0667eaa" formatted="false">លុបតួនាទី</string>
+    <string name="write_label_area" formatted="false">តំបន់សិក្សា</string>
+    <string name="write_label_awarder" formatted="false">អ្នកផ្តល់រង្វាន់</string>
+    <string name="write_label_awards" formatted="false">រង្វាន់</string>
+    <string name="write_label_certifications" formatted="false">វិញ្ញាបនបត្រ</string>
+    <string name="write_label_company" formatted="false">ក្រុមហ៊ុន</string>
+    <string name="write_label_contain" formatted="false">សមក្នុងស៊ុម</string>
+    <string name="write_label_content" formatted="false">មាតិកា</string>
+    <string name="write_label_cover" formatted="false">គ្របពេញ</string>
+    <string name="write_label_customfields" formatted="false">វាលផ្ទាល់ខ្លួន</string>
+    <string name="write_label_default" formatted="false">លំនាំដើម</string>
+    <string name="write_label_degree" formatted="false">សញ្ញាប័ត្រ</string>
+    <string name="write_label_description" formatted="false">សេចក្ដី​ពិពណ៌នា</string>
+    <string name="write_label_education" formatted="false">ការ​សិក្សា</string>
+    <string name="write_label_email" formatted="false">អ៊ីមែល</string>
+    <string name="write_label_end" formatted="false">ចប់</string>
+    <string name="write_label_experience" formatted="false">បទពិសោធន៍</string>
+    <string name="write_label_fluency" formatted="false">កម្រិត​ភាសា</string>
+    <string name="write_label_grade" formatted="false">ចំណាត់ថ្នាក់</string>
+    <string name="write_label_headline" formatted="false">ក្បាលសារពណ៌នាខ្លី</string>
+    <string name="write_label_iconcolor" formatted="false">ពណ៌រូបតំណាង</string>
+    <string name="write_label_inline" formatted="false">ក្នុងជួរ</string>
+    <string name="write_label_interests" formatted="false">ចំណាប់អារម្មណ៍</string>
+    <string name="write_label_issuer" formatted="false">អ្នក​ផ្តល់​វិញ្ញាបនបត្រ</string>
+    <string name="write_label_keeptogether" formatted="false">រក្សាឱ្យនៅជាប់គ្នា</string>
+    <string name="write_label_language" formatted="false">ភាសា</string>
+    <string name="write_label_languages" formatted="false">ភាសា</string>
+    <string name="write_label_list" formatted="false">បញ្ជី</string>
+    <string name="write_label_location" formatted="false">ទីតាំង</string>
+    <string name="write_label_main" formatted="false">មេ</string>
+    <string name="write_label_name" formatted="false">ឈ្មោះ</string>
+    <string name="write_label_network" formatted="false">បណ្ដាញ</string>
+    <string name="write_label_organization" formatted="false">អង្គការ</string>
+    <string name="write_label_phone" formatted="false">ទូរស័ព្ទ</string>
+    <string name="write_label_position" formatted="false">តួនាទី</string>
+    <string name="write_label_proficiency" formatted="false">កម្រិត​ជំនាញ</string>
+    <string name="write_label_profiles" formatted="false">ប្រវត្តិ​សង្ខេប​បណ្ដាញ​សង្គម</string>
+    <string name="write_label_projects" formatted="false">គម្រោង</string>
+    <string name="write_label_publications" formatted="false">អត្ថបទផ្សព្វផ្សាយ</string>
+    <string name="write_label_publisher" formatted="false">អ្នកបោះពុម្ពផ្សាយ</string>
+    <string name="write_label_recipient" formatted="false">អ្នកទទួល</string>
+    <string name="write_label_references" formatted="false">យោង</string>
+    <string name="write_label_school" formatted="false">សាលា</string>
+    <string name="write_label_showheading" formatted="false">បង្ហាញចំណងជើង</string>
+    <string name="write_label_sidebar" formatted="false">របារចំហៀង</string>
+    <string name="write_label_skills" formatted="false">ជំនាញ</string>
+    <string name="write_label_start" formatted="false">ចាប់ផ្តើម</string>
+    <string name="write_label_startonnewpage" formatted="false">ចាប់ផ្តើមនៅលើទំព័រថ្មី</string>
+    <string name="write_label_summary" formatted="false">សង្ខេប</string>
+    <string name="write_label_title" formatted="false">ចំណងជើង</string>
+    <string name="write_label_username" formatted="false">ឈ្មោះ​អ្នក​ប្រើ</string>
+    <string name="write_label_volunteer" formatted="false">ស្ម័គ្រចិត្ត</string>
+</resources>

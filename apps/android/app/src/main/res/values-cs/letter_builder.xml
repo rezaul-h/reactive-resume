@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letter_write">Psaní</string>
+    <string name="letter_application">Žádost</string>
+    <string name="letter_no_application">Žádná žádost</string>
+    <string name="letter_recipient_name">Jméno nebo tým</string>
+    <string name="letter_company">Společnost</string>
+    <string name="letter_date">Datum</string>
+    <string name="letter_done">Hotovo</string>
+    <string name="letter_clear_date">Vymazat datum</string>
+    <string name="letter_recipient">Příjemce</string>
+    <string name="letter_resume">Životopis</string>
+    <string name="letter_no_resume">Žádný životopis</string>
+    <string name="letter_sender_linked">Použít údaje ze životopisu</string>
+    <string name="letter_sender_hint">Propojené údaje se aktualizují spolu se životopisem. Vypněte, chcete-li v tomto dopise ponechat kopii.</string>
+    <string name="letter_sender_no_resume">Vaše jméno a kontaktní údaje pocházejí ze životopisu.</string>
+    <string name="letter_change_failed">Změnu se nepodařilo načíst ani uložit. Zkuste to znovu.</string>
+    <string name="letter_retry">Zkusit znovu</string>
+    <string name="letter_greeting_label">Oslovení</string>
+    <string name="letter_sign_off_label">Závěrečná formule</string>
+    <string name="letter_use_default">Použít výchozí</string>
+    <string name="letter_framing_hint">Pro vynechání oslovení nebo závěrečné formule je vymažte. Vymazáním závěrečné formule se odstraní i automatický podpis.</string>
+    <plurals name="letter_word_count">
+        <item quantity="one">%1$d slovo</item>
+        <item quantity="few">%1$d slova</item>
+        <item quantity="many">%1$d slova</item>
+        <item quantity="other">%1$d slov</item>
+    </plurals>
+    <string name="letter_length_empty">Většina náborářů čte 180–320 slov.</string>
+    <string name="letter_length_short">Krátké a přímé. Dobře, pokud pracovní nabídka vyžaduje stručnost.</string>
+    <string name="letter_length_comfortable">Pohodlná délka a vejde se na jednu stránku.</string>
+    <string name="letter_length_long">Začíná to být dlouhé. Vyškrtněte nejméně konkrétní odstavec.</string>
+    <string name="letter_design_linked">Design se řídí životopisem. Změňte to v Designu.</string>
+    <string name="letter_design_own">Tento dopis má vlastní design. Změňte ho v Designu.</string>
+    <string name="letter_pair">resumé + dopis</string>
+    <string name="letter_pair_hint">Dvě PDF se shodnými názvy.</string>
+    <string name="letter_pair_failed">Oba soubory se nepodařilo exportovat. Pokud se uložení částečně dokončilo, před dalším pokusem zkontrolujte zvolenou složku.</string>
+</resources>

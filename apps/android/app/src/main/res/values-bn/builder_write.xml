@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">বেছে নিন</string>
+    <string name="write_06fb1a259b" formatted="false">মূল ছবি আপলোড করুন</string>
+    <string name="write_0a024e54cb" formatted="false">ছবি আপলোড করুন</string>
+    <string name="write_18f3427625" formatted="false">আরও শক্তিশালী গল্প, শিগগিরই আসছে</string>
+    <string name="write_1b8593617e" formatted="false">আরও বিন্যাস</string>
+    <string name="write_2211f8f0e6" formatted="false">মার্চ 2022, 03/2022, 2022-03 বা 2022</string>
+    <string name="write_260ff8ae71" formatted="false">নিচে সরান</string>
+    <string name="write_2cedac205b" formatted="false">কাস্টম ঘর মুছুন</string>
+    <string name="write_2d73af982f" formatted="false">ছবি, ক্রপ, আকৃতি ও বর্ডার</string>
+    <string name="write_2ebb22b3bc" formatted="false">ছবি সরান</string>
+    <string name="write_404c66f0e4" formatted="false">সেকশন সম্পাদনা করুন</string>
+    <string name="write_4055aab01e" formatted="false">পূর্বাবস্থায় ফেরান দিয়ে এটি ফিরিয়ে আনতে পারবেন।</string>
+    <string name="write_41c79292db" formatted="false">এই ফটোটি সরাবেন?</string>
+    <string name="write_5301648dcf" formatted="false">সম্পাদনা করুন</string>
+    <string name="write_538b47ced8" formatted="false">লিংক যোগ করুন</string>
+    <string name="write_5fcebeefad" formatted="false">বেসিক</string>
+    <string name="write_61852524b8" formatted="false">ছবি</string>
+    <string name="write_61cc55aa04" formatted="false">যোগ করুন</string>
+    <string name="write_64c72b0650" formatted="false">কাস্টম ঘর যোগ করুন</string>
+    <string name="write_76eb2efe35" formatted="false">সেকশন তৈরি করুন</string>
+    <string name="write_77dfd2135f" formatted="false">বাতিল করুন</string>
+    <string name="write_832a800d51" formatted="false">লিখতে থাকুন</string>
+    <string name="write_884a4afe4e" formatted="false">এই সেকশনটি সরানো হয়েছে।</string>
+    <string name="write_8ae95d8612" formatted="false">অবস্থান বদলাতে টানুন। আপলোডের আগে জুম করতে পিঞ্চ করুন।</string>
+    <string name="write_8c6a8ea298" formatted="false">এন্ট্রি যোগ করুন</string>
+    <string name="write_8d48d1f9e7" formatted="false">লিংক সরান</string>
+    <string name="write_972d57379d" formatted="false">ডুপ্লিকেট</string>
+    <string name="write_a911f9eac3" formatted="false">AI দিয়ে উন্নত করুন</string>
+    <string name="write_b0047cec1d" formatted="false">আইকন বেছে নিন</string>
+    <string name="write_b4383fdac3" formatted="false">কীওয়ার্ড যোগ করুন</string>
+    <string name="write_b4f57cd0cd" formatted="false">উপরে সরান</string>
+    <string name="write_bae451f8fe" formatted="false">লেখার ফরম্যাটিং মুছুন</string>
+    <string name="write_d0517071aa" formatted="false">লিঙ্ক</string>
+    <string name="write_d0a00499af" formatted="false">মাস ব্যবহার করুন</string>
+    <string name="write_d4dc2f5d89" formatted="false">এখনো কোনো এন্ট্রি নেই। লেখা শুরু করতে একটি যোগ করুন।</string>
+    <string name="write_d8d5d55c4c" formatted="false">ভূমিকা যোগ করুন</string>
+    <string name="write_e1da9275bc" formatted="false">হাইলাইট</string>
+    <string name="write_e963907dac" formatted="false">সরান</string>
+    <string name="write_f2cd7c777e" formatted="false">বিভাগ যোগ করুন</string>
+    <string name="write_f42ba6ce79" formatted="false">এই কনটেন্ট মুছবেন?</string>
+    <string name="write_f6fdbe48dc" formatted="false">মুছে ফেলুন</string>
+    <string name="write_f9310bf74c" formatted="false">কাস্টম সেকশন মুছুন</string>
+    <string name="write_f9b58557fc" formatted="false">ক্রপ করে আপলোড করুন</string>
+    <string name="write_fbf0667eaa" formatted="false">পদ মুছুন</string>
+    <string name="write_label_area" formatted="false">অধ্যয়নের এলাকা</string>
+    <string name="write_label_awarder" formatted="false">পুরস্কারদাতা</string>
+    <string name="write_label_awards" formatted="false">পুরস্কার</string>
+    <string name="write_label_certifications" formatted="false">সার্টিফিকেশনসমূহ</string>
+    <string name="write_label_company" formatted="false">কোম্পানি</string>
+    <string name="write_label_contain" formatted="false">ভেতরে রাখুন</string>
+    <string name="write_label_content" formatted="false">বিষয়বস্তু</string>
+    <string name="write_label_cover" formatted="false">ঢেকে দিন</string>
+    <string name="write_label_customfields" formatted="false">কাস্টম ঘর</string>
+    <string name="write_label_default" formatted="false">ডিফল্ট</string>
+    <string name="write_label_degree" formatted="false">ডিগ্রি</string>
+    <string name="write_label_description" formatted="false">বিবরণ</string>
+    <string name="write_label_education" formatted="false">শিক্ষা</string>
+    <string name="write_label_email" formatted="false">ইমেইল</string>
+    <string name="write_label_end" formatted="false">শেষ</string>
+    <string name="write_label_experience" formatted="false">অভিজ্ঞতা</string>
+    <string name="write_label_fluency" formatted="false">দক্ষতা</string>
+    <string name="write_label_grade" formatted="false">গ্রেড</string>
+    <string name="write_label_headline" formatted="false">শিরোনাম</string>
+    <string name="write_label_iconcolor" formatted="false">আইকনের রং</string>
+    <string name="write_label_inline" formatted="false">ইনলাইন</string>
+    <string name="write_label_interests" formatted="false">আগ্রহসমূহ</string>
+    <string name="write_label_issuer" formatted="false">ইস্যুকারী</string>
+    <string name="write_label_keeptogether" formatted="false">একসাথে রাখুন</string>
+    <string name="write_label_language" formatted="false">ভাষা</string>
+    <string name="write_label_languages" formatted="false">ভাষা</string>
+    <string name="write_label_list" formatted="false">তালিকা</string>
+    <string name="write_label_location" formatted="false">অবস্থান</string>
+    <string name="write_label_main" formatted="false">প্রধান</string>
+    <string name="write_label_name" formatted="false">নাম</string>
+    <string name="write_label_network" formatted="false">নেটওয়ার্ক</string>
+    <string name="write_label_organization" formatted="false">প্রতিষ্ঠান</string>
+    <string name="write_label_phone" formatted="false">ফোন</string>
+    <string name="write_label_position" formatted="false">পদবি</string>
+    <string name="write_label_proficiency" formatted="false">দক্ষতা (Proficiency)</string>
+    <string name="write_label_profiles" formatted="false">প্রোফাইলসমূহ</string>
+    <string name="write_label_projects" formatted="false">প্রকল্প</string>
+    <string name="write_label_publications" formatted="false">প্রকাশনাসমূহ</string>
+    <string name="write_label_publisher" formatted="false">প্রকাশক</string>
+    <string name="write_label_recipient" formatted="false">প্রাপক</string>
+    <string name="write_label_references" formatted="false">রেফারেন্সসমূহ</string>
+    <string name="write_label_school" formatted="false">স্কুল</string>
+    <string name="write_label_showheading" formatted="false">শিরোনাম দেখান</string>
+    <string name="write_label_sidebar" formatted="false">সাইডবার</string>
+    <string name="write_label_skills" formatted="false">দক্ষতা</string>
+    <string name="write_label_start" formatted="false">শুরু করুন</string>
+    <string name="write_label_startonnewpage" formatted="false">নতুন পৃষ্ঠা থেকে শুরু করুন</string>
+    <string name="write_label_summary" formatted="false">সারাংশ</string>
+    <string name="write_label_title" formatted="false">শিরোনাম</string>
+    <string name="write_label_username" formatted="false">ইউজারনেম</string>
+    <string name="write_label_volunteer" formatted="false">স্বেচ্ছাসেবী</string>
+</resources>
