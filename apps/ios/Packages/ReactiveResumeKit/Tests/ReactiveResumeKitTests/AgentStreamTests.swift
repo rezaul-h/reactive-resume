@@ -139,6 +139,52 @@ import Testing
     AIConsent.shared.connect(scope: nil)
   }
 
+  @Test @MainActor func voiceConsentNamesSelectedProviderRatherThanManagedDefault() async throws {
+    let api = DocumentAPI(
+      origin: "https://consent.invalid", credential: .apiKey("fixture"),
+      session: ConsentStub.session)
+    for path in ["/career/voice/transcribe", "/career/voice/speak"] {
+      AIConsent.shared.connect(scope: "voice-test")
+      let task = Task {
+        try await AIConsent.shared.authorize(
+          origin: api.origin, path: path, body: Data(#"{"providerId":"voice"}"#.utf8), api: api)
+      }
+      for _ in 0..<100 {
+        if AIConsent.shared.request != nil { break }
+        try await Task.sleep(for: .milliseconds(10))
+      }
+      #expect(AIConsent.shared.request?.provider.contains("Voice Connection") == true)
+      AIConsent.shared.resolve(false)
+      do {
+        _ = try await task.value
+        Issue.record("Decline must block voice")
+      } catch {}
+      AIConsent.shared.connect(scope: nil)
+    }
+    AIConsent.shared.connect(scope: "voice-test")
+    do {
+      _ = try await AIConsent.shared.authorize(
+        origin: api.origin, path: "/career/voice/transcribe",
+        body: Data(#"{"providerId":"missing"}"#.utf8), api: api)
+      Issue.record("Missing voice provider must not fall back to managed provider")
+    } catch {}
+    AIConsent.shared.connect(scope: nil)
+  }
+  @Test func voiceTranscriptNumbersMatchWebExamples() {
+    #expect(
+      TranscriptNumbers.digits(
+        "I led a six person team. We interviewed eighteen customers. Activation went from fifty four to seventy one percent over twelve weeks."
+      )
+        == "I led a six person team. We interviewed 18 customers. Activation went from 54% to 71% over 12 weeks."
+    )
+    #expect(
+      TranscriptNumbers.digits("Twenty-five per cent of one hundred and twenty users")
+        == "25% of 120 users")
+    #expect(
+      TranscriptNumbers.digits("No one said nineteen ninety, someone said two thousand twenty six.")
+        == "No one said nineteen ninety, someone said 2026.")
+  }
+
 }
 
 private final class ConsentStub: URLProtocol, @unchecked Sendable {
@@ -158,7 +204,7 @@ private final class ConsentStub: URLProtocol, @unchecked Sendable {
     client?.urlProtocol(
       self,
       didLoad: Data(
-        #"[{"id":"fixture","label":"Fixture Provider","provider":"fixture","enabled":true,"testStatus":"success"}]"#
+        #"[{"id":"fixture","label":"Fixture Provider","provider":"fixture","enabled":true,"testStatus":"success","managed":true},{"id":"voice","label":"Voice Connection","provider":"openai","enabled":true,"testStatus":"success"}]"#
           .utf8))
     client?.urlProtocolDidFinishLoading(self)
   }

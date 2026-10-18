@@ -69,15 +69,16 @@ import Observation
     }
     let testing = path.hasPrefix("/ai-providers/")
     if testing { providerID = String(path.split(separator: "/")[1]) }
+    let voice = path.hasPrefix("/career/voice/")
     let usable = providers.filter {
       $0["enabled"]?.bool == true && $0["testStatus"]?.string == "success"
     }
     guard
-      let provider = providers.first(where: { $0["managed"]?.bool == true })
+      let provider = (voice ? nil : providers.first(where: { $0["managed"]?.bool == true }))
         ?? (providerID.flatMap { id in
           providers.first { $0["id"]?.string == id && (testing || usable.contains($0)) }
         })
-        ?? (providerID == nil ? usable.first : nil)
+        ?? (providerID == nil && !voice ? usable.first : nil)
     else {
       throw APIError.response(
         status: 400,

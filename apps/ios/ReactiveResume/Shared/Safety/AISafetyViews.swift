@@ -46,12 +46,22 @@ struct AIConsentSheet: View {
           LabeledContent("AI Provider", value: request.provider)
         }
         Section("Data Sharing") {
-          Text(
-            "Your request and relevant resume, letter, posting, application, career knowledge, conversation history and attachments can contain personal information. This operation sends data through your server to this provider, according to the feature and context you selected."
-          )
-          Text(
-            "If web access is used, links and search terms also go to the configured web search service and the sites being read."
-          )
+          if request.operation == "/career/voice/transcribe" {
+            Text(
+              "Your recording may contain personal information. This operation uploads it through the selected server to the named transcription provider. The server saves the transcript, never the recording."
+            )
+          } else if request.operation == "/career/voice/speak" {
+            Text(
+              "The question text may contain personal information. This operation sends it through the selected server to the named speech provider to generate spoken audio."
+            )
+          } else {
+            Text(
+              "Your request and relevant resume, letter, posting, application, career knowledge, conversation history and attachments can contain personal information. This operation sends data through your server to this provider, according to the feature and context you selected."
+            )
+            Text(
+              "If web access is used, links and search terms also go to the configured web search service and the sites being read."
+            )
+          }
           if request.scheduled {
             Text(
               "This enables recurring processing while the schedule is on, using your server's selected providers. Turn the schedule off to stop future runs. Email delivery is separately optional."

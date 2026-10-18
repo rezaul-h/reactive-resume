@@ -21,6 +21,8 @@ public enum APICredential: Sendable {
 struct AuthMiddleware: ClientMiddleware {
 	let credential: APICredential
 	var accountScope: String? = nil
+	/// Metadata for non-JSON AI uploads; never replaces transmitted bytes.
+	var consentBody: Data? = nil
 
 	/// Bodies are collected so a refreshed request can be sent again. App requests are JSON or a single upload.
 	static let maxBodyBytes = 50 * 1024 * 1024
@@ -49,7 +51,7 @@ struct AuthMiddleware: ClientMiddleware {
 		var approvedScope: AIConsent.Permit?
 		if AIConsent.requiresConsent(method: request.method.rawValue, path: request.path ?? "", body: bodyData) {
 			let origin = baseURL.absoluteString.replacingOccurrences(of: "/api/openapi", with: "")
-			approvedScope = try await AIConsent.shared.authorize(origin: origin, path: request.path ?? "", body: bodyData, api: DocumentAPI(origin: origin, credential: credential, accountScope: accountScope))
+			approvedScope = try await AIConsent.shared.authorize(origin: origin, path: request.path ?? "", body: consentBody ?? bodyData, api: DocumentAPI(origin: origin, credential: credential, accountScope: accountScope))
 		}
 
 		let consentScope = approvedScope

@@ -36,6 +36,13 @@ struct CareerTodayView: View {
         Button("Try Again") { Task { await load() } }
         AIProviderLink()
       }
+      Section {
+        NavigationLink {
+          CareerSpokenPracticeEntry()
+        } label: {
+          Label("Practise a Spoken Answer", systemImage: "mic")
+        }
+      }
       Section("Coming Up") {
         ForEach(
           session.applications?.applications.filter {

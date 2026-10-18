@@ -5,10 +5,17 @@ import SwiftUI
 struct ApplicationAIView: View {
   let application: ApplicationRecord
   let tab: String
+  var initialQuestion = ""
+  var initialStory = ""
+  var initialInterview = ""
+  var initiallySpoken = false
   @Environment(SessionModel.self) private var session
   @State private var workspace: JSONValue = .object([:])
   @State private var saved: [JSONValue] = []
   @State private var result: JSONValue?
+  @State private var spoken = false
+  @State private var voiceWorking = false
+  @State private var transcriptID: String?
   @State private var question = ""
   @State private var answer = ""
   @State private var answerID: String?
@@ -69,6 +76,11 @@ struct ApplicationAIView: View {
       case "Apply": applyFields
       case "Prepare":
         Section {
+          NavigationLink("Practise a Spoken Answer") {
+            ApplicationAIView(
+              application: application, tab: "Practise", initialInterview: interview,
+              initiallySpoken: true)
+          }
           interviewPicker
           generateButton(
             "Generate Briefing",
@@ -205,8 +217,14 @@ struct ApplicationAIView: View {
   private var practiceFields: some View {
     Section {
       interviewPicker
-      TextField("Interview Question", text: $question, axis: .vertical)
-      TextField("Your Answer", text: $answer, axis: .vertical).lineLimit(5...14)
+      TextField("Interview Question", text: $question, axis: .vertical).disabled(voiceWorking)
+      if tab == "Practise" {
+        CareerVoiceControls(
+          applicationID: application.id, question: question, answer: $answer, spoken: $spoken,
+          transcriptID: $transcriptID, working: $voiceWorking)
+      }
+      TextField("Your Answer", text: $answer, axis: .vertical).lineLimit(5...14).disabled(
+        voiceWorking)
       if tab == "Practise" {
         Picker("Origin", selection: $origin) {
           Text("Simulated").tag("simulated")
@@ -227,7 +245,7 @@ struct ApplicationAIView: View {
       }
       generateButton(
         tab == "Practise" ? "Get Practice Feedback" : "Reflect on Answer", task: practiceTask
-      ).disabled(question.isEmpty || answer.count < (tab == "Practise" ? 10 : 1))
+      ).disabled(voiceWorking || question.isEmpty || answer.count < (tab == "Practise" ? 10 : 1))
     }
   }
   private var practiceTask: JSONValue {
@@ -238,7 +256,7 @@ struct ApplicationAIView: View {
     ])
     if tab == "Practise" {
       task["origin"] = .string(origin)
-      task["mode"] = .string("typed")
+      task["mode"] = .string(spoken && transcriptID != nil ? "spoken" : "typed")
       if !story.isEmpty { task["storyId"] = .string(story) }
     } else {
       task["landed"] = .string(landed)
@@ -378,6 +396,13 @@ struct ApplicationAIView: View {
     Button(title, systemImage: "sparkles") {
       Task {
         await perform {
+          if tab == "Practise", let transcriptID {
+            _ = try await session.aiAPI?.json(
+              "PUT", "/career/voice/transcripts/" + DocumentAPI.component(transcriptID),
+              body: .object([
+                "text": .string(answer.trimmingCharacters(in: .whitespacesAndNewlines))
+              ]))
+          }
           result = try await session.aiAPI?.json(
             "POST", "/career/generate",
             body: .object([
@@ -396,11 +421,29 @@ struct ApplicationAIView: View {
     guard let api = session.aiAPI else { return }
     defer { loaded = true }
     do {
+      if !loaded {
+        question = initialQuestion
+        story = initialStory
+        interview = initialInterview
+        spoken = initiallySpoken
+      }
       workspace = try await api.json("GET", root)
       saved =
         try await api.json(
           "GET", "/career/saved?applicationId=" + DocumentAPI.component(application.id)
         ).array ?? []
+      if tab == "Practise", question.isEmpty {
+        let briefing = saved.first {
+          $0["data"]?["kind"]?.string == "briefing"
+            && $0["interviewId"]?.string == (interview.isEmpty ? nil : interview)
+        }
+        question =
+          briefing?["data"]?["practiceQuestions"]?.array?.first?.string
+          ?? String(
+            localized:
+              "Tell me about a piece of work you're proud of. What was your part in it, and how did you measure success?"
+          )
+      }
       stories =
         try await api.json(
           "GET", "/career/stories?applicationId=" + DocumentAPI.component(application.id)

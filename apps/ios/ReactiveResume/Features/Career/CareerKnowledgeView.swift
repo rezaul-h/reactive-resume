@@ -63,6 +63,7 @@ struct CareerKnowledgeView: View {
           .contextMenu {
             Button("Delete", role: .destructive) { deletion = .init(kind: "story", value: story) }
           }
+          NavigationLink("Practise Story Aloud") { CareerSpokenPracticeEntry(story: story) }
         }
         Button("Add Story", systemImage: "plus") { editor = .init(kind: "story", value: nil) }
       }

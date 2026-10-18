@@ -1,56 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Update Reactive Resume" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update Reactive Resume"
-          }
-        }
-      }
-    },
-    "Update the app to continue using this server." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update the app to continue using this server."
-          }
-        }
-      }
-    },
-    "Update" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update"
-          }
-        }
-      }
-    },
-    "Change server" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Change server"
-          }
-        }
-      }
-    },
-    "This server runs an older Reactive Resume. Some features may not work." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This server runs an older Reactive Resume. Some features may not work."
-          }
-        }
-      }
-    },
     "%@ (copy)" : {
 
     },
@@ -159,6 +109,9 @@
     "Add Fact" : {
 
     },
+    "Add Schedule" : {
+
+    },
     "Add Story" : {
 
     },
@@ -166,6 +119,12 @@
 
     },
     "Add a Result" : {
+
+    },
+    "Add a tested connection with transcription in AI Providers, or type using keyboard dictation." : {
+
+    },
+    "Add an application before practising an answer." : {
 
     },
     "Add to Skills" : {
@@ -184,6 +143,9 @@
 
     },
     "Already Covered" : {
+
+    },
+    "Answer Mode" : {
 
     },
     "Answer in Your Own Words" : {
@@ -249,6 +211,12 @@
     "Cancel Editing Answer" : {
 
     },
+    "Cancel Recording" : {
+
+    },
+    "Cancel Voice Request" : {
+
+    },
     "Career" : {
 
     },
@@ -263,6 +231,16 @@
     },
     "Category" : {
 
+    },
+    "Change server" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change server"
+          }
+        }
+      }
     },
     "Changes to “%@” were saved on another device. Your edits are still on this device. Choose which version to keep." : {
 
@@ -285,7 +263,19 @@
     "Checks by Category" : {
 
     },
+    "Choose Application" : {
+
+    },
+    "Choose Audio File" : {
+
+    },
+    "Choose Connection" : {
+
+    },
     "Choose Interview" : {
+
+    },
+    "Choose a supported audio file up to 2 MB: M4A, MP3, WAV, Ogg or WebM." : {
 
     },
     "Choose a tested AI provider in Settings → AI Providers, then try again." : {
@@ -313,6 +303,9 @@
 
     },
     "Coach" : {
+
+    },
+    "Coming Up" : {
 
     },
     "Coming next. Until then, use the web app for this." : {
@@ -367,6 +360,12 @@
 
     },
     "Couldn't save this formatting. Your text remains here; remove unsupported formatting and try again." : {
+
+    },
+    "Couldn't start recording. Try again or type your answer." : {
+
+    },
+    "Couldn't transcribe. Your recording is still here. Retry or type your answer." : {
 
     },
     "Couldn’t Load Documents" : {
@@ -453,10 +452,16 @@
     "Discard" : {
 
     },
+    "Discard Recording" : {
+
+    },
     "Discard your edits on this device and load the saved version." : {
 
     },
     "Discard your edits on this device?" : {
+
+    },
+    "Dismiss" : {
 
     },
     "Document" : {
@@ -567,6 +572,9 @@
     "Headline" : {
 
     },
+    "Hear Question" : {
+
+    },
     "Hidden: %@" : {
 
     },
@@ -652,6 +660,9 @@
     "Keep Mine" : {
 
     },
+    "Keep Recording Until I Leave" : {
+
+    },
     "Keep in Trash" : {
 
     },
@@ -727,6 +738,9 @@
     "Make Public" : {
 
     },
+    "Mark Read" : {
+
+    },
     "Mark Submitted" : {
 
     },
@@ -743,6 +757,12 @@
 
     },
     "Message Received" : {
+
+    },
+    "Microphone Level" : {
+
+    },
+    "Microphone access is off. Enable it in Settings, or keep typing." : {
 
     },
     "Minimum Base Pay (optional)" : {
@@ -779,6 +799,9 @@
     "Name" : {
 
     },
+    "Needs You" : {
+
+    },
     "New" : {
 
     },
@@ -792,6 +815,9 @@
 
     },
     "New Resume" : {
+
+    },
+    "New Roles" : {
 
     },
     "New sign-ups are turned off on this server. You can still sign in with an existing account." : {
@@ -833,6 +859,9 @@
     "No job yet" : {
 
     },
+    "No new roles yet. Add an opportunity discovery schedule." : {
+
+    },
     "No terms stood out in this posting." : {
 
     },
@@ -872,10 +901,16 @@
     "Offline · saved on this device" : {
 
     },
+    "On" : {
+
+    },
     "Once" : {
 
     },
     "Open" : {
+
+    },
+    "Open Microphone Settings" : {
 
     },
     "Open in Browser" : {
@@ -960,6 +995,15 @@
     "Plan What to Ask" : {
 
     },
+    "Play Recording" : {
+
+    },
+    "Practise Story Aloud" : {
+
+    },
+    "Practise a Spoken Answer" : {
+
+    },
     "Preferences" : {
 
     },
@@ -970,6 +1014,9 @@
 
     },
     "Previous Results" : {
+
+    },
+    "Processing Audio" : {
 
     },
     "Profile" : {
@@ -994,6 +1041,12 @@
 
     },
     "Reactive Resume" : {
+
+    },
+    "Read Aloud With" : {
+
+    },
+    "Read aloud supports questions up to 2,000 characters." : {
 
     },
     "Readability score: %lld out of 100" : {
@@ -1021,6 +1074,24 @@
 
     },
     "Recalled" : {
+
+    },
+    "Record Your Answer" : {
+
+    },
+    "Record up to 2 minutes. Audio stays on this device until you choose Transcribe. Upload requires separate consent; the server keeps transcripts, never recordings." : {
+
+    },
+    "Recorded %lld seconds" : {
+
+    },
+    "Recorded %lld seconds of 120" : {
+
+    },
+    "Recording started" : {
+
+    },
+    "Recording stopped at %lld seconds" : {
 
     },
     "Redo" : {
@@ -1092,6 +1163,9 @@
     "Review Writing" : {
 
     },
+    "Review and edit your transcript before getting feedback. Changes are saved with that transcript." : {
+
+    },
     "Run At" : {
 
     },
@@ -1120,6 +1194,9 @@
 
     },
     "Save Question" : {
+
+    },
+    "Save Recording" : {
 
     },
     "Save Schedule" : {
@@ -1156,6 +1233,9 @@
 
     },
     "Schedule" : {
+
+    },
+    "Schedules" : {
 
     },
     "Schedules run on your server and can share data repeatedly while enabled. This does not enable push notifications or device reminders." : {
@@ -1266,6 +1346,9 @@
     "Sort and Filter" : {
 
     },
+    "Spoken" : {
+
+    },
     "Start Blank" : {
 
     },
@@ -1281,7 +1364,16 @@
     "Start with a question about your career or document." : {
 
     },
+    "Starting Recorder" : {
+
+    },
     "Stop" : {
+
+    },
+    "Stop Audio" : {
+
+    },
+    "Stop Recording" : {
 
     },
     "Stories" : {
@@ -1303,6 +1395,9 @@
 
     },
     "Summary" : {
+
+    },
+    "System Voice (On Device)" : {
 
     },
     "Tags" : {
@@ -1329,10 +1424,19 @@
     "Target Roles (comma separated)" : {
 
     },
+    "Tell me about a piece of work you're proud of. What was your part in it, and how did you measure success?" : {
+
+    },
+    "Tell me about “%@”. What was your part, what did you do, and what changed?" : {
+
+    },
     "Text layer ✓ · 1 column" : {
 
     },
     "Text layer ✓ · 2 columns" : {
+
+    },
+    "That recording was empty or over 2 MB. Try a shorter answer." : {
 
     },
     "The checks couldn't run. Edit anything to try again." : {
@@ -1354,6 +1458,9 @@
 
     },
     "The posting from the application this resume was made for. The match runs on this device." : {
+
+    },
+    "The question text may contain personal information. This operation sends it through the selected server to the named speech provider to generate spoken audio." : {
 
     },
     "The score counts how reliably software reads your resume. It doesn't predict whether you'll be shortlisted." : {
@@ -1410,6 +1517,16 @@
     "This server doesn’t support app sign-in yet. Ask its owner to update it." : {
 
     },
+    "This server runs an older Reactive Resume. Some features may not work." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This server runs an older Reactive Resume. Some features may not work."
+          }
+        }
+      }
+    },
     "This server uses http. The app needs https." : {
 
     },
@@ -1422,7 +1539,16 @@
     "Titles, tags and applications" : {
 
     },
+    "Track" : {
+
+    },
     "Track the jobs you apply for, from saved to offer." : {
+
+    },
+    "Transcribe Recording" : {
+
+    },
+    "Transcribe With" : {
 
     },
     "Trash" : {
@@ -1440,7 +1566,16 @@
     "Two-Step Verification" : {
 
     },
+    "Two-minute limit reached. Review or transcribe your answer." : {
+
+    },
     "Type" : {
+
+    },
+    "Type Instead" : {
+
+    },
+    "Typed" : {
 
     },
     "Unblock" : {
@@ -1468,10 +1603,37 @@
 
     },
     "Update" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update"
+          }
+        }
+      }
     },
     "Update Answer" : {
 
+    },
+    "Update Reactive Resume" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update Reactive Resume"
+          }
+        }
+      }
+    },
+    "Update the app to continue using this server." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update the app to continue using this server."
+          }
+        }
+      }
     },
     "Updated %lld of %lld. Locked documents, and letters for public links, were skipped." : {
       "localizations" : {
@@ -1495,6 +1657,9 @@
     "Version" : {
 
     },
+    "Voice Model" : {
+
+    },
     "Web Access" : {
 
     },
@@ -1516,6 +1681,9 @@
     "Write" : {
 
     },
+    "Write Numbers as Digits" : {
+
+    },
     "Writing" : {
 
     },
@@ -1532,6 +1700,9 @@
 
     },
     "You don’t have a resume to copy yet. Import or create a resume first, then return to copy it for this job." : {
+
+    },
+    "You're up to date." : {
 
     },
     "Your Account" : {
@@ -1556,6 +1727,9 @@
 
     },
     "Your letter changed. Keep your edits or generate a fresh draft." : {
+
+    },
+    "Your recording may contain personal information. This operation uploads it through the selected server to the named transcription provider. The server saves the transcript, never the recording." : {
 
     },
     "Your request and relevant resume, letter, posting, application, career knowledge, conversation history and attachments can contain personal information. This operation sends data through your server to this provider, according to the feature and context you selected." : {
