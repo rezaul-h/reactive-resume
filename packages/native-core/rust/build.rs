@@ -34,6 +34,9 @@ fn harfbuzz_subset() {
         .define("HB_EXPERIMENTAL_API", None)
         .define("HB_CONFIG_OVERRIDE_H", "\"hb-config-override.h\"")
         .define("HAVE_PTHREAD", "1")
+        // HB_TINY leaves hb_style_get_value calling the compiled-out hb_ot_layout_get_size_params. Hidden, unused
+        // functions like it are dead-stripped instead of exported (Xcode's debug dylibs link with -rdynamic).
+        .flag("-fvisibility=hidden")
         .compile("harfbuzz_subset");
     println!("cargo:rerun-if-changed=hb-config-override.h");
     println!("cargo:rerun-if-changed=harfbuzz/src");
