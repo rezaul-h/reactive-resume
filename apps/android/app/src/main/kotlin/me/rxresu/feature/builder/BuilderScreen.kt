@@ -644,6 +644,11 @@ private fun ExportPanel(model: BuilderModel, ready: Boolean) {
     var busy by remember { mutableStateOf<ExportFormat?>(null) }
     var failed by remember { mutableStateOf(false) }
     var pendingSave by remember { mutableStateOf<ExportFile?>(null) }
+    val document by model.store.state.collectAsStateWithLifecycle()
+    val defaultName = document.document?.let {
+        documentFileName(it, model.kind, ExportFormat.Pdf).removeSuffix(".pdf")
+    }.orEmpty()
+    var fileName by rememberSaveable(model.id) { mutableStateOf<String?>(null) }
     val save =
         rememberLauncherForActivityResult(
             object : ActivityResultContracts.CreateDocument("application/octet-stream") {
@@ -675,7 +680,13 @@ private fun ExportPanel(model: BuilderModel, ready: Boolean) {
         failed = false
         scope.launch {
             try {
-                val file = model.export(format)
+                val exported = model.export(format)
+                val base = fileName.orEmpty().replace(Regex("[\\\\/:*?\"<>|]"), "").trim()
+                val file = ExportFile(
+                    exported.bytes,
+                    if (base.isEmpty()) exported.name else "$base.${format.extension}",
+                    format,
+                )
                 if (share) {
                     val target =
                         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
@@ -732,6 +743,14 @@ private fun ExportPanel(model: BuilderModel, ready: Boolean) {
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.padding(16.dp),
             )
+        OutlinedTextField(
+            value = fileName ?: defaultName,
+            onValueChange = { fileName = it },
+            label = { Text(stringResource(R.string.builder_export_file_name)) },
+            enabled = busy == null && pendingSave == null,
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+        )
         if (model.kind == "letter") LetterPairExport(model, ready && busy == null)
         formats.forEach { (format, label) ->
             ListItem(

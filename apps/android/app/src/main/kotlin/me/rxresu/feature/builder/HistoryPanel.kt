@@ -180,8 +180,12 @@ fun HistoryPanel(model: BuilderModel, locked: Boolean, openPage: (() -> Unit)?) 
                 }
             }
         }
-        if (loadFailed)
+        if (loadFailed) {
             Notice(stringResource(R.string.history_load_failed), icon = R.drawable.ic_cloud_off)
+            TextButton(onClick = { refresh++ }, enabled = !busy) {
+                Text(stringResource(R.string.retry))
+            }
+        }
         Column {
             TimelineItem(
                 stringResource(R.string.history_now),

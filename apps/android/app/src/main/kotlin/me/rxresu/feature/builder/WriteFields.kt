@@ -35,6 +35,9 @@ internal fun WriteDetail(
     close: () -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
+    var sorting by remember(id) { mutableStateOf(false) }
+    var sortMessage by remember(id) { mutableStateOf<Int?>(null) }
     val sectionPath = WriteData.sectionPath(id)
     val section = WriteData.section(data, id)
     val type = WriteData.type(data, id)
@@ -95,7 +98,8 @@ internal fun WriteDetail(
                 WebsiteFields(model, data, listOf("basics", "website"), locked, false)
                 Text(stringResource(R.string.write_label_customfields), style = MaterialTheme.typography.titleMedium)
                 val path = listOf("basics", "customFields")
-                (basics["customFields"] as? JsonArray)?.forEach { raw ->
+                val customFields = (basics["customFields"] as? JsonArray).orEmpty()
+                customFields.forEachIndexed { index, raw ->
                     val field = raw.jsonObject
                     val itemPath = path + field.writeText("id")
                     OutlinedCard {
@@ -120,6 +124,20 @@ internal fun WriteDetail(
                                 locked,
                             ) {
                                 set(itemPath + "icon", JsonPrimitive(it))
+                            }
+                            FlowRow {
+                                listOf(-1 to R.string.bw_up, 1 to R.string.bw_down).forEach { (delta, label) ->
+                                    TextButton(
+                                        enabled = !locked && index + delta in customFields.indices,
+                                        onClick = {
+                                            edit(path, true) {
+                                                WriteData.moveItem(it, field.writeText("id"), delta)
+                                            }
+                                        },
+                                    ) {
+                                        Text(stringResource(label))
+                                    }
+                                }
                             }
                             TextButton(
                                 enabled = !locked,
@@ -260,6 +278,44 @@ internal fun WriteDetail(
                         )
                     } else {
                         val entries = (section["items"] as? JsonArray).orEmpty()
+                        if (type in listOf("experience", "education")) {
+                            TextButton(
+                                enabled = !locked && !sorting && entries.size > 1,
+                                onClick = {
+                                    val source = JsonArray(entries)
+                                    val locale = data.at("metadata", "page", "locale")
+                                    sorting = true
+                                    sortMessage = null
+                                    scope.launch {
+                                        try {
+                                            val result = model.core(
+                                                "resume.sortByPeriod",
+                                                buildJsonObject {
+                                                    put("items", source)
+                                                    put("locale", locale.string ?: "en-US")
+                                                },
+                                            ).jsonObject
+                                            val sorted = result.getValue("items")
+                                            // Do not replace edits made while the engine was sorting.
+                                            edit(itemsPath, true) { current ->
+                                                if (current == source) sorted else current
+                                            }
+                                            if ((result["unresolvedIds"] as? JsonArray)?.isNotEmpty() == true)
+                                                sortMessage = R.string.bw_sort_unresolved
+                                        } catch (error: kotlinx.coroutines.CancellationException) {
+                                            throw error
+                                        } catch (_: Exception) {
+                                            sortMessage = R.string.bw_sort_failed
+                                        } finally {
+                                            sorting = false
+                                        }
+                                    }
+                                },
+                            ) {
+                                Text(stringResource(R.string.bw_sort_date))
+                            }
+                            sortMessage?.let { Text(stringResource(it)) }
+                        }
                         if (entries.isEmpty()) Text(stringResource(R.string.write_d4dc2f5d89))
                         ReorderableColumn(
                             list = entries,
@@ -479,7 +535,20 @@ internal fun WriteDetail(
                             Text(stringResource(R.string.write_8c6a8ea298))
                         }
                     }
-                    if (id !in WriteData.types && id != "summary")
+                    if (id in WriteData.types || id == "summary")
+                        TextButton(
+                            enabled = !locked,
+                            onClick = {
+                                confirmDelete = {
+                                    if (id == "summary")
+                                        edit(sectionPath + "content", true) { JsonPrimitive("") }
+                                    else edit(itemsPath, true) { JsonArray(emptyList()) }
+                                }
+                            },
+                        ) {
+                            Text(stringResource(R.string.bw_clear_section))
+                        }
+                    else
                         TextButton(
                             enabled = !locked,
                             onClick = {

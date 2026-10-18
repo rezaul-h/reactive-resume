@@ -112,4 +112,9 @@
 
     <!-- History -->
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Clear Section</string>
+    <string name="bw_sort_date">Sort by Date</string>
+    <string name="bw_sort_unresolved">Some dates could not be read. Those entries stayed at the end.</string>
+    <string name="bw_sort_failed">Could not sort entries. Try again.</string>
+    <string name="builder_export_file_name">File Name</string>
 </resources>
