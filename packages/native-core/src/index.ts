@@ -2,6 +2,7 @@
 // Each method is a thin wrapper over the package function the web app runs, so native output matches the web.
 import "./polyfills";
 import type { FormeEngine, RenderResumePdfOptions } from "@reactive-resume/pdf/native";
+import type { RawExtraction } from "@reactive-resume/resume/ats-pdf";
 import type { LetterWords } from "@reactive-resume/resume/cover-letter";
 import type { Proposal } from "@reactive-resume/resume/proposals";
 import type { CoverLetter } from "@reactive-resume/schema/cover-letter/data";
@@ -11,7 +12,12 @@ import { configureFontReader, renderResumePdf } from "@reactive-resume/pdf/nativ
 import { getResumeSectionTitle } from "@reactive-resume/pdf/section-title";
 import { buildSemanticTree, shouldShowResumeHeader } from "@reactive-resume/pdf/semantic-tree";
 import { lintResumeForAts } from "@reactive-resume/resume/ats";
-import { matchJobDescription, surfaceFormsOf } from "@reactive-resume/resume/ats-pdf";
+import {
+	buildExtractedDocument,
+	buildResumeSemantics,
+	matchJobDescription,
+	surfaceFormsOf,
+} from "@reactive-resume/resume/ats-pdf";
 import { composeCoverLetter, createCoverLetterResumeData } from "@reactive-resume/resume/cover-letter";
 import { getResumeExportData } from "@reactive-resume/resume/export-sections";
 import { buildMarkdown } from "@reactive-resume/resume/markdown";
@@ -209,6 +215,25 @@ const methods: Record<string, Method> = {
 		json(lintResumeForAts(data, now ? { now: new Date(now) } : {})),
 	"ats.match": (input: Parameters<typeof matchJobDescription>[0]) => json(matchJobDescription(input)),
 	"ats.surfaceForms": ({ term }: { term: string }) => json(surfaceFormsOf(term)),
+	// What a parser reads from a PDF whose text the app extracted (the web's Check parser view).
+	"ats.parse": ({ raw, now }: { raw: RawExtraction; now?: string }) => {
+		const doc = buildExtractedDocument(raw);
+		const { contact, headings, dates } = buildResumeSemantics(raw, doc, { now: now ? new Date(now) : new Date() });
+		return json({
+			charCount: doc.charCount,
+			columns: doc.pages.some((page) => page.gutter) ? 2 : 1,
+			lines: doc.lines.map((line) => line.text),
+			contact: {
+				nameLine: contact.nameLine,
+				emails: contact.emails,
+				phones: contact.phones,
+				locationLine: contact.locationLine,
+				links: [...new Set([...contact.textUrls, ...contact.annotationUrls])],
+			},
+			headings: headings.map((heading) => ({ text: heading.text, lineIndex: heading.lineIndex })),
+			dates: { total: dates.length, unreadable: dates.filter((date) => !date.parsed).length },
+		});
+	},
 	"stylesheet.compile": (source: Parameters<typeof compileStylesheet>[0]) => {
 		const result = compileStylesheet(source);
 		return json({ ...result, fatal: result.diagnostics.some(isFatalStylesheetDiagnostic) });

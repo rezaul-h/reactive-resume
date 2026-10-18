@@ -104,6 +104,7 @@ Every method takes a JSON object and returns JSON. Each is a thin wrapper over t
 | `ats.lint`                        | `{ data, now? }`                                   | `lintResumeForAts` report                                                                                              |
 | `ats.match`                       | `{ jobDescription, resumeText, … }`                | `matchJobDescription` report                                                                                           |
 | `ats.surfaceForms`                | `{ term }`                                         | `surfaceFormsOf`                                                                                                       |
+| `ats.parse`                       | `{ raw, now? }` (`RawExtraction` built by the app) | what a parser reads: `{ charCount, columns, lines, contact, headings, dates }` (Check parser view)                     |
 | `stylesheet.compile`              | `{ languageVersion, text }`                        | compile result plus `fatal`                                                                                            |
 
 `letter.words` is `{ greeting: "Dear {name},", teamGreeting, hiringTeam, signOff, date? }`, in the letter's language; `date` is the letter date as it prints, formatted by the app.

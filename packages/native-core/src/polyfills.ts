@@ -97,16 +97,21 @@ type UrlParts = Record<
 >;
 declare const __native: { parseUrl(input: string, base?: string): UrlParts | null };
 
+// An explicit `undefined` base isn't an absent argument to the Rust side (it fails to convert and
+// throws), so the base is passed only when there is one.
+const parseUrl = (input: unknown, base?: unknown) =>
+	base === undefined ? __native.parseUrl(String(input)) : __native.parseUrl(String(input), String(base));
+
 /** WHATWG URL parsing by the Rust `url` crate (as Node's ada parses it); read-only, no searchParams. */
 class URL {
 	readonly #parts: UrlParts;
 	constructor(input: string | URL, base?: string | URL) {
-		const parts = __native.parseUrl(String(input), base === undefined ? undefined : String(base));
+		const parts = parseUrl(input, base);
 		if (!parts) throw new TypeError(`Invalid URL: ${String(input)}`);
 		this.#parts = parts;
 	}
 	static canParse(input: string, base?: string) {
-		return __native.parseUrl(String(input), base === undefined ? undefined : String(base)) !== null;
+		return parseUrl(input, base) !== null;
 	}
 	static parse(input: string, base?: string) {
 		return URL.canParse(input, base) ? new URL(input, base) : null;
