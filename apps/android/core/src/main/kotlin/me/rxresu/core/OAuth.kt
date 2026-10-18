@@ -112,39 +112,53 @@ fun authorizationCode(url: String, pending: PendingAuth): String {
     }
 }
 
-data class PublicResume(val username: String, val slug: String)
+data class PublicResume(val origin: String, val username: String, val slug: String)
 
-fun publicResume(url: String): PublicResume? = runCatching {
-    val uri = URI(url)
-    require(uri.scheme == "https" && uri.rawAuthority == "rxresu.me")
-    val segments =
-        uri.rawPath.removePrefix("/").removeSuffix("/").split('/').map {
-            URLDecoder.decode(it.replace("+", "%2B"), "UTF-8")
-        }
-    val reserved =
-        setOf(
-            "auth",
-            "api",
-            "mcp",
-            "dashboard",
-            "builder",
-            "agent",
-            "templates",
-            "uploads",
-            ".well-known",
-            "ats-checker",
-        )
-    require(segments.size == 2 && segments[0].lowercase() !in reserved)
-    require(
-        segments.all { s ->
-            s.isNotBlank() &&
-                s != "." &&
-                s != ".." &&
-                s.none { it.isWhitespace() || it.code < 32 || it.code == 127 || it in "/\\%?#" }
-        }
-    )
-    PublicResume(segments[0], segments[1])
+/** `scheme://authority`, lowercased, or null when [url] has neither. */
+fun originOf(url: String): String? = runCatching {
+    URI(url)
 }
+    .getOrNull()
+    ?.takeIf { it.scheme != null && it.rawAuthority != null }
+    ?.let { "${it.scheme}://${it.rawAuthority}".lowercase() }
+
+/**
+ * A shared resume link `{origin}/{username}/{slug}` on rxresu.me or on one of [servers] (the
+ * self-hosted server the app is configured for); the resume is read from that origin.
+ */
+fun publicResume(url: String, servers: Collection<String> = emptyList()): PublicResume? =
+    runCatching {
+        val uri = URI(url)
+        val origin = requireNotNull(originOf(url))
+        require(origin == DEFAULT_SERVER || servers.any { originOf(it) == origin })
+        val segments =
+            uri.rawPath.removePrefix("/").removeSuffix("/").split('/').map {
+                URLDecoder.decode(it.replace("+", "%2B"), "UTF-8")
+            }
+        val reserved =
+            setOf(
+                "auth",
+                "api",
+                "mcp",
+                "dashboard",
+                "builder",
+                "agent",
+                "templates",
+                "uploads",
+                ".well-known",
+                "ats-checker",
+            )
+        require(segments.size == 2 && segments[0].lowercase() !in reserved)
+        require(
+            segments.all { s ->
+                s.isNotBlank() &&
+                    s != "." &&
+                    s != ".." &&
+                    s.none { it.isWhitespace() || it.code < 32 || it.code == 127 || it in "/\\%?#" }
+            }
+        )
+        PublicResume(origin, segments[0], segments[1])
+    }
     .getOrNull()
 
 /** Serialized refresh; waiters reuse the winner's rotated token instead of spending it twice. */

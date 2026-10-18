@@ -30,6 +30,7 @@ import java.io.File
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.*
 import me.rxresu.R
+import me.rxresu.app
 import me.rxresu.core.*
 import me.rxresu.feature.builder.PdfPages
 import me.rxresu.feature.builder.rasterize
@@ -44,16 +45,59 @@ private sealed interface Check {
 
     data class Done(val file: File, val report: JsonObject) : Check
 
+    /** The device couldn't read it; the server is offered, and used only if the person agrees. */
+    data class Unreadable(val file: File, val name: String) : Check
+
     data object Importing : Check
 }
 
 private class CheckFailure(val text: Int) : Exception()
 
+private class DeviceUnreadable : Exception()
+
 /**
- * The ATS checker: pick a PDF, the server reads it (`POST /pdf-checks`, stores nothing), then the
- * score, what could cost a match, and the text as software reads it. "Fix these in the editor"
- * imports the same file without AI and opens it. Signed-in only, so web's sign-up pending import
- * has no native counterpart.
+ * The web's checker on the device: native-core `ats.checkPdf` runs the same pdf.js and rules, so
+ * the file never leaves the phone. Returns the report with `fullText`, as `POST /pdf-checks` does.
+ */
+private suspend fun checkOnDevice(
+    engine: NativeCoreEngine,
+    file: File,
+    posting: String,
+): JsonObject {
+    val bytes = withContext(Dispatchers.IO) { file.readBytes() }
+    val input = buildJsonObject {
+        put("name", file.name)
+        if (posting.isNotBlank()) put("jobDescription", posting)
+    }
+    val result =
+        try {
+            Json.parseToJsonElement(
+                    engine.call("ats.checkPdf", input.toString(), mapOf("pdf" to bytes)).json
+                        ?: "null"
+                )
+                .jsonObject
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            throw DeviceUnreadable()
+        }
+    when (result["error"].string) {
+        null -> {}
+        "too-large" -> throw CheckFailure(R.string.ats_error_large)
+        "unreadable" -> throw CheckFailure(R.string.ats_error_unreadable)
+        "password" -> throw CheckFailure(R.string.ats_error_encrypted)
+        else -> throw DeviceUnreadable()
+    }
+    val report = result["report"] as? JsonObject ?: throw DeviceUnreadable()
+    return JsonObject(report + ("fullText" to (result["fullText"] ?: JsonPrimitive(""))))
+}
+
+/**
+ * The ATS checker: pick a PDF, the device reads it (native-core pdf.js, nothing uploaded), then the
+ * score, what could cost a match, and the text as software reads it. A PDF the device can't read
+ * may go to the server (`POST /pdf-checks`, stores nothing) after the person agrees. "Fix these in
+ * the editor" imports the same file without AI and opens it. Signed-in only, so web's sign-up
+ * pending import has no native counterpart.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -69,6 +113,20 @@ fun AtsCheckerScreen(
     var job by remember { mutableStateOf<Job?>(null) }
     val scope = rememberCoroutineScope()
 
+    /** Steps 1 and 2 of the progress list while [check] runs; neither reader reports progress. */
+    suspend fun CoroutineScope.reading(name: String, check: suspend () -> JsonObject): JsonObject {
+        state = Check.Busy(name, 1)
+        val analysing = launch {
+            delay(1500)
+            state = Check.Busy(name, 2)
+        }
+        return try {
+            check()
+        } finally {
+            analysing.cancel()
+        }
+    }
+
     fun run(name: String, copy: suspend (File) -> File) {
         job?.cancel()
         job = scope.launch {
@@ -78,25 +136,37 @@ fun AtsCheckerScreen(
                     val dir = File(context.cacheDir, "ats-check").apply { mkdirs() }
                     dir.listFiles()?.forEach { it.delete() }
                     val file = copy(File(dir, name.replace(Regex("[/\\\\:*?\"<>|]"), "-")))
-                    sniff(file)
-                    state = Check.Busy(name, 1)
-                    // The server sends no progress; the last step starts once the upload has had a
-                    // moment.
-                    val analysing = launch {
-                        delay(1500)
-                        state = Check.Busy(name, 2)
+                    try {
+                        Check.Done(
+                            file,
+                            reading(name) { checkOnDevice(context.app.engine, file, posting) },
+                        )
+                    } catch (_: DeviceUnreadable) {
+                        Check.Unreadable(file, name)
                     }
-                    val report =
-                        try {
-                            api.checkPdf(file, posting)
-                        } finally {
-                            analysing.cancel()
-                        }
-                    Check.Done(file, report)
                 } catch (error: CancellationException) {
                     throw error
                 } catch (error: CheckFailure) {
                     Check.Idle(error.text)
+                } catch (_: ApiError.Offline) {
+                    Check.Idle(R.string.ats_error_offline)
+                } catch (_: Exception) {
+                    Check.Idle(R.string.ats_error_generic)
+                }
+        }
+    }
+
+    fun sendToServer(unreadable: Check.Unreadable) {
+        job?.cancel()
+        job = scope.launch {
+            state =
+                try {
+                    Check.Done(
+                        unreadable.file,
+                        reading(unreadable.name) { api.checkPdf(unreadable.file, posting) },
+                    )
+                } catch (error: CancellationException) {
+                    throw error
                 } catch (error: ApiError.Server) {
                     Check.Idle(
                         when (error.status) {
@@ -214,6 +284,8 @@ fun AtsCheckerScreen(
                             api.asset("/templates/pdf/onyx.pdf", target)
                         }
                     }
+                is Check.Unreadable ->
+                    ServerFallback(api.origin, { sendToServer(current) }) { state = Check.Idle() }
                 is Check.Busy ->
                     Progress(current) {
                         job?.cancel()
@@ -244,24 +316,27 @@ fun AtsCheckerScreen(
     }
 }
 
-/**
- * "%PDF" first and no `/Encrypt` near the trailer: the server can't say which of the two failed.
- */
-private fun sniff(file: File) {
-    file.inputStream().use { input ->
-        val header = ByteArray(4)
-        if (input.read(header) != 4 || String(header, Charsets.ISO_8859_1) != "%PDF")
-            throw CheckFailure(R.string.ats_error_unreadable)
-    }
-    // ponytail: trailer heuristic; an /Encrypt entry outside the last 4 KB falls through to the
-    // server's error.
-    java.io.RandomAccessFile(file, "r").use { raf ->
-        val start = maxOf(0L, raf.length() - 4096)
-        val bytes = ByteArray((raf.length() - start).toInt())
-        raf.seek(start)
-        raf.readFully(bytes)
-        if ("/Encrypt" in String(bytes, Charsets.ISO_8859_1))
-            throw CheckFailure(R.string.ats_error_encrypted)
+/** Shown only when the device couldn't read the file: sending it is the person's choice. */
+@Composable
+private fun ServerFallback(origin: String, send: () -> Unit, another: () -> Unit) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text(
+            stringResource(R.string.ats_device_unreadable),
+            style = MaterialTheme.typography.headlineSmall,
+        )
+        Text(
+            stringResource(R.string.ats_server_disclosure, origin.substringAfter("://")),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Button(onClick = send, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.ats_server_send))
+        }
+        OutlinedButton(onClick = another, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.ats_another))
+        }
     }
 }
 
@@ -631,8 +706,8 @@ private fun OriginalPages(file: File) {
     LaunchedEffect(file) {
         pages =
             runCatching {
-                    rasterize(context.cacheDir, file.readBytes(), width.coerceAtMost(1600), 30)
-                }
+                rasterize(context.cacheDir, file.readBytes(), width.coerceAtMost(1600), 30)
+            }
                 .getOrNull()
     }
     val current = pages

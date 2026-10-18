@@ -205,7 +205,7 @@ val buildNativeCore =
                 workspace.dir("packages/$it").asFileTree.matching {
                     exclude("**/node_modules/**", "**/dist/**", "**/target/**", "**/*.test.*")
                 }
-            }
+            } + workspace.file("pnpm-lock.yaml") // pinned npm packages core.js bundles (pdf.js)
         )
     }
 

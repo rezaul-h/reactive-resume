@@ -60,9 +60,15 @@ class OAuthTest {
     @Test
     fun publicLinksExcludeAuthAndTraversal() {
         assertEquals(
-            PublicResume("someuser", "someslug"),
+            PublicResume(DEFAULT_SERVER, "someuser", "someslug"),
             publicResume("https://rxresu.me/someuser/someslug"),
         )
+        // A self-hosted server is accepted only when it is the configured one.
+        assertEquals(
+            PublicResume("http://cv.example:8080", "a", "b"),
+            publicResume("http://CV.example:8080/a/b", listOf("http://cv.example:8080")),
+        )
+        assertNull(publicResume("http://cv.example:8080/a/b", listOf("https://cv.example")))
         for (url in
             listOf(
                 REDIRECT_URI,

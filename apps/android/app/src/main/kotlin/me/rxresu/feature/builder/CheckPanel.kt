@@ -30,6 +30,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.*
 import me.rxresu.R
+import me.rxresu.app
 import me.rxresu.core.*
 
 private enum class CheckTab(val label: Int) {
@@ -850,8 +851,17 @@ private fun ParserView(model: BuilderModel, issues: List<AtsIssue>) {
     LaunchedEffect(document) {
         delay(if (parsed == null) 0 else 600)
         try {
-            val raw = PdfText.extract(context.cacheDir, model.renderPdf())
-            if (raw == null) {
+            // The web parser view's reading: pdf.js text layer only (no operator pass).
+            val raw =
+                context.app.engine
+                    .call(
+                        "ats.extractPdf",
+                        buildJsonObject { put("operatorBudgetMs", 0) }.toString(),
+                        mapOf("pdf" to model.renderPdf()),
+                    )
+                    .json
+                    ?.let { Json.parseToJsonElement(it).jsonObject }
+            if (raw == null || "error" in raw) {
                 failed = true
                 return@LaunchedEffect
             }
@@ -867,12 +877,7 @@ private fun ParserView(model: BuilderModel, issues: List<AtsIssue>) {
     Hint(stringResource(R.string.parser_intro))
     val result = parsed
     when {
-        failed && result == null ->
-            Notice(
-                stringResource(
-                    if (PdfText.supported) R.string.parser_failed else R.string.parser_unsupported
-                )
-            )
+        failed && result == null -> Notice(stringResource(R.string.parser_failed))
         result == null -> Box(Modifier.fillMaxWidth(), Alignment.Center) { LoadingIndicator() }
         (result.at("charCount").number ?: 0.0) == 0.0 ->
             Notice(stringResource(R.string.parser_no_text))

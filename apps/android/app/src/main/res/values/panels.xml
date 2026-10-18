@@ -249,7 +249,6 @@
     <string name="match_hidden_back">Hidden terms are back</string>
     <string name="parser_intro">What a parser reads: the text of the PDF in reading order, and the fields it recognises.</string>
     <string name="parser_failed">The PDF couldn\'t be read. Edit anything to render it again.</string>
-    <string name="parser_unsupported">Reading the PDF\'s text needs Android 15 or later.</string>
     <string name="parser_no_text">This PDF has no text layer, so a parser reads nothing from it.</string>
     <string name="parser_not_found">not found</string>
     <string name="parser_links">Links</string>

@@ -37,16 +37,16 @@ interface PublicSafetyActions {
 class LocalPublicSafety(context: Context, private val api: DiscoverApi) : PublicSafetyActions {
     private val prefs = context.getSharedPreferences("public-resume-blocks", Context.MODE_PRIVATE)
 
-    private fun key(author: String) = "${api.owner.storageKey}:${author.lowercase()}"
+    /** Null when signed out: blocks belong to an account, so there is nothing to read. */
+    private fun key(author: String) = api.owner?.let { "${it.storageKey}:${author.lowercase()}" }
 
-    override fun isBlocked(author: String) = prefs.getBoolean(key(author), false)
+    override fun isBlocked(author: String) =
+        key(author)?.let { prefs.getBoolean(it, false) } == true
 
     override fun block(author: String, blocked: Boolean) {
+        val key = checkNotNull(key(author)) { "Sign in to block authors." }
         val saved =
-            prefs
-                .edit()
-                .run { if (blocked) putBoolean(key(author), true) else remove(key(author)) }
-                .commit()
+            prefs.edit().run { if (blocked) putBoolean(key, true) else remove(key) }.commit()
         check(saved) { "Blocked-author setting not saved." }
     }
 

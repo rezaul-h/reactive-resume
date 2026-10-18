@@ -68,7 +68,7 @@ fun TemplateGalleryScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             TemplateFilters(filter, { filter = it }, shown.size)
-            TemplateGrid(api.owner.origin, shown.keys.toList(), null, true) { previewing = it }
+            TemplateGrid(api.origin, shown.keys.toList(), null, true) { previewing = it }
         }
     }
 }
@@ -148,7 +148,7 @@ private fun Preview(
                 item {
                     // The first page's JPG stands in until the PDF arrives (or if it can't).
                     AsyncImage(
-                        model = "${api.owner.origin}/templates/jpg/$id.jpg",
+                        model = "${api.origin}/templates/jpg/$id.jpg",
                         contentDescription = null,
                         contentScale = ContentScale.FillWidth,
                         modifier = Modifier.fillMaxWidth(),

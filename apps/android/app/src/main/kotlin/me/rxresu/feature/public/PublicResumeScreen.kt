@@ -61,32 +61,25 @@ private sealed interface Load {
 private val SAFE_LINK = Regex("^(https?:|mailto:|tel:)", RegexOption.IGNORE_CASE)
 
 /**
- * A shared resume opened from an App Link. Recruiter view: the owner's name leads, the resume
- * reflows as native text (or the exact pages), and Download PDF is the one action. Password links
+ * A shared resume opened from an App Link, read from the link's server. Recruiter view: the owner's
+ * name leads, the resume reflows as native text (or the exact pages), and Download PDF is the one
+ * action. Works signed out, like the web; report and block ask to sign in when used. Password links
  * ask first; off, unknown or trashed links read the same.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PublicResumeScreen(
+    origin: String,
     username: String,
     initialSlug: String,
     auth: AuthRepository,
     back: () -> Unit,
 ) {
     val session by auth.session.collectAsStateWithLifecycle()
-    val owner = session
-    if (owner == null) {
-        Unavailable(
-            R.string.public_sign_in,
-            R.string.public_sign_in_body,
-            R.string.back,
-            back,
-            back,
-        )
-        return
-    }
+    // The account counts only on the server that hosts the resume.
+    val owner = session?.takeIf { originOf(it.origin) == originOf(origin) }
     val context = LocalContext.current
-    val api = remember(owner.sessionId) { DiscoverApi(auth, owner) }
+    val api = remember(origin, owner?.sessionId) { DiscoverApi(auth, owner, origin) }
     val safety: PublicSafetyActions = remember(api) { LocalPublicSafety(context, api) }
     var slug by rememberSaveable { mutableStateOf(initialSlug) }
     var attempt by remember { mutableIntStateOf(0) }
@@ -192,6 +185,7 @@ fun PublicResumeScreen(
                         slug,
                         current,
                         snackbar,
+                        session == null,
                         back,
                         { state = Load.Locked },
                     ) {
@@ -241,6 +235,7 @@ private fun Viewer(
     slug: String,
     ready: Load.Ready,
     snackbar: SnackbarHostState,
+    signedOut: Boolean,
     back: () -> Unit,
     relock: () -> Unit,
     block: () -> Unit,
@@ -257,6 +252,7 @@ private fun Viewer(
     var menu by remember { mutableStateOf(false) }
     var reporting by remember { mutableStateOf(false) }
     var confirmBlock by remember { mutableStateOf(false) }
+    var signIn by remember { mutableStateOf(false) }
     var downloading by remember { mutableStateOf(false) }
     val url = api.url(username, slug)
     val shareLabel = stringResource(R.string.public_share)
@@ -356,7 +352,7 @@ private fun Viewer(
                                 leadingIcon = { Icon(painterResource(R.drawable.ic_flag), null) },
                                 onClick = {
                                     menu = false
-                                    reporting = true
+                                    if (api.owner == null) signIn = true else reporting = true
                                 },
                             )
                             DropdownMenuItem(
@@ -364,7 +360,7 @@ private fun Viewer(
                                 leadingIcon = { Icon(painterResource(R.drawable.ic_block), null) },
                                 onClick = {
                                     menu = false
-                                    confirmBlock = true
+                                    if (api.owner == null) signIn = true else confirmBlock = true
                                 },
                             )
                         }
@@ -414,10 +410,36 @@ private fun Viewer(
     }
 
     if (reporting)
-        ReportSheet(api.owner.origin, url, safety, onDismiss = { reporting = false }) { sent ->
+        ReportSheet(api.origin, url, safety, onDismiss = { reporting = false }) { sent ->
             if (sent) reporting = false
             scope.launch { snackbar.showSnackbar(if (sent) sentText else failedText) }
         }
+    if (signIn)
+        AlertDialog(
+            onDismissRequest = { signIn = false },
+            title = { Text(stringResource(R.string.public_sign_in)) },
+            text = {
+                Text(stringResource(R.string.public_sign_in_body, api.origin.substringAfter("://")))
+            },
+            confirmButton = {
+                // Signed out, leaving the viewer shows sign-in; signed in elsewhere, it just
+                // closes.
+                if (signedOut)
+                    TextButton(
+                        onClick = {
+                            signIn = false
+                            back()
+                        }
+                    ) {
+                        Text(stringResource(R.string.public_sign_in_action))
+                    }
+            },
+            dismissButton = {
+                TextButton(onClick = { signIn = false }) {
+                    Text(stringResource(if (signedOut) R.string.cancel else R.string.close))
+                }
+            },
+        )
     if (confirmBlock)
         AlertDialog(
             onDismissRequest = { confirmBlock = false },
@@ -598,7 +620,9 @@ private fun Pages(
     LaunchedEffect(data, width) {
         val pdf = runCatching {
             context.app.renderer.render("pdf", buildJsonObject { put("data", data) }).pdf
-        }.recoverCatching { api.pdf(username, slug, fallbackName).bytes }.getOrNull()
+        }
+            .recoverCatching { api.pdf(username, slug, fallbackName).bytes }
+            .getOrNull()
         if (pdf == null) failed = true
         else
             pages =

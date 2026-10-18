@@ -5,31 +5,44 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.*
 import okhttp3.*
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody.Companion.asRequestBody
 
 class PublicPdf(val bytes: ByteArray, val filename: String)
 
 /**
- * Shared resumes, the server PDF checker, templates and search extras, on the signed-in account's
- * client. Password unlocks are the server's `resume_access_<id>` cookie (10 minutes), kept in
- * memory for this client only.
+ * Shared resumes, the server PDF checker, templates and search extras on [origin]. With [owner]
+ * (signed in to that server) calls use the account's client; without, an anonymous one, which is
+ * all shared resumes need (web reads them signed out too). Password unlocks are the server's
+ * `resume_access_<id>` cookie (10 minutes), kept in memory for this client only.
  */
-class DiscoverApi(private val auth: AuthRepository, val owner: Session) {
-    private val http = apiHttpClient(auth, owner).newBuilder().cookieJar(MemoryCookies()).build()
-    private val base = owner.origin + "/api/openapi"
+class DiscoverApi(private val auth: AuthRepository, val owner: Session?, val origin: String) {
+    constructor(auth: AuthRepository, owner: Session) : this(auth, owner, owner.origin)
+
+    init {
+        require(owner == null || originOf(owner.origin) == originOf(origin))
+    }
+
+    private val http =
+        (owner?.let { apiHttpClient(auth, it) } ?: anonymousClient(origin))
+            .newBuilder()
+            .cookieJar(MemoryCookies())
+            .build()
+    private val base = "$origin/api/openapi"
     private val raw = RawApi(http, base)
 
     private fun seg(value: String) = java.net.URLEncoder.encode(value, "UTF-8").replace("+", "%20")
 
     private suspend fun <T> io(block: () -> T): T =
         withContext(Dispatchers.IO) {
-            if (auth.session.value?.sessionId != owner.sessionId) throw ApiError.AccountChanged()
+            if (owner != null && auth.session.value?.sessionId != owner.sessionId)
+                throw ApiError.AccountChanged()
             block()
         }
 
     /** The public URL people share: `{origin}/{username}/{slug}`. */
-    fun url(username: String, slug: String) = "${owner.origin}/${seg(username)}/${seg(slug)}"
+    fun url(username: String, slug: String) = "$origin/${seg(username)}/${seg(slug)}"
 
     /** Throws [ApiError.Server] `NEED_PASSWORD` for protected resumes, `NOT_FOUND` otherwise. */
     suspend fun get(username: String, slug: String): JsonObject = io {
@@ -49,9 +62,7 @@ class DiscoverApi(private val auth: AuthRepository, val owner: Session) {
     /** Server-rendered PDF, as web's fallback and the old app downloaded it. */
     suspend fun pdf(username: String, slug: String, fallbackName: String): PublicPdf = io {
         val request =
-            Request.Builder()
-                .url("${owner.origin}/api/resumes/${seg(username)}/${seg(slug)}/pdf")
-                .build()
+            Request.Builder().url("$origin/api/resumes/${seg(username)}/${seg(slug)}/pdf").build()
         http.newCall(request).execute().use { response ->
             val name =
                 Regex("filename=\"([^\"]+)\"")
@@ -76,8 +87,9 @@ class DiscoverApi(private val auth: AuthRepository, val owner: Session) {
         }
     }
 
-    /** `POST /ai/content-reports`: private report to the server operator. */
+    /** `POST /ai/content-reports`: private report to the server operator. Signed in only. */
     suspend fun report(source: String, reason: String, content: String, note: String) = io {
+        if (owner == null) throw ApiError.SessionExpired()
         raw.request(
             "POST",
             "/ai/content-reports",
@@ -92,7 +104,10 @@ class DiscoverApi(private val auth: AuthRepository, val owner: Session) {
         Unit
     }
 
-    /** `POST /pdf-checks`: the server reads the PDF in memory and stores nothing. */
+    /**
+     * `POST /pdf-checks`: the server reads the PDF in memory and stores nothing. Only after the
+     * person agrees to send the file (the checker runs on the device first).
+     */
     suspend fun checkPdf(file: File, posting: String): JsonObject = io {
         val body =
             MultipartBody.Builder()
@@ -120,7 +135,7 @@ class DiscoverApi(private val auth: AuthRepository, val owner: Session) {
             OkHttpClient.Builder()
                 .followRedirects(false)
                 .build()
-                .newCall(Request.Builder().url(owner.origin + path).build())
+                .newCall(Request.Builder().url(origin + path).build())
                 .execute()
                 .use { response ->
                     if (!response.isSuccessful) throw ApiError.InvalidResponse()
@@ -197,4 +212,46 @@ private class MemoryCookies : CookieJar {
         this.cookies.removeAll { it.expiresAt < System.currentTimeMillis() }
         return this.cookies.filter { it.matches(url) }
     }
+}
+
+/**
+ * No credentials: requests stay on [origin]'s `/api/`, and failures map to [ApiError] like the
+ * signed-in client's.
+ */
+private fun anonymousClient(origin: String): OkHttpClient {
+    val allowed = origin.toHttpUrl()
+    return AuthRepository.defaultHttpClient()
+        .newBuilder()
+        .addInterceptor { chain ->
+            val url = chain.request().url
+            if (
+                url.scheme != allowed.scheme ||
+                    url.host != allowed.host ||
+                    url.port != allowed.port ||
+                    !url.encodedPath.startsWith("/api/")
+            )
+                throw ApiError.AccountChanged()
+            val response =
+                try {
+                    chain.proceed(
+                        chain
+                            .request()
+                            .newBuilder()
+                            .header(
+                                "Accept-Language",
+                                java.util.Locale.getDefault().toLanguageTag(),
+                            )
+                            .build()
+                    )
+                } catch (_: java.io.IOException) {
+                    throw ApiError.Offline()
+                }
+            if (!response.isSuccessful) {
+                val error = ApiError.envelope(response.code, response.peekBody(1_048_576).string())
+                response.close()
+                throw error
+            }
+            response
+        }
+        .build()
 }

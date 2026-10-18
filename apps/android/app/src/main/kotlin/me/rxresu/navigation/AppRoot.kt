@@ -52,7 +52,8 @@ import me.rxresu.feature.templates.TemplateGalleryScreen
 
 @Serializable private data object SignIn : NavKey
 
-@Serializable private data class Public(val username: String, val slug: String) : NavKey
+@Serializable
+private data class Public(val origin: String, val username: String, val slug: String) : NavKey
 
 @Serializable private data class TabRoot(val tab: Int) : NavKey
 
@@ -91,7 +92,8 @@ internal fun AppContent(model: MainViewModel) {
     }
     LaunchedEffect(link) {
         link?.let {
-            if (root.last() != Public(it.username, it.slug)) root.add(Public(it.username, it.slug))
+            val key = Public(it.origin, it.username, it.slug)
+            if (root.last() != key) root.add(key)
             model.publicLink.value = null
         }
     }
@@ -117,7 +119,7 @@ internal fun AppContent(model: MainViewModel) {
                         )
                 }
                 entry<Public> {
-                    PublicResumeScreen(it.username, it.slug, model.auth) {
+                    PublicResumeScreen(it.origin, it.username, it.slug, model.auth) {
                         root.removeAt(root.lastIndex)
                     }
                 }

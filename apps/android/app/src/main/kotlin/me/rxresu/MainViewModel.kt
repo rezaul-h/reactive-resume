@@ -118,7 +118,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 auth.complete(url)
                 mutableUi.value = ui.value.copy(waiting = false)
             }
-        else publicResume(url)?.let { publicLink.value = it }
+        else
+            publicResume(url, listOfNotNull(auth.session.value?.origin, ui.value.origin))?.let {
+                publicLink.value = it
+            }
     }
 
     private val builders = mutableMapOf<String, me.rxresu.feature.builder.BuilderModel>()

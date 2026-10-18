@@ -3,8 +3,9 @@
 <resources>
 
     <!-- Public resume -->
-    <string name="public_sign_in">Sign in to open shared resumes</string>
-    <string name="public_sign_in_body">Shared resumes open inside your account, where you can report or block them.</string>
+    <string name="public_sign_in">Sign in to report or block</string>
+    <string name="public_sign_in_body">Reports and blocks belong to your account on %1$s. Reading this resume needs no account.</string>
+    <string name="public_sign_in_action">Sign in</string>
     <string name="public_unavailable">This resume isn\'t shared right now.</string>
     <string name="public_unavailable_body">If someone sent you this link, ask them for a new one.</string>
     <string name="public_offline">You\'re offline. This resume opens when you reconnect.</string>
@@ -43,7 +44,10 @@
     <string name="ats_headline">Can software read your resume?</string>
     <string name="ats_intro">Upload a PDF and see the text an applicant tracking system extracts: what\'s missing, what\'s out of order, and how to fix it.</string>
     <string name="ats_choose">Choose a PDF</string>
-    <string name="ats_disclosure">Up to 25 MB · checked on the server and not stored</string>
+    <string name="ats_disclosure">Up to 25 MB · checked on this device, never uploaded</string>
+    <string name="ats_device_unreadable">This device couldn\'t read that PDF</string>
+    <string name="ats_server_disclosure">You can check it on the server instead. The file is sent to %1$s, read in memory and not stored. Nothing is sent unless you choose to.</string>
+    <string name="ats_server_send">Check on the server</string>
     <string name="ats_sample">Check a sample file</string>
     <string name="ats_posting">Job posting · optional, adds a keyword match</string>
     <string name="ats_posting_hint">Paste the posting to see which of its terms your resume already has.</string>
