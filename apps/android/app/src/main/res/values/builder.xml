@@ -27,7 +27,6 @@
     <string name="builder_location">Location</string>
     <string name="builder_website">Website</string>
     <string name="builder_letter_body">Letter</string>
-    <string name="builder_letter_hint">Separate paragraphs with a blank line.</string>
     <string name="builder_page_number">Page %1$d</string>
     <string name="builder_preview_failed">The preview could not be updated. The last valid preview is still shown.</string>
     <string name="builder_preview_fonts">Fonts could not be loaded. Connect to the internet once so they can be downloaded, then retry.</string>
@@ -59,8 +58,4 @@
     <string name="conflict_failed">Couldn\'t save your changes. Your edits are still on this device. Try again.</string>
     <string name="conflict_discard_title">Discard your edits?</string>
     <string name="conflict_discard_body">Your changes on this device will be replaced by the saved version.</string>
-    <string name="letter_greeting">Dear {name},</string>
-    <string name="letter_team_greeting">Dear hiring team,</string>
-    <string name="letter_hiring_team">Hiring team</string>
-    <string name="letter_sign_off">Kind regards,</string>
 </resources>

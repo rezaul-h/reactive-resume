@@ -160,38 +160,14 @@ class LetterRemote(private val api: CoverLettersApi, private val raw: RawApi) :
         sessionId: String,
         force: Boolean,
     ): JsonObject = io {
-        fun changed(field: String) =
-            document[field]
-                .takeIf { it != baseline[field] }
-                ?.let { (it as? JsonPrimitive)?.contentOrNull }
-        val request =
-            UpdateCoverLetterRequest(
-                expectedRevision = baseline.getValue("revision").jsonPrimitive.int,
-                name = changed("name"),
-                recipient = changed("recipient"),
-                content = changed("content"),
-                greeting = changed("greeting"),
-                signOff = changed("signOff"),
-                recipientName = changed("recipientName"),
-                recipientCompany = changed("recipientCompany"),
-                letterDate = changed("letterDate"),
-                sessionId = sessionId,
-            )
-        // The letter's own design (Design → Type, Color, Page) travels as raw JSON, like reads.
-        val metadata = document.at("style", "metadata")
         val body =
-            if (metadata == null || metadata == baseline.at("style", "metadata"))
-                json.encodeToJsonElement(request)
-            else
-                JsonObject(
-                    json.encodeToJsonElement(request).jsonObject +
-                        ("metadata" to
-                            JsonObject(
-                                listOf("typography", "design", "page").associateWith {
-                                    metadata.at(it) ?: JsonNull
-                                }
-                            ))
-                )
+            JsonObject(
+                letterUpdateFields(document, baseline) +
+                    mapOf(
+                        "expectedRevision" to baseline.getValue("revision"),
+                        "sessionId" to JsonPrimitive(sessionId),
+                    )
+            )
         raw.send("PUT", "/cover-letters/${document.text("id")}", body.toString())
     }
 

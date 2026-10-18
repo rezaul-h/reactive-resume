@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
@@ -29,8 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
@@ -43,7 +40,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
@@ -87,6 +83,8 @@ fun BuilderScreen(
 ) {
     val state by model.store.state.collectAsStateWithLifecycle()
     val preview by model.preview.collectAsStateWithLifecycle()
+    val letterChanging by model.letterChanging.collectAsStateWithLifecycle()
+    val editingLocked = state.locked || letterChanging
     val online by model.online.collectAsStateWithLifecycle()
     val window = currentWindowAdaptiveInfoV2()
     val directive = calculatePaneScaffoldDirective(window)
@@ -151,7 +149,7 @@ fun BuilderScreen(
                     actions = {
                         IconButton(
                             onClick = model::undo,
-                            enabled = state.canUndo && !state.locked,
+                            enabled = state.canUndo && !editingLocked,
                         ) {
                             Icon(
                                 painterResource(R.drawable.ic_undo),
@@ -160,7 +158,7 @@ fun BuilderScreen(
                         }
                         IconButton(
                             onClick = model::redo,
-                            enabled = state.canRedo && !state.locked,
+                            enabled = state.canRedo && !editingLocked,
                         ) {
                             Icon(
                                 painterResource(R.drawable.ic_redo),
@@ -199,7 +197,7 @@ fun BuilderScreen(
                             panel,
                             model,
                             state.document,
-                            state.locked,
+                            editingLocked,
                             page,
                             // Check's fixes open Write on the field to edit (schema path).
                             openWrite = { field ->
@@ -373,7 +371,7 @@ private fun PanelContent(
         Panel.Page -> page()
         Panel.Write ->
             if (model.kind == "resume") WritePanel(model, document!!, locked)
-            else LetterEditor(model, document!!, locked)
+            else LetterWritePanel(model, document!!, locked)
         Panel.Design -> DesignPanel(model, document!!, locked)
         Panel.Check -> CheckPanel(model, document!!, locked, openWrite)
         Panel.Share -> SharePanel(model, document!!, locked)
@@ -385,28 +383,6 @@ private fun PanelContent(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun LoadingIndicatorBox() = LoadingIndicator()
-
-@Composable
-private fun LetterEditor(model: BuilderModel, document: JsonObject, locked: Boolean) {
-    PanelColumn {
-        Text(
-            stringResource(R.string.builder_letter_body),
-            style = MaterialTheme.typography.titleLarge,
-        )
-        PlainTextEditor(
-            html = (document["content"] as? JsonPrimitive)?.contentOrNull.orEmpty(),
-            label = stringResource(R.string.builder_letter_body),
-            enabled = !locked,
-            onHtml = { html ->
-                model.store.update("content") {
-                    JsonObject(it.jsonObject + ("content" to JsonPrimitive(html)))
-                }
-            },
-            supporting = stringResource(R.string.builder_letter_hint),
-            minLines = 10,
-        )
-    }
-}
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -581,10 +557,18 @@ private fun ExportPanel(model: BuilderModel, ready: Boolean) {
             pendingSave = null
             if (uri != null && file != null)
                 scope.launch {
-                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                        context.contentResolver.openOutputStream(uri)?.use { it.write(file.bytes) }
+                    try {
+                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                            context.contentResolver.openOutputStream(uri)?.use {
+                                it.write(file.bytes)
+                            } ?: error("Could not write file")
+                        }
+                        haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                    } catch (error: kotlinx.coroutines.CancellationException) {
+                        throw error
+                    } catch (_: Exception) {
+                        failed = true
                     }
-                    haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                 }
         }
     fun run(format: ExportFormat, share: Boolean) {
@@ -624,15 +608,13 @@ private fun ExportPanel(model: BuilderModel, ready: Boolean) {
         }
     }
     val formats =
-        if (model.kind == "resume")
-            listOf(
-                ExportFormat.Pdf to R.string.builder_export_pdf,
-                ExportFormat.Docx to R.string.builder_export_docx,
-                ExportFormat.Odt to R.string.builder_export_odt,
-                ExportFormat.Json to R.string.builder_export_json,
-                ExportFormat.Markdown to R.string.builder_export_markdown,
-            )
-        else listOf(ExportFormat.Pdf to R.string.builder_export_pdf)
+        listOf(
+            ExportFormat.Pdf to R.string.builder_export_pdf,
+            ExportFormat.Docx to R.string.builder_export_docx,
+            ExportFormat.Odt to R.string.builder_export_odt,
+            ExportFormat.Json to R.string.builder_export_json,
+            ExportFormat.Markdown to R.string.builder_export_markdown,
+        )
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 96.dp)) {
         Text(
             stringResource(R.string.builder_export_title),
@@ -651,6 +633,7 @@ private fun ExportPanel(model: BuilderModel, ready: Boolean) {
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.padding(16.dp),
             )
+        if (model.kind == "letter") LetterPairExport(model, ready && busy == null)
         formats.forEach { (format, label) ->
             ListItem(
                 headlineContent = { Text(stringResource(label)) },

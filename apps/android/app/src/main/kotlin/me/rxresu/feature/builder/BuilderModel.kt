@@ -10,8 +10,6 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.createBitmap
 import java.io.File
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import java.util.Locale
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
@@ -56,6 +54,7 @@ class BuilderModel(
     private val pageWidthPx: Int,
 ) {
     val writeFocus = MutableStateFlow<String?>(null)
+    val letterChanging = MutableStateFlow(false)
 
     /** Schema path, e.g. sections.experience.items.<id>.company (indices also accepted). */
     fun focusWriteField(path: String) {
@@ -72,10 +71,11 @@ class BuilderModel(
     private suspend fun awaitWriteEdits() {
         richTextJobs.values.toList().joinAll()
         dateJobs.values.toList().joinAll()
-        writeTasks.toList().joinAll()
+        writeTasks.toList().filter { it != currentCoroutineContext()[Job] }.joinAll()
     }
 
     fun undo() {
+        if (letterChanging.value) return
         scope.launch {
             awaitWriteEdits()
             store.undo()
@@ -83,6 +83,7 @@ class BuilderModel(
     }
 
     fun redo() {
+        if (letterChanging.value) return
         scope.launch {
             awaitWriteEdits()
             store.redo()
@@ -163,13 +164,17 @@ class BuilderModel(
     ) {
         // Read the store synchronously. Compose's incoming HTML can lag our previous save by
         // one frame; using that prop would discard the final keystroke during fast typing.
-        val data = store.state.value.document?.get("data") ?: return
+        val document = store.state.value.document ?: return
+        val data = if (kind == "resume") document["data"] ?: return else document
         val baseline = (WriteData.get(data, path) as? JsonPrimitive)?.content ?: return
         richTextJobs.remove(path)?.cancel()
         richTextJobs[path] = scope.launch {
             try {
                 val html = withContext(Dispatchers.Default) { snapshot.htmlForSave() }
-                val current = store.state.value.document?.get("data") ?: return@launch
+                val currentDocument = store.state.value.document ?: return@launch
+                val current =
+                    if (kind == "resume") currentDocument["data"] ?: return@launch
+                    else currentDocument
                 if ((WriteData.get(current, path) as? JsonPrimitive)?.content != baseline)
                     return@launch
                 result(Result.success(html))
@@ -216,6 +221,7 @@ class BuilderModel(
 
     /** Saves what's pending; false when changes stay on this device (offline, conflict, locked). */
     suspend fun savePending(): Boolean {
+        awaitWriteEdits()
         store.flush()
         return !store.pending
     }
@@ -235,17 +241,25 @@ class BuilderModel(
         store.adopt(api { send("GET", path) })
     }
 
-    /**
-     * A letter's template or design link: the server restyles the letter, so its copy is adopted.
-     */
+    /** Letter links and design: flush first, then adopt the server's updated sender/style copy. */
     suspend fun updateLetterDesign(fields: JsonObject) {
-        if (!savePending()) throw UnsavedChanges()
-        val revision = store.state.value.document?.get("revision") ?: return
-        store.replace(
-            api {
-                send("PUT", path, JsonObject(fields + ("expectedRevision" to revision)).toString())
-            }
-        )
+        if (letterChanging.value) throw UnsavedChanges()
+        letterChanging.value = true
+        try {
+            if (!savePending()) throw UnsavedChanges()
+            val revision = store.state.value.document?.get("revision") ?: return
+            store.replace(
+                api {
+                    send(
+                        "PUT",
+                        path,
+                        JsonObject(fields + ("expectedRevision" to revision)).toString(),
+                    )
+                }
+            )
+        } finally {
+            letterChanging.value = false
+        }
     }
 
     /** Restores a version; the server keeps the current state as "Before restore" first. */
@@ -376,6 +390,9 @@ class BuilderModel(
         )
     }
 
+    suspend fun letterFraming(document: JsonObject): JsonObject =
+        core("letter.framing", renderInput(document)).jsonObject
+
     private fun renderInput(document: JsonObject) = renderInput(kind, document, resources)
 
     private suspend fun rasterize(pdf: ByteArray) =
@@ -404,90 +421,66 @@ class BuilderModel(
         }
     }
 
-    /** The current draft as a file, built on device. */
+    /** Include the final rich-text snapshot, including when the export panel opens immediately. */
     suspend fun export(format: ExportFormat): ExportFile {
-        val document = store.state.value.document ?: error("Not loaded")
-        val engine = app.renderer.engine
-        val bytes =
-            if (kind == "letter") app.renderer.render("letter", renderInput(document), images).pdf
-            else {
-                val raw = document.getValue("data")
-                if (format == ExportFormat.Json)
-                    return ExportFile(
-                        exportJson.encodeToString(JsonElement.serializer(), raw).toByteArray(),
-                        fileName(document, format),
-                        format,
-                    )
-                val data =
-                    Json.parseToJsonElement(
-                        engine
-                            .call(
-                                "resume.exportData",
-                                buildJsonObject {
-                                    put("data", raw)
-                                    put("target", "resume")
-                                }
-                                    .toString(),
-                            )
-                            .json ?: "null"
-                    )
-                when (format) {
-                    ExportFormat.Pdf ->
-                        app.renderer
-                            .render("pdf", buildJsonObject { put("data", data) }, images)
-                            .pdf
-                    ExportFormat.Docx ->
-                        app.renderer.export("export.docx", data).blobs.getValue("file")
-                    ExportFormat.Odt ->
-                        app.renderer.export("export.odt", data).blobs.getValue("file")
-                    ExportFormat.Markdown ->
-                        Json.parseToJsonElement(
-                                engine
-                                    .call(
-                                        "resume.markdown",
-                                        buildJsonObject { put("data", data) }.toString(),
-                                    )
-                                    .json!!
-                            )
-                            .jsonPrimitive
-                            .content
-                            .toByteArray()
-                    ExportFormat.Json -> error("unreachable")
-                }
-            }
-        return ExportFile(bytes, fileName(document, format), format)
+        awaitWriteEdits()
+        return exportDocument(store.state.value.document ?: error("Not loaded"), kind, format)
     }
 
-    /** "First-Last-Resume" like the web; falls back to the document's name. */
-    private fun fileName(document: JsonObject, format: ExportFormat): String {
-        fun words(text: String?) =
-            text
-                .orEmpty()
-                .replace(Regex("[\\\\/:*?\"<>|]"), "")
-                .trim()
-                .split(Regex("\\s+"))
-                .filter { it.isNotEmpty() }
-        val name = (document["name"] as? JsonPrimitive)?.contentOrNull
-        val person =
-            if (kind == "resume")
-                words(
-                    document["data"]
-                        ?.jsonObject
-                        ?.get("basics")
-                        ?.jsonObject
-                        ?.get("name")
-                        ?.jsonPrimitive
-                        ?.contentOrNull
-                )
-            else emptyList()
-        val suffix = if (kind == "resume") listOf("Resume") else listOf("Cover", "Letter")
-        val base =
-            if (person.isNotEmpty()) (person + suffix).joinToString("-")
-            else
-                (words(name) + if (kind == "letter") suffix else emptyList())
-                    .joinToString("-")
-                    .ifEmpty { "Resume" }
-        return "$base.${format.extension}"
+    /** The web's pair is two independent PDFs, never a concatenated PDF or archive. */
+    suspend fun exportLetterPair(): List<ExportFile> {
+        awaitWriteEdits()
+        val letter = store.state.value.document ?: error("Not loaded")
+        val resumeId = letter["sourceResumeId"].string ?: error("Choose a resume first")
+        val resume = api { send("GET", "/resumes/$resumeId") }
+        return listOf(
+            exportDocument(resume, "resume", ExportFormat.Pdf),
+            exportDocument(letter, "letter", ExportFormat.Pdf),
+        )
+    }
+
+    private suspend fun exportDocument(
+        document: JsonObject,
+        documentKind: String,
+        format: ExportFormat,
+    ): ExportFile {
+        val letter = documentKind == "letter"
+        val raw = if (letter) document else document.getValue("data")
+        val name = documentFileName(document, documentKind, format)
+        if (format == ExportFormat.Json) {
+            val data = if (letter) letterExportDocument(document) else raw
+            return ExportFile(
+                exportJson.encodeToString(JsonElement.serializer(), data).toByteArray(),
+                name,
+                format,
+            )
+        }
+        val input = renderInput(documentKind, document, resources)
+        if (letter && format == ExportFormat.Pdf)
+            return ExportFile(app.renderer.render("letter", input, images).pdf, name, format)
+        val composed = if (letter) core("letter.compose", input) else raw
+        val data =
+            core(
+                "resume.exportData",
+                buildJsonObject {
+                    put("data", composed)
+                    put("target", if (letter) "cover-letter" else "resume")
+                },
+            )
+        val bytes =
+            when (format) {
+                ExportFormat.Pdf ->
+                    app.renderer.render("pdf", buildJsonObject { put("data", data) }, images).pdf
+                ExportFormat.Docx -> app.renderer.export("export.docx", data).blobs.getValue("file")
+                ExportFormat.Odt -> app.renderer.export("export.odt", data).blobs.getValue("file")
+                ExportFormat.Markdown ->
+                    core("resume.markdown", buildJsonObject { put("data", data) })
+                        .jsonPrimitive
+                        .content
+                        .toByteArray()
+                ExportFormat.Json -> error("unreachable")
+            }
+        return ExportFile(bytes, name, format)
     }
 
     /** Saves what's left and stops; the replay worker sends it later if this device is offline. */
@@ -529,20 +522,29 @@ fun renderInput(kind: String, document: JsonObject, resources: Resources): JsonO
         buildJsonObject {
             put("letter", document)
             putJsonObject("words") {
-                // In the letter's language, like the web (the app's own language today).
-                put("greeting", resources.getString(R.string.letter_greeting))
-                put("teamGreeting", resources.getString(R.string.letter_team_greeting))
-                put("hiringTeam", resources.getString(R.string.letter_hiring_team))
-                put("signOff", resources.getString(R.string.letter_sign_off))
                 (document["letterDate"] as? JsonPrimitive)
                     ?.contentOrNull
                     ?.takeIf { it.isNotBlank() }
                     ?.let {
                         runCatching {
-                            LocalDate.parse(it)
+                            val locale =
+                                Locale.forLanguageTag(
+                                    document.at("style", "metadata", "page", "locale").string
+                                        ?: "en-US"
+                                )
+                            android.icu.text.DateFormat.getDateInstance(
+                                    android.icu.text.DateFormat.LONG,
+                                    locale,
+                                )
+                                .apply {
+                                    timeZone = android.icu.util.TimeZone.getTimeZone("UTC")
+                                }
                                 .format(
-                                    DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
-                                        .withLocale(Locale.getDefault())
+                                    java.util.Date.from(
+                                        LocalDate.parse(it)
+                                            .atTime(12, 0)
+                                            .toInstant(java.time.ZoneOffset.UTC)
+                                    )
                                 )
                         }
                             .getOrNull()
