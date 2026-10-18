@@ -1,0 +1,432 @@
+package me.rxresu.navigation
+
+import androidx.browser.customtabs.CustomTabsIntent
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.*
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
+import androidx.compose.material3.adaptive.layout.*
+import androidx.compose.material3.adaptive.navigationsuite.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation3.runtime.*
+import androidx.navigation3.ui.NavDisplay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
+import me.rxresu.MainViewModel
+import me.rxresu.R
+import me.rxresu.core.Account
+import me.rxresu.feature.applications.ApplicationsScreen
+import me.rxresu.feature.auth.AuthScreen
+import me.rxresu.feature.career.CareerScreen
+import me.rxresu.feature.documents.EmptyState
+import me.rxresu.feature.publicresume.PublicResumeScreen
+import me.rxresu.feature.settings.SettingsScreen
+
+@Serializable private data object Home : NavKey
+
+@Serializable private data object ServerPicker : NavKey
+
+@Serializable private data object SignIn : NavKey
+
+@Serializable private data class Public(val username: String, val slug: String) : NavKey
+
+@Serializable private data class TabRoot(val tab: Int) : NavKey
+
+@Serializable private data object Search : NavKey
+
+@Serializable private data class Placeholder(val title: String) : NavKey
+
+@Composable
+fun AppRoot(model: MainViewModel) {
+    val ui by model.ui.collectAsStateWithLifecycle()
+    val session by model.auth.session.collectAsStateWithLifecycle()
+    val preview by model.previewAccount.collectAsStateWithLifecycle()
+    val link by model.publicLink.collectAsStateWithLifecycle()
+    val browser by model.browser.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val root = rememberNavBackStack(Home)
+    var browserError by remember { mutableStateOf(false) }
+    LaunchedEffect(browser) {
+        browser?.let {
+            try {
+                CustomTabsIntent.Builder().build().launchUrl(context, it.toUri())
+            } catch (_: android.content.ActivityNotFoundException) {
+                browserError = true
+                model.cancel()
+            }
+            model.browser.value = null
+        }
+    }
+    LaunchedEffect(link) {
+        link?.let {
+            if (root.last() != Public(it.username, it.slug)) root.add(Public(it.username, it.slug))
+            model.publicLink.value = null
+        }
+    }
+    NavDisplay(
+        backStack = root,
+        onBack = { if (root.size > 1) root.removeAt(root.lastIndex) },
+        entryProvider =
+            entryProvider {
+                entry<Home> {
+                    val account = preview ?: session?.account
+                    if (account == null) AuthFlow(model, ui)
+                    else
+                        Shell(
+                            account,
+                            session?.origin ?: ui.origin,
+                            model.shortcuts,
+                            model::signOut,
+                        )
+                }
+                entry<Public> {
+                    PublicResumeScreen(it.username, it.slug) { root.removeAt(root.lastIndex) }
+                }
+            },
+    )
+    if (browserError)
+        AlertDialog(
+            onDismissRequest = { browserError = false },
+            confirmButton = {
+                TextButton(onClick = { browserError = false }) {
+                    Text(stringResource(R.string.close))
+                }
+            },
+            text = { Text(stringResource(R.string.network_error)) },
+        )
+}
+
+@Composable
+private fun AuthFlow(model: MainViewModel, ui: me.rxresu.AuthUi) {
+    val stack = rememberNavBackStack(ServerPicker)
+    LaunchedEffect(ui.server) {
+        if (ui.server == null) {
+            while (stack.size > 1) stack.removeAt(stack.lastIndex)
+        } else if (stack.last() != SignIn) stack.add(SignIn)
+    }
+    NavDisplay(
+        backStack = stack,
+        onBack = {
+            model.changeServer()
+            if (stack.size > 1) stack.removeAt(stack.lastIndex)
+        },
+        entryProvider =
+            entryProvider {
+                entry<ServerPicker> {
+                    AuthScreen(
+                        ui.copy(server = null),
+                        model::choose,
+                        model::signIn,
+                        model::changeServer,
+                        model::cancel,
+                    )
+                }
+                entry<SignIn> {
+                    AuthScreen(ui, model::choose, model::signIn, model::changeServer, model::cancel)
+                }
+            },
+    )
+}
+
+@OptIn(
+    ExperimentalMaterial3Api::class,
+    ExperimentalMaterial3ExpressiveApi::class,
+    ExperimentalMaterial3AdaptiveApi::class,
+)
+@Composable
+private fun Shell(account: Account, origin: String, shortcuts: Flow<Int>, signOut: () -> Unit) {
+    val labels =
+        listOf(R.string.documents, R.string.applications, R.string.career, R.string.settings)
+    val icons =
+        listOf(
+            R.drawable.ic_description,
+            R.drawable.ic_work,
+            R.drawable.ic_explore,
+            R.drawable.ic_settings,
+        )
+    val filledIcons =
+        listOf(
+            R.drawable.ic_description_filled,
+            R.drawable.ic_work_filled,
+            R.drawable.ic_explore_filled,
+            R.drawable.ic_settings_filled,
+        )
+    var selected by rememberSaveable { mutableIntStateOf(0) }
+    val documents = rememberNavBackStack(TabRoot(0))
+    val applications = rememberNavBackStack(TabRoot(1))
+    val career = rememberNavBackStack(TabRoot(2))
+    val settings = rememberNavBackStack(TabRoot(3))
+    val stack = listOf(documents, applications, career, settings)[selected]
+    val context = LocalContext.current
+    val snackbar = remember { SnackbarHostState() }
+    val coroutineScope = rememberCoroutineScope()
+    val browserError = stringResource(R.string.network_error)
+    val browser: (String) -> Unit = {
+        try {
+            CustomTabsIntent.Builder().build().launchUrl(context, it.toUri())
+        } catch (_: android.content.ActivityNotFoundException) {
+            coroutineScope.launch { snackbar.showSnackbar(browserError) }
+        }
+    }
+    val placeholder: (String) -> Unit = { stack.add(Placeholder(it)) }
+    val applicationsLabel = stringResource(R.string.applications)
+    val careerLabel = stringResource(R.string.career)
+    val search = stringResource(R.string.search)
+    val newDocument = stringResource(R.string.new_document)
+    LaunchedEffect(shortcuts) {
+        shortcuts.collect { action ->
+            if (action in 0..3) selected = action
+            else {
+                val currentStack = listOf(documents, applications, career, settings)[selected]
+                if (currentStack.last() != Search) currentStack.add(Search)
+            }
+        }
+    }
+    val window = currentWindowAdaptiveInfoV2()
+    val iconOnlyNavigation =
+        LocalDensity.current.fontScale >= 1.5f &&
+            !window.windowSizeClass.isWidthAtLeastBreakpoint(600)
+    NavigationSuiteScaffold(
+        navigationSuiteItems = {
+            labels.forEachIndexed { index, label ->
+                item(
+                    selected = selected == index,
+                    onClick = { selected = index },
+                    icon = {
+                        Icon(
+                            painterResource(
+                                if (selected == index) filledIcons[index] else icons[index]
+                            ),
+                            contentDescription =
+                                if (iconOnlyNavigation) stringResource(label) else null,
+                        )
+                    },
+                    label = if (iconOnlyNavigation) null else ({ Text(stringResource(label)) }),
+                )
+            }
+        },
+        layoutType =
+            if (window.windowSizeClass.isWidthAtLeastBreakpoint(1200))
+                NavigationSuiteType.WideNavigationRailExpanded
+            else NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(window),
+    ) {
+        NavDisplay(
+            backStack = stack,
+            onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
+            entryProvider =
+                entryProvider {
+                    entry<TabRoot> { entry ->
+                        val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+                        Scaffold(
+                            snackbarHost = { SnackbarHost(snackbar) },
+                            modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
+                            topBar = {
+                                LargeFlexibleTopAppBar(
+                                    title = { Text(stringResource(labels[entry.tab])) },
+                                    scrollBehavior = scroll,
+                                    actions = {
+                                        IconButton(
+                                            onClick = {
+                                                if (stack.last() != Search) stack.add(Search)
+                                            }
+                                        ) {
+                                            Icon(painterResource(R.drawable.ic_search), search)
+                                        }
+                                    },
+                                )
+                            },
+                            floatingActionButton = {
+                                if (entry.tab == 0)
+                                    ExtendedFloatingActionButton(
+                                        onClick = { placeholder(newDocument) },
+                                        icon = { Icon(painterResource(R.drawable.ic_add), null) },
+                                        text = { Text(newDocument) },
+                                    )
+                            },
+                        ) { padding ->
+                            Box(Modifier.fillMaxSize().padding(padding)) {
+                                when (entry.tab) {
+                                    0,
+                                    1 ->
+                                        ListDetailPaneScaffold(
+                                            directive = calculatePaneScaffoldDirective(window),
+                                            value =
+                                                calculateThreePaneScaffoldValue(
+                                                    calculatePaneScaffoldDirective(window)
+                                                        .maxHorizontalPartitions,
+                                                    ListDetailPaneScaffoldDefaults
+                                                        .adaptStrategies(),
+                                                    currentDestination =
+                                                        ThreePaneScaffoldDestinationItem<Nothing>(
+                                                            ListDetailPaneScaffoldRole.List,
+                                                            null,
+                                                        ),
+                                                ),
+                                            listPane = {
+                                                AnimatedPane {
+                                                    if (entry.tab == 0)
+                                                        DocumentsScreen(
+                                                            onSearch = {
+                                                                if (stack.last() != Search)
+                                                                    stack.add(Search)
+                                                            },
+                                                            action = { placeholder(newDocument) },
+                                                        )
+                                                    else
+                                                        ApplicationsScreen {
+                                                            placeholder(applicationsLabel)
+                                                        }
+                                                }
+                                            },
+                                            detailPane = {
+                                                AnimatedPane {
+                                                    Box(Modifier.fillMaxSize().padding(24.dp)) {
+                                                        Text(
+                                                            stringResource(
+                                                                if (entry.tab == 0)
+                                                                    R.string.select_document
+                                                                else R.string.select_application
+                                                            ),
+                                                            color =
+                                                                MaterialTheme.colorScheme
+                                                                    .onSurfaceVariant,
+                                                        )
+                                                    }
+                                                }
+                                            },
+                                        )
+                                    2 -> CareerScreen { placeholder(careerLabel) }
+                                    3 ->
+                                        SettingsScreen(
+                                            account,
+                                            origin,
+                                            browser,
+                                            placeholder,
+                                            signOut,
+                                        )
+                                }
+                            }
+                        }
+                    }
+                    entry<Search> {
+                        val query = rememberTextFieldState()
+                        val searchState = rememberSearchBarState()
+                        Scaffold(
+                            topBar = {
+                                TopAppBar(
+                                    title = { Text(search) },
+                                    navigationIcon = {
+                                        IconButton(onClick = { stack.removeAt(stack.lastIndex) }) {
+                                            Icon(
+                                                painterResource(R.drawable.ic_back),
+                                                stringResource(R.string.back),
+                                            )
+                                        }
+                                    },
+                                )
+                            }
+                        ) { padding ->
+                            Column(
+                                Modifier.padding(padding).padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(24.dp),
+                            ) {
+                                val input: @Composable () -> Unit = {
+                                    SearchBarDefaults.InputField(
+                                        textFieldState = query,
+                                        searchBarState = searchState,
+                                        onSearch = {},
+                                        placeholder = {
+                                            Text(stringResource(R.string.search_hint))
+                                        },
+                                    )
+                                }
+                                SearchBar(state = searchState, inputField = input)
+                                ExpandedFullScreenSearchBar(
+                                    state = searchState,
+                                    inputField = input,
+                                ) {
+                                    Text(
+                                        stringResource(R.string.search_empty),
+                                        modifier = Modifier.padding(24.dp),
+                                    )
+                                }
+                                Text(
+                                    stringResource(R.string.search_empty),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    }
+                    entry<Placeholder> { entry ->
+                        Scaffold(
+                            topBar = {
+                                TopAppBar(
+                                    title = { Text(entry.title) },
+                                    navigationIcon = {
+                                        IconButton(onClick = { stack.removeAt(stack.lastIndex) }) {
+                                            Icon(
+                                                painterResource(R.drawable.ic_back),
+                                                stringResource(R.string.back),
+                                            )
+                                        }
+                                    },
+                                )
+                            }
+                        ) { padding ->
+                            Text(
+                                stringResource(R.string.foundation_placeholder),
+                                modifier = Modifier.padding(padding).padding(24.dp),
+                            )
+                        }
+                    }
+                },
+        )
+    }
+}
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+private fun DocumentsScreen(onSearch: () -> Unit, action: () -> Unit) {
+    val query = rememberTextFieldState()
+    val searchState = rememberSearchBarState()
+    LaunchedEffect(searchState.currentValue) {
+        if (searchState.currentValue == SearchBarValue.Expanded) {
+            searchState.animateToCollapsed()
+            onSearch()
+        }
+    }
+    Column {
+        SearchBar(
+            state = searchState,
+            inputField = {
+                SearchBarDefaults.InputField(
+                    textFieldState = query,
+                    searchBarState = searchState,
+                    onSearch = { onSearch() },
+                    placeholder = { Text(stringResource(R.string.search_hint)) },
+                )
+            },
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        )
+        Box(Modifier.weight(1f)) {
+            EmptyState(
+                R.drawable.ic_description,
+                R.string.documents_empty,
+                R.string.documents_description,
+                action,
+            )
+        }
+    }
+}
