@@ -193,7 +193,7 @@ struct ApplicationAIView: View {
   private func workActions(_ item: JSONValue) -> some View {
     ApplicationAIWorkActions(
       data: item["data"] ?? .null, itemID: item["id"]?.string ?? "", workspace: workspace,
-      facts: facts, save: save
+      facts: facts, save: save, rememberEvidence: rememberEvidence
     ) { text in
       await perform {
         _ = try await session.aiAPI?.json(
@@ -207,6 +207,21 @@ struct ApplicationAIView: View {
           ]))
       }
     }
+  }
+  private func rememberEvidence(_ text: String) async -> String? {
+    var id: String?
+    await perform {
+      let fact = try await session.aiAPI?.json(
+        "POST", "/career/facts",
+        body: .object([
+          "applicationId": .null, "category": .string("experience"), "text": .string(text),
+          "source": .object([
+            "kind": .string("manual"), "id": .string(UUID().uuidString), "quote": .string(text),
+          ]),
+        ]))
+      id = fact?["id"]?.string
+    }
+    return id
   }
   private var interviewPicker: some View {
     Picker("Interview", selection: $interview) {
@@ -484,44 +499,14 @@ private struct ApplicationAIWorkActions: View {
   let workspace: JSONValue
   let facts: [JSONValue]
   let save: ([String: JSONValue]) async -> Bool
+  let rememberEvidence: (String) async -> String?
   let remember: (String) async -> Bool
   @State private var remembered = false
   var body: some View {
     switch data["kind"]?.string {
     case "fit":
-      ForEach(Array((data["requirements"]?.array ?? []).enumerated()), id: \.offset) {
-        _, requirement in
-        if let text = requirement["text"]?.string {
-          Picker(
-            "Evidence: " + text,
-            selection: Binding(
-              get: { workspace["evidence"]?[text]?.string ?? "" },
-              set: { id in
-                Task {
-                  var evidence = workspace["evidence"] ?? .object([:])
-                  evidence[text] = id.isEmpty ? nil : .string(id)
-                  _ = await save(["evidence": evidence])
-                }
-              })
-          ) {
-            Text("No Linked Fact").tag("")
-            ForEach(Array(facts.enumerated()), id: \.offset) { _, fact in
-              Text(fact["text"]?.string ?? "Fact").tag(fact["id"]?.string ?? "")
-            }
-          }
-        }
-      }
-      if let ask = data["ask"]?["text"]?.string {
-        Button("Save Suggested Question") {
-          Task {
-            var questions = workspace["questions"]?.array ?? []
-            if !questions.contains(where: { $0["text"]?.string == ask }) {
-              questions.append(.object(["text": .string(ask), "origin": .string("From Fit")]))
-              _ = await save(["questions": .array(questions)])
-            }
-          }
-        }
-      }
+      ApplicationFitActions(
+        data: data, workspace: workspace, facts: facts, save: save, remember: rememberEvidence)
     case "briefing":
       ForEach(Array((data["plan"]?.array ?? []).enumerated()), id: \.offset) { index, row in
         let key = "plan:" + itemID
