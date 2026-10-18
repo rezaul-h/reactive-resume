@@ -99,6 +99,18 @@ extension APITests {
 		#expect(await draft.status == .saved)
 	}
 
+	@Test func streamUpdateRequiredRaisesTheGate() async throws {
+		let server = "https://gate-\(UUID().uuidString.lowercased()).example.org"
+		let api = DocumentAPI(origin: server, credential: .apiKey("key"), session: StubProtocol.session)
+		StubProtocol.requests.withLock { $0 = [] }
+		StubProtocol.handler.withLock {
+			$0 = { _ in (426, Data(#"{"code":"APP_UPDATE_REQUIRED","data":{"minimumBuild":999}}"#.utf8)) }
+		}
+		await #expect(throws: (any Error).self) { try await api.stream("GET", "/agent/threads/t1/stream") { _ in } }
+		#expect(StubProtocol.requests.withLock { $0.first?.value(forHTTPHeaderField: "X-Client") } == AppCompatibility.header)
+		#expect(await CompatibilityStore.shared.answer(origin: server)?.minimum == 999)
+	}
+
 	@Test func conflictCodesAndSaveBodiesFollowEachKind() {
 		let failure = { (code: String, status: Int) in
 			APIError.server(.init(status: status, code: code, message: "", defined: true, body: Data()))

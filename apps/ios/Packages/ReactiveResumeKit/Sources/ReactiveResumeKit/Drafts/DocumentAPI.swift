@@ -10,12 +10,14 @@ public struct DocumentAPI: Sendable {
 	public let origin: String
 	let accountScope: String?
 	let credential: APICredential
+	let session: URLSession
 	let transport: URLSessionTransport
 
 	public init(origin: String, credential: APICredential, session: URLSession = .shared, accountScope: String? = nil) {
 		self.origin = origin
 		self.accountScope = accountScope
 		self.credential = credential
+		self.session = session
 		transport = URLSessionTransport(configuration: .init(session: session))
 	}
 

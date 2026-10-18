@@ -23,10 +23,7 @@ extension DocumentAPI {
     request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
     request.setValue("application/json", forHTTPHeaderField: "Content-Type")
     request.setValue(Locale.preferredLanguages.first ?? "en", forHTTPHeaderField: "Accept-Language")
-    let version =
-      Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0"
-    let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "10"
-    request.setValue("ios/\(version) (\(build))", forHTTPHeaderField: "X-Client")
+    request.setValue(AppCompatibility.header, forHTTPHeaderField: "X-Client")
     let baseRequest = request
     let consentScope = approvedScope
     @Sendable func open(_ request: URLRequest) async throws -> (
@@ -34,7 +31,7 @@ extension DocumentAPI {
     ) {
       if let consentScope { try await AIConsent.shared.check(permit: consentScope) }
       try Task.checkCancellation()
-      let (bytes, response) = try await URLSession.shared.bytes(for: request)
+      let (bytes, response) = try await session.bytes(for: request)
       guard let response = response as? HTTPURLResponse else { throw APIError.invalidResponse }
       if !(200..<300).contains(response.statusCode) {
         var error = Data()
@@ -42,6 +39,8 @@ extension DocumentAPI {
           error.append(byte)
           if error.count >= 65536 { break }
         }
+        // A 426 here must raise the update gate like any other API answer.
+        await AppCompatibility.observe(status: response.statusCode, data: error, url: url)
         return (bytes, response, error)
       }
       return (bytes, response, nil)
