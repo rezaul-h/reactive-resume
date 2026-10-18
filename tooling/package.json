@@ -10,7 +10,8 @@
 		"test:ci": "vitest run --reporter=default --reporter=github-actions --reporter=json --reporter=junit --outputFile.json=reports/vitest-results.json --outputFile.junit=reports/vitest-junit.xml --passWithNoTests",
 		"typecheck": "tsgo --noEmit",
 		"pdf:translations": "tsx locales/generate.ts",
-		"icons:pdf": "tsx icons/phosphor-pdf.ts"
+		"icons:pdf": "tsx icons/phosphor-pdf.ts",
+		"native:stylesheet-catalog": "tsx native/stylesheet-catalog.ts"
 	},
 	"dependencies": {
 		"@reactive-resume/schema": "workspace:*"

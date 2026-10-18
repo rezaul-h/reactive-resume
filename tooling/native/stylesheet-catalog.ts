@@ -1,5 +1,5 @@
 // Regenerate native completion constants from the web semantic CSS contract:
-// pnpm --filter @reactive-resume/tooling exec tsx native/stylesheet-catalog.ts
+// pnpm --filter @reactive-resume/tooling native:stylesheet-catalog
 // Run from repository root; paths below resolve against this file.
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
