@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.provider.Settings
+import android.icu.text.RelativeDateTimeFormatter
 import android.text.format.DateUtils
 import androidx.compose.animation.*
 import androidx.compose.foundation.*
@@ -870,13 +871,7 @@ private fun DocumentGrid(
                                     )
                                     .toInt()
                             resources.getString(R.string.doc_deleted_in_days, days)
-                        } else
-                            DateUtils.getRelativeTimeSpanString(
-                                    doc.updatedAt,
-                                    System.currentTimeMillis(),
-                                    DateUtils.MINUTE_IN_MILLIS,
-                                )
-                                .toString(),
+                        } else relativeTime(doc.updatedAt),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -892,10 +887,16 @@ private fun DocumentGrid(
                         )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         doc.tags.forEach { tag ->
+                            // Tags read as labels, not buttons: tonal fill, no border, never greyed out.
                             SuggestionChip(
-                                onClick = { onAction(doc, "tags") },
-                                enabled = !doc.isLocked && !busy,
+                                onClick = { if (!doc.isLocked && !busy) onAction(doc, "tags") },
                                 label = { Text(tag) },
+                                colors =
+                                    SuggestionChipDefaults.suggestionChipColors(
+                                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                        labelColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    ),
+                                border = null,
                             )
                         }
                     }
@@ -1059,4 +1060,13 @@ private fun EditDocumentSheet(
             }
         }
     }
+}
+
+/** Like the web library: under a minute reads "now" (ICU, locale aware), otherwise minutes/hours/days ago. */
+private fun relativeTime(time: Long): String {
+    val now = System.currentTimeMillis()
+    return if (kotlin.math.abs(now - time) < DateUtils.MINUTE_IN_MILLIS)
+        RelativeDateTimeFormatter.getInstance()
+            .format(RelativeDateTimeFormatter.Direction.PLAIN, RelativeDateTimeFormatter.AbsoluteUnit.NOW)
+    else DateUtils.getRelativeTimeSpanString(time, now, DateUtils.MINUTE_IN_MILLIS).toString()
 }
