@@ -44,11 +44,8 @@
     <string name="opens_browser">Opens in browser</string>
     <string name="public_resume">Public resume</string>
     <string name="back">Back</string>
-    <string name="resume_by">By %1$s</string>
-    <string name="public_placeholder">Resume preview is coming soon.</string>
     <string name="search">Search</string>
     <string name="search_hint">Search documents, threads and actions</string>
-    <string name="search_empty">Your search workspace will appear here.</string>
     <string name="new_document">New document</string>
     <string name="foundation_placeholder">This feature is coming soon.</string>
     <string name="close">Close</string>

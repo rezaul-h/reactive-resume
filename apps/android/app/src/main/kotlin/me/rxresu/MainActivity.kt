@@ -41,7 +41,8 @@ class MainActivity : ComponentActivity() {
                     KeyEvent.KEYCODE_2 -> 1
                     KeyEvent.KEYCODE_3 -> 2
                     KeyEvent.KEYCODE_4 -> 3
-                    KeyEvent.KEYCODE_F -> 4
+                    KeyEvent.KEYCODE_F,
+                    KeyEvent.KEYCODE_K -> 4
                     KeyEvent.KEYCODE_N -> 5
                     else -> null
                 }

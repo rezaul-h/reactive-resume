@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Public resume viewer, ATS checker, template gallery and global search (AND-W6). Copy follows the web. -->
+<resources>
+    <string name="retry">Try again</string>
+
+    <!-- Public resume -->
+    <string name="public_sign_in">Sign in to open shared resumes</string>
+    <string name="public_sign_in_body">Shared resumes open inside your account, where you can report or block them.</string>
+    <string name="public_unavailable">This resume isn\'t shared right now.</string>
+    <string name="public_unavailable_body">If someone sent you this link, ask them for a new one.</string>
+    <string name="public_offline">You\'re offline. This resume opens when you reconnect.</string>
+    <string name="public_blocked">This author is blocked.</string>
+    <string name="public_safety_unreadable">Couldn\'t read your blocked-author settings.</string>
+    <string name="public_blocked_body">Shared resumes stay hidden until your device settings allow them.</string>
+    <string name="public_unblock">Unblock author</string>
+    <string name="public_block">Block this author</string>
+    <string name="public_block_title">Block %1$s?</string>
+    <string name="public_block_body">Their shared resumes stay hidden on this device for this account. You can unblock them from any of their links.</string>
+    <string name="public_block_failed">Couldn\'t save your blocked-author setting. Try again.</string>
+    <string name="public_report">Report shared resume</string>
+    <string name="public_more">More options</string>
+    <string name="public_share">Share</string>
+    <string name="public_download">Download PDF</string>
+    <string name="public_downloading">Downloading…</string>
+    <string name="public_download_failed">Couldn\'t download the PDF. Try again.</string>
+    <string name="public_download_offline">You\'re offline. Try again when you reconnect.</string>
+    <string name="public_view_text">Text</string>
+    <string name="public_view_pages">Pages</string>
+    <string name="public_pages_failed">Couldn\'t show the pages. Try the text view or download the PDF.</string>
+    <string name="public_credit">Made with Reactive Resume, free and open source</string>
+    <string name="public_password_title">This resume is password protected</string>
+    <string name="public_password_body">Enter the password the owner gave you.</string>
+    <string name="public_password">Password</string>
+    <string name="public_unlock">Unlock</string>
+    <string name="public_password_wrong">That password isn\'t right.</string>
+    <string name="public_password_failed">Couldn\'t check the password. Try again.</string>
+
+    <!-- Report -->
+    <string name="report_disclosure">Only the text below and your reason are sent privately to the operator of %1$s for safety review. Remove personal information you don\'t want to share. Reports are deleted with your account.</string>
+    <string name="report_content">Content to report</string>
+    <string name="report_reason">Reason</string>
+    <string name="report_reason_hate">Hate or harassment</string>
+    <string name="report_reason_sexual">Sexual content</string>
+    <string name="report_reason_violence">Violence or abuse</string>
+    <string name="report_reason_dangerous">Dangerous or illegal advice</string>
+    <string name="report_reason_other">Other concern</string>
+    <string name="report_note">Additional details (optional)</string>
+    <string name="report_send">Send report</string>
+    <string name="report_sending">Sending…</string>
+    <string name="report_sent">Report received by your server operator. Thank you.</string>
+    <string name="report_failed">Couldn\'t send the report. Your text is kept; try again.</string>
+
+    <!-- ATS checker -->
+    <string name="ats_checker">ATS Checker</string>
+    <string name="ats_report">Report</string>
+    <string name="ats_headline">Can software read your resume?</string>
+    <string name="ats_intro">Upload a PDF and see the text an applicant tracking system extracts: what\'s missing, what\'s out of order, and how to fix it.</string>
+    <string name="ats_choose">Choose a PDF</string>
+    <string name="ats_disclosure">Up to 25 MB · checked on the server and not stored</string>
+    <string name="ats_sample">Check a sample file</string>
+    <string name="ats_posting">Job posting · optional, adds a keyword match</string>
+    <string name="ats_posting_hint">Paste the posting to see which of its terms your resume already has.</string>
+    <string name="ats_checking">Checking %1$s</string>
+    <string name="ats_step_open">Opening the file</string>
+    <string name="ats_step_read">Reading the text</string>
+    <string name="ats_step_check">Checking layout and content</string>
+    <string name="ats_importing">Importing it into your new resume…</string>
+    <string name="ats_importing_body">The editor opens it so you can fix these in Check.</string>
+    <plurals name="ats_issues">
+        <item quantity="one">%d issue could cost you a match.</item>
+        <item quantity="other">%d issues could cost you a match.</item>
+    </plurals>
+    <string name="ats_no_issues">Nothing here should cost you a match.</string>
+    <string name="ats_score_meaning">The score reflects how reliably text is extracted, not your chances.</string>
+    <plurals name="ats_truncated">
+        <item quantity="one">Only the first page was checked. The rest of the file isn\'t in this report.</item>
+        <item quantity="other">Only the first %d pages were checked. The rest of the file isn\'t in this report.</item>
+    </plurals>
+    <string name="ats_lens_report">Report</string>
+    <string name="ats_lens_page">Original</string>
+    <string name="ats_lens_text">As read</string>
+    <string name="ats_posting_terms">Terms from the posting</string>
+    <string name="ats_posting_none">No specific terms could be pulled out of that job description.</string>
+    <string name="ats_posting_all">Every term the posting stresses is already there.</string>
+    <string name="ats_not_found">Not found:</string>
+    <string name="ats_covered">Already covered:</string>
+    <string name="ats_coverage_note">Counted separately from the parse score. Coverage does not predict anything.</string>
+    <string name="ats_not_scored">%1$s · Not scored</string>
+    <string name="ats_disclaimer">This measures how faithfully software can extract this file\'s text. It does not predict whether an application will be rejected, and no tool can.</string>
+    <string name="ats_another">Check another file</string>
+    <string name="ats_fix">Fix these in the editor</string>
+    <string name="ats_start_blank">Start blank</string>
+    <string name="ats_error_large">That file is too large to check. PDFs up to 25 MB work; imports take up to 10 MB.</string>
+    <string name="ats_error_rate">Too many requests. Try again later.</string>
+    <string name="ats_error_unreadable">That file couldn\'t be read as a PDF.</string>
+    <string name="ats_error_encrypted">This PDF is password protected. Save an unprotected copy and try again.</string>
+    <string name="ats_error_offline">You\'re offline. Connect to check a file.</string>
+    <string name="ats_error_generic">Something went wrong while reading that file. Try again.</string>
+    <string name="ats_error_import">Couldn\'t import the file. Try again from Documents.</string>
+
+    <!-- Templates -->
+    <string name="templates_title">Templates</string>
+    <string name="templates_use">Use this template</string>
+    <string name="templates_new_name">Untitled resume</string>
+    <string name="templates_create_failed">Couldn\'t create the resume. Try again.</string>
+
+    <!-- Global search -->
+    <string name="search_palette_hint">Type a command or search…</string>
+    <string name="search_no_match">No commands match that search.</string>
+    <string name="search_go_to">Go to…</string>
+    <string name="search_conversations">Conversations</string>
+    <string name="search_resume">Resume</string>
+    <string name="search_letter">Cover letter</string>
+    <string name="search_trash">Trash</string>
+    <string name="search_ai">AI providers</string>
+    <string name="search_account_data">Account data</string>
+    <string name="search_kw_documents">Resumes,Cover letters</string>
+    <string name="search_kw_new_document">Create,Import,New resume</string>
+    <string name="search_kw_trash">Deleted</string>
+    <string name="search_kw_ats">Check a PDF,ATS</string>
+    <string name="search_kw_templates">Design,Template</string>
+    <string name="search_kw_applications">Jobs</string>
+    <string name="search_kw_career">Assistant,Threads,Coach</string>
+    <string name="search_kw_settings">Account</string>
+    <string name="search_kw_profile">Name,Email,Username</string>
+    <string name="search_kw_preferences">Theme,Language</string>
+    <string name="search_kw_ai">AI &amp; developer,Integrations</string>
+    <string name="search_kw_api_keys">MCP,Developer</string>
+    <string name="search_kw_account">Export Data,Delete Account</string>
+</resources>

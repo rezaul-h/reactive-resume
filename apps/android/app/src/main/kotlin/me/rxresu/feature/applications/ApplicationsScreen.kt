@@ -43,6 +43,8 @@ fun ApplicationsScreen(
     auth: AuthRepository,
     cache: DocumentCache,
     openDocument: (CreatedDocument) -> Unit,
+    openRequest: String? = null,
+    consumeOpenRequest: () -> Unit = {},
 ) {
     val session by auth.session.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -74,6 +76,16 @@ fun ApplicationsScreen(
         val open: (Application) -> Unit = { application ->
             selectedId = application.id
             if (!expanded) stack.add(ApplicationPage(application.id))
+        }
+        // Global search opens an application by id once the cached rows are in.
+        LaunchedEffect(openRequest, state.rows) {
+            state.rows
+                .find { it.id == openRequest }
+                ?.let {
+                    consumeOpenRequest()
+                    while (stack.size > 1) stack.removeAt(stack.lastIndex)
+                    open(it)
+                }
         }
         Scaffold(
             contentWindowInsets = WindowInsets(0, 0, 0, 0),

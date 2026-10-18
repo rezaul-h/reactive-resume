@@ -41,6 +41,8 @@ fun SettingsScreen(
     placeholder: (String) -> Unit,
     signOut: () -> Unit,
     auth: AuthRepository,
+    openPage: String? = null,
+    consumeOpenPage: () -> Unit = {},
 ) {
     val profileLabel = stringResource(R.string.profile)
     val preferencesLabel = stringResource(R.string.preferences)
@@ -53,6 +55,14 @@ fun SettingsScreen(
                 })
             .collectAsStateWithLifecycle()
     val stack = rememberNavBackStack(SettingsHome)
+    // Global search jumps to a settings page.
+    LaunchedEffect(openPage) {
+        openPage?.let {
+            consumeOpenPage()
+            while (stack.size > 1) stack.removeAt(stack.lastIndex)
+            stack.add(SettingsPage(it))
+        }
+    }
     NavDisplay(
         backStack = stack,
         onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },

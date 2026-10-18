@@ -34,13 +34,17 @@ import me.rxresu.R
 import me.rxresu.core.*
 import me.rxresu.core.Account
 import me.rxresu.feature.applications.ApplicationsScreen
+import me.rxresu.feature.ats.AtsCheckerScreen
 import me.rxresu.feature.auth.AuthScreen
 import me.rxresu.feature.builder.BuilderScreen
 import me.rxresu.feature.career.CareerScreen
 import me.rxresu.feature.documents.*
 import me.rxresu.feature.documents.EmptyState
 import me.rxresu.feature.publicresume.PublicResumeScreen
+import me.rxresu.feature.search.SearchScreen
+import me.rxresu.feature.search.SearchTarget
 import me.rxresu.feature.settings.SettingsScreen
+import me.rxresu.feature.templates.TemplateGalleryScreen
 
 @Serializable private data object Home : NavKey
 
@@ -55,6 +59,10 @@ import me.rxresu.feature.settings.SettingsScreen
 @Serializable private data object Search : NavKey
 
 @Serializable private data object Trash : NavKey
+
+@Serializable private data object AtsChecker : NavKey
+
+@Serializable private data object Templates : NavKey
 
 @Serializable private data class Builder(val id: String, val type: String) : NavKey
 
@@ -109,7 +117,9 @@ internal fun AppContent(model: MainViewModel) {
                         )
                 }
                 entry<Public> {
-                    PublicResumeScreen(it.username, it.slug) { root.removeAt(root.lastIndex) }
+                    PublicResumeScreen(it.username, it.slug, model.auth) {
+                        root.removeAt(root.lastIndex)
+                    }
                 }
             },
     )
@@ -212,6 +222,8 @@ private fun Shell(
     val thumbnails =
         remember(owner?.sessionId) { owner?.let { Thumbnails(app, it, documentResources) } }
     var newRequest by remember { mutableIntStateOf(0) }
+    var openApplication by remember { mutableStateOf<String?>(null) }
+    var settingsPage by remember { mutableStateOf<String?>(null) }
     var dismissRequest by remember { mutableIntStateOf(0) }
     val openDocument: (CreatedDocument) -> Unit = { stack.add(Builder(it.id, it.type)) }
 
@@ -302,6 +314,8 @@ private fun Shell(
                                         model.auth,
                                         model.documentCache,
                                         openDocument,
+                                        openRequest = openApplication,
+                                        consumeOpenRequest = { openApplication = null },
                                     )
                                 } else {
                                     val scroll =
@@ -423,6 +437,8 @@ private fun Shell(
                                                         placeholder,
                                                         signOut,
                                                         model.auth,
+                                                        openPage = settingsPage,
+                                                        consumeOpenPage = { settingsPage = null },
                                                     )
                                             }
                                         }
@@ -477,67 +493,91 @@ private fun Shell(
                                 }
                             }
                             entry<Search> {
-                                if (library != null)
-                                    DocumentsScreen(
-                                        library,
-                                        shared,
-                                        LocalNavAnimatedContentScope.current,
-                                        openDocument,
-                                        onTrash = {},
-                                        onBack = { stack.removeAt(stack.lastIndex) },
-                                        globalSearch = true,
-                                    )
-                                else {
-                                    val query = rememberTextFieldState()
-                                    val searchState = rememberSearchBarState()
-                                    Scaffold(
-                                        topBar = {
-                                            TopAppBar(
-                                                title = { Text(search) },
-                                                navigationIcon = {
-                                                    IconButton(
-                                                        onClick = {
-                                                            stack.removeAt(stack.lastIndex)
-                                                        }
-                                                    ) {
-                                                        Icon(
-                                                            painterResource(R.drawable.ic_back),
-                                                            stringResource(R.string.back),
-                                                        )
+                                val current = owner
+                                if (current != null) {
+                                    val libraryState by
+                                        (library?.state
+                                                ?: remember {
+                                                    kotlinx.coroutines.flow.MutableStateFlow(
+                                                        DocumentsState()
+                                                    )
+                                                })
+                                            .collectAsStateWithLifecycle()
+                                    SearchScreen(
+                                        libraryState.documents,
+                                        model.auth,
+                                        current,
+                                        model.documentCache,
+                                        back = { stack.removeAt(stack.lastIndex) },
+                                    ) { target ->
+                                        stack.removeAt(stack.lastIndex)
+                                        when (target) {
+                                            is SearchTarget.Document ->
+                                                openDocument(target.document)
+                                            is SearchTarget.Application -> {
+                                                openApplication = target.id
+                                                selected = 1
+                                            }
+                                            // Career owns threads (AND-W5); until it takes a thread
+                                            // id, open Career.
+                                            is SearchTarget.Thread -> selected = 2
+                                            is SearchTarget.Action ->
+                                                when (val id = target.id) {
+                                                    "documents" -> selected = 0
+                                                    "new-document" -> {
+                                                        selected = 0
+                                                        while (documents.size > 1) documents
+                                                            .removeAt(documents.lastIndex)
+                                                        newRequest++
                                                     }
-                                                },
-                                            )
+                                                    "trash" -> {
+                                                        selected = 0
+                                                        documents.add(Trash)
+                                                    }
+                                                    "ats" -> stack.add(AtsChecker)
+                                                    "templates" -> stack.add(Templates)
+                                                    "applications" -> selected = 1
+                                                    "career" -> selected = 2
+                                                    else -> {
+                                                        settingsPage =
+                                                            id.removePrefix("settings")
+                                                                .removePrefix(":")
+                                                                .ifEmpty { null }
+                                                        selected = 3
+                                                    }
+                                                }
                                         }
-                                    ) { padding ->
-                                        Column(
-                                            Modifier.padding(padding).padding(16.dp),
-                                            verticalArrangement = Arrangement.spacedBy(24.dp),
-                                        ) {
-                                            val input: @Composable () -> Unit = {
-                                                SearchBarDefaults.InputField(
-                                                    textFieldState = query,
-                                                    searchBarState = searchState,
-                                                    onSearch = {},
-                                                    placeholder = {
-                                                        Text(stringResource(R.string.search_hint))
-                                                    },
-                                                )
-                                            }
-                                            SearchBar(state = searchState, inputField = input)
-                                            ExpandedFullScreenSearchBar(
-                                                state = searchState,
-                                                inputField = input,
-                                            ) {
-                                                Text(
-                                                    stringResource(R.string.search_empty),
-                                                    modifier = Modifier.padding(24.dp),
-                                                )
-                                            }
-                                            Text(
-                                                stringResource(R.string.search_empty),
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            )
-                                        }
+                                    }
+                                }
+                            }
+                            entry<AtsChecker> {
+                                owner?.let { current ->
+                                    AtsCheckerScreen(
+                                        remember(current.sessionId) {
+                                            DiscoverApi(model.auth, current)
+                                        },
+                                        back = { stack.removeAt(stack.lastIndex) },
+                                        openDocument = {
+                                            stack.removeAt(stack.lastIndex)
+                                            openDocument(it)
+                                        },
+                                        startBlank = {
+                                            stack.removeAt(stack.lastIndex)
+                                            newRequest++
+                                        },
+                                    )
+                                }
+                            }
+                            entry<Templates> {
+                                owner?.let { current ->
+                                    TemplateGalleryScreen(
+                                        remember(current.sessionId) {
+                                            DiscoverApi(model.auth, current)
+                                        },
+                                        back = { stack.removeAt(stack.lastIndex) },
+                                    ) {
+                                        stack.removeAt(stack.lastIndex)
+                                        openDocument(it)
                                     }
                                 }
                             }

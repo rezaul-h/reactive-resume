@@ -58,11 +58,11 @@ import me.rxresu.core.*
 import sh.calvin.reorderable.ReorderableColumn
 
 /** How a template lays out the page (packages/schema/src/templates.ts `templateLayouts`). */
-private data class TemplateLayout(val columns: Int, val sidebarSide: String?, val atsSafe: Boolean)
+internal data class TemplateLayout(val columns: Int, val sidebarSide: String?, val atsSafe: Boolean)
 
 private val ONE_COLUMN = TemplateLayout(1, null, true)
 
-private val TEMPLATES =
+internal val TEMPLATES =
     linkedMapOf(
         "azurill" to TemplateLayout(2, "left", false),
         "bronzor" to ONE_COLUMN,
@@ -84,7 +84,7 @@ private val TEMPLATES =
         "smeargle" to ONE_COLUMN,
     )
 
-private fun templateName(id: String) = id.replaceFirstChar { it.titlecase(Locale.ROOT) }
+internal fun templateName(id: String) = id.replaceFirstChar { it.titlecase(Locale.ROOT) }
 
 private enum class DesignTab(val label: Int) {
     Template(R.string.design_template),
@@ -180,7 +180,7 @@ private fun TemplateGroup(model: BuilderModel, data: JsonElement, enabled: Boole
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TemplateFilters(filter: String, onFilter: (String) -> Unit, shown: Int) {
+internal fun TemplateFilters(filter: String, onFilter: (String) -> Unit, shown: Int) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -204,7 +204,7 @@ private fun TemplateFilters(filter: String, onFilter: (String) -> Unit, shown: I
 }
 
 @Composable
-private fun TemplateGrid(
+internal fun TemplateGrid(
     origin: String,
     ids: List<String>,
     current: String?,
