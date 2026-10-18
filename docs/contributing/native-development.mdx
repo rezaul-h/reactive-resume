@@ -106,4 +106,6 @@ Keep API changes additive where possible. Deploy compatible server changes befor
 
 Every user-facing feature change must be tracked for web, iOS and Android. A platform may lag briefly, but document its actual gaps. Resume parsing, PDF rendering, ATS checks and other behavior that must match the web belong in native-core, not independent Swift/Kotlin implementations. Store-policy exceptions need the owner's explicit decision and a release-handoff note.
 
+Account-security settings stay in the server's web settings by design. The apps open them in a browser sheet: password, email, two-factor authentication, passkeys, linked sign-in accounts, connected OAuth apps, API keys and account deletion. The apps sign in as OAuth clients, and Better Auth's session-only endpoints for these settings don't accept OAuth access tokens. A native version would need new bearer-token endpoints limited to the official apps. Don't add native screens for these without an owner decision.
+
 Run the smallest relevant checks, including native-core parity when shared rendering changes. Report builds, host tests, emulator checks and physical-device evidence separately. See the [release handoff](https://github.com/reactive-resume/reactive-resume/blob/main/docs/contributing/mobile-release-handoff.md) before store work.
