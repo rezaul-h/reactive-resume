@@ -18,6 +18,7 @@ struct ApplicationAIView: View {
   @State private var transcriptID: String?
   @State private var question = ""
   @State private var answer = ""
+  @State private var countCharacters = false
   @State private var answerID: String?
   @State private var answerFacts: [JSONValue] = []
   @State private var message = ""
@@ -298,11 +299,36 @@ struct ApplicationAIView: View {
   private var applyFields: some View {
     Group {
       Section("Application Answers") {
+        Text("Keep up to 30 application questions. Use up to 2,000 characters per question and 6,000 per answer.")
+          .font(.caption).foregroundStyle(.secondary)
+        Toggle("Count Characters Instead of Words", isOn: $countCharacters)
+        if (workspace["answers"]?.array ?? []).isEmpty,
+          let sent = saved.first(where: { $0["data"]?["kind"]?.string == "answers" }),
+          let rows = sent["data"]?["answers"]?.array, !rows.isEmpty {
+          Text("Previously sent answers. Reuse creates editable drafts; sent versions stay unchanged.")
+          ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+            VStack(alignment: .leading) {
+              Text(row["question"]?.string ?? "").font(.headline)
+              Text(row["answer"]?.string ?? "")
+            }
+          }
+          Button("Reuse Sent Answers") {
+            Task {
+              await save(["answers": .array(rows.map { row in
+                .object([
+                  "id": .string(UUID().uuidString), "question": row["question"] ?? .string(""),
+                  "answer": row["answer"] ?? .string(""), "factIds": .array([]),
+                ])
+              })])
+            }
+          }.disabled(rows.count > 30)
+        }
         ForEach(Array((workspace["answers"]?.array ?? []).enumerated()), id: \.offset) {
           _, row in
           VStack(alignment: .leading) {
             Text(row["question"]?.string ?? "Question").font(.headline)
             Text(row["answer"]?.string ?? "")
+            Text(answerCount(row["answer"]?.string ?? "")).font(.caption).foregroundStyle(.secondary)
             Button("Edit Answer") {
               answerID = row["id"]?.string
               question = row["question"]?.string ?? ""
@@ -320,6 +346,10 @@ struct ApplicationAIView: View {
         }
         TextField("Question", text: $question, axis: .vertical)
         TextField("Your Answer", text: $answer, axis: .vertical).lineLimit(3...10)
+        Text(answerCount(answer)).font(.caption).foregroundStyle(.secondary)
+        if question.utf16.count > 2000 || answer.utf16.count > 6000 {
+          Text("Shorten the question to 2,000 characters and the answer to 6,000 before saving.").foregroundStyle(.red)
+        }
         Button(answerID == nil ? "Save Answer" : "Update Answer") {
           Task {
             var rows = workspace["answers"]?.array ?? []
@@ -343,7 +373,12 @@ struct ApplicationAIView: View {
               answerFacts = []
             }
           }
-        }.disabled(question.isEmpty)
+        }.disabled(question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+          question.utf16.count > 2000 || answer.utf16.count > 6000 ||
+          (answerID == nil && (workspace["answers"]?.array?.count ?? 0) >= 30))
+        if answerID == nil && (workspace["answers"]?.array?.count ?? 0) >= 30 {
+          Text("You can keep up to 30 application questions.").foregroundStyle(.secondary)
+        }
         if answerID != nil {
           Button("Cancel Editing Answer") {
             answerID = nil
@@ -389,6 +424,10 @@ struct ApplicationAIView: View {
         Button("Mark Submitted") { submit = true }
       }
     }
+  }
+  private func answerCount(_ text: String) -> String {
+    countCharacters ? "\(text.unicodeScalars.count) characters" :
+      "\(text.split(whereSeparator: { $0.isWhitespace }).count) words"
   }
   private func replyChanges(_ item: JSONValue) -> some View {
     VStack(alignment: .leading) {
