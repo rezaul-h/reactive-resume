@@ -87,9 +87,10 @@ import Observation
       do {
         try await api.stream(method, path + suffix, body: body) { [self] part in await consume(part)
         }
-      } catch { self.error = error }
+      } catch { if !Task.isCancelled { self.error = error } }
       busy = false
-      await refresh()
+      // Stop cancels this reader and refreshes itself; a cancelled request here would only report an error.
+      if !Task.isCancelled { await refresh() }
     }
   }
   private func consume(_ part: JSONValue) { transcript.consume(part) }
@@ -99,6 +100,8 @@ import Observation
       _ = try await api.json("DELETE", path + "/run")
       reader?.cancel()
       await reader?.value
+      // The stopped run ends its stream early; that end is not a failure.
+      error = nil
       await refresh()
     } catch { self.error = error }
   }
