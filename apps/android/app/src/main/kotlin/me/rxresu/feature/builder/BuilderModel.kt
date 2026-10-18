@@ -208,6 +208,12 @@ class BuilderModel(
     /** History: a version shown on the page, read-only, instead of the draft. */
     val versionPreview = MutableStateFlow<JsonObject?>(null)
 
+    /**
+     * The open assistant's proposed edits. While pending they show on the page (never saved): the
+     * old text struck through, the new highlighted, as on the web.
+     */
+    val assistantProposals = MutableStateFlow<List<JsonObject>>(emptyList())
+
     /** The signed-in account's API, for Share, History and Check (blocking: call through [api]). */
     val raw
         get() = drafts.raw
@@ -334,11 +340,15 @@ class BuilderModel(
     @OptIn(ExperimentalCoroutinesApi::class)
     private suspend fun previewLoop() {
         var first = true
-        combine(store.state.mapNotNull { it.document }, versionPreview, previewVisible) {
-                document,
-                version,
-                visible ->
-                renderInput(version ?: document).takeIf { visible }
+        combine(
+                store.state.mapNotNull { it.document },
+                versionPreview,
+                previewVisible,
+                assistantProposals,
+            ) { document, version, visible, proposals ->
+                if (!visible) null
+                else if (version != null) renderInput(version)
+                else renderInput(markProposals(document, proposals))
             }
             .filterNotNull()
             .distinctUntilChanged()
@@ -379,6 +389,47 @@ class BuilderModel(
                     }
                 }
             }
+    }
+
+    /** The page as it would read with the pending proposals (web `markProposals`); preview only. */
+    private suspend fun markProposals(document: JsonObject, proposals: List<JsonObject>): JsonObject {
+        if (proposals.isEmpty()) return document
+        return runCatching {
+                val resume = kind == "resume"
+                var value: JsonElement =
+                    if (resume) document.getValue("data") else document["content"] ?: JsonPrimitive("")
+                val states =
+                    core(
+                            if (resume) "proposals.state" else "proposals.stateIn",
+                            buildJsonObject {
+                                put(if (resume) "data" else "value", value)
+                                put("proposals", JsonArray(proposals))
+                            },
+                        )
+                        .jsonArray
+                proposals.forEachIndexed { index, proposal ->
+                    if (states.getOrNull(index)?.jsonPrimitive?.content != "pending") return@forEachIndexed
+                    if (proposal["status"]?.jsonPrimitive?.contentOrNull == "rejected") return@forEachIndexed
+                    val before = proposal["before"]?.jsonPrimitive?.contentOrNull ?: return@forEachIndexed
+                    val after = proposal["after"]?.jsonPrimitive?.contentOrNull ?: return@forEachIndexed
+                    val marked = JsonObject(proposal + ("after" to JsonPrimitive(markChange(before, after))))
+                    val result =
+                        core(
+                                if (resume) "proposals.apply" else "proposals.applyTo",
+                                buildJsonObject {
+                                    put(if (resume) "data" else "value", value)
+                                    put("proposal", marked)
+                                },
+                            )
+                            .jsonObject
+                    if (resume) {
+                        if (result["applied"]?.jsonPrimitive?.booleanOrNull == true)
+                            value = result.getValue("data")
+                    } else (result["value"] as? JsonPrimitive)?.takeIf { it.isString }?.let { value = it }
+                }
+                JsonObject(document + ((if (resume) "data" else "content") to value))
+            }
+            .getOrDefault(document)
     }
 
     private fun record(millis: Long) {
@@ -590,3 +641,32 @@ suspend fun rasterize(
             file.delete()
         }
     }
+
+private const val OLD_TEXT_COLOR = "#7d7b73"
+private const val NEW_TEXT_BACKGROUND = "#d4efd9"
+private val BLOCK = Regex("""^(<(p|li)(?:\s[^>]*)?>)([\s\S]*)(</\2>)$""", RegexOption.IGNORE_CASE)
+private val LEAF_BLOCK = Regex("""<(p|li)(?:\s[^>]*)?>[\s\S]*?</\1>""", RegexOption.IGNORE_CASE)
+
+private fun struck(html: String) = "<s style=\"color: $OLD_TEXT_COLOR\">$html</s>"
+
+private fun highlighted(html: String) = "<mark data-color=\"$NEW_TEXT_BACKGROUND\">$html</mark>"
+
+/** Web `markChange`: the old text struck through, then the new highlighted, inside the passage's block. */
+internal fun markChange(before: String, after: String): String {
+    // An addition keeps the passage and adds a block after it: only the new block is marked.
+    if (after.startsWith(before) && after.length > before.length) {
+        val added = after.substring(before.length)
+        val marked =
+            LEAF_BLOCK.replace(added) { block ->
+                BLOCK.matchEntire(block.value)?.let {
+                    it.groupValues[1] + highlighted(it.groupValues[3]) + it.groupValues[4]
+                } ?: block.value
+            }
+        return before + if (marked == added) highlighted(added) else marked
+    }
+    val old = BLOCK.matchEntire(before)
+    val next = BLOCK.matchEntire(after)
+    if (old == null || next == null) return "${struck(before)} ${highlighted(after)}"
+    return old.groupValues[1] + struck(old.groupValues[3]) + " " + highlighted(next.groupValues[3]) +
+        old.groupValues[4]
+}

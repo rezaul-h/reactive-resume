@@ -51,10 +51,15 @@ class AgentRepository(private val auth: AuthRepository, val owner: Session) {
         call("GET", "/ai-providers")?.jsonArray?.mapNotNull { it as? JsonObject }.orEmpty()
 
     /** The provider replies use: managed first, else the first enabled and tested one. */
-    suspend fun usableProvider(): JsonObject? =
+    suspend fun usableProvider(): JsonObject? = usableProviders().firstOrNull()
+
+    /** Providers a conversation can run on: managed first, then enabled and tested ones. */
+    suspend fun usableProviders(): List<JsonObject> =
         providers().let { list ->
-            list.firstOrNull { it.bool("managed") }
-                ?: list.firstOrNull { it.bool("enabled") && it.string("testStatus") == "success" }
+            list.filter { it.bool("managed") } +
+                list.filter {
+                    !it.bool("managed") && it.bool("enabled") && it.string("testStatus") == "success"
+                }
         }
 
     suspend fun threads(): List<JsonObject> =

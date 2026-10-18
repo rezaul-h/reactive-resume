@@ -77,6 +77,7 @@ fun ThreadView(
     readOnly: Boolean = false,
     empty: @Composable () -> Unit = {},
     extraPart: @Composable (message: JsonObject, part: JsonObject) -> Boolean = { _, _ -> false },
+    onSwitchModel: (() -> Unit)? = null,
 ) {
     val list = rememberLazyListState()
     val messages = model.messages
@@ -133,7 +134,7 @@ fun ThreadView(
                         extraPart = extraPart,
                     )
                 }
-                item(key = "footer") { ThreadFooter(model, providerLabel) }
+                item(key = "footer") { ThreadFooter(model, providerLabel, onSwitchModel) }
             }
         Composer(model, chips, disclosure, readOnly || document?.locked == true)
     }
@@ -143,7 +144,11 @@ fun ThreadView(
 }
 
 @Composable
-private fun ThreadFooter(model: ThreadModel, providerLabel: String) {
+private fun ThreadFooter(
+    model: ThreadModel,
+    providerLabel: String,
+    onSwitchModel: (() -> Unit)?,
+) {
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     val you = stringResource(R.string.assistant_you)
@@ -197,8 +202,15 @@ private fun ThreadFooter(model: ThreadModel, providerLabel: String) {
                             color = MaterialTheme.colorScheme.onErrorContainer,
                             style = MaterialTheme.typography.bodyMedium,
                         )
-                        FilledTonalButton(onClick = model::retry) {
-                            Text(stringResource(R.string.retry))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FilledTonalButton(onClick = model::retry) {
+                                Text(stringResource(R.string.retry))
+                            }
+                            onSwitchModel?.let {
+                                TextButton(onClick = it) {
+                                    Text(stringResource(R.string.assistant_switch_model))
+                                }
+                            }
                         }
                     }
                 }

@@ -176,10 +176,35 @@ fun BuilderAssistantSheet(
                 else it.string("coverLetterId") == model.id
             }
     }
+    var providers by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
+    var modelMenu by remember { mutableStateOf(false) }
     LaunchedEffect(owner.sessionId) {
-        runCatching { provider = repo.usableProvider() }
+        runCatching {
+            providers = repo.usableProviders()
+            provider = providers.firstOrNull()
+        }
         providerChecked = true
         runCatching { reload() }
+    }
+    // A conversation runs on its own connection; one switched off or removed moves to the default.
+    LaunchedEffect(threadId, threads, providers) {
+        val chosen = threads.firstOrNull { it.string("id") == threadId }?.string("aiProviderId")
+        providers.firstOrNull { it.string("id") == chosen }?.let { provider = it }
+    }
+    val switchFailed = stringResource(R.string.assistant_switch_failed)
+    fun chooseProvider(next: JsonObject) {
+        provider = next
+        val id = threadId ?: return
+        scope.launch {
+            try {
+                repo.update(id, aiProviderId = next.string("id"))
+                reload()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                snackbar.showSnackbar(switchFailed)
+            }
+        }
     }
     val name = (document?.get("name") as? JsonPrimitive)?.contentOrNull.orEmpty()
     val locked = state.locked
@@ -234,6 +259,9 @@ fun BuilderAssistantSheet(
         }
     }
 
+    DisposableEffect(model) { onDispose { model.assistantProposals.value = emptyList() } }
+    LaunchedEffect(threadId) { if (threadId == null) model.assistantProposals.value = emptyList() }
+
     ModalBottomSheet(
         onDismissRequest = onClose,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -248,6 +276,54 @@ fun BuilderAssistantSheet(
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.weight(1f),
                 )
+                if (providers.isNotEmpty())
+                    Box {
+                        TextButton(
+                            onClick = { modelMenu = true },
+                            modifier = Modifier.widthIn(max = 160.dp),
+                        ) {
+                            Text(
+                                provider?.string("model") ?: providerLabel,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                style = MaterialTheme.typography.labelMedium,
+                            )
+                        }
+                        val openProviders = LocalOpenAiProviders.current
+                        DropdownMenu(modelMenu, { modelMenu = false }) {
+                            providers.forEach { item ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Column {
+                                            Text(item.string("label").orEmpty())
+                                            Text(
+                                                item.string("model").orEmpty(),
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
+                                    },
+                                    trailingIcon = {
+                                        if (item.string("id") == provider?.string("id"))
+                                            Icon(painterResource(R.drawable.ic_check), null)
+                                    },
+                                    onClick = {
+                                        modelMenu = false
+                                        chooseProvider(item)
+                                    },
+                                )
+                            }
+                            HorizontalDivider()
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.assistant_connect_another)) },
+                                onClick = {
+                                    modelMenu = false
+                                    onClose()
+                                    openProviders()
+                                },
+                            )
+                        }
+                    }
                 IconButton(
                     onClick = {
                         threadId = null
@@ -301,6 +377,30 @@ fun BuilderAssistantSheet(
                         remember(current) {
                             ThreadModel(repo, current, scope, initialContext).also { it.load() }
                         }
+                    // Pending proposals show on the page while the assistant is open (web).
+                    LaunchedEffect(thread) {
+                        snapshotFlow {
+                                thread.messages.flatMap { message ->
+                                    message
+                                        .parts()
+                                        .filter {
+                                            it.string("type") == "tool-propose_edits" &&
+                                                it.string("state") == "output-available"
+                                        }
+                                        .flatMap { part ->
+                                            ((part["output"] as? JsonObject)?.get("edits") as? JsonArray)
+                                                ?.mapNotNull { it as? JsonObject }
+                                                .orEmpty()
+                                                .map { edit ->
+                                                    edit.string("id")?.let { thread.editStatuses[it] }
+                                                        ?.let { JsonObject(edit + ("status" to JsonPrimitive(it))) }
+                                                        ?: edit
+                                                }
+                                        }
+                                }
+                            }
+                            .collect { model.assistantProposals.value = it }
+                    }
                     LaunchedEffect(thread, pendingPrompt) {
                         pendingPrompt?.let {
                             pendingPrompt = null
@@ -330,6 +430,7 @@ fun BuilderAssistantSheet(
                             if (model.kind == "letter") me.rxresu.core.safety.ReportSource.Letter
                             else me.rxresu.core.safety.ReportSource.Assistant,
                         modifier = Modifier.weight(1f),
+                        onSwitchModel = { modelMenu = true }.takeIf { providers.isNotEmpty() },
                     )
                 }
             }

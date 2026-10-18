@@ -169,4 +169,7 @@
     <string name="writing_working">What\'s working</string>
     <string name="writing_opinion">A model\'s opinion, not a verdict. It can be wrong.</string>
     <string name="writing_again">Run again</string>
+    <string name="assistant_switch_model">Switch model</string>
+    <string name="assistant_switch_failed">Couldn\'t switch models.</string>
+    <string name="assistant_connect_another">Connect another…</string>
 </resources>
