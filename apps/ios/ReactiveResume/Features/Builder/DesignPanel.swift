@@ -565,11 +565,11 @@ private struct AdvancedSection: View {
 					step: 1, unit: "pt")
 				NumberRow(
 					label: "Spacing (Horizontal)", value: source.number("page", "gapX"),
-					range: 0...100,
+					range: 0...Double.greatestFiniteMagnitude,
 					step: 1, unit: "pt")
 				NumberRow(
 					label: "Spacing (Vertical)", value: source.number("page", "gapY"),
-					range: 0...100,
+					range: 0...Double.greatestFiniteMagnitude,
 					step: 1, unit: "pt")
 				Toggle("Hide Section Icons", isOn: source.bool("page", "hideSectionIcons"))
 				Button("Reset Design Defaults", systemImage: "arrow.counterclockwise") {
