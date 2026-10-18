@@ -28,7 +28,7 @@ struct PreviewPane: View {
 				ProgressView()
 			}
 		}
-		.task(id: "\(preview.revision):\(focusRequest?.id.uuidString ?? "")") { reveal() }
+		.task(id: "\(preview.revision):\(focusRequest?.id.uuidString ?? "")") { await reveal() }
 		.overlay(alignment: .top) { notices.padding() }
 		.overlay(alignment: .bottom) {
 			if preview.pdf != nil { controls.padding(.bottom, 12) }
@@ -47,7 +47,7 @@ struct PreviewPane: View {
 						of: "/", with: "~1")
 				}.joined(separator: "/"))
 	}
-	private func reveal() {
+	private func reveal() async {
 		guard let request = focusRequest, let draft, let data = draft.content else { return }
 		var path = request.path.split(separator: "/").map {
 			String($0).replacingOccurrences(of: "~1", with: "/").replacingOccurrences(of: "~0", with: "~")
@@ -65,7 +65,13 @@ struct PreviewPane: View {
 				&& ResumeWriteModel.value(data, at: Array(path.prefix(base.count)))
 					== ResumeWriteModel.value(data, at: base)
 		}.sorted { $0.width * $0.height < $1.width * $1.height }.first
-		if let target { controller.show(target) }
+		guard let target else { return }
+		// Show on Page opens this tab fresh; the first layout pass would undo an earlier scroll.
+		for _ in 0..<20 where controller.view?.window == nil || controller.view?.bounds.isEmpty != false {
+			try? await Task.sleep(for: .milliseconds(50))
+		}
+		try? await Task.sleep(for: .milliseconds(50))
+		controller.show(target)
 	}
 
 	@ViewBuilder private var notices: some View {
