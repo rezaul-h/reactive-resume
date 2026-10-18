@@ -58,8 +58,6 @@ private sealed interface Load {
     ) : Load
 }
 
-private val SAFE_LINK = Regex("^(https?:|mailto:|tel:)", RegexOption.IGNORE_CASE)
-
 /**
  * A shared resume opened from an App Link, read from the link's server. Recruiter view: the owner's
  * name leads, the resume reflows as native text (or the exact pages), and Download PDF is the one
@@ -466,7 +464,7 @@ private fun ReflowText(data: JsonObject, ready: Load.Ready) {
     val accent = readableAccent(data.at("metadata", "design", "colors", "primary").string)
     val body = MaterialTheme.typography.bodyLarge.copy(color = ink, fontSize = 15.sp)
     val open: (String) -> Unit = {
-        if (SAFE_LINK.containsMatchIn(it)) runCatching { uri.openUri(it) }
+        uri.openUri(it)
     }
     @Composable
     fun Rich(html: String) {

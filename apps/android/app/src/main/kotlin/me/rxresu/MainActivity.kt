@@ -7,7 +7,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalUriHandler
 import me.rxresu.navigation.AppRoot
+import me.rxresu.ui.SafeUriHandler
 import me.rxresu.ui.theme.ReactiveResumeTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,7 +22,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         DebugPreview.account(intent)?.let { model.preview(it) }
         if (savedInstanceState == null) intent.dataString?.let { model.openLink(it) }
-        setContent { ReactiveResumeTheme { AppRoot(model) } }
+        setContent {
+            val links = LocalUriHandler.current
+            val safe = remember(links) { SafeUriHandler(links) }
+            CompositionLocalProvider(LocalUriHandler provides safe) { ReactiveResumeTheme { AppRoot(model) } }
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
