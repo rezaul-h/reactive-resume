@@ -93,10 +93,13 @@ struct AgentThreadsView: View {
   }
   private func load() async {
     guard let api = session.aiAPI else { return }
-    busy = true
+    let cache = session.careerCache
+    if threads.isEmpty { threads = await cache?.read("threads")?.array ?? [] }
+    busy = threads.isEmpty
     defer { busy = false }
     do {
       threads = try await api.json("GET", "/agent/threads").array ?? []
+      try? await cache?.write(.array(threads), key: "threads")
       error = nil
       creationUncertain = false
     } catch { self.error = AIErrorText.describe(error) }
