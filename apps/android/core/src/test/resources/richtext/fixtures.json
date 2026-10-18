@@ -1,0 +1,275 @@
+[
+	{
+		"name": "empty",
+		"html": "",
+		"normalized": "",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "paragraph",
+		"html": "<p>Hello</p>",
+		"normalized": "<p>Hello</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "entities",
+		"html": "<p>A &amp; B &lt; C&nbsp;D</p>",
+		"normalized": "<p>A &amp; B &lt; C&nbsp;D</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "unicode",
+		"html": "<p>Résumé 👩🏽‍💻 العربية 中文</p>",
+		"normalized": "<p>Résumé 👩🏽‍💻 العربية 中文</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "bold",
+		"html": "<p><strong>Bold</strong> text</p>",
+		"normalized": "<p><strong>Bold</strong> text</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "italic",
+		"html": "<p><em>Italic</em></p>",
+		"normalized": "<p><em>Italic</em></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "decorations",
+		"html": "<p><u>Underline</u> <s>Strike</s></p>",
+		"normalized": "<p><u>Underline</u> <s>Strike</s></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "code",
+		"html": "<p><code>count()</code></p>",
+		"normalized": "<p><code>count()</code></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "combined",
+		"html": "<p><strong><em>Both</em></strong></p>",
+		"normalized": "<p><strong><em>Both</em></strong></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "link",
+		"html": "<p><a href=\"https://example.org?a=1&amp;b=2\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Site</a></p>",
+		"normalized": "<p><a href=\"https://example.org?a=1&amp;b=2\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Site</a></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "heading-1",
+		"html": "<h1>Heading</h1>",
+		"normalized": "<h1>Heading</h1>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "heading-2",
+		"html": "<h2>Heading</h2>",
+		"normalized": "<h2>Heading</h2>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "heading-3",
+		"html": "<h3>Heading</h3>",
+		"normalized": "<h3>Heading</h3>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "heading-4",
+		"html": "<h4>Heading</h4>",
+		"normalized": "<h4>Heading</h4>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "heading-5",
+		"html": "<h5>Heading</h5>",
+		"normalized": "<h5>Heading</h5>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "heading-6",
+		"html": "<h6>Heading</h6>",
+		"normalized": "<h6>Heading</h6>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "break",
+		"html": "<p>First<br>Second</p>",
+		"normalized": "<p>First<br>Second</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "paragraphs",
+		"html": "<p>One</p><p>Two</p>",
+		"normalized": "<p>One</p><p>Two</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "empty-paragraph",
+		"html": "<p></p>",
+		"normalized": "",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "list",
+		"html": "<ul><li><p>One</p></li><li><p>Two</p></li></ul>",
+		"normalized": "<ul><li>One</li><li>Two</li></ul>",
+		"iosReason": "<ul>",
+		"androidReason": null
+	},
+	{
+		"name": "nested-list",
+		"html": "<ul><li><p>One</p><ol><li><p>Nested</p></li></ol></li></ul>",
+		"normalized": "<ul><li>One<ol><li>Nested</li></ol></li></ul>",
+		"iosReason": "<ul>",
+		"androidReason": null
+	},
+	{
+		"name": "ordered-start",
+		"html": "<ol start=\"3\"><li><p>Third</p></li></ol>",
+		"normalized": "<ol start=\"3\"><li>Third</li></ol>",
+		"iosReason": "<ol>",
+		"androidReason": null
+	},
+	{
+		"name": "blockquote",
+		"html": "<blockquote><p>Quote</p></blockquote>",
+		"normalized": "<blockquote><p>Quote</p></blockquote>",
+		"iosReason": "<blockquote>",
+		"androidReason": "<blockquote>"
+	},
+	{
+		"name": "rule",
+		"html": "<p>Before</p><hr><p>After</p>",
+		"normalized": "<p>Before</p><hr><p>After</p>",
+		"iosReason": "<hr>",
+		"androidReason": "<hr>"
+	},
+	{
+		"name": "color",
+		"html": "<p><span style=\"color: rgb(220, 38, 38);\">Red</span></p>",
+		"normalized": "<p><span style=\"color: #dc2626\">Red</span></p>",
+		"iosReason": "<span>",
+		"androidReason": null
+	},
+	{
+		"name": "highlight",
+		"html": "<p><mark>Yellow</mark></p>",
+		"normalized": "<p><span style=\"background-color: #ffff00\">Yellow</span></p>",
+		"iosReason": "<mark>",
+		"androidReason": null
+	},
+	{
+		"name": "alignment",
+		"html": "<p style=\"text-align: center;\">Centered</p>",
+		"normalized": "<p style=\"text-align: center\">Centered</p>",
+		"iosReason": "style",
+		"androidReason": null
+	},
+	{
+		"name": "indent",
+		"html": "<p data-indent=\"2\" style=\"margin-inline-start: 48px;\">Indent</p>",
+		"normalized": "<p data-indent=\"2\" style=\"margin-inline-start: 48px;\">Indent</p>",
+		"iosReason": "data-indent",
+		"androidReason": "data-indent"
+	},
+	{
+		"name": "literal-whitespace",
+		"html": "<p data-resume-whitespace=\"preserve\">  A\t B\n C</p>",
+		"normalized": "<p data-resume-whitespace=\"preserve\">  A\t B\n C</p>",
+		"iosReason": "Literal whitespace",
+		"androidReason": "Literal whitespace"
+	},
+	{
+		"name": "table",
+		"html": "<table><tbody><tr><td colspan=\"1\" rowspan=\"1\"><p>Cell</p></td></tr></tbody></table>",
+		"normalized": "<table><tbody><tr><td colspan=\"1\" rowspan=\"1\"><p>Cell</p></td></tr></tbody></table>",
+		"iosReason": "<table>",
+		"androidReason": "<table>"
+	},
+	{
+		"name": "foreign-image",
+		"html": "<p><img src=\"https://example.org/photo.png\"></p>",
+		"normalized": "<p><img src=\"https://example.org/photo.png\"></p>",
+		"iosReason": "<img>",
+		"androidReason": "<img>"
+	},
+	{
+		"name": "unsafe-link",
+		"html": "<p><a href=\"javascript:alert(1)\">Unsafe</a></p>",
+		"normalized": "<p><a href=\"javascript:alert(1)\">Unsafe</a></p>",
+		"iosReason": "link address",
+		"androidReason": "link address"
+	},
+	{
+		"name": "web-authored-paragraph",
+		"html": "<p data-resume-whitespace=\"preserve\">Ordinary typed text</p>",
+		"normalized": "<p>Ordinary typed text</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "web-authored-list",
+		"html": "<ul><li><p data-resume-whitespace=\"preserve\">Typed item</p></li></ul>",
+		"normalized": "<ul><li>Typed item</li></ul>",
+		"iosReason": "<ul>",
+		"androidReason": null
+	},
+	{
+		"name": "literal-spaces",
+		"html": "<p data-resume-whitespace=\"preserve\">A  B</p>",
+		"normalized": "",
+		"iosReason": "Literal whitespace",
+		"androidReason": "Literal whitespace"
+	},
+	{
+		"name": "link-title",
+		"html": "<p><a href=\"https://example.org\" title=\"Label\">Site</a></p>",
+		"normalized": "",
+		"iosReason": "title",
+		"androidReason": "title"
+	},
+	{
+		"name": "link-target",
+		"html": "<p><a href=\"https://example.org\" target=\"_self\">Site</a></p>",
+		"normalized": "",
+		"iosReason": "target",
+		"androidReason": "target"
+	},
+	{
+		"name": "ordered-zero",
+		"html": "<ol start=\"0\"><li><p>Zero</p></li></ol>",
+		"normalized": "",
+		"iosReason": "<ol>",
+		"androidReason": "round-trip"
+	},
+	{
+		"name": "table-like-import",
+		"html": "<div>Imported</div>",
+		"normalized": "",
+		"iosReason": "<div>",
+		"androidReason": "<div>"
+	}
+]

@@ -23,6 +23,11 @@ kotlin {
 }
 
 dependencies {
+    api(platform(libs.compose.bom))
+    api(libs.compose.ui)
+    api(libs.material3)
+    api(libs.rich.editor)
+    implementation(libs.jsoup)
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)

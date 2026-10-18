@@ -10,6 +10,7 @@ let package = Package(
 		.library(name: "ReactiveResumeKit", targets: ["ReactiveResumeKit"]),
 	],
 	dependencies: [
+		.package(url: "https://github.com/scinfu/SwiftSoup", exact: "2.14.3"),
 		// Pinned exactly: the versions API-N1 verified against the committed spec.
 		.package(url: "https://github.com/apple/swift-openapi-generator", exact: "1.14.1"),
 		.package(url: "https://github.com/apple/swift-openapi-runtime", exact: "1.13.1"),
@@ -22,6 +23,7 @@ let package = Package(
 		.target(
 			name: "ReactiveResumeKit",
 			dependencies: [
+				.product(name: "SwiftSoup", package: "SwiftSoup"),
 				.product(name: "OpenAPIRuntime", package: "swift-openapi-runtime"),
 				.product(name: "OpenAPIURLSession", package: "swift-openapi-urlsession"),
 				.product(name: "HTTPTypes", package: "swift-http-types"),

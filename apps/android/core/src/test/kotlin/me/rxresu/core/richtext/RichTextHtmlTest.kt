@@ -1,0 +1,56 @@
+package me.rxresu.core.richtext
+
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.font.FontWeight
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.contentOrNull
+import org.junit.Assert.*
+import org.junit.Test
+
+class RichTextHtmlTest {
+    @Test fun sharedWebFixtures() {
+        val resource = javaClass.getResource("/richtext/fixtures.json")!!
+        val fixtures = Json.parseToJsonElement(resource.readText()).jsonArray
+        val failures = mutableListOf<String>()
+        for (fixture in fixtures) {
+            try {
+                val row = fixture.jsonObject
+                val name = row.getValue("name").jsonPrimitive.content
+                val html = row.getValue("html").jsonPrimitive.content
+                val reason = row.getValue("androidReason").jsonPrimitive.contentOrNull
+                val field = RichTextHtml.fromHtml(html)
+                if (reason != null) {
+                    assertTrue("$name: $field", field is RichTextImport.ReadOnly)
+                    assertTrue(name, (field as RichTextImport.ReadOnly).reasons.any { it.contains(reason) })
+                    assertEquals(name, html, field.originalHtml)
+                } else {
+                    assertTrue("$name: $field", field is RichTextImport.Editable)
+                    field as RichTextImport.Editable
+                    assertEquals(name, row.getValue("normalized").jsonPrimitive.content, field.toHtml())
+                    assertEquals("Untouched $name", html, field.htmlForSave())
+                }
+            } catch (failure: AssertionError) { failures += failure.message.orEmpty() }
+        }
+        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    @Test fun nativeEditReachesHtml() {
+        val field = RichTextHtml.fromHtml("<p>After</p>") as RichTextImport.Editable
+        field.state.addSpanStyle(SpanStyle(fontWeight = FontWeight.Bold), TextRange(0, 5))
+        assertEquals("<p><strong>After</strong></p>", field.htmlForSave())
+        field.state.setText("A  B")
+        assertEquals("<p data-resume-whitespace=\"preserve\"><strong>A  B</strong></p>", field.htmlForSave())
+    }
+
+    @Test fun guardStaysLocalToField() {
+        val html = "<p data-indent=\"2\">Preserve exactly</p>"
+        val unsupported = RichTextHtml.fromHtml(html) as RichTextImport.ReadOnly
+        assertEquals(html, unsupported.originalHtml)
+        assertTrue(unsupported.reasons.any { it.contains("data-indent") })
+        assertTrue(RichTextHtml.fromHtml("<p>Other field</p>") is RichTextImport.Editable)
+    }
+}
