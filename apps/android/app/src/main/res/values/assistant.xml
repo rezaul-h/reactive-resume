@@ -43,6 +43,7 @@
     <string name="assistant_accept_all">Accept all</string>
     <string name="assistant_accept">Accept</string>
     <string name="assistant_reject">Reject</string>
+    <!-- Status: the assistant's proposed change was applied to the document. -->
     <string name="assistant_applied">Applied</string>
     <string name="assistant_rejected">Rejected</string>
     <string name="assistant_out_of_date">Out of date: the text has changed since.</string>
@@ -96,6 +97,7 @@
     <string name="consent_data_test">Your server sends a test prompt and the saved API key to this provider.</string>
     <string name="consent_data_recording">Your recording is uploaded through your server to this transcription provider. It can contain personal information.</string>
     <string name="consent_data_speech">The text to read aloud is sent through your server to this speech provider. It can contain personal information.</string>
+    <!-- Search terms = words sent to a web search service. -->
     <string name="consent_web">If web access is used, links and search terms also go to %1$s and the sites being read.</string>
     <string name="consent_schedule">This enables recurring processing while the schedule is on, using your server\'s selected providers. Turn the schedule off to stop future runs.</string>
     <string name="consent_retention">Provider retention and use follow its privacy policy. Declining prevents this operation and leaves other app features available.</string>
@@ -164,6 +166,7 @@
     <string name="writing_run">Review writing</string>
     <string name="writing_nothing">Add a summary or describe a role first; there\'s nothing to review yet.</string>
     <string name="writing_high">High</string>
+    <!-- Impact level of a writing suggestion (high / medium / low). -->
     <string name="writing_medium">Medium</string>
     <string name="writing_low">Low</string>
     <string name="writing_working">What\'s working</string>

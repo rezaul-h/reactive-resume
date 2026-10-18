@@ -58,6 +58,7 @@
     <string name="bw_picture_current">Current resume picture</string>
     <string name="bw_picture_address">Picture address</string>
     <string name="bw_picture_show">Show picture</string>
+    <!-- Label: how the picture fits its frame (cover / contain). -->
     <string name="bw_picture_fit">Fit</string>
     <string name="bw_picture_size">Size (pt)</string>
     <string name="bw_picture_rotation">Rotation (degrees)</string>

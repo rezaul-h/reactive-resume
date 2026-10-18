@@ -13,6 +13,7 @@
     <string name="cr_amount">Amount</string>
     <string name="cr_an_hour">%1$s an hour</string>
     <string name="cr_any">Any</string>
+    <!-- A job application (not software). -->
     <string name="cr_application">Application</string>
     <string name="cr_ask_both">ask both</string>
     <string name="cr_ask_company">ask %1$s</string>
@@ -44,6 +45,7 @@
     <string name="cr_delete_conversation_body">Its messages and attachments are deleted.</string>
     <string name="cr_deleted_application">Deleted application</string>
     <string name="cr_disclosure">When you press send, %1$s go to %2$s.</string>
+    <!-- Search terms = words sent to a web search service. -->
     <string name="cr_disclosure_web">Search terms go to your web search service.</string>
     <string name="cr_edit_schedule">Edit schedule</string>
     <string name="cr_edit_story">Edit story</string>
@@ -131,6 +133,7 @@
     <string name="cr_per_month">Month</string>
     <string name="cr_per_year">Year</string>
     <string name="cr_plan_ask">Plan what to ask</string>
+    <!-- Career preferences: desired roles, locations, salary. -->
     <string name="cr_preferences">Preferences</string>
     <string name="cr_preferences_saved">Preferences saved</string>
     <string name="cr_prepare">Prepare</string>

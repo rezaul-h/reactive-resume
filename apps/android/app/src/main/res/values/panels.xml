@@ -16,6 +16,7 @@
     <string name="section_references">References</string>
     <string name="section_cover_letter">Cover letter</string>
     <string name="design_template">Template</string>
+    <!-- Design panel tab for fonts and text sizes (typography), not a kind or category. -->
     <string name="design_type">Type</string>
     <string name="design_color">Color</string>
     <string name="design_keep_together_hint">Only applies when the section fits on a single page.</string>
@@ -247,7 +248,9 @@
     <string name="match_from_application">Posting from the linked application</string>
     <string name="match_paste">Paste a job posting</string>
     <string name="match_paste_hint">Kept for this visit only. Matching runs on this device.</string>
+    <!-- Terms = keywords from the job posting. -->
     <string name="match_none">No terms stood out in this posting.</string>
+    <!-- Terms = keywords from the job posting. -->
     <string name="match_summary">%1$d of %2$d posting terms appear</string>
     <string name="match_not_scored">not scored</string>
     <string name="match_missing">Not in your resume · add only if true</string>
@@ -258,6 +261,7 @@
     <string name="match_hidden_done">“%1$s” hidden</string>
     <string name="match_found">Already covered</string>
     <string name="match_hidden">Hidden: %1$s</string>
+    <!-- Terms = keywords from the job posting. -->
     <string name="match_hidden_back">Hidden terms are back</string>
     <string name="parser_intro">What a parser reads: the text of the PDF in reading order, and the fields it recognises.</string>
     <string name="parser_failed">The PDF couldn\'t be read. Edit anything to render it again.</string>

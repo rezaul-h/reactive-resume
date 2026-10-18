@@ -27,6 +27,7 @@
     <string name="career_description">Your career workspace is taking shape. Coaching, stories and opportunities will meet here.</string>
     <string name="learn_more">What’s next</string>
     <string name="profile">Profile</string>
+    <!-- App settings section: theme, language and similar preferences. -->
     <string name="preferences">Preferences</string>
     <string name="licences">Open source licences</string>
     <string name="licences_app">App</string>

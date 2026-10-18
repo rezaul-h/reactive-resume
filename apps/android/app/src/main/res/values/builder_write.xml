@@ -49,8 +49,10 @@
     <string name="write_label_awards" formatted="false">Awards</string>
     <string name="write_label_certifications" formatted="false">Certifications</string>
     <string name="write_label_company" formatted="false">Company</string>
+    <!-- Picture fit mode: fit the whole image inside the frame (CSS object-fit: contain). -->
     <string name="write_label_contain" formatted="false">Contain</string>
     <string name="write_label_content" formatted="false">Content</string>
+    <!-- Picture fit mode: fill the frame, cropping the image (CSS object-fit: cover). Not a book cover. -->
     <string name="write_label_cover" formatted="false">Cover</string>
     <string name="write_label_customfields" formatted="false">Custom fields</string>
     <string name="write_label_default" formatted="false">Default</string>

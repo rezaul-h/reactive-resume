@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Model messages -->
+    <!-- Toast: changes were saved. -->
     <string name="app_saved">Saved</string>
     <string name="app_refresh_failed">Could not refresh. Cached applications remain available.</string>
     <string name="app_error_check_values">Check the entered values.</string>
@@ -9,8 +10,11 @@
     <string name="app_error_generic">Could not complete the action. Refresh before retrying.</string>
 
     <!-- Option and field labels (keys stay unchanged; labels resolve at display time) -->
+    <!-- Job application stage: job saved for later (wishlist), not yet applied. -->
     <string name="app_key_saved">Saved</string>
+    <!-- Job application stage: the application was sent. -->
     <string name="app_key_applied">Applied</string>
+    <!-- Job application stage: recruiter screening call or review. -->
     <string name="app_key_screening">Screening</string>
     <string name="app_key_interview">Interview</string>
     <string name="app_key_offer">Offer</string>

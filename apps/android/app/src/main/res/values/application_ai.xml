@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Tab: how well the candidate fits this job (not clothing or image fit). -->
     <string name="ai_tab_fit">Fit</string>
+    <!-- Tab: help with applying for this job (not applying a change). -->
     <string name="ai_tab_apply">Apply</string>
     <string name="ai_tab_prepare">Prepare</string>
     <string name="ai_tab_practise">Practise</string>
     <string name="ai_tab_debrief">Debrief</string>
     <string name="ai_tab_messages">Messages</string>
+    <!-- Tab: AI outputs the user saved for this job application. -->
     <string name="ai_tab_saved">Saved</string>
     <string name="ai_kind_briefing">Briefing</string>
     <string name="ai_kind_practice">Practice</string>
@@ -66,6 +69,7 @@
     <string name="ai_apply_before">Before you submit · %1$d of %2$d</string>
     <string name="ai_apply_too_long">Shorten questions to 2,000 characters and answers to 6,000 characters before marking this applied.</string>
     <string name="ai_apply_mark">Mark as applied</string>
+    <!-- Status: the user has already applied for this job. -->
     <string name="ai_apply_applied">Applied</string>
     <string name="ai_apply_copy">Copy answers</string>
     <string name="ai_apply_yourself">You submit on the employer\'s site yourself. Marking it applied keeps the exact versions you sent.</string>
@@ -173,6 +177,7 @@
     <string name="ai_messages_replaces">Replaces the next step on the application.</string>
     <string name="ai_messages_follow_up">Follow up on %1$s</string>
     <string name="ai_messages_reminder">Adds a reminder to Today if you haven\'t heard back by then.</string>
+    <!-- Offer terms = conditions of a job offer (salary, start date, benefits). -->
     <string name="ai_messages_offer">Save these offer terms to compare</string>
     <string name="ai_messages_offer_detail">Opens in Career → Offers.</string>
 

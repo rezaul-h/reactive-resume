@@ -10,6 +10,7 @@
     <string name="builder_undo">Undo</string>
     <string name="builder_redo">Redo</string>
     <string name="builder_saving">Saving…</string>
+    <!-- Status: the document was saved automatically. -->
     <string name="builder_saved">Saved</string>
     <string name="builder_offline">Offline · saved on this device</string>
     <string name="builder_not_saved">Not saved</string>

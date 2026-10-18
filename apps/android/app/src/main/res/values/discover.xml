@@ -50,6 +50,7 @@
     <string name="ats_server_send">Check on the server</string>
     <string name="ats_sample">Check a sample file</string>
     <string name="ats_posting">Job posting · optional, adds a keyword match</string>
+    <!-- Terms = keywords from the job posting. -->
     <string name="ats_posting_hint">Paste the posting to see which of its terms your resume already has.</string>
     <string name="ats_checking">Checking %1$s</string>
     <string name="ats_step_open">Opening the file</string>
@@ -71,6 +72,7 @@
     <string name="ats_lens_page">Original</string>
     <string name="ats_lens_text">As read</string>
     <string name="ats_posting_terms">Terms from the posting</string>
+    <!-- Terms = keywords from the job description. -->
     <string name="ats_posting_none">No specific terms could be pulled out of that job description.</string>
     <string name="ats_posting_all">Every term the posting stresses is already there.</string>
     <string name="ats_not_found">Not found:</string>
