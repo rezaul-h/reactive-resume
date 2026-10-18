@@ -1,6 +1,6 @@
-// The React Native adapter: the app injects the Forme engine (packages/forme-native) and, through
-// `configureFontReader`, a persistent font cache. That wrapper must fall back to the network on disk errors.
-// No React Native import, so the package stays runtime-neutral. Configure readers once before rendering.
+// The native-app adapter: packages/native-core injects its embedded Forme engine and, through
+// `configureFontReader` / `configureImageFetch`, readers over the font and image bytes the app supplies.
+// No platform import, so the package stays runtime-neutral. Configure readers once before rendering.
 import type { ResumeRenderOptions } from "./context";
 import type { FormeEngine } from "./forme/render";
 import type { PageMap } from "./page-map";

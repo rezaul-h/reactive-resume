@@ -17,11 +17,6 @@
 					"deny": ["app:web", "runtime:browser"]
 				}
 			},
-			"app:mobile": {
-				"dependencies": {
-					"deny": ["app:server", "app:web", "runtime:server", "runtime:browser"]
-				}
-			},
 			"runtime:server": {
 				"dependencies": {
 					"deny": ["app:web", "runtime:browser"]

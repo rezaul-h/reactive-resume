@@ -1,6 +1,6 @@
 # Mobile store review checklist
 
-Official policy checked **2026-10-17**. Recheck dated submission requirements before each release. This is a risk checklist, not a rejection-frequency ranking: the sources below establish requirements, not comparable prevalence statistics.
+Official policy checked **2026-10-17**. The audit sections below describe the removed Expo app (builds iOS 4 / Android 5). The native rebuild in `apps/ios` and `apps/android` must carry over the same safety behavior (per-operation AI consent, private AI and public-resume reporting, shared-author blocking, browser account deletion) and pass this checklist again. Recheck dated submission requirements before each release. This is a risk checklist, not a rejection-frequency ranking: the sources below establish requirements, not comparable prevalence statistics.
 
 ## Highest-risk review failures
 
@@ -28,9 +28,9 @@ Consent and reporting implementations now have local boundary coverage. Signed i
 
 ## Current binary requirements
 
-- **iOS:** Apple currently requires Xcode 26 or later and iOS 26 SDK or later for uploads (since April 28, 2026). Minimum deployment target and build SDK are different settings. Apple also requires iOS/iPadOS deployment target 13 or later since September 9, 2026; the mobile plan's iOS 17.4 minimum exceeds this. [11]
+- **iOS:** Apple currently requires Xcode 26 or later and iOS 26 SDK or later for uploads (since April 28, 2026). Minimum deployment target and build SDK are different settings. Apple also requires iOS/iPadOS deployment target 13 or later since September 9, 2026; the native app's iOS 26.0 minimum exceeds this. [11]
 - **Android:** New apps and updates currently must target Android 16 / API 36 or higher (since August 31, 2026), subject to Google's stated extension process. An older app's continued availability is a different rule from update acceptance. [12]
-- **Android native libraries:** Check every packaged `.so`, including Forme, Hermes, and SDK libraries, for 16 KB support and test on a 16 KB device/emulator. The official page currently states that incompatible app updates cannot release starting **February 1, 2027**. Recheck the page and Play Console before submission; do not rely on older deadline summaries. [13]
+- **Android native libraries:** Check every packaged `.so`, including the native-core library and SDK libraries, for 16 KB support and test on a 16 KB device/emulator. The official page currently states that incompatible app updates cannot release starting **February 1, 2027**. Recheck the page and Play Console before submission; do not rely on older deadline summaries. [13]
 - **iOS SDK privacy:** Validate the archive's combined privacy report, required-reason API declarations, and applicable third-party SDK signatures/manifests. App privacy labels are a separate declaration. [8][14]
 
 ## Pre-submission test pass
@@ -87,9 +87,8 @@ Additional corrections in this worktree:
 - Private in-app AI reporting from assistant messages, writing, letters, career notices, and Settings. Reports persist before success is shown; account export includes reports and account deletion removes them by database cascade. Real HTTP/database/browser E2E covers report, export, anonymous denial, cancellation, and confirmed deletion.
 - Shared AI safety policy applies to generation prompts. This is not proof of actual model refusal behavior; no live provider evaluation has run.
 - Apple-linked deletion attempts token revocation with a bounded timeout. Failure never blocks erasure; deletion dialog explains Apple's manual authorization-removal fallback.
-- Forme native prebuilts were published and checksum-pinned. EAS project owner and real Apple app ID are configured.
 
-**Release verification outstanding:** signed TestFlight/Play installation, production Apple login and app links, live policy publication, reviewer credentials, actual provider practices, store declarations, and native accessibility/device gates. Android font/density changes can reset navigation and lose unsent transient forms; the earlier in-place scaling workaround was reverted because it clipped text.
+**Release verification outstanding:** signed TestFlight/Play installation, production Apple login and app links, live policy publication, reviewer credentials, actual provider practices, store declarations, and native accessibility/device gates.
 
 ## Production deployment handoff
 
@@ -103,7 +102,7 @@ MOBILE_ANDROID_PACKAGES=me.rxresu
 MOBILE_ANDROID_CERT_SHA256=3E:8A:8B:56:BB:3D:B6:55:C6:04:F3:85:99:A8:4B:B0:4F:B7:E1:72:60:0A:95:8C:41:CD:59:D7:04:82:25:81
 ```
 
-Use Play Console's **app signing certificate**, not merely EAS's upload certificate. Comma-separated supported fingerprints can include the direct-build upload certificate when required. Never include debug certificates on production.
+Use Play Console's **app signing certificate**, not merely the upload certificate. Comma-separated supported fingerprints can include the direct-build upload certificate when required. Never include debug certificates on production.
 
 Apple browser sign-in uses approved Services ID `me.rxresu.web` for `APPLE_CLIENT_ID` and a valid Apple client-secret JWT for `APPLE_CLIENT_SECRET`. Protected deployment values are in the owner's local credential directory, outside this repository; current JWT expires 2027-04-15T15:13:47Z. Rotate before expiration. App ID capabilities and App Store Connect upload keys do not supply these. Register production callback `https://rxresu.me/api/auth/callback/apple` against the Services ID and test clean-account login after deployment. Keep secrets in deployment configuration.
 
@@ -137,21 +136,21 @@ UPDATE ai_content_report SET reviewed_at = now() WHERE id = $1;
 
 ## Listing asset gate
 
-`apps/mobile/assets/launch-kit/README.md` explicitly identifies its phone/tablet panels as editable reconstructions. Do not upload those panels as verified screenshots. Capture the actual app at the store's required device dimensions, using fictional accounts/documents, before replacing the screen instances. Existing simulator smoke captures are evidence with their recorded development/release limitations; their presence alone does not close this gate. Icon and feature artwork are branding assets and can be assessed separately.
+The old launch-kit phone/tablet panels were editable reconstructions of the removed app. Do not upload them. Capture the actual app at the store's required device dimensions, using fictional accounts/documents, before replacing the screen instances. Existing simulator smoke captures are evidence with their recorded development/release limitations; their presence alone does not close this gate. Icon and feature artwork are branding assets and can be assessed separately.
 
-## Release artifact verification: 2026-10-17
+## Release artifact verification: 2026-10-17 (superseded Expo builds)
 
 Current iOS build `afe7e122-ebf2-44fa-906d-dbcada3a8b20`, version 1.0.0 (4), includes launch-kit icons/splash and shared-resume reporting/blocking. Deep strict code-signature verification passed; SDK is iOS 27.1, associated domains and team/bundle entitlements match, development Bonjour/local-network strings are absent, and all 14 privacy manifests declare no tracking. SHA-256: `455a1e71eda35aa21e5be644802c61f5ad46ff6d484632b0a3bef1abac1bdbcd`. App Store Connect processed build as VALID and attached it to version 1.0.0 (build resource `dbaa48a2-520f-4109-9756-aa1c1dc036ca`; EAS submission `1e5b261a-4200-4bdf-9ff4-9f9abcbb3a0d`). TestFlight installation remains outstanding.
 
-Current Android build `1bd29d31-4d2c-4bc7-9e3f-2bbe5a5ff061`, version code 5, includes the same branding/safety updates. Bundletool and upload-signature checks passed; targets API 36, minimum API 24, non-debuggable. All 68 packaged 64-bit ELF libraries and all 68 uncompressed library ZIP entries in the generated inspection APK pass 16 KB alignment checks. Inspection APK is locally debug-signed, not Play-signed. AAB SHA-256: `da8a204762e7173d0cc43ee4f58f344ed08c010304bf86aeb96cbc801c8ce4fb`. Uploaded and processed in Play internal-track draft release 1, track `4701728381949252022`; preview reports only missing testers. No internal rollout or store installation yet. Play app signing fingerprint above was read from Play Console's Digital Asset Links JSON on 2026-10-17; it differs from EAS upload identity.
+Current Android build `1bd29d31-4d2c-4bc7-9e3f-2bbe5a5ff061`, version code 5, includes the same branding/safety updates. Bundletool and upload-signature checks passed; targets API 36, minimum API 24, non-debuggable. All 68 packaged 64-bit ELF libraries and all 68 uncompressed library ZIP entries in the generated inspection APK pass 16 KB alignment checks. Inspection APK is locally debug-signed, not Play-signed. AAB SHA-256: `da8a204762e7173d0cc43ee4f58f344ed08c010304bf86aeb96cbc801c8ce4fb`. Uploaded and processed in Play internal-track draft release 1, track `4701728381949252022`; preview reports only missing testers. No internal rollout or store installation yet. Play app signing fingerprint above was read from Play Console's Digital Asset Links JSON on 2026-10-17; it differs from the upload identity.
 
 Local source verification: API unit run passed 399 tests; all 71 database-gated integration cases subsequently passed against the dedicated migrated test database (five suites). Auth package passed 33, PDF passed 361, AI passed 7, focused web account tests passed 4, and real report/export/deletion browser E2E passed. These are separate from native runtime verification.
 
-Expo Doctor initially identified missing direct expo-asset peer dependency. Added SDK-compatible expo-asset and config plugin; doctor passes 20/20. Earlier iOS/Android builds are superseded by versions 4/5 above. Local artifacts and machine-readable checks are in `/tmp/rxresu-store-artifacts`, outside source control.
+Local artifacts and machine-readable checks are in `/tmp/rxresu-store-artifacts`, outside source control.
 
 ## Store preparation status: 2026-10-17
 
-- All 11 requested Apple/Google listing locales saved and reread: English, Spanish, French, German, Brazilian Portuguese, Simplified Chinese, Japanese, Korean, Hindi, Arabic, and Indonesian. Source: `apps/mobile/store/metadata.json`. Native-language editorial review remains unverified.
+- All 11 requested Apple/Google listing locales saved and reread: English, Spanish, French, German, Brazilian Portuguese, Simplified Chinese, Japanese, Korean, Hindi, Arabic, and Indonesian. Source: `apps/mobile/store/metadata.json` (Git history, `b242aadcf`). Native-language editorial review remains unverified.
 - Apple privacy responses published; Content Rights saved with owner affirmation. iOS 13+ override selected. Free pricing and availability in 175 regions on manual release configured. Final screenshots and signed installation remain open; owner confirms private reviewer credentials saved. Apple Silicon Mac/Vision Pro defaults remain enabled; compatibility has not been tested.
 - Google icon and all 11 localized feature graphics saved; full listing reload confirmed distinct persisted graphics per locale. Supplied launch ZIP contains 264 listing PNGs; decoding, dimensions, and no-alpha checks passed. Real screenshots pending: archive READMEs identify screen panels as marketing reconstructions. IARC questionnaire completed with user sharing, blocking/reporting and online content disclosed; generated ratings include Everyone/PEGI 3 with Users Interact. Intended target audience remains ages 13+; content rating does not set target audience. No intended violent/sexual/offensive/drug content is supplied by the app. Actual AI-provider safety evaluation remains a release gate.
 - Google Advertising ID declaration saved as No, consistent with merged final manifest lacking AD_ID permission. Target audience saved as 13–15, 16–17, and 18+. Sign-in declaration saved by owner; Data safety saved to Publishing overview, not sent for review. Its no-sharing response uses Google exemptions for explicit user-initiated/consented transfers and service providers; validate selected production providers and consent behavior before final submission.
