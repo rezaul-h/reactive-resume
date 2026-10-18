@@ -15,7 +15,7 @@ import me.rxresu.R
 import me.rxresu.core.Account
 
 @Composable
-fun SettingsScreen(
+internal fun SettingsRoot(
     account: Account,
     origin: String,
     open: (String) -> Unit,
@@ -24,6 +24,7 @@ fun SettingsScreen(
 ) {
     val profile = stringResource(R.string.profile)
     val preferences = stringResource(R.string.preferences)
+    val apiKeys = stringResource(R.string.api_keys)
     val licences = stringResource(R.string.licences)
     LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
         item {
@@ -60,6 +61,22 @@ fun SettingsScreen(
                 modifier = Modifier.clickable { placeholder(preferences) },
             )
         }
+        for (page in
+            listOf(
+                "Account data",
+                "AI providers",
+                apiKeys,
+                "Connected applications",
+                "MCP server",
+                "Web access",
+            )) {
+            item {
+                ListItem(
+                    content = { Text(page) },
+                    modifier = Modifier.clickable { placeholder(page) },
+                )
+            }
+        }
         item { SectionTitle(stringResource(R.string.security)) }
         for (label in
             listOf(
@@ -72,11 +89,6 @@ fun SettingsScreen(
             )) {
             item {
                 BrowserRow(stringResource(label)) { open("$origin/dashboard/settings/account") }
-            }
-        }
-        item {
-            BrowserRow(stringResource(R.string.api_keys)) {
-                open("$origin/dashboard/settings/api-keys")
             }
         }
         item { SectionTitle(stringResource(R.string.about)) }

@@ -1,3 +1,5 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
 import javax.inject.Inject
 import org.gradle.process.ExecOperations
 
@@ -41,11 +43,49 @@ dependencies {
     testImplementation(libs.okhttp.tls)
 }
 
+// Kotlin serialization enums only encode strings. Keep primitive constants primitive in the
+// build-only projection; server validation remains authoritative for their allowed values.
+val nativeGeneratorSpec = layout.buildDirectory.file("generated/settings-app.json")
+val prepareNativeGeneratorSpec by tasks.registering {
+    inputs.file(rootProject.file("../server/openapi/app.json"))
+    outputs.file(nativeGeneratorSpec)
+    doLast {
+        val document = JsonSlurper().parse(rootProject.file("../server/openapi/app.json"))
+        fun normalize(value: Any?) {
+            when (value) {
+                is MutableMap<*, *> -> {
+                    @Suppress("UNCHECKED_CAST")
+                    val schema = value as MutableMap<String, Any?>
+                    // X-Client belongs to shared HTTP transport, not every generated method's
+                    // positional arguments (which otherwise breaks optional body call sites).
+                    val parameters = schema["parameters"] as? MutableList<*>
+                    parameters?.removeAll { (it as? Map<*, *>)?.get("name") == "X-Client" }
+                    val enum = schema["enum"] as? List<*>
+                    if (enum != null && enum.any { it != null && it !is String }) {
+                        schema.remove("enum")
+                        if (schema["type"] == null) schema["type"] =
+                            if (enum.any { it is Boolean }) "boolean" else "number"
+                    }
+                    schema.values.toList().forEach(::normalize)
+                }
+                is List<*> -> value.forEach(::normalize)
+            }
+        }
+        normalize(document)
+        nativeGeneratorSpec.get().asFile.apply {
+            parentFile.mkdirs()
+            writeText(JsonOutput.toJson(document))
+        }
+    }
+}
+
+tasks.named("openApiGenerate") { dependsOn(prepareNativeGeneratorSpec) }
+
 openApiGenerate {
     generatorName.set("kotlin")
     cleanupOutput.set(true)
     library.set("jvm-okhttp4")
-    inputSpec.set(rootProject.file("../server/openapi/app.json").absolutePath)
+    inputSpec.set(nativeGeneratorSpec.get().asFile.absolutePath)
     configFile.set(rootProject.file("../server/openapi/kotlin.json"))
     outputDir.set(layout.buildDirectory.dir("generated/openapi").get().asFile.absolutePath)
     packageName.set("me.rxresu.core.generated")
@@ -68,6 +108,21 @@ openApiGenerate {
         "importCoverLetter_request_document",
         "kotlinx.serialization.json.JsonObject",
     )
+    // A nullable Kotlin default cannot distinguish an absent PATCH field from explicit null.
+    // Preserve presence for every PATCH body with optional nullable properties via JsonObject.
+    val source = JsonSlurper().parse(rootProject.file("../server/openapi/app.json")) as Map<*, *>
+    (source["paths"] as Map<*, *>).values.forEach { path ->
+        val patch = (path as? Map<*, *>)?.get("patch") as? Map<*, *> ?: return@forEach
+        val request = patch["requestBody"] as? Map<*, *> ?: return@forEach
+        val content = request["content"] as? Map<*, *> ?: return@forEach
+        val media = content["application/json"] as? Map<*, *> ?: return@forEach
+        val schema = media["schema"] as? Map<*, *> ?: return@forEach
+        val required = schema["required"] as? List<*> ?: emptyList<Any>()
+        val properties = schema["properties"] as? Map<*, *> ?: return@forEach
+        if (properties.any { (key, value) -> key !in required && (value as? Map<*, *>)?.get("nullable") == true }) {
+            schemaMappings.put("${patch["operationId"]}_request", "kotlinx.serialization.json.JsonObject")
+        }
+    }
     generateApiTests.set(false)
     generateModelTests.set(false)
     generateApiDocumentation.set(false)

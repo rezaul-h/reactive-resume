@@ -417,6 +417,7 @@ private fun Shell(
                                                         browser,
                                                         placeholder,
                                                         signOut,
+                                                        model.auth,
                                                     )
                                             }
                                         }
