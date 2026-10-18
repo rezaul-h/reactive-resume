@@ -270,10 +270,14 @@ public final class DraftSession {
 			return await flush()
 		}
 		guard record != nil, dirty, conflict == nil, !isLocked else { return }
-		let task = Task { await saveLoop() }
+		// Cleared inside the task, before any waiter resumes: a waiter that saw it still set would call `flush()`
+		// again, find the finished task and spin on the main actor forever.
+		let task = Task {
+			await saveLoop()
+			inflight = nil
+		}
 		inflight = task
 		await task.value
-		inflight = nil
 	}
 
 	private func saveLoop() async {

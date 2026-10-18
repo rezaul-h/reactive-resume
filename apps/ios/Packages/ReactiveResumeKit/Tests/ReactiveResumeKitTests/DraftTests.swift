@@ -77,6 +77,28 @@ extension APITests {
 		#expect(await draft.content?[path: ["basics", "name"]] == .string("Mine"))
 	}
 
+	@Test(.timeLimit(.minutes(1))) func secondFlushDuringASaveReturnsOnceItLands() async throws {
+		let api = DocumentAPI(origin: origin, credential: .apiKey("key"), session: StubProtocol.session)
+		StubProtocol.handler.withLock {
+			$0 = { request in
+				if request.httpMethod == "PUT" {
+					Thread.sleep(forTimeInterval: 0.3)
+					return (200, try Self.resume(updatedAt: "2026-10-18T10:00:01.000Z", name: "Mine").data())
+				}
+				return (200, try Self.resume(updatedAt: "2026-10-18T10:00:00.000Z", name: "Sam").data())
+			}
+		}
+		let draft = await DraftSession(kind: .resume, id: "r1", api: api, cache: nil, isOnline: { true }, wentOffline: {})
+		await draft.open()
+		await MainActor.run { draft.update { $0[path: ["basics", "name"]] = .string("Mine") } }
+		// Leaving the builder flushes while the debounced save is still waiting for the server.
+		async let first: Void = draft.flush()
+		try await Task.sleep(for: .milliseconds(100))
+		await draft.flush()
+		await first
+		#expect(await draft.status == .saved)
+	}
+
 	@Test func conflictCodesAndSaveBodiesFollowEachKind() {
 		let failure = { (code: String, status: Int) in
 			APIError.server(.init(status: status, code: code, message: "", defined: true, body: Data()))
