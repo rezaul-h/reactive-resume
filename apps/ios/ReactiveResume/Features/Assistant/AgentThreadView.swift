@@ -1,7 +1,7 @@
 import ReactiveResumeKit
 import SwiftUI
-import UniformTypeIdentifiers
 import UIKit
+import UniformTypeIdentifiers
 
 struct AgentThreadView: View {
   @Environment(SessionModel.self) private var session
@@ -10,8 +10,8 @@ struct AgentThreadView: View {
   var renderer: DocumentRenderer?
   var offerIDs: [String] = []
   @State private var includedOffers: [String] = []
-  @State private var text = ""
-  @State private var attachments: [JSONValue] = []
+  private var text: String { model.composer?.text ?? "" }
+  private var attachments: [JSONValue] { model.composer?.attachments ?? [] }
   @State private var shareDocument = true
   @State private var sharePosting = true
   @State private var shareApplication = true
@@ -43,7 +43,9 @@ struct AgentThreadView: View {
           }
         }
       }
-      if let failure = error ?? model.error.map(AIErrorText.describe) {
+      if let failure = error ?? model.composer?.error.map(AIErrorText.describe)
+        ?? model.error.map(AIErrorText.describe)
+      {
         Section {
           Text(failure).foregroundStyle(.red)
           AIProviderLink()
@@ -71,12 +73,15 @@ struct AgentThreadView: View {
             Button("Remove") { removeAttachment(index) }
           }
         }
-        TextField("Message", text: $text, axis: .vertical).lineLimit(3...10)
+        TextField(
+          "Message", text: Binding(get: { text }, set: { model.composer?.text = $0 }),
+          axis: .vertical
+        ).lineLimit(3...10).disabled(model.composer == nil)
         Button("Attach File", systemImage: "paperclip") { picking = true }.disabled(
-          upload || model.busy)
+          upload || model.busy || model.composer == nil)
         if upload { ProgressView("Uploading…") }
         Button("Send", systemImage: "arrow.up.circle.fill") { send() }.disabled(
-          model.busy || model.active || upload
+          model.busy || model.active || upload || model.composer == nil
             || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
       }
     }
@@ -124,6 +129,7 @@ struct AgentThreadView: View {
         (session.accountScope.flatMap {
           AgentContextPreferences.read(scope: $0, threadID: model.id)
         }?["offerIds"]?.array?.compactMap(\.string)) ?? offerIDs
+      if let cache = session.careerCache { await model.connectComposer(cache: cache) }
       contextLoaded = true
       await model.refresh()
       if model.active { model.resume() }
@@ -132,7 +138,8 @@ struct AgentThreadView: View {
       if wasBusy && !busy {
         let reply = model.messages.last(where: { $0["role"]?.string == "assistant" })
         let announcement =
-          error ?? model.error.map(AIErrorText.describe)
+          error ?? model.composer?.error.map(AIErrorText.describe) ?? model.error.map(
+            AIErrorText.describe)
           ?? reply.map(reportText) ?? String(localized: "Reply Complete")
         UIAccessibility.post(notification: .announcement, argument: announcement)
       }
@@ -143,16 +150,8 @@ struct AgentThreadView: View {
         AgentContextPreferences.write(value, scope: scope, threadID: model.id)
       }
     }
-    .onChange(of: model.messages) { _, messages in
-      if messages.contains(where: {
-        $0["role"]?.string == "user"
-          && $0["parts"]?.array?.contains(where: { $0["text"]?.string == text }) == true
-      }) {
-        text = ""
-        attachments = []
-      }
-    }
   }
+
   private func reportText(_ message: JSONValue) -> String {
     let text = (message["parts"]?.array ?? []).compactMap { part -> String? in
       if let text = part["text"]?.string { return text }
@@ -161,7 +160,7 @@ struct AgentThreadView: View {
       }
       return part["errorText"]?.string
     }.joined(separator: "\n")
-    return String(text.prefix(20000))
+    return text.prefixUTF16(20000)
   }
   private var context: JSONValue {
     .object([
@@ -171,14 +170,14 @@ struct AgentThreadView: View {
       "offerIds": .array(includedOffers.map(JSONValue.string)),
     ])
   }
-  private func send() { model.send(text: text, attachments: attachments, context: context) }
+  private func send() { model.send(context: context) }
   private func removeAttachment(_ index: Int) {
     let attachment = attachments[index]
     Task {
       do {
         _ = try await model.api.json(
           "DELETE", "/agent/attachments/" + DocumentAPI.component(attachment["id"]?.string ?? ""))
-        attachments.removeAll { $0["id"] == attachment["id"] }
+        model.composer?.remove(id: attachment["id"]?.string ?? "")
       } catch { self.error = AIErrorText.describe(error) }
     }
   }
@@ -202,7 +201,9 @@ struct AgentThreadView: View {
               ?? "application/octet-stream"), "data": .string(data.base64EncodedString()),
         ])
       }.value
-      attachments.append(try await model.api.json("POST", "/agent/attachments", body: payload))
+      let attachment = try await model.api.json("POST", "/agent/attachments", body: payload)
+      model.composer?.append(attachment)
+      try await model.composer?.flush()
     } catch { self.error = AIErrorText.describe(error) }
   }
 }

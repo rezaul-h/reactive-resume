@@ -8,6 +8,7 @@ import Observation
   public private(set) var thread: JSONValue = .null
   public private(set) var busy = false
   public private(set) var error: (any Error)?
+  public private(set) var composer: AgentComposer?
   private var reader: Task<Void, Never>?
   public init(id: String, api: DocumentAPI) {
     self.id = id
@@ -16,17 +17,26 @@ import Observation
   private var path: String { "/agent/threads/" + DocumentAPI.component(id) }
   public var messages: [JSONValue] { transcript.messages }
   public var active: Bool { thread["activeRunId"]?.string != nil }
+  public func connectComposer(cache: CareerCache) async {
+    if composer == nil { composer = await AgentComposer.open(cache: cache, threadID: id) }
+  }
   public func refresh() async {
+    let baseline = composer?.attachments ?? []
     do {
       let response = try await api.json("GET", path)
       thread = response["thread"] ?? .null
       transcript = AgentTranscript(messages: response["messages"]?.array ?? [])
+      composer?.reconcile(
+        messages: messages, uploaded: response["attachments"]?.array ?? [], baseline: baseline)
     } catch { self.error = error }
   }
-  public func send(text: String, attachments: [JSONValue], context: JSONValue) {
-    guard !busy, !active else { return }
+  public func send(context: JSONValue) {
+    guard !busy, !active, let composer else { return }
+    let text = composer.text
+    let attachments = composer.attachments
+    let messageID = UUID().uuidString
     let message = JSONValue.object([
-      "id": .string(UUID().uuidString), "role": .string("user"),
+      "id": .string(messageID), "role": .string("user"),
       "parts": .array(
         [.object(["type": .string("text"), "text": .string(text)])]
           + attachments.map { attachment in
@@ -37,12 +47,21 @@ import Observation
             ])
           }),
     ])
-    start(
-      method: "POST", suffix: "/messages",
-      body: .object([
-        "message": message,
-        "attachmentIds": .array(attachments.compactMap { $0["id"] }), "context": context,
-      ]))
+    busy = true
+    reader = Task {
+      do {
+        try await composer.prepareSend(id: messageID, text: text)
+        start(
+          method: "POST", suffix: "/messages",
+          body: .object([
+            "message": message,
+            "attachmentIds": .array(attachments.compactMap { $0["id"] }), "context": context,
+          ]))
+      } catch {
+        self.error = error
+        busy = false
+      }
+    }
   }
   public func answer(messageID: String, toolID: String, answer: String, context: JSONValue) {
     guard !busy, !active, var message = messages.first(where: { $0["id"]?.string == messageID }),
