@@ -68,4 +68,17 @@ class RichTextHtmlTest {
         assertTrue(unsupported.reasons.any { it.contains("data-indent") })
         assertTrue(RichTextHtml.fromHtml("<p>Other field</p>") is RichTextImport.Editable)
     }
+
+    @Test fun customMarksSurviveEditSaveAndReload() {
+        val html = "<p><a href=\"https://example.com\" target=\"_self\" rel=\"author\" title=\"Work\"><mark data-color=\"#123456\" style=\"background-color: #123456; color: inherit; color: #ffffff\">Work</mark></a></p>"
+        val field = RichTextHtml.fromHtml(html) as RichTextImport.Editable
+        field.state.addSpanStyle(SpanStyle(fontWeight = FontWeight.Bold), TextRange(0, 4))
+        val saved = field.snapshotForSave().htmlForSave()
+        assertEquals("<p><a href=\"https://example.com\" rel=\"author\" target=\"_self\" title=\"Work\"><mark data-color=\"#123456\"><span style=\"color: #ffffff\"><strong>Work</strong></span></mark></a></p>", saved)
+        val reloaded = RichTextHtml.fromHtml(saved) as RichTextImport.Editable
+        assertEquals(saved, reloaded.htmlForSave())
+        field.state.selection = TextRange(0, 4)
+        field.state.removeLink()
+        assertFalse(field.snapshotForSave().htmlForSave().contains("<a "))
+    }
 }

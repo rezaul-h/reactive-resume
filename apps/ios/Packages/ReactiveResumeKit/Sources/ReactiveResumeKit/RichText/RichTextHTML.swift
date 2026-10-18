@@ -40,6 +40,16 @@ public struct RichTextList: Codable, Hashable, Sendable {
 	}
 }
 
+/// Imported link metadata follows the run, and only applies while its address is unchanged.
+public struct RichTextLinkMetadata: Codable, Hashable, Sendable {
+	public var href: String
+	public var attributes: [String: String]
+}
+public enum RichTextLinkMetadataAttribute: AttributedStringKey {
+	public typealias Value = RichTextLinkMetadata
+	public static let name = "me.rxresu.richtext.linkMetadata"
+}
+
 public enum RichTextAlignmentAttribute: AttributedStringKey {
 	public typealias Value = String
 	public static let name = "me.rxresu.richtext.alignment"
@@ -94,11 +104,20 @@ public enum RichTextHTML {
 				let allowed = (key == "style" && (try? supportedStyles(element)) != nil)
 					|| (tag == "ol" && key == "start" && Int(value).map { $0 > 0 && String($0) == value } == true)
 					|| (blocks.contains(tag) && key == "data-resume-whitespace" && value == "preserve")
-					|| tag == "a" && (key == "href"
-					|| (key == "target" && value == "_blank")
-					|| (key == "rel" && Set(value.split(separator: " ").map(String.init)) == ["noopener", "noreferrer", "nofollow"])
-					|| (key == "class" && value.isEmpty))
+					|| (tag == "mark" && key == "data-color" && parseColor(value) != nil)
+					|| (tag == "a" && ["href", "target", "rel", "class", "title"].contains(key))
 				if !allowed { reasons.insert("Unsupported \(key) on <\(tag)>") }
+			}
+			if tag == "mark" || (try? supportedStyles(element)["background-color"]) != nil {
+				var ancestor = element.parent()
+				while let parent = ancestor, parent !== body {
+					if parent.tagName() == "mark" || (try? supportedStyles(parent)["background-color"]) != nil { reasons.insert("Overlapping highlight backgrounds") }
+					ancestor = parent.parent()
+				}
+			}
+			if tag == "mark", let data = parseColor(try element.attr("data-color")),
+				let background = try? supportedStyles(element)["background-color"], colorHTML(data) != background {
+				reasons.insert("Conflicting highlight colours")
 			}
 			if tag == "a", !safeLink(try element.attr("href")) { reasons.insert("Unsupported link address") }
 			if blocks.contains(tag), element.parent() !== body && element.parent()?.tagName() != "li" { reasons.insert("Nested <\(tag)> block") }
@@ -192,12 +211,17 @@ public enum RichTextHTML {
 			var opening = marks.map { "<\($0)>" }.joined()
 			var closing = marks.reversed().map { "</\($0)>" }.joined()
 			var styles: [String] = []
-			if let background = run.backgroundColor { styles.append("background-color: " + colorHTML(background)) }
 			if let foreground = run.foregroundColor { styles.append("color: " + colorHTML(foreground)) }
 			if !styles.isEmpty { opening = "<span style=\"\(styles.joined(separator: "; "))\">" + opening; closing += "</span>" }
+			// TipTap parses highlight marks from <mark>; background spans lose highlights on web reload.
+			if let background = run.backgroundColor { opening = "<mark data-color=\"\(colorHTML(background))\">" + opening; closing += "</mark>" }
 			if let link = run.link {
 				guard safeLink(link.absoluteString) else { throw RichTextHTMLError.unsupported("Link address") }
-				opening = "<a href=\"\(escape(link.absoluteString))\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">" + opening
+				let metadata = run[RichTextLinkMetadataAttribute.self]
+				var attributes = metadata?.href == link.absoluteString ? metadata!.attributes : ["rel": "noopener noreferrer nofollow", "target": "_blank"]
+				attributes["href"] = link.absoluteString
+				let suffix = attributes.keys.sorted().map { " \($0)=\"\(escape(attributes[$0]!))\"" }.joined()
+				opening = "<a\(suffix)>" + opening
 				closing += "</a>"
 			}
 			let source = String(text[run.range].characters)
@@ -242,7 +266,7 @@ public enum RichTextHTML {
 		let css = try supportedStyles(element)
 		if let value = css["color"] { next.foregroundColor = parseColor(value) }
 		if let value = css["background-color"] { next.backgroundColor = parseColor(value) }
-		if tag == "mark" { next.backgroundColor = css["background-color"].flatMap(parseColor) ?? parseColor("#ffff00") }
+		if tag == "mark" { next.backgroundColor = parseColor(try element.attr("data-color")) ?? css["background-color"].flatMap(parseColor) ?? parseColor("#ffff00") }
 		if let value = css["text-align"] { next[RichTextAlignmentAttribute.self] = value }
 		var intent = next.inlinePresentationIntent ?? []
 		if ["strong", "b"].contains(tag) { intent.insert(.stronglyEmphasized) }
@@ -266,13 +290,20 @@ public enum RichTextHTML {
 		next.font = font
 		if tag == "u" { next.underlineStyle = .single }
 		if ["s", "strike"].contains(tag) { next.strikethroughStyle = .single }
-		if tag == "a" { next.link = URL(string: try element.attr("href")) }
+		if tag == "a" {
+			let href = try element.attr("href")
+			next.link = URL(string: href)
+			var metadata: [String: String] = [:]
+			for attribute in element.getAttributes()!.asList() where attribute.getKey() != "href" { metadata[attribute.getKey()] = attribute.getValue() }
+			// Missing default metadata is canonically added, as in the web editor.
+			if metadata["rel"] == nil { metadata["rel"] = "noopener noreferrer nofollow" }
+			if metadata["target"] == nil { metadata["target"] = "_blank" }
+			next[RichTextLinkMetadataAttribute.self] = RichTextLinkMetadata(href: href, attributes: metadata)
+		}
 		var result = AttributedString()
 		for child in element.getChildNodes() { result.append(try attributed(child, attributes: next)) }
 		return result
 	}
-
-	private static let palette = ["#dc2626", "#ea580c", "#16a34a", "#2563eb", "#7c3aed", "#6b7280", "#ffff00"]
 
 	private static func supportedStyles(_ element: Element) throws -> [String: String] {
 		var result: [String: String] = [:]
@@ -281,25 +312,46 @@ public enum RichTextHTML {
 			guard parts.count == 2, result[parts[0]] == nil else { throw RichTextHTMLError.unsupported("CSS declaration") }
 			let property = parts[0], value = parts[1]
 			if property == "text-align", blocks.contains(element.tagName()) || element.tagName() == "li", ["left", "center", "right", "justify"].contains(value) { result[property] = value }
+			else if element.tagName() == "mark", property == "color", value == "inherit" { continue }
 			else if ["span", "mark"].contains(element.tagName()), ["color", "background-color"].contains(property), let color = parseColor(value) { result[property] = colorHTML(color) }
 			else { throw RichTextHTMLError.unsupported("CSS \(property)") }
 		}
 		return result
 	}
 
+	/// Fixed CSS colours only. Context-dependent CSS (var/currentColor/color-mix) stays guarded.
 	private static func parseColor(_ value: String) -> Color? {
-		var hex = value.lowercased()
-		if hex.hasPrefix("rgb(") && hex.hasSuffix(")") {
-			let values = hex.dropFirst(4).dropLast().split(separator: ",").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) }
-			if values.count == 3, values.allSatisfy({ (0...255).contains($0) }) { hex = "#" + values.map { String(format: "%02x", $0) }.joined() }
-		}
-		guard palette.contains(hex), let rgb = UInt32(hex.dropFirst(), radix: 16) else { return nil }
-		return Color(.sRGB, red: Double((rgb >> 16) & 255) / 255, green: Double((rgb >> 8) & 255) / 255, blue: Double(rgb & 255) / 255, opacity: 1)
+		let raw = value.lowercased().trimmingCharacters(in: .whitespaces)
+		let value = raw == "transparent" ? "#00000000" : CSSNamedColors.hex[raw] ?? raw
+		var channels: [Double] = []
+		if value.hasPrefix("#") {
+			var hex = String(value.dropFirst())
+			if hex.count == 3 || hex.count == 4 { hex = hex.map { "\($0)\($0)" }.joined() }
+			guard hex.count == 6 || hex.count == 8, hex.allSatisfy({ $0.isHexDigit }) else { return nil }
+			let chars = Array(hex)
+			channels = stride(from: 0, to: chars.count, by: 2).map { Double(UInt8(String(chars[$0...($0 + 1)]), radix: 16)!) / 255 }
+		} else if (value.hasPrefix("rgb(") || value.hasPrefix("rgba(")), value.hasSuffix(")") {
+			let args = value.dropFirst(value.hasPrefix("rgba") ? 5 : 4).dropLast().split(separator: ",", omittingEmptySubsequences: false)
+			guard args.count == 3 || args.count == 4 else { return nil }
+			for (index, arg) in args.enumerated() {
+				let part = arg.trimmingCharacters(in: .whitespaces)
+				let percent = part.hasSuffix("%")
+				guard let number = Double(percent ? String(part.dropLast()) : part), number.isFinite else { return nil }
+				let channel = number / (percent ? 100 : index == 3 ? 1 : 255)
+				guard (0...1).contains(channel) else { return nil }
+				channels.append(channel)
+			}
+		} else { return nil }
+		return Color(.sRGB, red: channels[0], green: channels[1], blue: channels[2], opacity: channels.count == 4 ? channels[3] : 1)
 	}
 
 	private static func colorHTML(_ color: Color) -> String {
 		let value = color.resolve(in: EnvironmentValues())
-		return String(format: "#%02x%02x%02x", Int((value.red * 255).rounded()), Int((value.green * 255).rounded()), Int((value.blue * 255).rounded()))
+		let hex = String(format: "#%02x%02x%02x", Int((value.red * 255).rounded()), Int((value.green * 255).rounded()), Int((value.blue * 255).rounded()))
+		if value.opacity < 1 {
+			return String(format: "rgba(%d, %d, %d, %.8g)", Int((value.red * 255).rounded()), Int((value.green * 255).rounded()), Int((value.blue * 255).rounded()), Double(value.opacity))
+		}
+		return hex
 	}
 
 	private static func alignmentHTML(_ value: AttributedString.TextAlignment?) -> String? {

@@ -66,4 +66,18 @@ private struct Fixture: Decodable {
 		#expect(try field.htmlForSave(fontContext: EnvironmentValues().fontResolutionContext) == field.originalHTML)
 		#expect(try RichTextHTML.load("<p>Other field</p>").isEditable)
 	}
+
+	@Test func customMarksSurviveEditSaveAndReload() throws {
+		let html = "<p><a href=\"https://example.com\" target=\"_self\" rel=\"author\" title=\"Work\"><mark data-color=\"#123456\" style=\"background-color: #123456; color: inherit; color: #ffffff\">Work</mark></a></p>"
+		var field = try RichTextHTML.load(html)
+		#expect(field.isEditable)
+		field.text[field.text.range(of: "Work")!].underlineStyle = .single
+		let saved = try field.htmlForSave(fontContext: EnvironmentValues().fontResolutionContext)
+		#expect(saved == "<p><a href=\"https://example.com\" rel=\"author\" target=\"_self\" title=\"Work\"><mark data-color=\"#123456\"><span style=\"color: #ffffff\"><u>Work</u></span></mark></a></p>")
+		let reloaded = try RichTextHTML.load(saved)
+		#expect(reloaded.isEditable)
+		#expect(try reloaded.htmlForSave(fontContext: EnvironmentValues().fontResolutionContext) == saved)
+		field.text.link = URL(string: "https://changed.example")
+		#expect(try field.htmlForSave(fontContext: EnvironmentValues().fontResolutionContext).contains("rel=\"noopener noreferrer nofollow\" target=\"_blank\""))
+	}
 }

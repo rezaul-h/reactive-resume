@@ -6,6 +6,7 @@ import com.mohamedrejeb.richeditor.model.RichTextState
 import com.mohamedrejeb.richeditor.model.RichSpanStyle
 import com.mohamedrejeb.richeditor.model.RichTextConfig
 import com.mohamedrejeb.richeditor.model.richSpanStyleDescriptor
+import kotlinx.serialization.json.*
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 import org.jsoup.nodes.Entities
@@ -55,9 +56,9 @@ object RichTextHtml {
             element.attributes().forEach { attribute ->
                 val allowed = when (attribute.key) {
                     "href" -> tag == "a"
-                    "target" -> tag == "a" && attribute.value == "_blank"
-                    "rel" -> tag == "a" && attribute.value.split(Regex("\\s+")).toSet() == setOf("noopener", "noreferrer", "nofollow")
-                    "class" -> tag == "a" && attribute.value.isEmpty()
+                    "target" -> tag == "a"
+                    "rel" -> tag == "a"
+                    "class", "title" -> tag == "a"
                     "start" -> tag == "ol"
                     "data-color" -> tag == "mark"
                     "data-resume-whitespace" -> tag in textBlocks && attribute.value == "preserve"
@@ -66,6 +67,9 @@ object RichTextHtml {
                 }
                 if (!allowed) reasons += "Unsupported ${attribute.key} on <$tag>"
             }
+            if (tag == "mark" && element.hasAttr("data-color") && styles(element)["background-color"]?.let {
+                    normalizeColor(it) != normalizeColor(element.attr("data-color"))
+                } == true) reasons += "Conflicting highlight colours"
             if (tag == "a" && !safeLink(element.attr("href"))) reasons += "Unsupported link address"
             if (element.attr("style").split(';').any { it.isNotBlank() && ':' !in it }) {
                 reasons += "Unsupported CSS declaration on <$tag>"
@@ -90,10 +94,11 @@ object RichTextHtml {
                 .ifEmpty { "Whitespace or text preservation" }
             return RichTextImport.ReadOnly(html, listOf("HTML round-trip mismatch: $constructs"))
         }
-        return RichTextImport.Editable(html, state, actual)
+        return RichTextImport.Editable(html, state, webCompatible(actual))
     }
 
     internal fun registerLiteralSpans(state: RichTextState) {
+        state.spanStyleRegistry.register(richSpanStyleDescriptor<LinkMetadata>("resume:link-metadata", encode = { mapOf("metadata" to it.metadata) }, decode = { it["metadata"]?.let(::LinkMetadata) }))
         state.spanStyleRegistry.register(richSpanStyleDescriptor<LiteralLF>("resume:lf", encode = { emptyMap() }, decode = { LiteralLF }))
         state.spanStyleRegistry.register(richSpanStyleDescriptor<LiteralCR>("resume:cr", encode = { emptyMap() }, decode = { LiteralCR }))
     }
@@ -103,7 +108,25 @@ object RichTextHtml {
         val body = Jsoup.parseBodyFragment(decoded).body()
         require(body.select("a").all { safeLink(it.attr("href")) }) { "Unsupported link address" }
         require(body.getAllElements().all { it === body || it.normalName() in tags }) { "Unsupported editor construct" }
-        return normalize(decoded)
+        return webCompatible(normalize(decoded))
+    }
+
+    /** TipTap recognizes highlights by tag, not a background style on a generic span. */
+    private fun webCompatible(html: String): String {
+        val body = Jsoup.parseBodyFragment(html).body()
+        body.ownerDocument()!!.outputSettings().prettyPrint(false).escapeMode(Entities.EscapeMode.base)
+        body.select("span[style]").toList().forEach { span ->
+            val css = styles(span).toMutableMap()
+            val background = css.remove("background-color") ?: return@forEach
+            val mark = Element("mark").attr("data-color", background)
+            span.replaceWith(mark)
+            if (css.isEmpty()) span.childNodes().toList().forEach { mark.appendChild(it) }
+            else {
+                span.attr("style", css.toSortedMap().entries.joinToString("; ") { (key, value) -> "$key: $value" })
+                mark.appendChild(span)
+            }
+        }
+        return body.html()
     }
 
     /** Canonical web-compatible serialization, not a sanitizer for rendering foreign HTML. */
@@ -121,11 +144,13 @@ object RichTextHtml {
                 "strike" -> element.tagName("s")
             }
             if (element.normalName() == "a") {
-                element.removeAttr("target").removeAttr("rel").removeAttr("class")
-                element.attr("target", "_blank").attr("rel", "noopener noreferrer nofollow")
+                if (!element.hasAttr("target")) element.attr("target", "_blank")
+                if (!element.hasAttr("rel")) element.attr("rel", "noopener noreferrer nofollow")
+                if (element.attr("class").isEmpty()) element.removeAttr("class")
             }
             if (element.normalName() == "ol" && element.attr("start") == "1") element.removeAttr("start")
             val css = styles(element).toMutableMap()
+            css.remove("background")?.let { css["background-color"] = it }
             if (element.normalName() == "mark") {
                 css["background-color"] = element.attr("data-color").ifEmpty { css["background-color"] ?: "#ffff00" }
                 element.removeAttr("data-color").tagName("span")
@@ -136,6 +161,13 @@ object RichTextHtml {
                     "$key: ${if (key.endsWith("color")) normalizeColor(value) else value}"
                 })
             } else element.removeAttr("style")
+            // Library places visual marks on the anchor; the web keeps them in an inner span.
+            if (element.normalName() == "a" && element.hasAttr("style")) {
+                val span = Element("span").attr("style", element.attr("style"))
+                element.removeAttr("style")
+                element.childNodes().toList().forEach { span.appendChild(it) }
+                element.appendChild(span)
+            }
             if (element.normalName() == "span" && element.attributes().isEmpty) element.unwrap()
         }
         // TipTap stores one <p> around list text; library serializes text directly in <li>.
@@ -151,6 +183,17 @@ object RichTextHtml {
                 item.prependChild(paragraph)
                 inlineNodes.forEach { paragraph.appendChild(it) }
             }
+        }
+        // Native/web editors may coalesce disjoint nested text styles. Never flatten
+        // overlapping backgrounds (their alpha compositing can change appearance).
+        body.select("span[style]").toList().asReversed().forEach { span ->
+            val child = span.childNodes().singleOrNull() as? Element ?: return@forEach
+            if (child.normalName() != "span" || child.attributes().size() != 1 || !child.hasAttr("style")) return@forEach
+            val outer = styles(span)
+            val inner = styles(child)
+            if (outer.keys.intersect(inner.keys).isNotEmpty()) return@forEach
+            span.attr("style", (outer + inner).toSortedMap().entries.joinToString("; ") { (key, value) -> "$key: $value" })
+            child.unwrap()
         }
         // Sort attributes independently of parser/library output order.
         body.getAllElements().forEach { element ->
@@ -170,6 +213,11 @@ object RichTextHtml {
         }
         body.children().filter { it.normalName() == "br" }.forEach { it.tagName("p") }
         return body.html().let { if (it == "<p></p>") "" else it }
+    }
+
+    private data class LinkMetadata(val metadata: String) : RichSpanStyle {
+        override fun getSpanStyle(config: RichTextConfig) = SpanStyle()
+        override val acceptsNewTextAtEdges = false
     }
 
     private data object LiteralLF : RichSpanStyle {
@@ -192,6 +240,16 @@ object RichTextHtml {
         val body = Jsoup.parseBodyFragment(html).body()
         body.ownerDocument()!!.outputSettings().prettyPrint(false)
         body.select("span[data-richeditor-kind]").forEach { span ->
+            if (span.attr("data-richeditor-kind") == "resume:link-metadata") {
+                val metadata = Json.parseToJsonElement(span.attr("data-richeditor-attrs").removePrefix("metadata=").replace("%3D", "=").replace("%26", "&").replace("%25", "%")).jsonObject
+                val links = span.select("a").toList() + span.parents().filter { it.normalName() == "a" }
+                links.filter { it.attr("href") == metadata["href"]?.jsonPrimitive?.content }.forEach { link ->
+                    metadata.forEach { (key, value) -> if (key in setOf("target", "rel", "class", "title")) link.attr(key, value.jsonPrimitive.content) }
+                }
+                span.removeAttr("data-richeditor-kind").removeAttr("data-richeditor-attrs")
+                if (span.attributes().isEmpty) span.unwrap()
+                return@forEach
+            }
             val literal = when (span.attr("data-richeditor-kind")) { "resume:lf" -> "\n"; "resume:cr" -> "\r"; else -> return@forEach }
             fun restore(node: org.jsoup.nodes.Node) {
                 if (node is org.jsoup.nodes.TextNode) node.text(node.wholeText.replace("\u2028", literal))
@@ -207,6 +265,14 @@ object RichTextHtml {
     private fun encodeLiteralWhitespace(html: String): String {
         val body = Jsoup.parseBodyFragment(html).body()
         body.ownerDocument()!!.outputSettings().prettyPrint(false)
+        body.select("a").forEach { link ->
+            val metadata = link.attributes().asList().associate { it.key to JsonPrimitive(it.value) }
+            val wrapper = Element("span").attr("data-richeditor-kind", "resume:link-metadata")
+                .attr("data-richeditor-attrs", "metadata=" + JsonObject(metadata).toString().replace("%", "%25").replace("&", "%26").replace("=", "%3D"))
+            link.replaceWith(wrapper)
+            wrapper.appendChild(link)
+            link.removeAttr("target").removeAttr("rel").removeAttr("class").removeAttr("title")
+        }
         body.select("[data-resume-whitespace]").forEach { it.removeAttr("data-resume-whitespace") }
         body.select("li").forEach { item ->
             val paragraphs = item.children().filter { it.normalName() == "p" }
@@ -245,7 +311,8 @@ object RichTextHtml {
             text.contains("\n ") || text.contains(" \n")
 
     private fun normalizeColor(value: String): String {
-        val raw = value.lowercase().replace(Regex("rgba\\(([^()]+),\\s*1(?:\\.0+)?\\)"), "rgb($1)")
+        val named = CssNamedColors.hex[value.lowercase()] ?: value
+        val raw = named.lowercase().replace(Regex("rgba\\(([^()]+),\\s*1(?:\\.0+)?\\)"), "rgb($1)")
         if (raw.matches(Regex("#[0-9a-f]{3}"))) return "#" + raw.drop(1).map { "$it$it" }.joinToString("")
         val rgb = Regex("rgb\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*,\\s*(\\d+)\\s*\\)").matchEntire(raw)
         return if (rgb != null) "#" + rgb.groupValues.drop(1).joinToString("") { it.toInt().toString(16).padStart(2, '0') } else raw

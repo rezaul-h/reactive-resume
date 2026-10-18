@@ -28,7 +28,7 @@ struct LicencesView: View {
 						let text = try? String(contentsOf: url, encoding: .utf8) else { return [] }
 					return ThirdPartyNotice.parse(text)
 				}
-				return (load("AppNotices"), load("THIRD_PARTY_NOTICES"))
+				return (load("AppNotices") + ThirdPartyNotice.parse(CSSNamedColors.notice), load("THIRD_PARTY_NOTICES"))
 			}.value
 		}
 	}

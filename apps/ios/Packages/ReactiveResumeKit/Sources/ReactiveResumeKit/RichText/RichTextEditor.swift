@@ -3,6 +3,7 @@ import SwiftUI
 
 /// Semantic attributes retained by the native editor and the host-only SwiftUI fallback.
 public struct RichTextAttributes: AttributeScope {
+	public let linkMetadata: RichTextLinkMetadataAttribute
 	public let block: RichTextBlockAttribute
 	public let lists: RichTextListsAttribute
 	public let literal: RichTextLiteralAttribute
@@ -115,6 +116,47 @@ struct NativeRichTextEditor: UIViewRepresentable {
 				}
 			}
 		}
+		private func linkPrompt(_ view: UITextView) {
+			guard var controller = view.window?.rootViewController else { return }
+			while let presented = controller.presentedViewController { controller = presented }
+			let selection = view.selectedRange
+			let prompt = UIAlertController(title: String(localized: "Link address"), message: nil, preferredStyle: .alert)
+			prompt.addTextField { field in
+				field.text = (view.typingAttributes[.link] as? URL)?.absoluteString ?? "https://"
+				field.keyboardType = .URL; field.autocapitalizationType = .none; field.autocorrectionType = .no
+			}
+			prompt.addAction(UIAlertAction(title: String(localized: "Cancel"), style: .cancel))
+			prompt.addAction(UIAlertAction(title: String(localized: "Apply"), style: .default) { [weak view, weak prompt] _ in
+				guard let view, let address = prompt?.textFields?.first?.text, let url = URL(string: address),
+					["http", "https", "mailto", "tel"].contains(url.scheme?.lowercased() ?? ""),
+					!address.unicodeScalars.contains(where: { CharacterSet.whitespacesAndNewlines.contains($0) || $0.value < 32 }) else { return }
+				view.selectedRange = selection
+				self.inline(view, key: RichTextNativeBridge.linkMetadataKey, value: nil)
+				self.inline(view, key: .link, value: url)
+			})
+			controller.present(prompt, animated: true)
+		}
+		private func code(_ view: UITextView) {
+			edit(view) {
+				let enabled = view.typingAttributes[RichTextNativeBridge.codeKey] == nil
+				func font(_ old: UIFont) -> UIFont {
+					var traits = old.fontDescriptor.symbolicTraits
+					if enabled { traits.insert(.traitMonoSpace) } else { traits.remove(.traitMonoSpace) }
+					let base = enabled ? UIFont.monospacedSystemFont(ofSize: old.pointSize, weight: .regular) : UIFont.systemFont(ofSize: old.pointSize)
+					return base.fontDescriptor.withSymbolicTraits(traits).map { UIFont(descriptor: $0, size: old.pointSize) } ?? base
+				}
+				view.typingAttributes[.font] = font(view.typingAttributes[.font] as? UIFont ?? .preferredFont(forTextStyle: .body))
+				if enabled { view.typingAttributes[RichTextNativeBridge.codeKey] = true }
+				else { view.typingAttributes.removeValue(forKey: RichTextNativeBridge.codeKey) }
+				let selection = view.selectedRange
+				view.textStorage.enumerateAttribute(.font, in: selection) { value, range, _ in
+					view.textStorage.addAttribute(.font, value: font(value as? UIFont ?? .preferredFont(forTextStyle: .body)), range: range)
+				}
+				if enabled { view.textStorage.addAttribute(RichTextNativeBridge.codeKey, value: true, range: selection) }
+				else { view.textStorage.removeAttribute(RichTextNativeBridge.codeKey, range: selection) }
+			}
+		}
+
 		func installToolbar(on view: UITextView) {
 			let bar = UIToolbar()
 			func action(_ title: String, _ icon: String, _ perform: @escaping @MainActor (UITextView) -> Void) -> UIAction {
@@ -167,6 +209,17 @@ struct NativeRichTextEditor: UIViewRepresentable {
 				action("Bold", "bold") { view in view.toggleBoldface(nil) },
 				action("Italic", "italic") { view in view.toggleItalics(nil) },
 				action("Underline", "underline") { view in view.toggleUnderline(nil) },
+				action("Strikethrough", "strikethrough") { view in
+					self.inline(view, key: .strikethroughStyle, value: view.typingAttributes[.strikethroughStyle] == nil ? NSUnderlineStyle.single.rawValue : nil)
+				},
+				action("Inline code", "chevron.left.forwardslash.chevron.right") { view in
+					self.code(view)
+				},
+				action("Link address", "link") { view in self.linkPrompt(view) },
+				action("Remove link", "link.badge.plus") { view in
+					self.inline(view, key: .link, value: nil)
+					self.inline(view, key: RichTextNativeBridge.linkMetadataKey, value: nil)
+				},
 			])
 			bar.items = [format, list, colors, highlight, align, .flexibleSpace(), UIBarButtonItem(systemItem: .done, primaryAction: UIAction { [weak view] _ in view?.resignFirstResponder() })]
 			bar.sizeToFit()

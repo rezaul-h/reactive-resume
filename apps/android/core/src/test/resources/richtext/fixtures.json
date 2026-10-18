@@ -177,7 +177,7 @@
 	{
 		"name": "highlight",
 		"html": "<p><mark>Yellow</mark></p>",
-		"normalized": "<p><span style=\"background-color: #ffff00\">Yellow</span></p>",
+		"normalized": "<p><mark data-color=\"#ffff00\">Yellow</mark></p>",
 		"iosReason": null,
 		"androidReason": null
 	},
@@ -247,16 +247,16 @@
 	{
 		"name": "link-title",
 		"html": "<p><a href=\"https://example.org\" title=\"Label\">Site</a></p>",
-		"normalized": "",
-		"iosReason": "title",
-		"androidReason": "title"
+		"normalized": "<p><a href=\"https://example.org\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"Label\">Site</a></p>",
+		"iosReason": null,
+		"androidReason": null
 	},
 	{
 		"name": "link-target",
 		"html": "<p><a href=\"https://example.org\" target=\"_self\">Site</a></p>",
-		"normalized": "",
-		"iosReason": "target",
-		"androidReason": "target"
+		"normalized": "<p><a href=\"https://example.org\" rel=\"noopener noreferrer nofollow\" target=\"_self\">Site</a></p>",
+		"iosReason": null,
+		"androidReason": null
 	},
 	{
 		"name": "ordered-zero",
@@ -434,10 +434,66 @@
 		"androidReason": "round-trip"
 	},
 	{
-		"name": "custom-colour-guard",
+		"name": "named-custom-colour",
 		"html": "<p><span style=\"color: rebeccapurple\">Custom</span></p>",
 		"normalized": "<p><span style=\"color: #663399\">Custom</span></p>",
-		"iosReason": "style",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "custom-rgb-colour",
+		"html": "<p><span style=\"color: rgb(18, 52, 86)\">Custom</span></p>",
+		"normalized": "<p><span style=\"color: #123456\">Custom</span></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "web-custom-highlight",
+		"html": "<p><mark data-color=\"#123456\" style=\"background-color: #123456; color: inherit; color: #ffffff\">Dark</mark></p>",
+		"normalized": "<p><mark data-color=\"#123456\"><span style=\"color: #ffffff\">Dark</span></mark></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "web-light-highlight",
+		"html": "<p><mark data-color=\"#abcdef\" style=\"background-color: #abcdef; color: inherit\">Light</mark></p>",
+		"normalized": "<p><mark data-color=\"#abcdef\">Light</mark></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "link-metadata",
+		"html": "<p><a href=\"https://example.com\" target=\"_self\" rel=\"author\" class=\"portfolio\" title=\"Work\">Link</a></p>",
+		"normalized": "<p><a class=\"portfolio\" href=\"https://example.com\" rel=\"author\" target=\"_self\" title=\"Work\">Link</a></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "rgba-colour",
+		"html": "<p><span style=\"color: rgba(18, 52, 86, 0.5)\">Alpha</span></p>",
+		"normalized": "<p><span style=\"color: rgba(18, 52, 86, 0.5)\">Alpha</span></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "rgba-highlight",
+		"html": "<p><mark data-color=\"rgba(18, 52, 86, 0.5)\" style=\"background-color: rgba(18, 52, 86, 0.5); color: inherit\">Alpha</mark></p>",
+		"normalized": "<p><mark data-color=\"rgba(18, 52, 86, 0.5)\">Alpha</mark></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "conflicting-highlight",
+		"html": "<p><mark data-color=\"#123456\" style=\"background-color: #abcdef\">Keep</mark></p>",
+		"normalized": "",
+		"iosReason": "Conflicting highlight",
+		"androidReason": "Conflicting highlight"
+	},
+	{
+		"name": "overlapping-alpha-highlights",
+		"html": "<p><mark data-color=\"rgba(18, 52, 86, 0.5)\"><mark data-color=\"rgba(90, 12, 34, 0.5)\">Keep</mark></mark></p>",
+		"normalized": "",
+		"iosReason": "Overlapping",
 		"androidReason": "round-trip"
 	}
 ]

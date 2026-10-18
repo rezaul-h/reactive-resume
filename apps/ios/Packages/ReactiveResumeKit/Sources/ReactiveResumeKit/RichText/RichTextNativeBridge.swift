@@ -4,6 +4,7 @@ import UIKit
 
 /// Only the view bridge touches UIKit. HTML conversion remains value-based and off-main.
 @MainActor enum RichTextNativeBridge {
+	static let linkMetadataKey = NSAttributedString.Key(RichTextLinkMetadataAttribute.name)
 	static let blockKey = NSAttributedString.Key(RichTextBlockAttribute.name)
 	static let literalKey = NSAttributedString.Key(RichTextLiteralAttribute.name)
 	static let codeKey = NSAttributedString.Key("me.rxresu.richtext.code")
@@ -52,6 +53,7 @@ import UIKit
 			if let color = run.foregroundColor { attributes[.foregroundColor] = UIColor(color) }
 			if let color = run.backgroundColor { attributes[.backgroundColor] = UIColor(color) }
 			if let link = run.link { attributes[.link] = link }
+			if let metadata = run[RichTextLinkMetadataAttribute.self], let encoded = try? JSONEncoder().encode(metadata) { attributes[linkMetadataKey] = encoded }
 			result.append(NSAttributedString(string: String(text[run.range].characters), attributes: attributes))
 		}
 		return result
@@ -62,6 +64,7 @@ import UIKit
 		var lists: [ObjectIdentifier: RichTextList] = [:]
 		text.enumerateAttributes(in: NSRange(location: 0, length: text.length)) { attributes, range, _ in
 			var next = AttributeContainer()
+			if let encoded = attributes[linkMetadataKey] as? Data { next[RichTextLinkMetadataAttribute.self] = try? JSONDecoder().decode(RichTextLinkMetadata.self, from: encoded) }
 			next[RichTextBlockAttribute.self] = attributes[blockKey] as? String ?? "p"
 			next[RichTextLiteralAttribute.self] = attributes[literalKey] as? String
 			var intent: InlinePresentationIntent = []

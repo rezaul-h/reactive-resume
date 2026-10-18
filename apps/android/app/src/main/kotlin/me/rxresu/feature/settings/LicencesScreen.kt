@@ -23,6 +23,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.rxresu.R
 import me.rxresu.core.ThirdPartyNotice
+import me.rxresu.core.richtext.CssNamedColors
 
 private class Notices(val app: List<ThirdPartyNotice>, val engine: List<ThirdPartyNotice>)
 
@@ -67,7 +68,7 @@ internal fun LicencesPage(back: () -> Unit) {
                     context.assets.open("THIRD_PARTY_NOTICES.md").bufferedReader().use {
                         ThirdPartyNotice.parse(it.readText())
                     }
-                Notices(app.sortedBy { it.title.lowercase() }, engine)
+                Notices((app + ThirdPartyNotice.parse(CssNamedColors.notice)).sortedBy { it.title.lowercase() }, engine)
             }
     }
     val shown = open
