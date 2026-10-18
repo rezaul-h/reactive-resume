@@ -52,23 +52,21 @@ Offline or failed checks do not invent a new minimum, but a previously known upd
 
 ## AI consent and reporting
 
-Android asks permission before operations that send content to an AI provider. The disclosure identifies your server, provider/destination and data involved. Decline to cancel the operation. Choose only the document, posting, application, memory or web context you intend to share. Enabling a recurring career schedule authorizes processing while it remains enabled; disable it to stop future runs.
+The app asks permission before operations that send content to an AI provider. The disclosure identifies your server, provider/destination and data involved. Decline to cancel the operation. Choose only the document, posting, application, memory or web context you intend to share. Enabling a recurring career schedule authorizes processing while it remains enabled; disable it to stop future runs.
 
 Use a reply's **Report** action, or **Settings → AI & developer → Report AI content**, to submit selected content and an explanation privately to your server operator. Reporting is separate from sending a prompt to an AI provider.
 
-The iOS rebuild currently has AI-provider settings and import flows, but its assistant and Career workflows are still pending. Do not assume Android's per-operation consent and AI-report screens are already available on iOS. Review the disclosure on each available operation before continuing.
-
-In the public resume viewer on either platform, **Report This Resume** sends the report to your selected server, and **Block Author** hides that author's shared resumes on this device. Sign-in to that server is required for these safety actions. Blocking does not remove a resume from the website or other devices.
+In the public resume viewer on either platform, **Report This Resume** sends the report to your selected server, and **Block Author** hides that author's shared resumes on this device. Reading a shared resume needs no account; sign-in to that server is required only for these safety actions. Blocking does not remove a resume from the website or other devices. Manage blocked authors in **Settings**.
 
 ## Reminders and permissions
 
 Application follow-up and interview reminders use local notifications. Enable a reminder from the application and allow notifications when the system asks. Manage permission in device settings. There is no remote push service; delivery depends on the device's notification and battery settings and is not guaranteed at an exact time.
 
-Profile and resume pictures use the system image picker. The current rebuild does not request camera permission.
+Profile and resume pictures use the system image picker. The app does not request camera permission.
 
 ### Voice practice
 
-Microphone recording for interview voice practice is not implemented in these builds. Neither app currently requests microphone access. Use the [web interview preparation guide](/guides/preparing-for-interview-day) for available practice features. Voice capture, consent, transcription destinations and audio retention must be documented against the native implementation before it ships.
+Interview practice asks for microphone access the first time you record an answer; declining leaves the rest of the app usable. Recordings and spoken questions go through your selected server to the transcription and speech providers configured there, after the same consent prompt as other AI operations. See the [interview preparation guide](/guides/preparing-for-interview-day) for how practice works.
 
 ## Account security
 
