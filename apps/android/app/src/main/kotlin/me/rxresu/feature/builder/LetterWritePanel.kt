@@ -12,6 +12,8 @@ import androidx.compose.ui.unit.dp
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.*
 import me.rxresu.R
@@ -134,7 +136,14 @@ internal fun LetterWritePanel(model: BuilderModel, document: JsonObject, locked:
                 Text(
                     stringResource(R.string.letter_date) +
                         ": " +
-                        document["letterDate"].string.orEmpty()
+                        document["letterDate"].string.orEmpty().let { iso ->
+                            // The device locale's date style; anything unparsable shows as stored.
+                            runCatching {
+                                    LocalDate.parse(iso)
+                                        .format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
+                                }
+                                .getOrDefault(iso)
+                        }
                 )
             }
             if (dateOpen) {
