@@ -69,14 +69,15 @@ extension DocumentAPI.Kind {
 		return merged
 	}
 
-	/// The `PUT` body: changed fields, the editing session, and the version it was based on (left out when forcing).
-	func saveBody(document: JSONValue, baseline: JSONValue, sessionID: String, force: Bool) -> JSONValue {
+	/// The `PUT` body: changed fields, the editing session, and the version it was based on. Always versioned: "Keep
+	/// mine" rebases onto the server copy, so a later save can still catch a newer edit from elsewhere.
+	func saveBody(document: JSONValue, baseline: JSONValue, sessionID: String) -> JSONValue {
 		var body: [String: JSONValue] = ["sessionId": .string(sessionID)]
 		let changed = changedFields(document, from: baseline)
 		switch self {
 		case .resume:
 			for field in changed { body[field] = document[field] }
-			if !force, let updatedAt = baseline["updatedAt"] { body["expectedUpdatedAt"] = updatedAt }
+			if let updatedAt = baseline["updatedAt"] { body["expectedUpdatedAt"] = updatedAt }
 		case .letter:
 			body["expectedRevision"] = baseline["revision"]
 			let renamed = ["sourceResumeId": "resumeId", "sourceApplicationId": "applicationId"]

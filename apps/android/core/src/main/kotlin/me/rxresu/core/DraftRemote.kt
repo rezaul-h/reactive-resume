@@ -20,7 +20,6 @@ abstract class DraftRemote(val kind: String, val delayMs: Long) {
         document: JsonObject,
         baseline: JsonObject,
         sessionId: String,
-        force: Boolean,
     ): JsonObject
 
     /** Saves [document] as a new document ("Keep both"); [remember] makes a retry idempotent. */
@@ -102,14 +101,12 @@ class ResumeRemote(private val api: ResumesApi, private val raw: RawApi) :
         document: JsonObject,
         baseline: JsonObject,
         sessionId: String,
-        force: Boolean,
     ): JsonObject = io {
         val request =
             UpdateResumeRequest(
                 data = document["data"]?.jsonObject,
                 sessionId = sessionId,
-                expectedUpdatedAt =
-                    if (force) null else OffsetDateTime.parse(baseline.text("updatedAt")),
+                expectedUpdatedAt = OffsetDateTime.parse(baseline.text("updatedAt")),
             )
         val saved = raw.send("PUT", "/resumes/${document.text("id")}", json.encodeToString(request))
         // The update response has no applicationId; keep the one we had.
@@ -158,7 +155,6 @@ class LetterRemote(private val api: CoverLettersApi, private val raw: RawApi) :
         document: JsonObject,
         baseline: JsonObject,
         sessionId: String,
-        force: Boolean,
     ): JsonObject = io {
         val body =
             JsonObject(

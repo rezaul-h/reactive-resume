@@ -34,9 +34,11 @@ class DraftStoreTest {
             document: JsonObject,
             baseline: JsonObject,
             sessionId: String,
-            force: Boolean,
         ): JsonObject {
             failWith?.let { throw it }
+            // The server's version check.
+            if (baseline.text("updatedAt") != server.text("updatedAt"))
+                throw ApiError.Server(true, "RESUME_VERSION_CONFLICT", 409, "stale")
             saves += document
             server =
                 JsonObject(
@@ -201,6 +203,44 @@ class DraftStoreTest {
                 .content,
         )
         assertEquals(SaveStatus.Saved, store.state.value.status)
+    }
+
+    @Test
+    fun keepMineStillCatchesALaterEditFromElsewhere() = runTest {
+        val remote = FakeRemote(resume("A"))
+        var online = true
+        val store =
+            DraftStore(
+                remote,
+                persistence,
+                { online },
+                this,
+                { testScheduler.currentTime },
+                { "session" },
+            )
+        store.open("r1")
+        store.update("name", edit = rename("Mine"))
+        remote.server = resume("Theirs", "2026-10-18T12:00:00Z")
+        store.flush()
+        assertNotNull(store.state.value.conflict)
+
+        // Keep mine while offline: the save waits on the device.
+        online = false
+        store.resolve(ConflictChoice.KeepMine)
+        runCurrent()
+        // Another device saves before this one reconnects.
+        remote.server = resume("Newer", "2026-10-18T13:00:00Z")
+        online = true
+        store.flush()
+        assertNotNull(store.state.value.conflict)
+        assertEquals(
+            "Newer",
+            remote.server["data"]!!
+                .jsonObject["basics"]!!
+                .jsonObject["name"]!!
+                .jsonPrimitive
+                .content,
+        )
     }
 
     @Test

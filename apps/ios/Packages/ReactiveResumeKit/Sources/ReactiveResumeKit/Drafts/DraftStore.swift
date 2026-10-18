@@ -96,7 +96,7 @@ public final class DraftStore {
 		for (key, record) in await cache.all() where sessions[key] == nil {
 			guard let colon = key.firstIndex(of: ":"), let kind = DocumentAPI.Kind(rawValue: String(key[..<colon])) else { continue }
 			let id = String(key[key.index(after: colon)...])
-			let body = kind.saveBody(document: record.document, baseline: record.baseline, sessionID: record.sessionID, force: false)
+			let body = kind.saveBody(document: record.document, baseline: record.baseline, sessionID: record.sessionID)
 			do {
 				_ = try await api.update(kind, id: id, body: body)
 				await cache.remove(key)

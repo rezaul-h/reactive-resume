@@ -47,7 +47,6 @@ public final class DraftSession {
 	@ObservationIgnored private var saveTimer: Task<Void, Never>?
 	@ObservationIgnored private var persistTimer: Task<Void, Never>?
 	@ObservationIgnored private var inflight: Task<Void, Never>?
-	@ObservationIgnored private var force = false
 	@ObservationIgnored private var resolving = false
 	@ObservationIgnored private var events = 0
 
@@ -285,11 +284,9 @@ public final class DraftSession {
 		while dirty, var active = record, conflict == nil, !isLocked {
 			let submitted = active.document
 			let body = kind.saveBody(
-				document: submitted, baseline: active.baseline, sessionID: active.sessionID,
-				force: force)
+				document: submitted, baseline: active.baseline, sessionID: active.sessionID)
 			do {
 				let saved = try await api.update(kind, id: id, body: body)
-				force = false
 				guard let current = record else { return }
 				active = current
 				active.baseline = saved
@@ -355,7 +352,6 @@ public final class DraftSession {
 			}
 			active.baseline = remote
 			record = active
-			force = true
 			conflict = nil
 			isLocked = false
 			resolving = false

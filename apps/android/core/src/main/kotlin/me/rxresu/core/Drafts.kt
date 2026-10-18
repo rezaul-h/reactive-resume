@@ -66,7 +66,7 @@ class Drafts(auth: AuthRepository, val owner: Session, private val cache: Docume
                 continue
             }
             try {
-                remote.save(record.document, record.baseline, record.sessionId, false)
+                remote.save(record.document, record.baseline, record.sessionId)
                 persistence.remove(row.key)
             } catch (error: Exception) {
                 if (error is CancellationException) throw error

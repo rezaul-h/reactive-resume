@@ -93,7 +93,6 @@ class DraftStore(
         get() = "${remote.kind}:${record?.id}"
 
     private var dirty = false
-    private var force = false
     private var resolving = false
     private var undoStack = ArrayDeque<JsonElement>()
     private var redoStack = ArrayDeque<JsonElement>()
@@ -296,8 +295,7 @@ class DraftStore(
             while (dirty && record?.id == id && state.value.conflict == null) {
                 val submitted = record!!
                 val saved =
-                    remote.save(submitted.document, submitted.baseline, submitted.sessionId, force)
-                force = false
+                    remote.save(submitted.document, submitted.baseline, submitted.sessionId)
                 val current = record ?: return
                 // Only edits made since submission overlay the server's echo.
                 val merged = remote.merge(saved, current.document)
@@ -342,8 +340,9 @@ class DraftStore(
                         mutableState.update { it.copy(locked = true, conflict = server) }
                         return
                     }
+                    // Rebased onto the server copy: the save stays versioned, so a newer edit from
+                    // elsewhere still raises a conflict instead of being overwritten.
                     record = active.copy(baseline = server)
-                    force = true
                     dirty = true
                     mutableState.update { it.copy(conflict = null, locked = false) }
                     resolving = false

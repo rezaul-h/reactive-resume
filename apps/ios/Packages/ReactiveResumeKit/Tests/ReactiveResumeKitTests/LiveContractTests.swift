@@ -35,7 +35,7 @@ struct LiveContractTests {
       var edited = baseline
       edited[path: ["data", "basics", "name"]] = .string("LIVE1 Swift Updated")
       let body = DocumentAPI.Kind.resume.saveBody(
-        document: edited, baseline: baseline, sessionID: UUID().uuidString, force: false)
+        document: edited, baseline: baseline, sessionID: UUID().uuidString)
       _ = try await api.update(.resume, id: id, body: body)
       do {
         _ = try await api.update(.resume, id: id, body: body)

@@ -75,6 +75,14 @@ extension APITests {
 		// Edits wait while the conflict is open.
 		await MainActor.run { draft.update { $0[path: ["basics", "name"]] = .string("Ignored") } }
 		#expect(await draft.content?[path: ["basics", "name"]] == .string("Mine"))
+
+		// Keep mine stays versioned against the server copy it replaces, so a later edit elsewhere still conflicts.
+		StubProtocol.requests.withLock { $0 = [] }
+		try await draft.resolve(.keepMine)
+		let put = try #require(StubProtocol.requests.withLock { $0.last { $0.httpMethod == "PUT" } })
+		let body = try JSONValue(data: try #require(Self.body(put)))
+		#expect(body["expectedUpdatedAt"] == .string("2026-10-18T11:00:00.000Z"))
+		#expect(body[path: ["data", "basics", "name"]] == .string("Mine"))
 	}
 
 	@Test(.timeLimit(.minutes(1))) func secondFlushDuringASaveReturnsOnceItLands() async throws {
@@ -120,18 +128,17 @@ extension APITests {
 		#expect(DocumentAPI.Kind.letter.isConflict(failure("CONFLICT", 409)))
 		#expect(!DocumentAPI.Kind.letter.isConflict(.offline))
 
-		// Keep mine saves without the version check.
 		let resume = Self.resume(updatedAt: "2026-10-18T10:00:00.000Z", name: "A")
 		var edited = resume
 		edited[path: ["data", "basics", "name"]] = .string("B")
-		let forced = DocumentAPI.Kind.resume.saveBody(document: edited, baseline: resume, sessionID: "s", force: true)
-		#expect(forced["expectedUpdatedAt"] == nil && forced["data"] != nil && forced["name"] == nil)
+		let saved = DocumentAPI.Kind.resume.saveBody(document: edited, baseline: resume, sessionID: "s")
+		#expect(saved["expectedUpdatedAt"] == resume["updatedAt"] && saved["data"] != nil && saved["name"] == nil)
 
 		let letter: JSONValue = .object(["revision": .number(3), "content": .string("<p>a</p>"), "sourceResumeId": .string("r1")])
 		var changed = letter
 		changed["content"] = .string("<p>b</p>")
 		changed["sourceResumeId"] = .string("r2")
-		let body = DocumentAPI.Kind.letter.saveBody(document: changed, baseline: letter, sessionID: "s", force: false)
+		let body = DocumentAPI.Kind.letter.saveBody(document: changed, baseline: letter, sessionID: "s")
 		#expect(body["expectedRevision"] == .number(3))
 		#expect(body["resumeId"] == .string("r2") && body["content"] == .string("<p>b</p>"))
 	}

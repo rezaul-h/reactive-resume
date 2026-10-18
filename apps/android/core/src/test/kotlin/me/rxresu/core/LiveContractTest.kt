@@ -57,9 +57,9 @@ class LiveContractTest {
                     baseline
                         .with(listOf("data", "basics", "name"), JsonPrimitive("LIVE1 JVM Updated"))
                         .jsonObject
-                remote.save(edited, baseline, "live1-jvm", false)
+                remote.save(edited, baseline, "live1-jvm")
                 try {
-                    remote.save(edited, baseline, "live1-jvm", false)
+                    remote.save(edited, baseline, "live1-jvm")
                     fail("Stale write unexpectedly succeeded")
                 } catch (error: ApiError.Server) {
                     assertEquals(409, error.status)
