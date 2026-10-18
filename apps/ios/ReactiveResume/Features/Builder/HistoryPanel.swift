@@ -44,8 +44,11 @@ struct HistoryPanel: View {
 						.contextMenu { if version.kind == "named" { menu(version) } }
 						.swipeActions { if version.kind == "named" { menu(version) } }
 					}
-				} else {
+				} else if failure == nil {
 					ProgressView()
+				}
+				if failure != nil {
+					Button("Try Again") { Task { await load() } }
 				}
 			} header: {
 				Text("Versions")
@@ -228,7 +231,13 @@ private struct VersionPreview: View {
 		NavigationStack {
 			Group {
 				if failed {
-					ContentUnavailableView("Couldn't Open This Version", systemImage: "exclamationmark.triangle", description: Text("Check your connection and try again."))
+					ContentUnavailableView {
+						Label("Couldn't Open This Version", systemImage: "exclamationmark.triangle")
+					} description: {
+						Text("Check your connection and try again.")
+					} actions: {
+						Button("Try Again") { Task { await load() } }.buttonStyle(.borderedProminent)
+					}
 				} else {
 					PreviewPane(preview: preview)
 				}
@@ -259,6 +268,7 @@ private struct VersionPreview: View {
 	}
 
 	private func load() async {
+		failed = false
 		do {
 			let content = try await renderer.api.versionContent(draft.kind, id: draft.id, versionID: version.id)
 			if draft.kind == .resume {
