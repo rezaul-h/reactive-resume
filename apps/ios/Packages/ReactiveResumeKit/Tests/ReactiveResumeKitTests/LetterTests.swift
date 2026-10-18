@@ -23,15 +23,10 @@ struct LetterTests {
 		#expect(ExportFileName.make(person: "", documentName: "", letter: false) == "Resume")
 	}
 
-	@Test func greetingNameAndDate() {
+	@Test func greetingName() {
 		#expect(LetterWords.greetingName("Dana Reyes") == "Dana")
 		#expect(LetterWords.greetingName("Dr. Dana Reyes") == "Dr. Reyes")
 		#expect(LetterWords.greetingName("Design team") == "Design team")
 		#expect(LetterWords.greetingName("hiring  team") == nil)
-		let letter: JSONValue = .object([
-			"letterDate": .string("2026-03-04"),
-			"style": .object(["metadata": .object(["page": .object(["locale": .string("en-US")])])]),
-		])
-		#expect(LetterWords.formattedDate(letter) == "March 4, 2026")
 	}
 }

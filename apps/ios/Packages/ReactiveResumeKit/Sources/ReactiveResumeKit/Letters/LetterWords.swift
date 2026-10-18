@@ -1,8 +1,8 @@
 import Foundation
 
 /// The words a structured letter is composed with, in the letter's language (`style.metadata.page.locale`).
-/// native-core owns the catalog (`letter.words`, `letter.framing`, generated from the web's catalogs); the app only
-/// formats the date. Until the core on this build has those methods, everything falls back to the web's English words.
+/// native-core owns the catalog (`letter.words`, `letter.framing`, generated from the web's catalogs) and formats the
+/// date. Until the core on this build has those methods, everything falls back to the web's English words.
 public enum LetterWords {
 	/// The web's English words (`apps/web/src/features/letters/compose.ts`), used only when the core has no catalog.
 	static let english: [String: JSONValue] = [
@@ -18,21 +18,10 @@ public enum LetterWords {
 		(try? await NativeCoreEngine.shared.call("letter.words", json: Data(#"{"locale":"en-US"}"#.utf8))) != nil
 	}
 
-	/// The `words` a `letter.*` call takes: only the date (as the web prints it) when the core has the catalog, so
-	/// greeting and sign-off come from it in the letter's language; the English words otherwise.
+	/// The `words` a `letter.*` call takes: none when the core has the catalog, so greeting, sign-off and date come from
+	/// it in the letter's language; the English words otherwise.
 	static func payload(for letter: JSONValue) async -> JSONValue {
-		var words = await catalogAvailable.value ? [:] : english
-		if let date = formattedDate(letter) { words["date"] = .string(date) }
-		return .object(words)
-	}
-
-	/// The letter date as the web prints it: `toLocaleDateString(locale, { day: "numeric", month: "long",
-	/// year: "numeric", timeZone: "UTC" })`.
-	public static func formattedDate(_ letter: JSONValue) -> String? {
-		guard let date = letter["letterDate"]?.string,
-		      let parsed = try? Date("\(date)T12:00:00Z", strategy: .iso8601) else { return nil }
-		let locale = letter[path: ["style", "metadata", "page", "locale"]]?.string ?? "en-US"
-		return parsed.formatted(Date.FormatStyle(locale: Locale(identifier: locale), timeZone: .gmt).day().month(.wide).year())
+		.object(await catalogAvailable.value ? [:] : english)
 	}
 
 	/// The greeting and sign-off a structured letter shows when the person hasn't written their own (the Write
