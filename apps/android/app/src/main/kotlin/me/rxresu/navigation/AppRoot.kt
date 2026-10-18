@@ -1,5 +1,6 @@
 package me.rxresu.navigation
 
+import androidx.activity.compose.LocalActivity
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.animation.*
 import androidx.compose.foundation.layout.*
@@ -16,6 +17,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -33,6 +35,7 @@ import me.rxresu.core.*
 import me.rxresu.core.Account
 import me.rxresu.feature.applications.ApplicationsScreen
 import me.rxresu.feature.auth.AuthScreen
+import me.rxresu.feature.builder.BuilderScreen
 import me.rxresu.feature.career.CareerScreen
 import me.rxresu.feature.documents.*
 import me.rxresu.feature.documents.EmptyState
@@ -205,6 +208,9 @@ private fun Shell(
                 )
             }
         }
+    val app = LocalContext.current.applicationContext as me.rxresu.App
+    val thumbnails =
+        remember(owner?.sessionId) { owner?.let { Thumbnails(app, it, documentResources) } }
     var newRequest by remember { mutableIntStateOf(0) }
     var dismissRequest by remember { mutableIntStateOf(0) }
     val openDocument: (CreatedDocument) -> Unit = { stack.add(Builder(it.id, it.type)) }
@@ -243,7 +249,12 @@ private fun Shell(
     val iconOnlyNavigation =
         LocalDensity.current.fontScale >= 1.5f &&
             !window.windowSizeClass.isWidthAtLeastBreakpoint(600)
+    // The builder takes the whole window; its own toolbar replaces the tabs.
+    val navigationState = rememberNavigationSuiteScaffoldState()
+    val inBuilder = stack.lastOrNull() is Builder
+    LaunchedEffect(inBuilder) { if (inBuilder) navigationState.hide() else navigationState.show() }
     NavigationSuiteScaffold(
+        state = navigationState,
         navigationSuiteItems = {
             labels.forEachIndexed { index, label ->
                 item(
@@ -267,176 +278,268 @@ private fun Shell(
                 NavigationSuiteType.WideNavigationRailExpanded
             else NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(window),
     ) {
-        SharedTransitionLayout {
-            val shared = this
-            NavDisplay(
-                backStack = stack,
-                onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
-                entryProvider =
-                    entryProvider {
-                        entry<TabRoot> { entry ->
-                            if (entry.tab == 0 && library != null) {
-                                DocumentsScreen(
-                                    library,
-                                    shared,
-                                    LocalNavAnimatedContentScope.current,
-                                    openDocument,
-                                    onTrash = { stack.add(Trash) },
-                                    newRequest = newRequest,
-                                    dismissRequest = dismissRequest,
-                                    consumeNewRequest = { newRequest = 0 },
-                                )
-                            } else {
-                                val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-                                Scaffold(
-                                    snackbarHost = { SnackbarHost(snackbar) },
-                                    modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
-                                    topBar = {
-                                        LargeFlexibleTopAppBar(
-                                            title = { Text(stringResource(labels[entry.tab])) },
-                                            scrollBehavior = scroll,
-                                            actions = {
-                                                IconButton(
-                                                    onClick = {
-                                                        if (stack.last() != Search)
-                                                            stack.add(Search)
+        CompositionLocalProvider(LocalThumbnails provides thumbnails) {
+            SharedTransitionLayout {
+                val shared = this
+                NavDisplay(
+                    backStack = stack,
+                    onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
+                    entryProvider =
+                        entryProvider {
+                            entry<TabRoot> { entry ->
+                                if (entry.tab == 0 && library != null) {
+                                    DocumentsScreen(
+                                        library,
+                                        shared,
+                                        LocalNavAnimatedContentScope.current,
+                                        openDocument,
+                                        onTrash = { stack.add(Trash) },
+                                        newRequest = newRequest,
+                                        dismissRequest = dismissRequest,
+                                        consumeNewRequest = { newRequest = 0 },
+                                    )
+                                } else {
+                                    val scroll =
+                                        TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+                                    Scaffold(
+                                        snackbarHost = { SnackbarHost(snackbar) },
+                                        modifier =
+                                            Modifier.nestedScroll(scroll.nestedScrollConnection),
+                                        topBar = {
+                                            LargeFlexibleTopAppBar(
+                                                title = { Text(stringResource(labels[entry.tab])) },
+                                                scrollBehavior = scroll,
+                                                actions = {
+                                                    IconButton(
+                                                        onClick = {
+                                                            if (stack.last() != Search)
+                                                                stack.add(Search)
+                                                        }
+                                                    ) {
+                                                        Icon(
+                                                            painterResource(R.drawable.ic_search),
+                                                            search,
+                                                        )
                                                     }
-                                                ) {
-                                                    Icon(
-                                                        painterResource(R.drawable.ic_search),
-                                                        search,
-                                                    )
-                                                }
-                                            },
-                                        )
-                                    },
-                                    floatingActionButton = {
-                                        if (entry.tab == 0)
-                                            ExtendedFloatingActionButton(
-                                                onClick = { placeholder(newDocument) },
-                                                icon = {
-                                                    Icon(painterResource(R.drawable.ic_add), null)
                                                 },
-                                                text = { Text(newDocument) },
                                             )
-                                    },
-                                ) { padding ->
-                                    Box(Modifier.fillMaxSize().padding(padding)) {
-                                        when (entry.tab) {
-                                            0,
-                                            1 ->
-                                                ListDetailPaneScaffold(
-                                                    directive =
-                                                        calculatePaneScaffoldDirective(window),
-                                                    value =
-                                                        calculateThreePaneScaffoldValue(
-                                                            calculatePaneScaffoldDirective(window)
-                                                                .maxHorizontalPartitions,
-                                                            ListDetailPaneScaffoldDefaults
-                                                                .adaptStrategies(),
-                                                            currentDestination =
-                                                                ThreePaneScaffoldDestinationItem<
-                                                                    Nothing
-                                                                >(
-                                                                    ListDetailPaneScaffoldRole.List,
-                                                                    null,
-                                                                ),
-                                                        ),
-                                                    listPane = {
-                                                        AnimatedPane {
-                                                            if (entry.tab == 0)
-                                                                FoundationDocumentsScreen(
-                                                                    onSearch = {
-                                                                        if (stack.last() != Search)
-                                                                            stack.add(Search)
-                                                                    },
-                                                                    action = {
-                                                                        placeholder(newDocument)
-                                                                    },
-                                                                )
-                                                            else
-                                                                ApplicationsScreen {
-                                                                    placeholder(applicationsLabel)
-                                                                }
-                                                        }
+                                        },
+                                        floatingActionButton = {
+                                            if (entry.tab == 0)
+                                                ExtendedFloatingActionButton(
+                                                    onClick = { placeholder(newDocument) },
+                                                    icon = {
+                                                        Icon(
+                                                            painterResource(R.drawable.ic_add),
+                                                            null,
+                                                        )
                                                     },
-                                                    detailPane = {
-                                                        AnimatedPane {
-                                                            Box(
-                                                                Modifier.fillMaxSize()
-                                                                    .padding(24.dp)
-                                                            ) {
-                                                                Text(
-                                                                    stringResource(
-                                                                        if (entry.tab == 0)
-                                                                            R.string.select_document
-                                                                        else
-                                                                            R.string
-                                                                                .select_application
+                                                    text = { Text(newDocument) },
+                                                )
+                                        },
+                                    ) { padding ->
+                                        Box(Modifier.fillMaxSize().padding(padding)) {
+                                            when (entry.tab) {
+                                                0,
+                                                1 ->
+                                                    ListDetailPaneScaffold(
+                                                        directive =
+                                                            calculatePaneScaffoldDirective(window),
+                                                        value =
+                                                            calculateThreePaneScaffoldValue(
+                                                                calculatePaneScaffoldDirective(
+                                                                        window
+                                                                    )
+                                                                    .maxHorizontalPartitions,
+                                                                ListDetailPaneScaffoldDefaults
+                                                                    .adaptStrategies(),
+                                                                currentDestination =
+                                                                    ThreePaneScaffoldDestinationItem<
+                                                                        Nothing
+                                                                    >(
+                                                                        ListDetailPaneScaffoldRole
+                                                                            .List,
+                                                                        null,
                                                                     ),
-                                                                    color =
-                                                                        MaterialTheme.colorScheme
-                                                                            .onSurfaceVariant,
-                                                                )
+                                                            ),
+                                                        listPane = {
+                                                            AnimatedPane {
+                                                                if (entry.tab == 0)
+                                                                    FoundationDocumentsScreen(
+                                                                        onSearch = {
+                                                                            if (
+                                                                                stack.last() !=
+                                                                                    Search
+                                                                            )
+                                                                                stack.add(Search)
+                                                                        },
+                                                                        action = {
+                                                                            placeholder(newDocument)
+                                                                        },
+                                                                    )
+                                                                else
+                                                                    ApplicationsScreen {
+                                                                        placeholder(
+                                                                            applicationsLabel
+                                                                        )
+                                                                    }
                                                             }
-                                                        }
-                                                    },
-                                                )
-                                            2 -> CareerScreen { placeholder(careerLabel) }
-                                            3 ->
-                                                SettingsScreen(
-                                                    account,
-                                                    origin,
-                                                    browser,
-                                                    placeholder,
-                                                    signOut,
-                                                )
+                                                        },
+                                                        detailPane = {
+                                                            AnimatedPane {
+                                                                Box(
+                                                                    Modifier.fillMaxSize()
+                                                                        .padding(24.dp)
+                                                                ) {
+                                                                    Text(
+                                                                        stringResource(
+                                                                            if (entry.tab == 0)
+                                                                                R.string
+                                                                                    .select_document
+                                                                            else
+                                                                                R.string
+                                                                                    .select_application
+                                                                        ),
+                                                                        color =
+                                                                            MaterialTheme
+                                                                                .colorScheme
+                                                                                .onSurfaceVariant,
+                                                                    )
+                                                                }
+                                                            }
+                                                        },
+                                                    )
+                                                2 -> CareerScreen { placeholder(careerLabel) }
+                                                3 ->
+                                                    SettingsScreen(
+                                                        account,
+                                                        origin,
+                                                        browser,
+                                                        placeholder,
+                                                        signOut,
+                                                    )
+                                            }
                                         }
                                     }
                                 }
                             }
-                        }
-                        entry<Trash> {
-                            if (library != null)
-                                DocumentsScreen(
-                                    library,
-                                    shared,
-                                    LocalNavAnimatedContentScope.current,
-                                    openDocument,
-                                    onTrash = {},
-                                    onBack = { stack.removeAt(stack.lastIndex) },
-                                    trash = true,
-                                )
-                        }
-                        entry<Builder> { entry ->
-                            if (library != null)
-                                BuilderPlaceholder(
-                                    library,
-                                    entry.id,
-                                    entry.type,
-                                    shared,
-                                    LocalNavAnimatedContentScope.current,
-                                    onBack = { stack.removeAt(stack.lastIndex) },
-                                )
-                        }
-                        entry<Search> {
-                            if (library != null)
-                                DocumentsScreen(
-                                    library,
-                                    shared,
-                                    LocalNavAnimatedContentScope.current,
-                                    openDocument,
-                                    onTrash = {},
-                                    onBack = { stack.removeAt(stack.lastIndex) },
-                                    globalSearch = true,
-                                )
-                            else {
-                                val query = rememberTextFieldState()
-                                val searchState = rememberSearchBarState()
+                            entry<Trash> {
+                                if (library != null)
+                                    DocumentsScreen(
+                                        library,
+                                        shared,
+                                        LocalNavAnimatedContentScope.current,
+                                        openDocument,
+                                        onTrash = {},
+                                        onBack = { stack.removeAt(stack.lastIndex) },
+                                        trash = true,
+                                    )
+                            }
+                            entry<Builder> { entry ->
+                                val current = owner
+                                if (library != null && current != null) {
+                                    val activity = LocalActivity.current
+                                    val width = LocalWindowInfo.current.containerSize.width
+                                    val builder =
+                                        remember(entry, current.sessionId) {
+                                            model.builder(
+                                                current,
+                                                entry.id,
+                                                entry.type,
+                                                documentResources,
+                                                width,
+                                            )
+                                        }
+                                    DisposableEffect(builder) {
+                                        onDispose {
+                                            if (activity?.isChangingConfigurations != true) {
+                                                model.closeBuilder(builder)
+                                                library.refresh()
+                                            }
+                                        }
+                                    }
+                                    val libraryState by library.state.collectAsStateWithLifecycle()
+                                    BuilderScreen(
+                                        builder,
+                                        libraryState.documents.find {
+                                            it.id == entry.id && it.type == entry.type
+                                        },
+                                        shared,
+                                        LocalNavAnimatedContentScope.current,
+                                        onBack = { stack.removeAt(stack.lastIndex) },
+                                    )
+                                }
+                            }
+                            entry<Search> {
+                                if (library != null)
+                                    DocumentsScreen(
+                                        library,
+                                        shared,
+                                        LocalNavAnimatedContentScope.current,
+                                        openDocument,
+                                        onTrash = {},
+                                        onBack = { stack.removeAt(stack.lastIndex) },
+                                        globalSearch = true,
+                                    )
+                                else {
+                                    val query = rememberTextFieldState()
+                                    val searchState = rememberSearchBarState()
+                                    Scaffold(
+                                        topBar = {
+                                            TopAppBar(
+                                                title = { Text(search) },
+                                                navigationIcon = {
+                                                    IconButton(
+                                                        onClick = {
+                                                            stack.removeAt(stack.lastIndex)
+                                                        }
+                                                    ) {
+                                                        Icon(
+                                                            painterResource(R.drawable.ic_back),
+                                                            stringResource(R.string.back),
+                                                        )
+                                                    }
+                                                },
+                                            )
+                                        }
+                                    ) { padding ->
+                                        Column(
+                                            Modifier.padding(padding).padding(16.dp),
+                                            verticalArrangement = Arrangement.spacedBy(24.dp),
+                                        ) {
+                                            val input: @Composable () -> Unit = {
+                                                SearchBarDefaults.InputField(
+                                                    textFieldState = query,
+                                                    searchBarState = searchState,
+                                                    onSearch = {},
+                                                    placeholder = {
+                                                        Text(stringResource(R.string.search_hint))
+                                                    },
+                                                )
+                                            }
+                                            SearchBar(state = searchState, inputField = input)
+                                            ExpandedFullScreenSearchBar(
+                                                state = searchState,
+                                                inputField = input,
+                                            ) {
+                                                Text(
+                                                    stringResource(R.string.search_empty),
+                                                    modifier = Modifier.padding(24.dp),
+                                                )
+                                            }
+                                            Text(
+                                                stringResource(R.string.search_empty),
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                            entry<Placeholder> { entry ->
                                 Scaffold(
                                     topBar = {
                                         TopAppBar(
-                                            title = { Text(search) },
+                                            title = { Text(entry.title) },
                                             navigationIcon = {
                                                 IconButton(
                                                     onClick = { stack.removeAt(stack.lastIndex) }
@@ -450,64 +553,15 @@ private fun Shell(
                                         )
                                     }
                                 ) { padding ->
-                                    Column(
-                                        Modifier.padding(padding).padding(16.dp),
-                                        verticalArrangement = Arrangement.spacedBy(24.dp),
-                                    ) {
-                                        val input: @Composable () -> Unit = {
-                                            SearchBarDefaults.InputField(
-                                                textFieldState = query,
-                                                searchBarState = searchState,
-                                                onSearch = {},
-                                                placeholder = {
-                                                    Text(stringResource(R.string.search_hint))
-                                                },
-                                            )
-                                        }
-                                        SearchBar(state = searchState, inputField = input)
-                                        ExpandedFullScreenSearchBar(
-                                            state = searchState,
-                                            inputField = input,
-                                        ) {
-                                            Text(
-                                                stringResource(R.string.search_empty),
-                                                modifier = Modifier.padding(24.dp),
-                                            )
-                                        }
-                                        Text(
-                                            stringResource(R.string.search_empty),
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                        entry<Placeholder> { entry ->
-                            Scaffold(
-                                topBar = {
-                                    TopAppBar(
-                                        title = { Text(entry.title) },
-                                        navigationIcon = {
-                                            IconButton(
-                                                onClick = { stack.removeAt(stack.lastIndex) }
-                                            ) {
-                                                Icon(
-                                                    painterResource(R.drawable.ic_back),
-                                                    stringResource(R.string.back),
-                                                )
-                                            }
-                                        },
+                                    Text(
+                                        stringResource(R.string.foundation_placeholder),
+                                        modifier = Modifier.padding(padding).padding(24.dp),
                                     )
                                 }
-                            ) { padding ->
-                                Text(
-                                    stringResource(R.string.foundation_placeholder),
-                                    modifier = Modifier.padding(padding).padding(24.dp),
-                                )
                             }
-                        }
-                    },
-            )
+                        },
+                )
+            }
         }
     }
 }

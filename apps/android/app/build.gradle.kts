@@ -76,5 +76,6 @@ dependencies {
     implementation(libs.coil)
     implementation(libs.coil.network)
     implementation(libs.serialization)
+    implementation(libs.work)
     debugImplementation(libs.compose.tooling)
 }

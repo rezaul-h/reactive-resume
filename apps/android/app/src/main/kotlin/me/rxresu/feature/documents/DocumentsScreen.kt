@@ -964,7 +964,28 @@ internal fun Paper(doc: Document, origin: String, modifier: Modifier = Modifier)
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
-        if (doc.type == "resume" && doc.template != null)
+        val thumbnails = LocalThumbnails.current
+        val rendered by
+            androidx.compose.runtime.produceState<androidx.compose.ui.graphics.ImageBitmap?>(
+                null,
+                thumbnails,
+                doc.key,
+                doc.updatedAt,
+            ) {
+                value = thumbnails?.get(doc)
+            }
+        val thumbnail = rendered
+        // The native render replaces the template picture once it is ready.
+        if (thumbnail != null)
+            androidx.compose.foundation.Image(
+                thumbnail,
+                contentDescription =
+                    resources.getString(R.string.doc_template_preview_for, doc.name),
+                modifier = Modifier.fillMaxSize(),
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                alignment = androidx.compose.ui.Alignment.TopCenter,
+            )
+        else if (doc.type == "resume" && doc.template != null)
             AsyncImage(
                 model = "$origin/templates/jpg/${android.net.Uri.encode(doc.template)}.jpg",
                 contentDescription =

@@ -21,8 +21,8 @@ data class AuthUi(
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
-    val documentCache = DocumentCache(application)
-    val auth = AuthRepository(SecureStorage(application), onForget = documentCache::delete)
+    val documentCache = (application as App).documentCache
+    val auth = (application as App).auth
     private val mutableUi = MutableStateFlow(AuthUi())
     val ui = mutableUi.asStateFlow()
     val browser = MutableStateFlow<String?>(null)
@@ -113,6 +113,36 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 mutableUi.value = ui.value.copy(waiting = false)
             }
         else publicResume(url)?.let { publicLink.value = it }
+    }
+
+    private val builders = mutableMapOf<String, me.rxresu.feature.builder.BuilderModel>()
+
+    /** Builders survive configuration changes; leaving the back stack closes them. */
+    fun builder(
+        owner: Session,
+        id: String,
+        kind: String,
+        resources: android.content.res.Resources,
+        pageWidthPx: Int,
+    ) =
+        builders.getOrPut("${owner.sessionId}:$kind:$id") {
+            me.rxresu.feature.builder.BuilderModel(
+                getApplication(),
+                owner,
+                id,
+                kind,
+                resources,
+                pageWidthPx,
+            )
+        }
+
+    fun closeBuilder(builder: me.rxresu.feature.builder.BuilderModel) {
+        if (builders.values.remove(builder)) builder.close()
+    }
+
+    override fun onCleared() {
+        builders.values.forEach { it.close() }
+        builders.clear()
     }
 
     fun preview(account: Account) {

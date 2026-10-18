@@ -1,6 +1,4 @@
 <resources>
-    <string name="doc_builder_4759b">Builder</string>
-    <string name="doc_your_document_is_saved_editing_and_preview_arriv_51e68">Your document is saved. Editing and preview arrive in the builder wave.</string>
     <string name="doc_new_document_762b8">New document</string>
     <string name="doc_send_this_file_to_your_ai_provider_48a23">Send this file to your AI provider?</string>
     <string name="doc_the_selected_resume_will_be_sent_to_your_configu_a1439">The selected resume will be sent to your configured AI connection to extract its sections. Continue only if you agree.</string>

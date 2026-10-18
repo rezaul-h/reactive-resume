@@ -49,10 +49,41 @@ interface DocumentsDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun stamp(snapshot: DocumentSnapshot)
 }
 
-@Database(entities = [Document::class, DocumentSnapshot::class], version = 1, exportSchema = true)
+/** Unsaved edits, kept on this device until the server confirms them. `key` is `kind:id`. */
+@Entity(tableName = "drafts")
+data class DraftRow(
+    @PrimaryKey val key: String,
+    val kind: String,
+    val id: String,
+    val baseline: String,
+    val document: String,
+    val sessionId: String,
+    val copyId: String?,
+    val storedAt: Long,
+)
+
+@Dao
+interface DraftsDao {
+    @Query("SELECT * FROM drafts WHERE `key` = :key") suspend fun get(key: String): DraftRow?
+
+    @Query("SELECT * FROM drafts") suspend fun all(): List<DraftRow>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun put(row: DraftRow)
+
+    @Query("DELETE FROM drafts WHERE `key` = :key") suspend fun delete(key: String)
+}
+
+@Database(
+    entities = [Document::class, DocumentSnapshot::class, DraftRow::class],
+    version = 2,
+    exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
+)
 @TypeConverters(DocumentConverters::class)
 abstract class DocumentsDatabase : RoomDatabase() {
     abstract fun documents(): DocumentsDao
+
+    abstract fun drafts(): DraftsDao
 }
 
 /** Databases live under noBackupFilesDir; neither cloud backup nor device transfer copies cache. */

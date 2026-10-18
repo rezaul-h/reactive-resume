@@ -7,6 +7,14 @@ on:
         "apps/android/**",
         "apps/server/openapi/app.json",
         "apps/server/openapi/kotlin.json",
+        "packages/native-core/**",
+        "packages/pdf/**",
+        "packages/schema/**",
+        "packages/resume/**",
+        "packages/fonts/**",
+        "packages/docx/**",
+        "packages/odt/**",
+        "packages/utils/**",
         ".github/workflows/android.yml",
       ]
   push:
@@ -16,6 +24,14 @@ on:
         "apps/android/**",
         "apps/server/openapi/app.json",
         "apps/server/openapi/kotlin.json",
+        "packages/native-core/**",
+        "packages/pdf/**",
+        "packages/schema/**",
+        "packages/resume/**",
+        "packages/fonts/**",
+        "packages/docx/**",
+        "packages/odt/**",
+        "packages/utils/**",
         ".github/workflows/android.yml",
       ]
 
@@ -24,11 +40,12 @@ permissions:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  CARGO_BUILD_JOBS: "4"
 
 jobs:
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: apps/android
@@ -42,7 +59,30 @@ jobs:
           java-version: "17"
       - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v5
-      - name: Install Android platform
-        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
+      - name: Install Android platform and NDK
+        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "ndk;28.2.13676358"
+      # Gradle builds libnative_core.so through packages/native-core (core.js, then cargo-ndk) when missing or stale.
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+      - name: Install Rust tools
+        working-directory: packages/native-core/rust
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          cargo install cargo-ndk --version 4.1.2 --locked
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            packages/native-core/rust/target
+          key: ${{ runner.os }}-native-core-android-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}
+      - name: Install workspace
+        working-directory: .
+        run: pnpm install --frozen-lockfile
       - name: Build, test and lint
-        run: ./gradlew assembleDebug testDebugUnitTest lint
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+          ./gradlew assembleDebug testDebugUnitTest lint
