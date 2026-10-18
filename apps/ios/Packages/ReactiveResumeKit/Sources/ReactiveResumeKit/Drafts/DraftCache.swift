@@ -28,6 +28,18 @@ final class StoredDraft {
 	}
 }
 
+/// Last server-confirmed body, distinct from drafts waiting to be sent.
+@Model
+final class StoredDocumentBody {
+	#Unique<StoredDocumentBody>([\.key])
+	var key: String
+	var body: Data
+	init(key: String, body: Data) {
+		self.key = key
+		self.body = body
+	}
+}
+
 /// Unsaved drafts for one account, so edits survive the app closing and replay when the device reconnects. One
 /// SwiftData store per account (named by a hash of `Account.scope`), deleted on sign-out. Runs off the main actor.
 @ModelActor
@@ -35,7 +47,7 @@ public actor DraftCache {
 	static func open(scope: String) throws -> DraftCache {
 		try FileManager.default.createDirectory(at: LibraryCache.directory, withIntermediateDirectories: true)
 		let configuration = ModelConfiguration(url: storeURL(scope: scope))
-		return DraftCache(modelContainer: try ModelContainer(for: StoredDraft.self, configurations: configuration))
+		return DraftCache(modelContainer: try ModelContainer(for: StoredDraft.self, StoredDocumentBody.self, configurations: configuration))
 	}
 
 	static func storeURL(scope: String) -> URL {
@@ -83,6 +95,31 @@ public actor DraftCache {
 	func remove(_ key: String) {
 		guard let stored = try? stored(key) else { return }
 		modelContext.delete(stored)
+		try? modelContext.save()
+	}
+
+	func snapshot(_ key: String) -> JSONValue? {
+		var query = FetchDescriptor<StoredDocumentBody>(predicate: #Predicate { $0.key == key })
+		query.fetchLimit = 1
+		guard let row = try? modelContext.fetch(query).first else { return nil }
+		return try? JSONValue(data: row.body)
+	}
+
+	func cacheSnapshot(_ key: String, document: JSONValue) throws {
+		var query = FetchDescriptor<StoredDocumentBody>(predicate: #Predicate { $0.key == key })
+		query.fetchLimit = 1
+		let data = try document.data()
+		if let row = try modelContext.fetch(query).first {
+			row.body = data
+		} else {
+			modelContext.insert(StoredDocumentBody(key: key, body: data))
+		}
+		try modelContext.save()
+	}
+
+	func removeSnapshot(_ key: String) {
+		let query = FetchDescriptor<StoredDocumentBody>(predicate: #Predicate { $0.key == key })
+		for row in (try? modelContext.fetch(query)) ?? [] { modelContext.delete(row) }
 		try? modelContext.save()
 	}
 

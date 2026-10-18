@@ -15,6 +15,67 @@ extension APITests {
 		])
 	}
 
+	@Test func cleanDocumentsOpenOfflineAfterStoreRecreation() async throws {
+		let userID = UUID().uuidString
+		let scope = Account(server: "https://offline.invalid", userID: userID).scope
+		let otherScopes = [
+			Account(server: "https://offline.invalid", userID: UUID().uuidString).scope,
+			Account(server: "https://other.invalid", userID: userID).scope,
+		]
+		defer {
+			for scope in [scope] + otherScopes { DraftStore.removeCache(scope: scope) }
+		}
+		let api = DocumentAPI(origin: origin, credential: .apiKey("key"), session: StubProtocol.session)
+		let resume = Self.resume(updatedAt: "2026-10-18T10:00:00.000Z", name: "Sam")
+		let letter: JSONValue = .object(["id": .string("r1"), "revision": .number(1), "content": .string("<p>Letter</p>")])
+		for kind in [DocumentAPI.Kind.resume, .letter] {
+			let body = kind == .resume ? resume : letter
+			StubProtocol.handler.withLock { $0 = { _ in (200, try body.data()) } }
+			do {
+				let cache = try DraftCache.open(scope: scope)
+				let draft = await DraftSession(kind: kind, id: "r1", api: api, cache: cache, isOnline: { true }, wentOffline: {})
+				await draft.open()
+				#expect(await draft.document == body)
+				#expect(await !cache.all().contains { $0.key == DraftCache.key(kind, "r1") })
+			}
+			StubProtocol.handler.withLock { $0 = { _ in throw URLError(.notConnectedToInternet) } }
+			let reopenedCache = try DraftCache.open(scope: scope)
+			let reopened = await DraftSession(kind: kind, id: "r1", api: api, cache: reopenedCache, isOnline: { false }, wentOffline: {})
+			await reopened.open()
+			#expect(await reopened.document == body)
+			#expect(await reopened.loadError == nil)
+			#expect(await !reopened.hasUnsavedChanges)
+			#expect(await !reopenedCache.all().contains { $0.key == DraftCache.key(kind, "r1") })
+			// Clean snapshots do not cross server/account scopes or enter the replay queue.
+			for otherScope in otherScopes {
+				let otherCache = try DraftCache.open(scope: otherScope)
+				let other = await DraftSession(kind: kind, id: "r1", api: api, cache: otherCache, isOnline: { false }, wentOffline: {})
+				await other.open()
+				#expect(await other.document == nil)
+				#expect(await other.loadError == .offline)
+			}
+			await MainActor.run {
+				reopened.update { content in
+					if kind == .resume { content[path: ["basics", "name"]] = .string("Mine") }
+					else { content["content"] = .string("<p>Mine</p>") }
+				}
+			}
+			await reopened.flush()
+			let again = await DraftSession(kind: kind, id: "r1", api: api, cache: try DraftCache.open(scope: scope), isOnline: { false }, wentOffline: {})
+			await again.open()
+			#expect(await again.hasUnsavedChanges)
+			#expect(await again.content == reopened.content)
+		}
+		DraftStore.removeCache(scope: scope)
+		let cleared = try DraftCache.open(scope: scope)
+		for kind in [DocumentAPI.Kind.resume, .letter] {
+			let signedOut = await DraftSession(kind: kind, id: "r1", api: api, cache: cleared, isOnline: { false }, wentOffline: {})
+			await signedOut.open()
+			#expect(await signedOut.document == nil)
+		}
+		#expect(await cleared.all().isEmpty)
+	}
+
 	@Test func editsCoalesceIntoOneUndoStepAndOneDebouncedSave() async throws {
 		let api = DocumentAPI(origin: origin, credential: .apiKey("key"), session: StubProtocol.session)
 		StubProtocol.requests.withLock { $0 = [] }

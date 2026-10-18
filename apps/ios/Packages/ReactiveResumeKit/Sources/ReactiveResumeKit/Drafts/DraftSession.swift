@@ -93,11 +93,26 @@ public final class DraftSession {
 		do {
 			remote = try await api.read(kind, id: id)
 		} catch {
-			if record == nil { loadError = error } else { status = error == .offline ? .offline : .error }
+			if record == nil, error == .offline, let snapshot = await cache?.snapshot(key) {
+				record = DraftRecord(baseline: snapshot, document: snapshot, sessionID: UUID().uuidString)
+				publish(snapshot)
+				loadError = nil
+				status = .offline
+			} else if record == nil {
+				loadError = error
+			} else {
+				status = error == .offline ? .offline : .error
+			}
+			if case .server(let failure) = error, [403, 404].contains(failure.status) {
+				await cache?.removeSnapshot(key)
+			}
 			return
 		}
+		loadError = nil
 		if let inflight { await inflight.value }
-		guard var record else {
+		if let record, kind.version(of: remote) < kind.version(of: record.baseline) { return }
+		try? await cache?.cacheSnapshot(key, document: remote)
+		guard dirty, var record else {
 			record = DraftRecord(baseline: remote, document: remote, sessionID: UUID().uuidString)
 			publish(remote)
 			status = .saved
@@ -287,6 +302,7 @@ public final class DraftSession {
 				document: submitted, baseline: active.baseline, sessionID: active.sessionID)
 			do {
 				let saved = try await api.update(kind, id: id, body: body)
+				try? await cache?.cacheSnapshot(key, document: saved)
 				guard let current = record else { return }
 				active = current
 				active.baseline = saved
@@ -344,6 +360,7 @@ public final class DraftSession {
 		defer { resolving = false }
 		let remote = try await api.read(kind, id: id)
 		conflict = remote
+		try? await cache?.cacheSnapshot(key, document: remote)
 		switch choice {
 		case .keepMine:
 			if remote["isLocked"]?.bool == true {
@@ -396,6 +413,7 @@ public final class DraftSession {
 		var saved = try await write()
 		if saved == nil { saved = try await api.read(kind, id: id) }
 		guard let saved, record == active else { return }
+		try? await cache?.cacheSnapshot(key, document: saved)
 		if resetsHistory, kind.content(of: saved) != kind.content(of: active.document) {
 			resetHistory()
 		}
@@ -439,6 +457,8 @@ public final class DraftSession {
 		guard let active = record, !dirty, inflight == nil, !resolving, isOnline() else { return }
 		guard let remote = try? await api.read(kind, id: id), record == active, !dirty else { return }
 		guard kind.version(of: remote) > kind.version(of: active.baseline) else { return }
+		try? await cache?.cacheSnapshot(key, document: remote)
+		guard record == active, !dirty else { return }
 		if kind.content(of: remote) != kind.content(of: active.document) { resetHistory() }
 		record = DraftRecord(baseline: remote, document: remote, sessionID: active.sessionID)
 		publish(remote)

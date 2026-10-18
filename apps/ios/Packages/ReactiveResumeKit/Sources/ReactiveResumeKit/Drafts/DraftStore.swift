@@ -104,7 +104,8 @@ public final class DraftStore {
 			let id = String(key[key.index(after: colon)...])
 			let body = kind.saveBody(document: record.document, baseline: record.baseline, sessionID: record.sessionID)
 			do {
-				_ = try await api.update(kind, id: id, body: body)
+				let saved = try await api.update(kind, id: id, body: body)
+				try? await cache.cacheSnapshot(key, document: saved)
 				await cache.remove(key)
 			} catch {
 				if error == .offline { break }
