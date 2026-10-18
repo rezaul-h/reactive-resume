@@ -75,6 +75,12 @@ public final class DraftStore {
 		return await cache?.read(DraftCache.key(kind, id))?.document
 	}
 
+	/// How many documents have edits only on this device: sign-out deletes them, so it warns first.
+	public func unsentCount() async -> Int {
+		await reloadPending()
+		return pending.union(sessions.filter { $0.value.hasUnsavedChanges }.keys).count
+	}
+
 	private func reloadPending() async {
 		pending = Set(await cache?.all().map(\.key) ?? [])
 	}

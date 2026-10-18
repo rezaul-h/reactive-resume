@@ -6,6 +6,7 @@ struct SettingsView: View {
 	@Environment(SessionModel.self) private var session
 	@Environment(\.webAuthenticationSession) private var browser
 	@State private var confirmSignOut = false
+	@State private var unsentDrafts = 0
 	@State private var context = SettingsContext()
 
 	var body: some View {
@@ -49,10 +50,19 @@ struct SettingsView: View {
 			}
 
 			Section {
-				Button("Sign Out", role: .destructive) { confirmSignOut = true }
+				Button("Sign Out", role: .destructive) {
+					Task {
+						unsentDrafts = await session.drafts?.unsentCount() ?? 0
+						confirmSignOut = true
+					}
+				}
 					.frame(maxWidth: .infinity)
 					.confirmationDialog("Sign out of Reactive Resume?", isPresented: $confirmSignOut, titleVisibility: .visible) {
 						Button("Sign Out", role: .destructive) { Task { await session.signOut() } }
+					} message: {
+						if unsentDrafts > 0 {
+							Text("^[\(unsentDrafts) document](inflect: true) has changes not yet saved to the server. Signing out deletes them from this device.")
+						}
 					}
 			}
 		}

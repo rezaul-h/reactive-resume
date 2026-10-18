@@ -16,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -26,6 +27,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import me.rxresu.R
+import me.rxresu.app
 import me.rxresu.core.*
 import me.rxresu.core.generated.model.*
 import me.rxresu.core.settings.SettingsRepository
@@ -56,6 +58,46 @@ fun SettingsScreen(
                     kotlinx.coroutines.flow.MutableStateFlow<GetProfile200Response?>(null)
                 })
             .collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    // Sign-out deletes this device's drafts; null while the dialog is closed, else the unsent count.
+    var confirmSignOut by remember { mutableStateOf<Int?>(null) }
+    val askSignOut: () -> Unit = {
+        scope.launch {
+            confirmSignOut =
+                session?.let {
+                    runCatching {
+                            Drafts(auth, it, context.app.documentCache).pendingCount()
+                        }
+                        .getOrDefault(0)
+                } ?: 0
+        }
+    }
+    confirmSignOut?.let { unsent ->
+        AlertDialog(
+            onDismissRequest = { confirmSignOut = null },
+            title = { Text(stringResource(R.string.sign_out_title)) },
+            text =
+                if (unsent > 0) {
+                    { Text(pluralStringResource(R.plurals.sign_out_unsent, unsent, unsent)) }
+                } else null,
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        confirmSignOut = null
+                        signOut()
+                    }
+                ) {
+                    Text(stringResource(R.string.sign_out))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmSignOut = null }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            },
+        )
+    }
     val stack = rememberNavBackStack(SettingsHome)
     // Global search jumps to a settings page.
     LaunchedEffect(openPage) {
@@ -103,7 +145,7 @@ fun SettingsScreen(
                                 stack.add(SettingsPage(title))
                             else placeholder(title)
                         },
-                        signOut,
+                        askSignOut,
                     )
                 }
                 entry<SettingsPage> { page ->

@@ -119,6 +119,16 @@ extension APITests {
 		#expect(await CompatibilityStore.shared.answer(origin: server)?.minimum == 999)
 	}
 
+	@Test func unsentCountIncludesDraftsQueuedOnTheDevice() async throws {
+		let scope = "https://unsent.invalid|\(UUID().uuidString)"
+		defer { DraftStore.removeCache(scope: scope) }
+		let store = await DraftStore(origin: "https://unsent.invalid", scope: scope, credential: .apiKey("key"))
+		#expect(await store.unsentCount() == 0)
+		let resume = Self.resume(updatedAt: "2026-10-18T10:00:00.000Z", name: "Sam")
+		try await store.cache?.write("resume:r1", DraftRecord(baseline: resume, document: resume, sessionID: "s"))
+		#expect(await store.unsentCount() == 1)
+	}
+
 	@Test func conflictCodesAndSaveBodiesFollowEachKind() {
 		let failure = { (code: String, status: Int) in
 			APIError.server(.init(status: status, code: code, message: "", defined: true, body: Data()))

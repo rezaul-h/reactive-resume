@@ -159,4 +159,9 @@
     <string name="set_web_assistant_note">Assistant requires a tested AI provider. Without an enhanced service, it uses your AI provider\'s own search where supported and the built-in reader.</string>
     <string name="set_remove_connection_title">Remove connection?</string>
     <string name="set_remove_connection_body">Built-in reader remains active. Search and enhanced reading will use other available capabilities.</string>
+    <string name="sign_out_title">Sign out of Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d document has changes not yet saved to the server. Signing out deletes them from this device.</item>
+        <item quantity="other">%d documents have changes not yet saved to the server. Signing out deletes them from this device.</item>
+    </plurals>
 </resources>
