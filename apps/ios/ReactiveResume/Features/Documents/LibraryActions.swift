@@ -56,9 +56,9 @@ final class LibraryActions {
 	}
 
 	func commitRename() async {
-		guard let document = renameTarget else { return }
+		guard let document = renameTarget, DocumentInputValidation.validName(renameText) else { return }
 		renameTarget = nil
-		await run { () async throws(APIError) in try await library.rename(document, to: renameText) }
+		await run { () async throws(APIError) in try await library.rename(document, to: renameText.trimmingCharacters(in: .whitespacesAndNewlines)) }
 	}
 
 	func duplicate(_ document: DocumentSummary) async {
@@ -110,6 +110,13 @@ final class LibraryActions {
 	}
 
 	func saveTags(_ documents: [DocumentSummary], _ tags: [String]) async {
+		let shared = DocumentLibrary.sharedTags(documents)
+		guard documents.filter({ !$0.isLocked }).allSatisfy({
+			DocumentInputValidation.validTags(DocumentInputValidation.replacingSharedTags($0.tags, shared: shared, next: tags))
+		}) else {
+			say("Use up to 20 tags per document, 40 characters each.", isError: true)
+			return
+		}
 		let result = await library.setTags(documents, to: tags)
 		if !result.isComplete || documents.count > 1 { report(result) }
 	}
@@ -186,10 +193,28 @@ private struct LibraryActionsModifier: ViewModifier {
 
 	func body(content: Content) -> some View {
 		content
-			.alert("Rename", isPresented: $actions.renaming) {
-				TextField("Name", text: $actions.renameText)
-				Button("Cancel", role: .cancel) {}
-				Button("Rename") { Task { await actions.commitRename() } }
+			.sheet(isPresented: $actions.renaming) {
+				NavigationStack {
+					Form {
+						TextField("Name", text: $actions.renameText)
+						if !DocumentInputValidation.validName(actions.renameText) {
+							Text("Use a name between 1 and 100 characters.").foregroundStyle(.red)
+						}
+					}
+					.navigationTitle("Rename")
+					.toolbar {
+						ToolbarItem(placement: .cancellationAction) {
+							Button("Cancel") { actions.renaming = false }
+						}
+						ToolbarItem(placement: .confirmationAction) {
+							Button("Rename") {
+								actions.renaming = false
+								Task { await actions.commitRename() }
+							}.disabled(!DocumentInputValidation.validName(actions.renameText))
+						}
+					}
+				}
+				.presentationDetents([.medium])
 			}
 			.confirmationDialog(
 				Text("Delete “\(actions.purging?.name ?? "")” now?"),
@@ -271,10 +296,21 @@ struct TagsEditor: View {
 	@State private var tags: [String] = []
 	@State private var newTag = ""
 
+	private var pendingTags: [String] {
+		let tag = newTag.trimmingCharacters(in: .whitespacesAndNewlines)
+		return tag.isEmpty || tags.contains(tag) ? tags : tags + [tag]
+	}
+	private var valid: Bool {
+		DocumentInputValidation.validTags(pendingTags) && documents.filter { !$0.isLocked }.allSatisfy {
+			DocumentInputValidation.validTags(DocumentInputValidation.replacingSharedTags(
+				$0.tags, shared: DocumentLibrary.sharedTags(documents), next: pendingTags))
+		}
+	}
 	var body: some View {
 		NavigationStack {
 			Form {
 				Section {
+					if !valid { Text("Use up to 20 tags per document, 40 characters each.").foregroundStyle(.red) }
 					ForEach(tags, id: \.self) { tag in Text(verbatim: "#\(tag)") }
 						.onDelete { tags.remove(atOffsets: $0) }
 					TextField("Add Tag", text: $newTag)
@@ -293,7 +329,7 @@ struct TagsEditor: View {
 				if !suggestions.isEmpty {
 					Section("Suggestions") {
 						ForEach(suggestions, id: \.self) { tag in
-							Button { if !tags.contains(tag) { tags.append(tag) } } label: { Label { Text(verbatim: "#\(tag)") } icon: { Image(systemName: "plus.circle") } }
+							Button { newTag = tag; add() } label: { Label { Text(verbatim: "#\(tag)") } icon: { Image(systemName: "plus.circle") } }
 						}
 					}
 				}
@@ -304,10 +340,11 @@ struct TagsEditor: View {
 				ToolbarItem(placement: .cancellationAction) { Button("Cancel", role: .cancel) { dismiss() } }
 				ToolbarItem(placement: .confirmationAction) {
 					Button("Save") {
+						guard valid else { return }
 						add()
 						onSave(tags)
 						dismiss()
-					}
+					}.disabled(!valid)
 				}
 			}
 			.onAppear { tags = DocumentLibrary.sharedTags(documents) }
@@ -316,6 +353,7 @@ struct TagsEditor: View {
 	}
 
 	private func add() {
+		guard valid else { return }
 		let tag = newTag.trimmingCharacters(in: .whitespacesAndNewlines)
 		newTag = ""
 		guard !tag.isEmpty, !tags.contains(tag) else { return }

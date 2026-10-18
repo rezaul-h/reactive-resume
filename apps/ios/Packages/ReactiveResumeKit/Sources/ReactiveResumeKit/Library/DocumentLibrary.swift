@@ -305,12 +305,8 @@ public final class DocumentLibrary {
 	/// documents keep theirs.
 	public func setTags(_ documents: [DocumentSummary], to next: [String]) async -> BatchResult {
 		let shared = Self.sharedTags(documents)
-		let removed = Set(shared).subtracting(next)
-		let added = next.filter { !shared.contains($0) }
 		return await batch(documents, applies: { !$0.isLocked }) { client, document in
-			let tags =
-				document.tags.filter { !removed.contains($0) }
-				+ added.filter { !document.tags.contains($0) }
+			let tags = DocumentInputValidation.replacingSharedTags(document.tags, shared: shared, next: next)
 			let type = Operations.SetDocumentTags.Input.Body.JsonPayload._TypePayload(
 				rawValue: document.kind.rawValue)!
 			_ = try await client.setDocumentTags(
