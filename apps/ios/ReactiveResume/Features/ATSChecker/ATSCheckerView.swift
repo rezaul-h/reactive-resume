@@ -110,7 +110,7 @@ struct ATSCheckerView: View {
       }
       Section("Optional Job Posting") {
         TextField("Paste a job posting…", text: $posting, axis: .vertical).lineLimit(4...10)
-          .onChange(of: posting) { _, value in posting = String(value.prefix(20_000)) }
+          .onChange(of: posting) { _, value in posting = value.prefixUTF16(20_000) }
       }
       if let error { Section { Text(error).foregroundStyle(.red) } }
       if localFailed {

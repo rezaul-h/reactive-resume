@@ -67,8 +67,8 @@ struct CareerVoiceControls: View {
           } else {
             hear()
           }
-        }.disabled(voice.recording || voice.starting || question.count > 2000)
-        if question.count > 2000 {
+        }.disabled(voice.recording || voice.starting || question.utf16.count > 2000)
+        if question.utf16.count > 2000 {
           Text("Read aloud supports questions up to 2,000 characters.").font(.caption)
         }
       }

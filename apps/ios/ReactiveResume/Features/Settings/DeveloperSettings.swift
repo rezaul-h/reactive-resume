@@ -241,7 +241,7 @@ private struct WebAccessFields: View {
         SecureField("API Key", text: $key).textInputAutocapitalization(.never)
           .autocorrectionDisabled()
         Button("Save Connection") { run("PUT") }.disabled(
-          key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || key.count > 2000)
+          key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || key.utf16.count > 2000)
         Button("Cancel", role: .cancel) {
           editing = false
           key = ""

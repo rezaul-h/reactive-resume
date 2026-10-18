@@ -128,7 +128,7 @@ struct AIReportView: View {
           Button("Send Private Report") { Task { await send() } }
             .disabled(
               busy || content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                || content.count > 20000 || note.count > 1000)
+                || content.utf16.count > 20000 || note.utf16.count > 1000)
         }
       }.disabled(busy)
         .navigationTitle(source == "public-resume" ? "Report Public Resume" : "Report AI Content")
@@ -137,7 +137,7 @@ struct AIReportView: View {
             Button("Close") { dismiss() }.disabled(busy)
           }
         }
-        .task { content = String(initialContent.prefix(20000)) }
+        .task { content = initialContent.prefixUTF16(20000) }
     }.interactiveDismissDisabled(busy)
   }
   private func send() async {

@@ -128,7 +128,7 @@ public enum ApplicationCSV {
         }
       }
       if let posting = record["jobDescription"]?.string {
-        record["jobDescription"] = .string(String(posting.prefix(20_000)))
+        record["jobDescription"] = .string(posting.prefixUTF16(20_000))
       }
       let contactFields = ["Name", "Role", "Type", "Email", "Phone"]
       var contact: [String: JSONValue] = [:]

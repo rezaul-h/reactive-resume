@@ -288,7 +288,7 @@ private struct PublicReportSheet: View {
             Text("Other").tag("other")
           }
           TextField("Optional Note", text: $note, axis: .vertical).onChange(of: note) { _, value in
-            note = String(value.prefix(1000))
+            note = value.prefixUTF16(1000)
           }
           if let error { Text(error).foregroundStyle(.red) }
         }

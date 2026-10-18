@@ -104,7 +104,7 @@ extension DocumentAPI.Kind {
 
 	/// "Save a copy": the local version as a new document named "<name> (mine)". Returns its ID.
 	func saveCopy(of document: JSONValue, existing: String?, api: DocumentAPI) async throws(APIError) -> String {
-		let name = JSONValue.string(String("\(document["name"]?.string ?? "") (mine)".prefix(100)))
+		let name = JSONValue.string("\(document["name"]?.string ?? "") (mine)".prefixUTF16(100))
 		switch self {
 		case .resume:
 			let id: String

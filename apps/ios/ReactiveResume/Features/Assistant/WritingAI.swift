@@ -87,7 +87,7 @@ struct ImproveSheet: View {
             "action": .string(action),
             "request": .string(request),
             "where": .string(field.path.joined(separator: ".")),
-            "context": .string(String(source.prefix(10000))),
+            "context": .string(source.prefixUTF16(10000)),
           ]))
       } catch { self.error = AIErrorText.describe(error) }
     }
@@ -199,14 +199,14 @@ struct WritingReviewSection: View {
       let sent = passages.map { passage in
         JSONValue.object([
           "id": passage["id"] ?? .string(""),
-          "where": .string(String((passage["location"]?.string ?? "").prefix(200))),
-          "text": .string(String((passage["text"]?.string ?? "").prefix(1000))),
+          "where": .string((passage["location"]?.string ?? "").prefixUTF16(200)),
+          "text": .string((passage["text"]?.string ?? "").prefixUTF16(1000)),
         ])
       }
       let response = try await renderer.api.json(
         "POST", "/ai/ats-reviews",
         body: .object([
-          "extractedText": .string(String(markdown.prefix(50000))),
+          "extractedText": .string(markdown.prefixUTF16(50000)),
           "findings": .array([]),
           "passages": .array(sent),
         ]))

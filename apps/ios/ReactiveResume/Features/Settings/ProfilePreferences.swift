@@ -97,7 +97,7 @@ private struct ProfileFields: View {
   }
   private func save() async {
     let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard (1...64).contains(trimmed.count), (3...64).contains(username.count),
+    guard (1...64).contains(trimmed.utf16.count), (3...64).contains(username.utf16.count),
       username.range(of: "^[a-z0-9._-]+$", options: .regularExpression) != nil
     else {
       message =

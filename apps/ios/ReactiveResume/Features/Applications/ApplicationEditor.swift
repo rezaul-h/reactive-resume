@@ -83,7 +83,7 @@ struct ApplicationEditor: View {
           ) { disclose = true }
           .disabled(
             parsing || postingInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-              || postingInput.count > 100_000)
+              || postingInput.utf16.count > 100_000)
         }
         if let suggestion {
           Section("Review Suggestions") {
@@ -126,7 +126,7 @@ struct ApplicationEditor: View {
             store.busy || parsing || uncertainCreate
               || text("company").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
               || text("role").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-              || text("jobDescription").count > 20_000)
+              || text("jobDescription").utf16.count > 20_000)
         }
       }
       .confirmationDialog(

@@ -160,7 +160,7 @@ private struct LetterToSection: View {
 		TextField(title, text: Binding {
 			draft.document?[key]?.string ?? ""
 		} set: { value in
-			draft.update(coalesceKey: key) { $0[key] = .string(String(value.prefix(200))) }
+			draft.update(coalesceKey: key) { $0[key] = .string(value.prefixUTF16(200)) }
 		}, prompt: prompt.map { Text($0) })
 		.textContentType(key == "recipientCompany" ? .organizationName : .name)
 	}
@@ -271,7 +271,7 @@ private struct LetterBodySections: View {
 			TextField(title, text: Binding {
 				custom ?? fallback ?? ""
 			} set: { value in
-				draft.update(coalesceKey: key) { $0[key] = .string(String(value.prefix(2_000))) }
+				draft.update(coalesceKey: key) { $0[key] = .string(value.prefixUTF16(2_000)) }
 			}, axis: .vertical)
 			.lineLimit(1...6)
 		} header: {

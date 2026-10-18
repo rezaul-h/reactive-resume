@@ -188,7 +188,7 @@ private struct PasswordSheet: View {
 	}
 
 	private func save() {
-		guard (6...64).contains(password.count) else { failure = String(localized: "Use 6 to 64 characters."); return }
+		guard (6...64).contains(password.utf16.count) else { failure = String(localized: "Use 6 to 64 characters."); return }
 		guard password == confirmation else { failure = String(localized: "The passwords don't match."); return }
 		saving = true
 		Task {

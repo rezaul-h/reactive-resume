@@ -179,7 +179,7 @@ public final class DocumentLibrary {
 		let type = reference(document)
 		try await mutate {
 			_ = try await client.renameDocument(
-				body: .json(.init(_type: type, id: document.documentID, name: String(name.prefix(100))))
+				body: .json(.init(_type: type, id: document.documentID, name: name.prefixUTF16(100)))
 			).ok
 		}
 	}

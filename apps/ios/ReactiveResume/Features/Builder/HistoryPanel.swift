@@ -124,7 +124,7 @@ struct HistoryPanel: View {
 	}
 
 	private func save() {
-		let trimmed = String(name.trimmingCharacters(in: .whitespaces).prefix(draft.kind == .resume ? 80 : 100))
+		let trimmed = name.trimmingCharacters(in: .whitespaces).prefixUTF16(draft.kind == .resume ? 80 : 100)
 		guard !trimmed.isEmpty else { return }
 		run {
 			// The version saves what the server has: send pending edits first, as the web does.
