@@ -2,7 +2,11 @@ import type { ResumeData } from "@reactive-resume/schema/resume/data";
 import { ORPCError } from "@orpc/server";
 import z from "zod";
 import { env } from "@reactive-resume/env/server";
-import { composeCoverLetter, createCoverLetterResumeData } from "@reactive-resume/resume/cover-letter";
+import {
+	composeCoverLetter,
+	createCoverLetterResumeData,
+	formatLetterDate,
+} from "@reactive-resume/resume/cover-letter";
 import { getResumeExportData } from "@reactive-resume/resume/export-sections";
 import { buildMarkdown } from "@reactive-resume/resume/markdown";
 import { generateFilename } from "@reactive-resume/utils/file";
@@ -110,13 +114,7 @@ export const documentExports = {
 			const composed = composeCoverLetter(letter, {
 				...words,
 				greeting: (name) => words.greeting.replace("{name}", name),
-				formatDate: (date) =>
-					new Date(`${date}T12:00:00Z`).toLocaleDateString(letter.style.metadata.page.locale, {
-						day: "numeric",
-						month: "long",
-						year: "numeric",
-						timeZone: "UTC",
-					}),
+				formatDate: (date) => formatLetterDate(date, letter.style.metadata.page.locale),
 			});
 			const json =
 				input.format === "json" ? await coverLetterService.export({ id: input.id, userId: context.user.id }) : null;

@@ -3,7 +3,11 @@ import type { CoverLetter } from "@reactive-resume/schema/cover-letter/data";
 import { setupI18n } from "@lingui/core";
 import { t } from "@lingui/core/macro";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { composeCoverLetter, createCoverLetterResumeData } from "@reactive-resume/resume/cover-letter";
+import {
+	composeCoverLetter,
+	createCoverLetterResumeData,
+	formatLetterDate,
+} from "@reactive-resume/resume/cover-letter";
 import { getLocaleMessages, resolveLocale } from "@/libs/locale";
 
 /** Document translations stay independent of the app's active language. */
@@ -16,13 +20,7 @@ export async function createLetterWordsForLocale(locale: string): Promise<Letter
 		teamGreeting: t(i18n)`Dear hiring team,`,
 		hiringTeam: t(i18n)`Hiring team`,
 		signOff: t(i18n)`Kind regards,`,
-		formatDate: (date: string) =>
-			new Date(`${date}T12:00:00Z`).toLocaleDateString(i18n.locale, {
-				day: "numeric",
-				month: "long",
-				year: "numeric",
-				timeZone: "UTC",
-			}),
+		formatDate: (date: string) => formatLetterDate(date, i18n.locale),
 	};
 }
 

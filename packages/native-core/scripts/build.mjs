@@ -7,8 +7,10 @@ import { build } from "esbuild";
 import { localeSchema } from "@reactive-resume/utils/locale";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+const { DateTimeFormat, persianDate } = await import("../src/intl.ts");
 
 const styles = ["short", "long"];
+const day = 86_400_000;
 const utc = { timeZone: "UTC" };
 const months = {};
 for (const locale of ["en-US", ...localeSchema.options.filter((tag) => tag !== "en-US")]) {
@@ -30,12 +32,24 @@ for (const locale of ["en-US", ...localeSchema.options.filter((tag) => tag !== "
 			names.format(Date.UTC(2000, month, 1)),
 		);
 	}
+	// Full dates (letters): one pattern per month of the locale's calendar, from that month's 15th.
+	const full = new Intl.DateTimeFormat(locale, { ...utc, day: "numeric", month: "long", year: "numeric" });
+	entry.calendar = full.resolvedOptions().calendar === "persian" ? "persian" : "gregory";
+	entry.day = Array.from({ length: 12 }, (_, month) => {
+		let date = Date.UTC(2000, month, 15);
+		if (entry.calendar === "persian")
+			for (date = Date.UTC(2000, 0, 1); persianDate(date)[1] !== month || persianDate(date)[2] !== 15;) date += day;
+		const parts = full.formatToParts(date);
+		const year = parts.find((part) => part.type === "year")?.value ?? "";
+		const dayOfMonth = parts.find((part) => part.type === "day")?.value ?? "";
+		const calendarYear = entry.calendar === "persian" ? persianDate(date)[0] : 2000;
+		return [full.format(date).replace(year, "{y}").replace(dayOfMonth, "{d}"), Number(latin(year)) - calendarYear];
+	});
 	months[locale] = entry;
 }
 
 // The shim must print what ICU prints, for every locale, style and month over two centuries.
 globalThis.__MONTHS__ = months;
-const { DateTimeFormat } = await import("../src/intl.ts");
 for (const locale of Object.keys(months))
 	for (const style of styles) {
 		const icu = new Intl.DateTimeFormat(locale, { ...utc, year: "numeric", month: style });
@@ -47,6 +61,15 @@ for (const locale of Object.keys(months))
 					throw new Error(`Intl shim differs for ${locale} ${style} ${year}-${month + 1}: ${shim.format(date)}`);
 			}
 	}
+// Full dates: every day from 1900 to 2100.
+for (const locale of Object.keys(months)) {
+	const options = { ...utc, day: "numeric", month: "long", year: "numeric" };
+	const icu = new Intl.DateTimeFormat(locale, options);
+	const shim = new DateTimeFormat(locale, options);
+	for (let date = Date.UTC(1900, 0, 1); date <= Date.UTC(2100, 11, 31); date += day)
+		if (icu.format(date) !== shim.format(date))
+			throw new Error(`Intl shim differs for ${locale} on ${new Date(date).toISOString()}: ${shim.format(date)}`);
+}
 
 await mkdir(`${root}dist`, { recursive: true });
 const result = await build({

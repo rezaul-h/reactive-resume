@@ -23,6 +23,7 @@ import {
 	composeCoverLetter,
 	createCoverLetterResumeData,
 	defaultCoverLetterSignOff,
+	formatLetterDate,
 	greetingName,
 } from "@reactive-resume/resume/cover-letter";
 import { getResumeExportData } from "@reactive-resume/resume/export-sections";
@@ -106,7 +107,7 @@ function decodeDataUri(source: string): Uint8Array {
 type RenderInput = Pick<RenderResumePdfOptions, "data" | "template" | "renderOptions">;
 type LetterInput = {
 	letter: Parameters<typeof composeCoverLetter>[0] & Pick<CoverLetter, "name" | "style">;
-	/** `greeting` holds `{name}`; `date` is the letter date as it should print, formatted by the app. */
+	/** `greeting` holds `{name}`; `date` overrides the letter date as it prints (the core formats it otherwise). */
 	words?: Partial<Omit<LetterWords, "greeting" | "formatDate"> & { greeting: string; date: string }>;
 };
 
@@ -182,7 +183,7 @@ const compositionWords = ({ letter, words }: LetterInput): LetterWords => {
 	return {
 		...localized,
 		greeting: (name) => localized.greeting.replace("{name}", name),
-		formatDate: (date) => words?.date ?? date,
+		formatDate: (date) => words?.date ?? formatLetterDate(date, letter.style.metadata.page.locale),
 	};
 };
 const letterData = (input: LetterInput): ResumeData =>

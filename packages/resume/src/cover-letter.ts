@@ -105,6 +105,18 @@ export function greetingName(recipientName: string): string | null {
 	return first;
 }
 
+/**
+ * The letter date (YYYY-MM-DD) as the page prints it in the document's locale: "18 October 2026". Same output as
+ * `toLocaleDateString`, through `Intl.DateTimeFormat`, which the native core's Intl shim implements.
+ */
+export function formatLetterDate(date: string, locale: string) {
+	const time = new Date(`${date}T12:00:00Z`);
+	if (Number.isNaN(time.getTime())) return "Invalid Date";
+	return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+		time,
+	);
+}
+
 /** The words a structured letter is composed with, in the reader's language. */
 export type LetterWords = {
 	/** "Dear {name}," */
