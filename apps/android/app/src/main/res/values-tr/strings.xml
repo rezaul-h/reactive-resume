@@ -57,4 +57,6 @@
     <string name="compatibility_update">Güncelle</string>
     <string name="compatibility_change_server">Sunucuyu değiştir</string>
     <string name="compatibility_old_server">Bu sunucu eski bir Reactive Resume sürümü çalıştırıyor. Bazı özellikler çalışmayabilir.</string>
+    <string name="licences_app">Uygulama</string>
+    <string name="licences_engine">PDF ve belge motoru</string>
 </resources>

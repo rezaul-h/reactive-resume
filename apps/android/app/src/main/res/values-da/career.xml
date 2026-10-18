@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Øv højt</string>
     <string name="cr_story_choose_application">Vælg ansøgning</string>
     <string name="cr_story_practise_needs_application">Tilføj en ansøgning, før du øver et svar.</string>
+    <string name="cr_preferred_location_value">Foretrukken placering: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, ikke en af dine foretrukne placeringer</string>
 </resources>

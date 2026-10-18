@@ -57,4 +57,6 @@
     <string name="compatibility_update">Uppdatera</string>
     <string name="compatibility_change_server">Byt server</string>
     <string name="compatibility_old_server">Den här servern kör en äldre version av Reactive Resume. Vissa funktioner kanske inte fungerar.</string>
+    <string name="licences_app">App</string>
+    <string name="licences_engine">PDF- och dokumentmotor</string>
 </resources>

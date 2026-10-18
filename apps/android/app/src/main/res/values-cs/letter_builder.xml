@@ -35,4 +35,8 @@
     <string name="letter_pair">resumé + dopis</string>
     <string name="letter_pair_hint">Dvě PDF se shodnými názvy.</string>
     <string name="letter_pair_failed">Oba soubory se nepodařilo exportovat. Pokud se uložení částečně dokončilo, před dalším pokusem zkontrolujte zvolenou složku.</string>
+    <string name="letter_include_selected">Zahrnout vybraný motivační dopis</string>
+    <string name="letter_checking_application">Kontrola propojené žádosti…</string>
+    <string name="letter_selected_load_failed">Vybraný motivační dopis se nepodařilo načíst.</string>
+    <string name="letter_link_application_first">Nejprve propojte životopis se žádostí a vyberte její motivační dopis.</string>
 </resources>

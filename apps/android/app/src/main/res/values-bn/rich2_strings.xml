@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">সিমান্টিক CSS স্টাইলশিট</string>
+    <string name="rich2_css_target">শৈলীর লক্ষ্য</string>
+    <string name="rich2_css_complete">স্বয়ংসম্পূর্ণ করুন</string>
+    <string name="rich2_css_format">স্টাইলশিটের বিন্যাস করুন</string>
+    <string name="rich2_css_colour">স্টাইলশিটের রং (#RRGGBB বা #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">রং সন্নিবেশ করুন</string>
+    <string name="rich2_css_hint">নিয়ম যোগ করতে নথির লক্ষ্য বেছে নিন। স্বয়ংসম্পূর্ণ লেখা কার্সরে বসে; রং বদলানোর আগে রঙের মান নির্বাচন করুন।</string>
+    <string name="rich2_css_fix_errors">বিন্যাস করার আগে স্টাইলশিটের ত্রুটি ঠিক করুন।</string>
+    <string name="rich2_css_validation_failed">স্টাইলশিট যাচাই করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="rich2_css_header">শিরোলেখ</string>
+</resources>

@@ -37,4 +37,8 @@
     <string name="letter_pair">السيرة الذاتية + الرسالة</string>
     <string name="letter_pair_hint">ملفا PDF بأسماء متطابقة.</string>
     <string name="letter_pair_failed">تعذّر تصدير الملفين. إذا اكتمل الحفظ جزئيًا، فتحقق من المجلد المختار قبل إعادة المحاولة.</string>
+    <string name="letter_include_selected">تضمين خطاب التقديم المحدد</string>
+    <string name="letter_checking_application">جارٍ التحقق من طلب التوظيف المرتبط…</string>
+    <string name="letter_selected_load_failed">تعذّر تحميل خطاب التقديم المحدد.</string>
+    <string name="letter_link_application_first">اربط هذه السيرة الذاتية بطلب توظيف وحدّد خطاب التقديم الخاص به أولًا.</string>
 </resources>

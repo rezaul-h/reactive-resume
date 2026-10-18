@@ -32,4 +32,8 @@
     <string name="letter_pair">resume + surat</string>
     <string name="letter_pair_hint">Dua PDF, dinamakan secara sepadan.</string>
     <string name="letter_pair_failed">Tidak dapat mengeksport kedua-dua fail. Jika penyimpanan selesai sebahagian, semak folder yang dipilih sebelum mencuba lagi.</string>
+    <string name="letter_include_selected">Sertakan surat iringan yang dipilih</string>
+    <string name="letter_checking_application">Menyemak permohonan terpaut…</string>
+    <string name="letter_selected_load_failed">Tidak dapat memuatkan surat iringan yang dipilih.</string>
+    <string name="letter_link_application_first">Pautkan resume ini kepada permohonan dan pilih surat iringannya dahulu.</string>
 </resources>

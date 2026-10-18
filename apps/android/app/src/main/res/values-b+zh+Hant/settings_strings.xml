@@ -139,4 +139,8 @@
     <string name="set_web_assistant_note">助理需要經過測試的 AI 服務提供者。若沒有進階服務，會在支援時使用 AI 服務提供者本身的搜尋功能以及內建閱讀器。</string>
     <string name="set_remove_connection_title">要移除連線嗎？</string>
     <string name="set_remove_connection_body">內建閱讀器仍會繼續使用。搜尋和進階讀取將使用其他可用的功能。</string>
+    <string name="sign_out_title">登出 Reactive Resume？</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="other">%d 份文件有尚未儲存到伺服器的變更。登出後，這些變更會從此裝置上刪除。</item>
+    </plurals>
 </resources>

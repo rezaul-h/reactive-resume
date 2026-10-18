@@ -100,4 +100,9 @@
     <string name="bw_rich_link_text">អត្ថបទ</string>
     <string name="bw_rich_link_address">អាស័យដ្ឋាន</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">សម្អាតផ្នែក</string>
+    <string name="bw_sort_date">តម្រៀបតាមកាលបរិច្ឆេទ</string>
+    <string name="bw_sort_unresolved">កាលបរិច្ឆេទខ្លះមិនអាចអានបាន។ ធាតុទាំងនោះនៅចុងបញ្ជីដដែល។</string>
+    <string name="bw_sort_failed">មិនអាចតម្រៀបធាតុបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="builder_export_file_name">ឈ្មោះឯកសារ</string>
 </resources>

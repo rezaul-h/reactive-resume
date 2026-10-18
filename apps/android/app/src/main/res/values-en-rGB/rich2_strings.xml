@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Semantic CSS stylesheet</string>
+    <string name="rich2_css_target">Style target</string>
+    <string name="rich2_css_complete">Complete</string>
+    <string name="rich2_css_format">Format stylesheet</string>
+    <string name="rich2_css_colour">Stylesheet colour (#RRGGBB or #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Insert colour</string>
+    <string name="rich2_css_hint">Choose a document target to add its rule. Completion inserts at the cursor; select a colour value before replacing it.</string>
+    <string name="rich2_css_fix_errors">Fix stylesheet errors before formatting.</string>
+    <string name="rich2_css_validation_failed">Could not validate stylesheet. Try again.</string>
+    <string name="rich2_css_header">Header</string>
+</resources>

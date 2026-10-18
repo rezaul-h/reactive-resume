@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Εξάσκηση φωναχτά</string>
     <string name="cr_story_choose_application">Επιλογή αίτησης</string>
     <string name="cr_story_practise_needs_application">Προσθέστε μια αίτηση πριν εξασκηθείτε σε μια απάντηση.</string>
+    <string name="cr_preferred_location_value">Προτιμώμενη τοποθεσία: %1$s</string>
+    <string name="cr_not_preferred_location_value">Το %1$s δεν είναι μία από τις προτιμώμενες τοποθεσίες σας</string>
 </resources>

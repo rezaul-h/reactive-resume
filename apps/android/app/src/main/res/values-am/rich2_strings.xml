@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">የትርጓሜ CSS የቅጥ ሉህ</string>
+    <string name="rich2_css_target">ቅጥ የሚተገበርበት አካል</string>
+    <string name="rich2_css_complete">አሟላ</string>
+    <string name="rich2_css_format">የቅጥ ሉህን ቅረጽ</string>
+    <string name="rich2_css_colour">የቅጥ ሉህ ቀለም (#RRGGBB ወይም #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">ቀለም አስገባ</string>
+    <string name="rich2_css_hint">ደንቡን ለመጨመር የሰነድ አካል ይምረጡ። ማሟያው ጠቋሚው ባለበት ይገባል፤ የቀለም እሴት ከመተካትዎ በፊት ይምረጡት።</string>
+    <string name="rich2_css_fix_errors">ከመቅረጽ በፊት የቅጥ ሉህ ስህተቶችን ያስተካክሉ።</string>
+    <string name="rich2_css_validation_failed">የቅጥ ሉሁን ማረጋገጥ አልተቻለም። እንደገና ይሞክሩ።</string>
+    <string name="rich2_css_header">ራስጌ</string>
+</resources>

@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Vingrināties skaļi</string>
     <string name="cr_story_choose_application">Izvēlēties pieteikumu</string>
     <string name="cr_story_practise_needs_application">Pirms atbildes vingrināšanas pievienojiet pieteikumu.</string>
+    <string name="cr_preferred_location_value">Vēlamā atrašanās vieta: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, nav starp vēlamajām atrašanās vietām</string>
 </resources>

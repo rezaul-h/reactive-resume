@@ -57,4 +57,6 @@
     <string name="compatibility_update">అప్‌డేట్ చేయి</string>
     <string name="compatibility_change_server">సర్వర్ మార్చు</string>
     <string name="compatibility_old_server">ఈ సర్వర్ Reactive Resume పాత వెర్షన్‌ను నడుపుతోంది. కొన్ని ఫీచర్లు పనిచేయకపోవచ్చు.</string>
+    <string name="licences_app">యాప్</string>
+    <string name="licences_engine">PDF మరియు పత్రాల ఇంజిన్</string>
 </resources>

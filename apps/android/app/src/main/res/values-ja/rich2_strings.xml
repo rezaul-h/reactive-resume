@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">セマンティックCSSスタイルシート</string>
+    <string name="rich2_css_target">スタイルの対象</string>
+    <string name="rich2_css_complete">補完</string>
+    <string name="rich2_css_format">スタイルシートを整形</string>
+    <string name="rich2_css_colour">スタイルシートの色（#RRGGBB または #RRGGBBAA）</string>
+    <string name="rich2_css_insert_colour">色を挿入</string>
+    <string name="rich2_css_hint">文書の対象を選択してルールを追加します。補完内容はカーソル位置に挿入されます。色を置き換える前に色の値を選択してください。</string>
+    <string name="rich2_css_fix_errors">整形する前にスタイルシートのエラーを修正してください。</string>
+    <string name="rich2_css_validation_failed">スタイルシートを検証できませんでした。もう一度お試しください。</string>
+    <string name="rich2_css_header">ヘッダー</string>
+</resources>

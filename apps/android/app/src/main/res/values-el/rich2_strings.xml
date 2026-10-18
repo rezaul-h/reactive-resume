@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Φύλλο στυλ σημασιολογικού CSS</string>
+    <string name="rich2_css_target">Στόχος στυλ</string>
+    <string name="rich2_css_complete">Συμπλήρωση</string>
+    <string name="rich2_css_format">Μορφοποίηση φύλλου στυλ</string>
+    <string name="rich2_css_colour">Χρώμα φύλλου στυλ (#RRGGBB ή #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Εισαγωγή χρώματος</string>
+    <string name="rich2_css_hint">Επιλέξτε ένα στοιχείο του εγγράφου για να προσθέσετε τον κανόνα του. Η συμπλήρωση εισάγει στη θέση του δρομέα· επιλέξτε μια τιμή χρώματος πριν την αντικαταστήσετε.</string>
+    <string name="rich2_css_fix_errors">Διορθώστε τα σφάλματα του φύλλου στυλ πριν από τη μορφοποίηση.</string>
+    <string name="rich2_css_validation_failed">Δεν ήταν δυνατή η επικύρωση του φύλλου στυλ. Δοκιμάστε ξανά.</string>
+    <string name="rich2_css_header">Κεφαλίδα</string>
+</resources>

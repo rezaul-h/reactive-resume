@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">Teksti</string>
     <string name="bw_rich_link_address">Adresa</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Pastro seksionin</string>
+    <string name="bw_sort_date">Rendit sipas datës</string>
+    <string name="bw_sort_unresolved">Disa data nuk u lexuan dot. Ato zëra mbetën në fund.</string>
+    <string name="bw_sort_failed">Zërat nuk u renditën dot. Provoni sërish.</string>
+    <string name="builder_export_file_name">Emri i skedarit</string>
 </resources>

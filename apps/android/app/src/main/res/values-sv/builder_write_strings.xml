@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">Text</string>
     <string name="bw_rich_link_address">Adress</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Töm avsnitt</string>
+    <string name="bw_sort_date">Sortera efter datum</string>
+    <string name="bw_sort_unresolved">Vissa datum kunde inte läsas. Dessa poster blev kvar i slutet.</string>
+    <string name="bw_sort_failed">Kunde inte sortera poster. Försök igen.</string>
+    <string name="builder_export_file_name">Filnamn</string>
 </resources>

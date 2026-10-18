@@ -34,4 +34,8 @@
     <string name="letter_pair">currículum + carta</string>
     <string name="letter_pair_hint">Dos PDF, amb noms coincidents.</string>
     <string name="letter_pair_failed">No s\'han pogut exportar tots dos fitxers. Si el desament s\'ha completat en part, comproveu la carpeta triada abans de tornar-ho a provar.</string>
+    <string name="letter_include_selected">Incloure la carta de presentació seleccionada</string>
+    <string name="letter_checking_application">S’està comprovant la candidatura enllaçada…</string>
+    <string name="letter_selected_load_failed">No s’ha pogut carregar la carta de presentació seleccionada.</string>
+    <string name="letter_link_application_first">Primer enllaça aquest currículum a una candidatura i selecciona’n la carta de presentació.</string>
 </resources>

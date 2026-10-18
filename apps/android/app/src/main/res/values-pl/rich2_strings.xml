@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Arkusz stylów CSS semantyczny</string>
+    <string name="rich2_css_target">Element do stylizacji</string>
+    <string name="rich2_css_complete">Uzupełnij</string>
+    <string name="rich2_css_format">Formatuj arkusz stylów</string>
+    <string name="rich2_css_colour">Kolor arkusza stylów (#RRGGBB lub #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Wstaw kolor</string>
+    <string name="rich2_css_hint">Wybierz element dokumentu, aby dodać jego regułę. Uzupełnienie zostanie wstawione przy kursorze; przed zastąpieniem zaznacz wartość koloru.</string>
+    <string name="rich2_css_fix_errors">Popraw błędy arkusza stylów przed formatowaniem.</string>
+    <string name="rich2_css_validation_failed">Nie udało się zweryfikować arkusza stylów. Spróbuj ponownie.</string>
+    <string name="rich2_css_header">Nagłówek</string>
+</resources>

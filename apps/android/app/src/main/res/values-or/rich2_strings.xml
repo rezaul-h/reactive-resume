@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">ଅର୍ଥଗତ CSS ଷ୍ଟାଇଲସିଟ୍</string>
+    <string name="rich2_css_target">ଶୈଳୀର ଲକ୍ଷ୍ୟ</string>
+    <string name="rich2_css_complete">ସ୍ୱୟଂପୂରଣ କରନ୍ତୁ</string>
+    <string name="rich2_css_format">ଷ୍ଟାଇଲ୍‌ସିଟ୍ ଫର୍ମାଟ୍ କରନ୍ତୁ</string>
+    <string name="rich2_css_colour">ଷ୍ଟାଇଲ୍‌ସିଟ୍ ରଙ୍ଗ (#RRGGBB କିମ୍ବା #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">ରଙ୍ଗ ଭରନ୍ତୁ</string>
+    <string name="rich2_css_hint">ନିୟମ ଯୋଡ଼ିବା ପାଇଁ ଦଲିଲର ଲକ୍ଷ୍ୟ ବାଛନ୍ତୁ। ସ୍ୱୟଂପୂରଣ କର୍ସର୍ ସ୍ଥାନରେ ଯୋଡ଼େ; ରଙ୍ଗ ବଦଳାଇବା ପୂର୍ବରୁ ରଙ୍ଗର ମୂଲ୍ୟ ବାଛନ୍ତୁ।</string>
+    <string name="rich2_css_fix_errors">ଫର୍ମାଟ୍ କରିବା ପୂର୍ବରୁ ଷ୍ଟାଇଲ୍‌ସିଟ୍ ତ୍ରୁଟି ସୁଧାରନ୍ତୁ।</string>
+    <string name="rich2_css_validation_failed">ଷ୍ଟାଇଲ୍‌ସିଟ୍ ଯାଞ୍ଚ କରିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="rich2_css_header">ଶୀର୍ଷଲେଖ</string>
+</resources>

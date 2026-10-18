@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Semanttinen CSS-tyylitiedosto</string>
+    <string name="rich2_css_target">Tyylin kohde</string>
+    <string name="rich2_css_complete">Täydennä</string>
+    <string name="rich2_css_format">Muotoile tyylitiedosto</string>
+    <string name="rich2_css_colour">Tyylitiedoston väri (#RRGGBB tai #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Lisää väri</string>
+    <string name="rich2_css_hint">Lisää sääntö valitsemalla asiakirjan kohde. Täydennys lisätään kohdistimen kohdalle; valitse väriarvo ennen sen korvaamista.</string>
+    <string name="rich2_css_fix_errors">Korjaa tyylitiedoston virheet ennen muotoilua.</string>
+    <string name="rich2_css_validation_failed">Tyylitiedostoa ei voitu tarkistaa. Yritä uudelleen.</string>
+    <string name="rich2_css_header">Ylätunniste</string>
+</resources>

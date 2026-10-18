@@ -139,4 +139,10 @@
     <string name="set_web_assistant_note">L’assistant nécessite un fournisseur d’IA testé. Sans service avancé, il utilise la recherche propre à votre fournisseur d’IA lorsqu’elle est disponible, ainsi que le lecteur intégré.</string>
     <string name="set_remove_connection_title">Supprimer la connexion ?</string>
     <string name="set_remove_connection_body">Le lecteur intégré reste actif. La recherche et la lecture avancée utiliseront les autres fonctionnalités disponibles.</string>
+    <string name="sign_out_title">Se déconnecter de Reactive Resume ?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d document contient des modifications pas encore enregistrées sur le serveur. La déconnexion les supprimera de cet appareil.</item>
+        <item quantity="many">%d documents contiennent des modifications pas encore enregistrées sur le serveur. La déconnexion les supprimera de cet appareil.</item>
+        <item quantity="other">%d documents contiennent des modifications pas encore enregistrées sur le serveur. La déconnexion les supprimera de cet appareil.</item>
+    </plurals>
 </resources>

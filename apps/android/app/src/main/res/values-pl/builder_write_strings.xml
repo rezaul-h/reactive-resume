@@ -103,4 +103,9 @@
     <string name="bw_rich_link_text">Tekst</string>
     <string name="bw_rich_link_address">Adres</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Wyczyść sekcję</string>
+    <string name="bw_sort_date">Sortuj według daty</string>
+    <string name="bw_sort_unresolved">Nie udało się odczytać niektórych dat. Te wpisy pozostały na końcu.</string>
+    <string name="bw_sort_failed">Nie udało się posortować wpisów. Spróbuj ponownie.</string>
+    <string name="builder_export_file_name">Nazwa pliku</string>
 </resources>

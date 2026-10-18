@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">Κείμενο</string>
     <string name="bw_rich_link_address">Διεύθυνση</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Εκκαθάριση ενότητας</string>
+    <string name="bw_sort_date">Ταξινόμηση κατά ημερομηνία</string>
+    <string name="bw_sort_unresolved">Δεν ήταν δυνατή η ανάγνωση ορισμένων ημερομηνιών. Αυτές οι καταχωρίσεις παρέμειναν στο τέλος.</string>
+    <string name="bw_sort_failed">Δεν ήταν δυνατή η ταξινόμηση των καταχωρίσεων. Δοκιμάστε ξανά.</string>
+    <string name="builder_export_file_name">Όνομα αρχείου</string>
 </resources>

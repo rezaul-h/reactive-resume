@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Semantiese CSS-stylblad</string>
+    <string name="rich2_css_target">Stylteiken</string>
+    <string name="rich2_css_complete">Voltooi</string>
+    <string name="rich2_css_format">Formateer stylblad</string>
+    <string name="rich2_css_colour">Stylbladkleur (#RRGGBB of #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Voeg kleur in</string>
+    <string name="rich2_css_hint">Kies \'n dokumentteiken om sy reël by te voeg. Voltooiing voeg by die wyser in; kies \'n kleurwaarde voordat jy dit vervang.</string>
+    <string name="rich2_css_fix_errors">Maak stylbladfoute reg voor formatering.</string>
+    <string name="rich2_css_validation_failed">Kon nie stylblad valideer nie. Probeer weer.</string>
+    <string name="rich2_css_header">Kopskrif</string>
+</resources>

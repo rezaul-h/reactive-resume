@@ -57,4 +57,6 @@
     <string name="compatibility_update">புதுப்பி</string>
     <string name="compatibility_change_server">சர்வரை மாற்று</string>
     <string name="compatibility_old_server">இந்த சர்வர் Reactive Resume-இன் பழைய பதிப்பை இயக்குகிறது. சில அம்சங்கள் வேலை செய்யாமல் போகலாம்.</string>
+    <string name="licences_app">செயலி</string>
+    <string name="licences_engine">PDF மற்றும் ஆவண இயந்திரம்</string>
 </resources>

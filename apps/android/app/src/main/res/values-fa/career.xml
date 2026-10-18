@@ -236,4 +236,6 @@
     <string name="cr_story_practise">تمرین با صدای بلند</string>
     <string name="cr_story_choose_application">انتخاب درخواست</string>
     <string name="cr_story_practise_needs_application">پیش از تمرین پاسخ، یک درخواست اضافه کنید.</string>
+    <string name="cr_preferred_location_value">مکان ترجیحی: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s، جزو مکان‌های ترجیحی شما نیست</string>
 </resources>

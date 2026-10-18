@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">Asistan, test edilmiş bir yapay zekâ sağlayıcısı gerektirir. Gelişmiş bir hizmet olmadan, desteklendiği yerde yapay zekâ sağlayıcınızın kendi aramasını ve yerleşik okuyucuyu kullanır.</string>
     <string name="set_remove_connection_title">Bağlantı kaldırılsın mı?</string>
     <string name="set_remove_connection_body">Yerleşik okuyucu etkin kalır. Arama ve gelişmiş okuma, mevcut diğer olanakları kullanacak.</string>
+    <string name="sign_out_title">Reactive Resume\'dan çıkış yapılsın mı?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d belgede henüz sunucuya kaydedilmemiş değişiklikler var. Çıkış yaparsanız bunlar bu cihazdan silinir.</item>
+        <item quantity="other">%d belgede henüz sunucuya kaydedilmemiş değişiklikler var. Çıkış yaparsanız bunlar bu cihazdan silinir.</item>
+    </plurals>
 </resources>

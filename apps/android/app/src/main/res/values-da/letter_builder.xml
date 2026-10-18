@@ -33,4 +33,8 @@
     <string name="letter_pair">CV + brev</string>
     <string name="letter_pair_hint">To PDF\'er med matchende navne.</string>
     <string name="letter_pair_failed">Kunne ikke eksportere begge filer. Hvis gemningen delvist lykkedes, så tjek den valgte mappe, før du prøver igen.</string>
+    <string name="letter_include_selected">Medtag det valgte følgebrev</string>
+    <string name="letter_checking_application">Kontrollerer tilknyttet ansøgning…</string>
+    <string name="letter_selected_load_failed">Kunne ikke indlæse det valgte følgebrev.</string>
+    <string name="letter_link_application_first">Knyt først dette CV til en ansøgning, og vælg dens følgebrev.</string>
 </resources>

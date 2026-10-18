@@ -57,4 +57,6 @@
     <string name="compatibility_update">更新</string>
     <string name="compatibility_change_server">變更伺服器</string>
     <string name="compatibility_old_server">此伺服器執行的是較舊版本的 Reactive Resume，部分功能可能無法使用。</string>
+    <string name="licences_app">應用程式</string>
+    <string name="licences_engine">PDF 與文件引擎</string>
 </resources>

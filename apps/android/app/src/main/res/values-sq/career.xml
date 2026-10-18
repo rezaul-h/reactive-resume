@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Praktikoni me zë</string>
     <string name="cr_story_choose_application">Zgjidh aplikimin</string>
     <string name="cr_story_practise_needs_application">Shtoni një aplikim para se të praktikoni një përgjigje.</string>
+    <string name="cr_preferred_location_value">Vendndodhja e preferuar: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s nuk është një nga vendndodhjet tuaja të preferuara</string>
 </resources>

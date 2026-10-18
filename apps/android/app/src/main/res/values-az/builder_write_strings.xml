@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">Mətn</string>
     <string name="bw_rich_link_address">Ünvan</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Bölməni təmizlə</string>
+    <string name="bw_sort_date">Tarixə görə sırala</string>
+    <string name="bw_sort_unresolved">Bəzi tarixləri oxumaq mümkün olmadı. Həmin qeydlər sonda qaldı.</string>
+    <string name="bw_sort_failed">Qeydləri sıralamaq mümkün olmadı. Yenidən cəhd edin.</string>
+    <string name="builder_export_file_name">Fayl adı</string>
 </resources>

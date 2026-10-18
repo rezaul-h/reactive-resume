@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Foaie de stil CSS semantică</string>
+    <string name="rich2_css_target">Ținta stilului</string>
+    <string name="rich2_css_complete">Completează</string>
+    <string name="rich2_css_format">Formatează foaia de stil</string>
+    <string name="rich2_css_colour">Culoarea foii de stil (#RRGGBB sau #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Inserează culoare</string>
+    <string name="rich2_css_hint">Alege un element al documentului pentru a-i adăuga regula. Completarea inserează la cursor; selectează o valoare de culoare înainte de a o înlocui.</string>
+    <string name="rich2_css_fix_errors">Corectează erorile foii de stil înainte de formatare.</string>
+    <string name="rich2_css_validation_failed">Foaia de stil nu a putut fi validată. Încearcă din nou.</string>
+    <string name="rich2_css_header">Antet</string>
+</resources>

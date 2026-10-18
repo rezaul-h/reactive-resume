@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">Matn</string>
     <string name="bw_rich_link_address">Manzil</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Bo‘limni tozalash</string>
+    <string name="bw_sort_date">Sana bo‘yicha saralash</string>
+    <string name="bw_sort_unresolved">Ba’zi sanalarni o‘qib bo‘lmadi. O‘sha yozuvlar oxirida qoldi.</string>
+    <string name="bw_sort_failed">Yozuvlarni saralab bo‘lmadi. Qayta urinib ko‘ring.</string>
+    <string name="builder_export_file_name">Fayl nomi</string>
 </resources>

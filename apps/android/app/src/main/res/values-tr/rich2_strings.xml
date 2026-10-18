@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Anlamsal CSS stil sayfası</string>
+    <string name="rich2_css_target">Stil hedefi</string>
+    <string name="rich2_css_complete">Tamamla</string>
+    <string name="rich2_css_format">Stil sayfasını biçimlendir</string>
+    <string name="rich2_css_colour">Stil sayfası rengi (#RRGGBB veya #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Renk ekle</string>
+    <string name="rich2_css_hint">Kuralını eklemek için bir belge öğesi seçin. Tamamlama imlecin bulunduğu yere eklenir; değiştirmeden önce bir renk değeri seçin.</string>
+    <string name="rich2_css_fix_errors">Biçimlendirmeden önce stil sayfası hatalarını düzeltin.</string>
+    <string name="rich2_css_validation_failed">Stil sayfası doğrulanamadı. Tekrar deneyin.</string>
+    <string name="rich2_css_header">Üstbilgi</string>
+</resources>

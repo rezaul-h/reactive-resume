@@ -102,4 +102,9 @@
     <string name="bw_rich_link_text">טקסט</string>
     <string name="bw_rich_link_address">כתובת</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">ניקוי סעיף</string>
+    <string name="bw_sort_date">מיון לפי תאריך</string>
+    <string name="bw_sort_unresolved">לא ניתן היה לקרוא חלק מהתאריכים. הרשומות האלה נשארו בסוף.</string>
+    <string name="bw_sort_failed">לא ניתן למיין את הרשומות. יש לנסות שוב.</string>
+    <string name="builder_export_file_name">שם הקובץ</string>
 </resources>

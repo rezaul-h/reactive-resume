@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">వచనం</string>
     <string name="bw_rich_link_address">చిరునామా</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">విభాగాన్ని క్లియర్ చేయండి</string>
+    <string name="bw_sort_date">తేదీ ప్రకారం అమర్చండి</string>
+    <string name="bw_sort_unresolved">కొన్ని తేదీలను చదవలేకపోయాము. ఆ నమోదులు చివరలోనే ఉంచబడ్డాయి.</string>
+    <string name="bw_sort_failed">నమోదులను క్రమబద్ధీకరించలేకపోయాము. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="builder_export_file_name">ఫైల్ పేరు</string>
 </resources>

@@ -34,4 +34,8 @@
     <string name="letter_pair">CV + scrisoare</string>
     <string name="letter_pair_hint">Două PDF-uri, cu nume asortate.</string>
     <string name="letter_pair_failed">Nu s-au putut exporta ambele fișiere. Dacă salvarea s-a încheiat parțial, verifică folderul ales înainte să reîncerci.</string>
+    <string name="letter_include_selected">Include scrisoarea de intenție selectată</string>
+    <string name="letter_checking_application">Se verifică candidatura asociată…</string>
+    <string name="letter_selected_load_failed">Scrisoarea de intenție selectată nu a putut fi încărcată.</string>
+    <string name="letter_link_application_first">Asociază mai întâi acest CV cu o candidatură și selectează scrisoarea ei de intenție.</string>
 </resources>

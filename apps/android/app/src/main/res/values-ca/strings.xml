@@ -57,4 +57,6 @@
     <string name="compatibility_update">Actualitza</string>
     <string name="compatibility_change_server">Canvia de servidor</string>
     <string name="compatibility_old_server">Aquest servidor executa una versió antiga de Reactive Resume. És possible que algunes funcions no funcionin.</string>
+    <string name="licences_app">Aplicació</string>
+    <string name="licences_engine">Motor de PDF i documents</string>
 </resources>

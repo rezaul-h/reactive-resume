@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">De assistent vereist een geteste AI-provider. Zonder uitgebreide dienst gebruikt hij de eigen zoekfunctie van uw AI-provider waar ondersteund, en de ingebouwde lezer.</string>
     <string name="set_remove_connection_title">Verbinding verwijderen?</string>
     <string name="set_remove_connection_body">De ingebouwde lezer blijft actief. Zoeken en uitgebreid lezen gebruiken andere beschikbare mogelijkheden.</string>
+    <string name="sign_out_title">Uitloggen bij Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d document heeft wijzigingen die nog niet op de server zijn opgeslagen. Als u uitlogt, worden ze van dit apparaat verwijderd.</item>
+        <item quantity="other">%d documenten hebben wijzigingen die nog niet op de server zijn opgeslagen. Als u uitlogt, worden ze van dit apparaat verwijderd.</item>
+    </plurals>
 </resources>

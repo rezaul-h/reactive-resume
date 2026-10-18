@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Потренуватися вголос</string>
     <string name="cr_story_choose_application">Вибрати заявку</string>
     <string name="cr_story_practise_needs_application">Додайте заявку, перш ніж тренувати відповідь.</string>
+    <string name="cr_preferred_location_value">Бажане місце роботи: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s — не входить до бажаних місць роботи</string>
 </resources>

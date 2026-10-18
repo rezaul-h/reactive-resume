@@ -57,4 +57,6 @@
     <string name="compatibility_update">Kemas kini</string>
     <string name="compatibility_change_server">Tukar pelayan</string>
     <string name="compatibility_old_server">Pelayan ini menjalankan Reactive Resume versi lama. Sesetengah ciri mungkin tidak berfungsi.</string>
+    <string name="licences_app">Aplikasi</string>
+    <string name="licences_engine">Enjin PDF dan dokumen</string>
 </resources>

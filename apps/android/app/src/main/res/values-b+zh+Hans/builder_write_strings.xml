@@ -100,4 +100,9 @@
     <string name="bw_rich_link_text">文本</string>
     <string name="bw_rich_link_address">地址</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">清空章节</string>
+    <string name="bw_sort_date">按日期排序</string>
+    <string name="bw_sort_unresolved">部分日期无法读取。对应条目保留在末尾。</string>
+    <string name="bw_sort_failed">无法对条目排序。请重试。</string>
+    <string name="builder_export_file_name">文件名</string>
 </resources>

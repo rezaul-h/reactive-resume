@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">సహాయకుడికి పరీక్షించిన AI ప్రొవైడర్ అవసరం. మెరుగైన సేవ లేకుండా, మద్దతు ఉన్న చోట మీ AI ప్రొవైడర్ స్వంత శోధన మరియు అంతర్నిర్మిత రీడర్‌ను ఉపయోగిస్తుంది.</string>
     <string name="set_remove_connection_title">కనెక్షన్ తీసివేయాలా?</string>
     <string name="set_remove_connection_body">అంతర్నిర్మిత రీడర్ సక్రియంగా ఉంటుంది. శోధన మరియు మెరుగైన చదవడం అందుబాటులో ఉన్న ఇతర సామర్థ్యాలను ఉపయోగిస్తాయి.</string>
+    <string name="sign_out_title">Reactive Resume నుండి సైన్ అవుట్ చేయాలా?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d పత్రంలో ఇంకా సర్వర్‌లో సేవ్ చేయని మార్పులు ఉన్నాయి. సైన్ అవుట్ చేస్తే అవి ఈ పరికరం నుండి తొలగించబడతాయి.</item>
+        <item quantity="other">%d పత్రాలలో ఇంకా సర్వర్‌లో సేవ్ చేయని మార్పులు ఉన్నాయి. సైన్ అవుట్ చేస్తే అవి ఈ పరికరం నుండి తొలగించబడతాయి.</item>
+    </plurals>
 </resources>

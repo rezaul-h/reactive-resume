@@ -35,4 +35,8 @@
     <string name="letter_pair">življenjepis + pismo</string>
     <string name="letter_pair_hint">Dva PDF-ja z ujemajočima imenoma.</string>
     <string name="letter_pair_failed">Obeh datotek ni bilo mogoče izvoziti. Če je bilo shranjevanje delno uspešno, pred ponovnim poskusom preverite izbrano mapo.</string>
+    <string name="letter_include_selected">Vključi izbrano spremno pismo</string>
+    <string name="letter_checking_application">Preverjanje povezane prijave…</string>
+    <string name="letter_selected_load_failed">Izbranega spremnega pisma ni bilo mogoče naložiti.</string>
+    <string name="letter_link_application_first">Najprej povežite življenjepis s prijavo in izberite njeno spremno pismo.</string>
 </resources>

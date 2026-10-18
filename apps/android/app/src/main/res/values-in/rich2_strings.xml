@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Lembar gaya CSS semantik</string>
+    <string name="rich2_css_target">Target gaya</string>
+    <string name="rich2_css_complete">Lengkapi</string>
+    <string name="rich2_css_format">Format lembar gaya</string>
+    <string name="rich2_css_colour">Warna lembar gaya (#RRGGBB atau #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Sisipkan warna</string>
+    <string name="rich2_css_hint">Pilih target dokumen untuk menambahkan aturannya. Pelengkapan disisipkan di posisi kursor; pilih nilai warna sebelum menggantinya.</string>
+    <string name="rich2_css_fix_errors">Perbaiki kesalahan lembar gaya sebelum memformat.</string>
+    <string name="rich2_css_validation_failed">Tidak dapat memvalidasi lembar gaya. Coba lagi.</string>
+    <string name="rich2_css_header">Kepala halaman</string>
+</resources>

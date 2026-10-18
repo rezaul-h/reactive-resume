@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Nacvičiť nahlas</string>
     <string name="cr_story_choose_application">Vyberte žiadosť</string>
     <string name="cr_story_practise_needs_application">Pred nácvikom odpovede pridajte žiadosť.</string>
+    <string name="cr_preferred_location_value">Preferovaná lokalita: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, mimo preferovaných lokalít</string>
 </resources>

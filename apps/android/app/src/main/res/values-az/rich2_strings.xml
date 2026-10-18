@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Semantik CSS stil cədvəli</string>
+    <string name="rich2_css_target">Üslub hədəfi</string>
+    <string name="rich2_css_complete">Tamamla</string>
+    <string name="rich2_css_format">Üslub cədvəlini formatla</string>
+    <string name="rich2_css_colour">Üslub cədvəlinin rəngi (#RRGGBB və ya #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Rəng daxil et</string>
+    <string name="rich2_css_hint">Qaydasını əlavə etmək üçün sənəd elementi seçin. Tamamlama kursorun yerinə daxil edilir; əvəz etməzdən əvvəl rəng dəyərini seçin.</string>
+    <string name="rich2_css_fix_errors">Formatlamadan əvvəl üslub cədvəlindəki xətaları düzəldin.</string>
+    <string name="rich2_css_validation_failed">Üslub cədvəlini yoxlamaq mümkün olmadı. Yenidən cəhd edin.</string>
+    <string name="rich2_css_header">Üstbilgi</string>
+</resources>

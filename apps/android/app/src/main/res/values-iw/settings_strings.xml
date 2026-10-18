@@ -139,4 +139,10 @@
     <string name="set_web_assistant_note">העוזר דורש ספק AI שנבדק. ללא שירות משופר, הוא משתמש בחיפוש של ספק ה־AI שלך במקום שבו הוא נתמך ובקורא המובנה.</string>
     <string name="set_remove_connection_title">להסיר את החיבור?</string>
     <string name="set_remove_connection_body">הקורא המובנה נשאר פעיל. חיפוש וקריאה משופרת ישתמשו ביכולות זמינות אחרות.</string>
+    <string name="sign_out_title">להתנתק מ־Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">מספר המסמכים עם שינויים שעדיין לא נשמרו בשרת: %d. ההתנתקות תמחק אותם מהמכשיר הזה.</item>
+        <item quantity="two">מספר המסמכים עם שינויים שעדיין לא נשמרו בשרת: %d. ההתנתקות תמחק אותם מהמכשיר הזה.</item>
+        <item quantity="other">מספר המסמכים עם שינויים שעדיין לא נשמרו בשרת: %d. ההתנתקות תמחק אותם מהמכשיר הזה.</item>
+    </plurals>
 </resources>

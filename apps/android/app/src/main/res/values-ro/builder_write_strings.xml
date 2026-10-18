@@ -102,4 +102,9 @@
     <string name="bw_rich_link_text">Text</string>
     <string name="bw_rich_link_address">Adresa</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Golește secțiunea</string>
+    <string name="bw_sort_date">Sortează după dată</string>
+    <string name="bw_sort_unresolved">Unele date nu au putut fi citite. Acele înregistrări au rămas la sfârșit.</string>
+    <string name="bw_sort_failed">Înregistrările nu au putut fi sortate. Încearcă din nou.</string>
+    <string name="builder_export_file_name">Nume de fișier</string>
 </resources>

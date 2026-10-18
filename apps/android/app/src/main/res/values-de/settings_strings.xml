@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">Der Assistent benötigt einen getesteten KI-Anbieter. Ohne erweiterten Dienst nutzt er, wo unterstützt, die Suche Ihres KI-Anbieters und den integrierten Reader.</string>
     <string name="set_remove_connection_title">Verbindung entfernen?</string>
     <string name="set_remove_connection_body">Der integrierte Reader bleibt aktiv. Suche und erweitertes Lesen nutzen andere verfügbare Funktionen.</string>
+    <string name="sign_out_title">Von Reactive Resume abmelden?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d Dokument hat Änderungen, die noch nicht auf dem Server gespeichert sind. Beim Abmelden werden sie von diesem Gerät gelöscht.</item>
+        <item quantity="other">%d Dokumente haben Änderungen, die noch nicht auf dem Server gespeichert sind. Beim Abmelden werden sie von diesem Gerät gelöscht.</item>
+    </plurals>
 </resources>

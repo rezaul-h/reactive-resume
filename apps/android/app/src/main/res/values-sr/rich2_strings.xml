@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Семантички CSS стилски лист</string>
+    <string name="rich2_css_target">Елемент за стилизовање</string>
+    <string name="rich2_css_complete">Допуни</string>
+    <string name="rich2_css_format">Форматирај листу стилова</string>
+    <string name="rich2_css_colour">Боја листе стилова (#RRGGBB или #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Уметни боју</string>
+    <string name="rich2_css_hint">Изаберите елемент документа да додате његово правило. Допуна се умеће на место курсора; пре замене изаберите вредност боје.</string>
+    <string name="rich2_css_fix_errors">Исправите грешке у листи стилова пре форматирања.</string>
+    <string name="rich2_css_validation_failed">Није могуће проверити листу стилова. Покушајте поново.</string>
+    <string name="rich2_css_header">Заглавље</string>
+</resources>

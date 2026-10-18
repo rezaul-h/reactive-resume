@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">Die assistent benodig ’n getoetste KI-verskaffer. Sonder ’n verbeterde diens gebruik dit jou KI-verskaffer se eie soektog waar ondersteun en die ingeboude leser.</string>
     <string name="set_remove_connection_title">Verwyder verbinding?</string>
     <string name="set_remove_connection_body">Ingeboude leser bly aktief. Soek en verbeterde lees sal ander beskikbare vermoëns gebruik.</string>
+    <string name="sign_out_title">Meld af van Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d dokument het veranderinge wat nog nie op die bediener gestoor is nie. As jy afmeld, word dit van hierdie toestel verwyder.</item>
+        <item quantity="other">%d dokumente het veranderinge wat nog nie op die bediener gestoor is nie. As jy afmeld, word dit van hierdie toestel verwyder.</item>
+    </plurals>
 </resources>

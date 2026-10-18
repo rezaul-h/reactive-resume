@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_zoom_in">സൂം ഇൻ ചെയ്യുക</string>
+    <string name="a11y_zoom_out">സൂം ഔട്ട് ചെയ്യുക</string>
+    <string name="a11y_fit_page">പേജ് ഒതുക്കുക</string>
+</resources>

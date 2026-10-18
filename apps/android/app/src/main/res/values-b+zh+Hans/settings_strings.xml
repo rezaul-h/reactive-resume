@@ -139,4 +139,8 @@
     <string name="set_web_assistant_note">助手需要一个已测试的 AI 服务提供商。没有增强服务时，它会在支持的情况下使用 AI 服务提供商自带的搜索以及内置阅读器。</string>
     <string name="set_remove_connection_title">要移除连接吗？</string>
     <string name="set_remove_connection_body">内置阅读器仍会继续使用。搜索和增强读取将使用其他可用功能。</string>
+    <string name="sign_out_title">退出 Reactive Resume？</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="other">%d 份文档有尚未保存到服务器的更改。退出登录会将其从此设备上删除。</item>
+    </plurals>
 </resources>

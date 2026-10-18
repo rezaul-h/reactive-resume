@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Practise aloud</string>
     <string name="cr_story_choose_application">Choose application</string>
     <string name="cr_story_practise_needs_application">Add an application before practising an answer.</string>
+    <string name="cr_preferred_location_value">Preferred location: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, not one of your preferred locations</string>
 </resources>

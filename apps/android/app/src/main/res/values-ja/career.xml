@@ -236,4 +236,6 @@
     <string name="cr_story_practise">声に出して練習</string>
     <string name="cr_story_choose_application">応募を選択</string>
     <string name="cr_story_practise_needs_application">回答を練習する前に応募を追加してください。</string>
+    <string name="cr_preferred_location_value">希望勤務地：%1$s</string>
+    <string name="cr_not_preferred_location_value">%1$sは希望勤務地に含まれていません</string>
 </resources>

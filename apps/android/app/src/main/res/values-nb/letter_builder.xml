@@ -33,4 +33,8 @@
     <string name="letter_pair">CV + bokstav</string>
     <string name="letter_pair_hint">To PDF-er, med samsvarende navn.</string>
     <string name="letter_pair_failed">Kunne ikke eksportere begge filene. Hvis lagringen delvis ble fullført, sjekk den valgte mappen før du prøver igjen.</string>
+    <string name="letter_include_selected">Ta med valgt følgebrev</string>
+    <string name="letter_checking_application">Kontrollerer tilknyttet søknad…</string>
+    <string name="letter_selected_load_failed">Kunne ikke laste inn valgt følgebrev.</string>
+    <string name="letter_link_application_first">Knytt først denne CV-en til en søknad og velg følgebrevet.</string>
 </resources>

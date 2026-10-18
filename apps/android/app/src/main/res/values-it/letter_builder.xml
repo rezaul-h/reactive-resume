@@ -34,4 +34,8 @@
     <string name="letter_pair">curriculum + lettera</string>
     <string name="letter_pair_hint">Due PDF, con nomi abbinati.</string>
     <string name="letter_pair_failed">Impossibile esportare entrambi i file. Se il salvataggio è stato completato in parte, controlla la cartella scelta prima di riprovare.</string>
+    <string name="letter_include_selected">Includi la lettera di presentazione selezionata</string>
+    <string name="letter_checking_application">Verifica della candidatura collegata…</string>
+    <string name="letter_selected_load_failed">Impossibile caricare la lettera di presentazione selezionata.</string>
+    <string name="letter_link_application_first">Collega prima questo curriculum a una candidatura e seleziona la sua lettera di presentazione.</string>
 </resources>

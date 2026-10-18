@@ -34,4 +34,8 @@
     <string name="letter_pair">curriculum vitae + lettre</string>
     <string name="letter_pair_hint">Deux PDF, nommés de façon assortie.</string>
     <string name="letter_pair_failed">Impossible d’exporter les deux fichiers. Si l’enregistrement a partiellement abouti, vérifiez le dossier choisi avant de réessayer.</string>
+    <string name="letter_include_selected">Inclure la lettre de motivation sélectionnée</string>
+    <string name="letter_checking_application">Vérification de la candidature liée…</string>
+    <string name="letter_selected_load_failed">Impossible de charger la lettre de motivation sélectionnée.</string>
+    <string name="letter_link_application_first">Liez d’abord ce CV à une candidature et sélectionnez sa lettre de motivation.</string>
 </resources>

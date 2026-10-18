@@ -57,4 +57,6 @@
     <string name="compatibility_update">Yenilə</string>
     <string name="compatibility_change_server">Serveri dəyiş</string>
     <string name="compatibility_old_server">Bu server Reactive Resume-un köhnə versiyasını işlədir. Bəzi funksiyalar işləməyə bilər.</string>
+    <string name="licences_app">Tətbiq</string>
+    <string name="licences_engine">PDF və sənəd mühərriki</string>
 </resources>

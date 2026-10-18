@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">Tekst</string>
     <string name="bw_rich_link_address">Adres</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Sectie leegmaken</string>
+    <string name="bw_sort_date">Sorteren op datum</string>
+    <string name="bw_sort_unresolved">Sommige datums konden niet worden gelezen. Die vermeldingen bleven onderaan staan.</string>
+    <string name="bw_sort_failed">Vermeldingen konden niet worden gesorteerd. Probeer opnieuw.</string>
+    <string name="builder_export_file_name">Bestandsnaam</string>
 </resources>

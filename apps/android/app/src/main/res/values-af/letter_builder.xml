@@ -33,4 +33,8 @@
     <string name="letter_pair">CV + brief</string>
     <string name="letter_pair_hint">Twee PDF’s, bypassend benoem.</string>
     <string name="letter_pair_failed">Kon nie albei lêers uitvoer nie. As stoor gedeeltelik voltooi is, kontroleer die gekose vouer voordat jy weer probeer.</string>
+    <string name="letter_include_selected">Sluit die gekose dekbrief in</string>
+    <string name="letter_checking_application">Gekoppelde aansoek word nagegaan…</string>
+    <string name="letter_selected_load_failed">Kon nie die gekose dekbrief laai nie.</string>
+    <string name="letter_link_application_first">Koppel hierdie CV eers aan \'n aansoek en kies die dekbrief daarvan.</string>
 </resources>

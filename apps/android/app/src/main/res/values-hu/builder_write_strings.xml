@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">Szöveg</string>
     <string name="bw_rich_link_address">Cím</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Törölje a szakaszt</string>
+    <string name="bw_sort_date">Rendezés dátum szerint</string>
+    <string name="bw_sort_unresolved">Néhány dátum nem volt olvasható. Ezek a bejegyzések a végén maradtak.</string>
+    <string name="bw_sort_failed">A bejegyzések rendezése sikertelen. Próbálja újra.</string>
+    <string name="builder_export_file_name">Fájlnév</string>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Semantisk CSS-stilmall</string>
+    <string name="rich2_css_target">Stilmål</string>
+    <string name="rich2_css_complete">Komplettera</string>
+    <string name="rich2_css_format">Formatera formatmall</string>
+    <string name="rich2_css_colour">Formatmallens färg (#RRGGBB eller #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Infoga färg</string>
+    <string name="rich2_css_hint">Välj ett dokumentelement för att lägga till dess regel. Komplettering infogar vid markören; markera ett färgvärde innan du ersätter det.</string>
+    <string name="rich2_css_fix_errors">Åtgärda fel i formatmallen före formatering.</string>
+    <string name="rich2_css_validation_failed">Kunde inte validera formatmall. Försök igen.</string>
+    <string name="rich2_css_header">Sidhuvud</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Feuille de style CSS sémantique</string>
+    <string name="rich2_css_target">Cible du style</string>
+    <string name="rich2_css_complete">Compléter</string>
+    <string name="rich2_css_format">Formater la feuille de style</string>
+    <string name="rich2_css_colour">Couleur de la feuille de style (#RRGGBB ou #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Insérer une couleur</string>
+    <string name="rich2_css_hint">Choisissez un élément du document pour ajouter sa règle. La complétion insère au niveau du curseur ; sélectionnez une valeur de couleur avant de la remplacer.</string>
+    <string name="rich2_css_fix_errors">Corrigez les erreurs de la feuille de style avant le formatage.</string>
+    <string name="rich2_css_validation_failed">Impossible de valider la feuille de style. Réessayez.</string>
+    <string name="rich2_css_header">En-tête</string>
+</resources>

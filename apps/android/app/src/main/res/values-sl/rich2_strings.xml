@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Semantični CSS slogovni predlog</string>
+    <string name="rich2_css_target">Element za slog</string>
+    <string name="rich2_css_complete">Dopolni</string>
+    <string name="rich2_css_format">Oblikuj slogovno datoteko</string>
+    <string name="rich2_css_colour">Barva slogovne datoteke (#RRGGBB ali #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Vstavi barvo</string>
+    <string name="rich2_css_hint">Izberite element dokumenta, da dodate njegovo pravilo. Dopolnitev se vstavi na mesto kazalca; pred zamenjavo izberite vrednost barve.</string>
+    <string name="rich2_css_fix_errors">Pred oblikovanjem popravite napake v slogovni datoteki.</string>
+    <string name="rich2_css_validation_failed">Slogovne datoteke ni bilo mogoče preveriti. Poskusite znova.</string>
+    <string name="rich2_css_header">Glava</string>
+</resources>

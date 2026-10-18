@@ -32,4 +32,8 @@
     <string name="letter_pair">sơ yếu lý lịch + thư</string>
     <string name="letter_pair_hint">Hai tệp PDF, đặt tên tương ứng.</string>
     <string name="letter_pair_failed">Không thể xuất cả hai tệp. Nếu việc lưu đã hoàn tất một phần, hãy kiểm tra thư mục đã chọn trước khi thử lại.</string>
+    <string name="letter_include_selected">Kèm theo thư xin việc đã chọn</string>
+    <string name="letter_checking_application">Đang kiểm tra hồ sơ ứng tuyển được liên kết…</string>
+    <string name="letter_selected_load_failed">Không thể tải thư xin việc đã chọn.</string>
+    <string name="letter_link_application_first">Trước tiên, hãy liên kết sơ yếu lý lịch này với hồ sơ ứng tuyển và chọn thư xin việc của hồ sơ đó.</string>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Full d\'estil CSS semàntic</string>
+    <string name="rich2_css_target">Destinació de l’estil</string>
+    <string name="rich2_css_complete">Completar</string>
+    <string name="rich2_css_format">Donar format al full d’estil</string>
+    <string name="rich2_css_colour">Color del full d’estil (#RRGGBB o #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Inserir color</string>
+    <string name="rich2_css_hint">Tria un element del document per afegir-ne la regla. L’autocompleció insereix al cursor; selecciona un valor de color abans de substituir-lo.</string>
+    <string name="rich2_css_fix_errors">Corregeix els errors del full d’estil abans de donar-hi format.</string>
+    <string name="rich2_css_validation_failed">No s’ha pogut validar el full d’estil. Torna-ho a provar.</string>
+    <string name="rich2_css_header">Capçalera</string>
+</resources>

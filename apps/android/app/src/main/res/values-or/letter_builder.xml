@@ -33,4 +33,8 @@
     <string name="letter_pair">ରେଜୁମ୍ + ଅକ୍ଷର</string>
     <string name="letter_pair_hint">ଦୁଇଟି PDF, ମେଳ ଖାଉଥିବା ନାମ ସହ।</string>
     <string name="letter_pair_failed">ଉଭୟ ଫାଇଲ୍ ଏକ୍ସପୋର୍ଟ କରିହେଲା ନାହିଁ। ସଞ୍ଚୟ ଆଂଶିକ ହୋଇଥିଲେ, ପୁଣି ଚେଷ୍ଟା ପୂର୍ବରୁ ବଛାଯାଇଥିବା ଫୋଲ୍ଡର୍ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+    <string name="letter_include_selected">ବଛାଯାଇଥିବା କଭର୍ ଚିଠି ଅନ୍ତର୍ଭୁକ୍ତ କରନ୍ତୁ</string>
+    <string name="letter_checking_application">ଲିଙ୍କ୍ ହୋଇଥିବା ଆବେଦନ ଯାଞ୍ଚ ହେଉଛି…</string>
+    <string name="letter_selected_load_failed">ବଛାଯାଇଥିବା କଭର୍ ଚିଠି ଲୋଡ୍ କରିହେଲା ନାହିଁ।</string>
+    <string name="letter_link_application_first">ପ୍ରଥମେ ଏହି ରେଜ୍ୟୁମେକୁ ଏକ ଆବେଦନ ସହ ଲିଙ୍କ୍ କରି ଏହାର କଭର୍ ଚିଠି ବାଛନ୍ତୁ।</string>
 </resources>

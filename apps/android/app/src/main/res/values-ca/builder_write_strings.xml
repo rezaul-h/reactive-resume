@@ -102,4 +102,9 @@
     <string name="bw_rich_link_text">Text</string>
     <string name="bw_rich_link_address">Adreça</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Buida la secció</string>
+    <string name="bw_sort_date">Ordena per data</string>
+    <string name="bw_sort_unresolved">No s’han pogut llegir algunes dates. Aquestes entrades han quedat al final.</string>
+    <string name="bw_sort_failed">No s’han pogut ordenar les entrades. Torna-ho a provar.</string>
+    <string name="builder_export_file_name">Nom del fitxer</string>
 </resources>

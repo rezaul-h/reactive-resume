@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">पाठ</string>
     <string name="bw_rich_link_address">ठेगाना</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">खण्ड खाली गर्नुहोस्</string>
+    <string name="bw_sort_date">मितिअनुसार क्रमबद्ध गर्नुहोस्</string>
+    <string name="bw_sort_unresolved">केही मितिहरू पढ्न सकिएन। ती प्रविष्टिहरू अन्त्यमा नै रहे।</string>
+    <string name="bw_sort_failed">प्रविष्टिहरू क्रमबद्ध गर्न सकिएन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="builder_export_file_name">फाइलको नाम</string>
 </resources>

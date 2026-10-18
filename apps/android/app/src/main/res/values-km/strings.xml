@@ -57,4 +57,6 @@
     <string name="compatibility_update">ធ្វើបច្ចុប្បន្នភាព</string>
     <string name="compatibility_change_server">ប្ដូរម៉ាស៊ីនមេ</string>
     <string name="compatibility_old_server">ម៉ាស៊ីនមេនេះដំណើរការ Reactive Resume កំណែចាស់។ មុខងារខ្លះអាចមិនដំណើរការ។</string>
+    <string name="licences_app">កម្មវិធី</string>
+    <string name="licences_engine">ម៉ាស៊ីន PDF និងឯកសារ</string>
 </resources>

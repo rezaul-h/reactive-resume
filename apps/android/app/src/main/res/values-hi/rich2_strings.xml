@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">सिमेंटिक CSS स्टाइलशीट</string>
+    <string name="rich2_css_target">शैली का लक्ष्य</string>
+    <string name="rich2_css_complete">स्वतः पूर्ण करें</string>
+    <string name="rich2_css_format">स्टाइलशीट फ़ॉर्मैट करें</string>
+    <string name="rich2_css_colour">स्टाइलशीट का रंग (#RRGGBB या #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">रंग जोड़ें</string>
+    <string name="rich2_css_hint">नियम जोड़ने के लिए दस्तावेज़ का लक्ष्य चुनें। स्वतः पूर्ण किया गया पाठ कर्सर पर जुड़ता है; रंग बदलने से पहले उसका मान चुनें।</string>
+    <string name="rich2_css_fix_errors">फ़ॉर्मैट करने से पहले स्टाइलशीट की त्रुटियाँ ठीक करें।</string>
+    <string name="rich2_css_validation_failed">स्टाइलशीट सत्यापित नहीं हो सकी। फिर कोशिश करें।</string>
+    <string name="rich2_css_header">शीर्षलेख</string>
+</resources>

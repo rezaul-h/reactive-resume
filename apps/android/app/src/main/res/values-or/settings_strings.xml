@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">ସହକାରୀ ପାଇଁ ଏକ ପରୀକ୍ଷିତ AI ପ୍ରଦାନକାରୀ ଆବଶ୍ୟକ। ଉନ୍ନତ ସେବା ବିନା, ଏହା ସମର୍ଥିତ ସ୍ଥଳେ ଆପଣଙ୍କ AI ପ୍ରଦାନକାରୀର ନିଜ ସନ୍ଧାନ ଏବଂ ବିଲ୍ଟ-ଇନ୍ ରିଡର୍ ବ୍ୟବହାର କରେ।</string>
     <string name="set_remove_connection_title">ସଂଯୋଗ ହଟାଇବେ?</string>
     <string name="set_remove_connection_body">ବିଲ୍ଟ-ଇନ୍ ରିଡର୍ ସକ୍ରିୟ ରହେ। ସନ୍ଧାନ ଏବଂ ଉନ୍ନତ ପଠନ ଅନ୍ୟ ଉପଲବ୍ଧ କ୍ଷମତା ବ୍ୟବହାର କରିବ।</string>
+    <string name="sign_out_title">Reactive Resumeରୁ ସାଇନ୍ ଆଉଟ୍ କରିବେ?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%dଟି ଡକ୍ୟୁମେଣ୍ଟରେ ଏପରି ପରିବର୍ତ୍ତନ ଅଛି ଯାହା ଏପର୍ଯ୍ୟନ୍ତ ସର୍ଭରରେ ସଞ୍ଚୟ ହୋଇନାହିଁ। ସାଇନ୍ ଆଉଟ୍ କଲେ ସେଗୁଡ଼ିକ ଏହି ଡିଭାଇସରୁ ଡିଲିଟ୍ ହୋଇଯିବ।</item>
+        <item quantity="other">%dଟି ଡକ୍ୟୁମେଣ୍ଟରେ ଏପରି ପରିବର୍ତ୍ତନ ଅଛି ଯାହା ଏପର୍ଯ୍ୟନ୍ତ ସର୍ଭରରେ ସଞ୍ଚୟ ହୋଇନାହିଁ। ସାଇନ୍ ଆଉଟ୍ କଲେ ସେଗୁଡ଼ିକ ଏହି ଡିଭାଇସରୁ ଡିଲିଟ୍ ହୋଇଯିବ।</item>
+    </plurals>
 </resources>

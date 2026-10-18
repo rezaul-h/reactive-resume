@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Hoja de estilo CSS semántica</string>
+    <string name="rich2_css_target">Destino del estilo</string>
+    <string name="rich2_css_complete">Completar</string>
+    <string name="rich2_css_format">Dar formato a la hoja de estilo</string>
+    <string name="rich2_css_colour">Color de la hoja de estilo (#RRGGBB o #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Insertar color</string>
+    <string name="rich2_css_hint">Elige un elemento del documento para añadir su regla. La autocompletación inserta en el cursor; selecciona un valor de color antes de sustituirlo.</string>
+    <string name="rich2_css_fix_errors">Corrige los errores de la hoja de estilo antes de darle formato.</string>
+    <string name="rich2_css_validation_failed">No se pudo validar la hoja de estilo. Inténtalo de nuevo.</string>
+    <string name="rich2_css_header">Encabezado</string>
+</resources>

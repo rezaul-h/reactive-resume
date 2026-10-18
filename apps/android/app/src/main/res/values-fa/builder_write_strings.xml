@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">متن</string>
     <string name="bw_rich_link_address">آدرس</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">پاک کردن بخش</string>
+    <string name="bw_sort_date">مرتب‌سازی برحسب تاریخ</string>
+    <string name="bw_sort_unresolved">برخی تاریخ‌ها خوانده نشدند. آن ورودی‌ها در پایان ماندند.</string>
+    <string name="bw_sort_failed">مرتب‌سازی ورودی‌ها ممکن نشد. دوباره تلاش کنید.</string>
+    <string name="builder_export_file_name">نام فایل</string>
 </resources>

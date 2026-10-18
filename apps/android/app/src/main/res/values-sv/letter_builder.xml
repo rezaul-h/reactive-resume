@@ -33,4 +33,8 @@
     <string name="letter_pair">CV + bokstav</string>
     <string name="letter_pair_hint">Två PDF:er, namngivna så att de matchar.</string>
     <string name="letter_pair_failed">Kunde inte exportera båda filerna. Om sparandet delvis slutfördes, kontrollera den valda mappen innan du försöker igen.</string>
+    <string name="letter_include_selected">Inkludera det valda följebrevet</string>
+    <string name="letter_checking_application">Kontrollerar länkad ansökan…</string>
+    <string name="letter_selected_load_failed">Kunde inte läsa in det valda följebrevet.</string>
+    <string name="letter_link_application_first">Länka först detta CV till en ansökan och välj dess följebrev.</string>
 </resources>

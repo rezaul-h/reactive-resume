@@ -32,4 +32,8 @@
     <string name="letter_pair">ประวัติย่อ + จดหมาย</string>
     <string name="letter_pair_hint">PDF สองไฟล์ ตั้งชื่อให้ตรงกัน</string>
     <string name="letter_pair_failed">ส่งออกทั้งสองไฟล์ไม่ได้ หากบันทึกไปบางส่วนแล้ว ให้ตรวจสอบโฟลเดอร์ที่เลือกก่อนลองใหม่</string>
+    <string name="letter_include_selected">รวมจดหมายสมัครงานที่เลือก</string>
+    <string name="letter_checking_application">กำลังตรวจสอบใบสมัครที่เชื่อมโยง…</string>
+    <string name="letter_selected_load_failed">ไม่สามารถโหลดจดหมายสมัครงานที่เลือกได้</string>
+    <string name="letter_link_application_first">เชื่อมโยงประวัติย่อนี้กับใบสมัครและเลือกจดหมายสมัครงานก่อน</string>
 </resources>

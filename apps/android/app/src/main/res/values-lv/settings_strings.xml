@@ -139,4 +139,10 @@
     <string name="set_web_assistant_note">Asistentam vajadzīgs pārbaudīts AI pakalpojumu sniedzējs. Bez uzlabota pakalpojuma tas izmanto jūsu AI pakalpojumu sniedzēja meklēšanu, kur tā ir atbalstīta, un iebūvēto lasītāju.</string>
     <string name="set_remove_connection_title">Noņemt savienojumu?</string>
     <string name="set_remove_connection_body">Iebūvētais lasītājs paliek aktīvs. Meklēšana un uzlabotā lasīšana izmantos citas pieejamās iespējas.</string>
+    <string name="sign_out_title">Atteikties no Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="zero">Dokumentu ar serverī vēl nesaglabātām izmaiņām: %d. Ja atteiksieties, tie tiks izdzēsti no šīs ierīces.</item>
+        <item quantity="one">Dokumentu ar serverī vēl nesaglabātām izmaiņām: %d. Ja atteiksieties, tie tiks izdzēsti no šīs ierīces.</item>
+        <item quantity="other">Dokumentu ar serverī vēl nesaglabātām izmaiņām: %d. Ja atteiksieties, tie tiks izdzēsti no šīs ierīces.</item>
+    </plurals>
 </resources>

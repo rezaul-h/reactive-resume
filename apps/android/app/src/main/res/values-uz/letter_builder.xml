@@ -33,4 +33,8 @@
     <string name="letter_pair">rezyume + xat</string>
     <string name="letter_pair_hint">Mos nomlangan ikkita PDF.</string>
     <string name="letter_pair_failed">Ikkala faylni eksport qilib boʻlmadi. Agar saqlash qisman bajarilgan boʻlsa, qayta urinishdan oldin tanlangan jildni tekshiring.</string>
+    <string name="letter_include_selected">Tanlangan motivatsion xatni qo‘shish</string>
+    <string name="letter_checking_application">Bog‘langan ariza tekshirilmoqda…</string>
+    <string name="letter_selected_load_failed">Tanlangan motivatsion xatni yuklab bo‘lmadi.</string>
+    <string name="letter_link_application_first">Avval bu rezyumeni arizaga bog‘lang va uning motivatsion xatini tanlang.</string>
 </resources>

@@ -236,4 +236,6 @@
     <string name="cr_story_practise">मोठ्याने सराव करा</string>
     <string name="cr_story_choose_application">अर्ज निवडा</string>
     <string name="cr_story_practise_needs_application">उत्तराचा सराव करण्यापूर्वी अर्ज जोडा.</string>
+    <string name="cr_preferred_location_value">पसंतीचे ठिकाण: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, तुमच्या पसंतीच्या ठिकाणांपैकी नाही</string>
 </resources>

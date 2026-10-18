@@ -33,4 +33,8 @@
     <string name="letter_pair">Lebenslauf + Anschreiben</string>
     <string name="letter_pair_hint">Zwei PDFs mit passenden Namen.</string>
     <string name="letter_pair_failed">Beide Dateien konnten nicht exportiert werden. Falls das Speichern teilweise erfolgte, prüfen Sie den gewählten Ordner, bevor Sie es erneut versuchen.</string>
+    <string name="letter_include_selected">Ausgewähltes Anschreiben einschließen</string>
+    <string name="letter_checking_application">Verknüpfte Bewerbung wird geprüft…</string>
+    <string name="letter_selected_load_failed">Ausgewähltes Anschreiben konnte nicht geladen werden.</string>
+    <string name="letter_link_application_first">Verknüpfen Sie diesen Lebenslauf zuerst mit einer Bewerbung und wählen Sie deren Anschreiben aus.</string>
 </resources>

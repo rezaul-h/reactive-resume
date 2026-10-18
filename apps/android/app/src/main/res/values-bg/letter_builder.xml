@@ -33,4 +33,8 @@
     <string name="letter_pair">резюме + писмо</string>
     <string name="letter_pair_hint">Два PDF файла с еднакви имена.</string>
     <string name="letter_pair_failed">Двата файла не можаха да бъдат експортирани. Ако запазването е частично завършено, проверете избраната папка, преди да опитате отново.</string>
+    <string name="letter_include_selected">Включване на избраното мотивационно писмо</string>
+    <string name="letter_checking_application">Проверка на свързаната кандидатура…</string>
+    <string name="letter_selected_load_failed">Избраното мотивационно писмо не можа да бъде заредено.</string>
+    <string name="letter_link_application_first">Първо свържете автобиографията с кандидатура и изберете нейното мотивационно писмо.</string>
 </resources>

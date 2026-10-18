@@ -139,4 +139,10 @@
     <string name="set_web_assistant_note">Asistentul necesită un furnizor AI testat. Fără un serviciu avansat, folosește căutarea proprie a furnizorului AI, unde este acceptată, și cititorul integrat.</string>
     <string name="set_remove_connection_title">Elimini conexiunea?</string>
     <string name="set_remove_connection_body">Cititorul integrat rămâne activ. Căutarea și citirea avansată vor folosi alte capabilități disponibile.</string>
+    <string name="sign_out_title">Te deconectezi de la Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d document are modificări care nu au fost încă salvate pe server. Deconectarea le șterge de pe acest dispozitiv.</item>
+        <item quantity="few">%d documente au modificări care nu au fost încă salvate pe server. Deconectarea le șterge de pe acest dispozitiv.</item>
+        <item quantity="other">%d de documente au modificări care nu au fost încă salvate pe server. Deconectarea le șterge de pe acest dispozitiv.</item>
+    </plurals>
 </resources>

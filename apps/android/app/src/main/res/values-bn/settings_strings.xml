@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">সহকারীর জন্য একটি পরীক্ষিত AI প্রদানকারী দরকার। উন্নত সেবা ছাড়া, এটি যেখানে সমর্থিত সেখানে আপনার AI প্রদানকারীর নিজস্ব অনুসন্ধান ও বিল্ট-ইন রিডার ব্যবহার করে।</string>
     <string name="set_remove_connection_title">সংযোগ সরাবেন?</string>
     <string name="set_remove_connection_body">বিল্ট-ইন রিডার সক্রিয় থাকে। অনুসন্ধান ও উন্নত পড়া অন্য উপলব্ধ সক্ষমতা ব্যবহার করবে।</string>
+    <string name="sign_out_title">Reactive Resume থেকে সাইন আউট করবেন?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%dটি নথিতে এমন পরিবর্তন আছে যা এখনও সার্ভারে সংরক্ষিত হয়নি। সাইন আউট করলে সেগুলো এই ডিভাইস থেকে মুছে যাবে।</item>
+        <item quantity="other">%dটি নথিতে এমন পরিবর্তন আছে যা এখনও সার্ভারে সংরক্ষিত হয়নি। সাইন আউট করলে সেগুলো এই ডিভাইস থেকে মুছে যাবে।</item>
+    </plurals>
 </resources>

@@ -57,4 +57,6 @@
     <string name="compatibility_update">അപ്ഡേറ്റ് ചെയ്യുക</string>
     <string name="compatibility_change_server">സെർവർ മാറ്റുക</string>
     <string name="compatibility_old_server">ഈ സെർവർ Reactive Resume-ന്റെ പഴയ പതിപ്പാണ് പ്രവർത്തിപ്പിക്കുന്നത്. ചില ഫീച്ചറുകൾ പ്രവർത്തിച്ചേക്കില്ല.</string>
+    <string name="licences_app">ആപ്പ്</string>
+    <string name="licences_engine">PDF, പ്രമാണ എൻജിൻ</string>
 </resources>

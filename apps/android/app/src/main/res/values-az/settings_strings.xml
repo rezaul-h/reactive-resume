@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">Köməkçi üçün test edilmiş AI provayderi lazımdır. Təkmilləşdirilmiş xidmət olmadan o, dəstəklənən hallarda AI provayderinizin öz axtarışından və daxili oxuyucudan istifadə edir.</string>
     <string name="set_remove_connection_title">Bağlantı silinsin?</string>
     <string name="set_remove_connection_body">Daxili oxuyucu aktiv qalır. Axtarış və təkmilləşdirilmiş oxuma digər mövcud imkanlardan istifadə edəcək.</string>
+    <string name="sign_out_title">Reactive Resume-dan çıxılsın?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d sənəddə hələ serverdə saxlanılmamış dəyişikliklər var. Çıxış etsəniz, onlar bu cihazdan silinəcək.</item>
+        <item quantity="other">%d sənəddə hələ serverdə saxlanılmamış dəyişikliklər var. Çıxış etsəniz, onlar bu cihazdan silinəcək.</item>
+    </plurals>
 </resources>

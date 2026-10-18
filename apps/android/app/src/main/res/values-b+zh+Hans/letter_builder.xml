@@ -32,4 +32,8 @@
     <string name="letter_pair">简历+信件</string>
     <string name="letter_pair_hint">两份 PDF，名称相互对应。</string>
     <string name="letter_pair_failed">无法导出两个文件。如果已部分保存，请在重试前检查所选的文件夹。</string>
+    <string name="letter_include_selected">包含所选求职信</string>
+    <string name="letter_checking_application">正在检查关联的申请…</string>
+    <string name="letter_selected_load_failed">无法加载所选求职信。</string>
+    <string name="letter_link_application_first">请先将此简历关联到申请，并选择其求职信。</string>
 </resources>

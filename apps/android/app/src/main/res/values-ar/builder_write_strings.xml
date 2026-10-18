@@ -105,4 +105,9 @@
     <string name="bw_rich_link_text">نص</string>
     <string name="bw_rich_link_address">عنوان</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">مسح القسم</string>
+    <string name="bw_sort_date">الفرز حسب التاريخ</string>
+    <string name="bw_sort_unresolved">تعذّرت قراءة بعض التواريخ. بقيت تلك الإدخالات في النهاية.</string>
+    <string name="bw_sort_failed">تعذّر ترتيب الإدخالات. حاول مجددًا.</string>
+    <string name="builder_export_file_name">اسم الملف</string>
 </resources>

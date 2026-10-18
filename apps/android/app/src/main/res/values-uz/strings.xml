@@ -57,4 +57,6 @@
     <string name="compatibility_update">Yangilash</string>
     <string name="compatibility_change_server">Serverni almashtirish</string>
     <string name="compatibility_old_server">Bu serverda Reactive Resume ning eskiroq versiyasi ishlaydi. Ba’zi funksiyalar ishlamasligi mumkin.</string>
+    <string name="licences_app">Ilova</string>
+    <string name="licences_engine">PDF va hujjat mexanizmi</string>
 </resources>

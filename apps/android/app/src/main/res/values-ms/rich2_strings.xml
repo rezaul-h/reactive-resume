@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Helaian gaya CSS semantik</string>
+    <string name="rich2_css_target">Sasaran gaya</string>
+    <string name="rich2_css_complete">Lengkapkan</string>
+    <string name="rich2_css_format">Format helaian gaya</string>
+    <string name="rich2_css_colour">Warna helaian gaya (#RRGGBB atau #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Sisipkan warna</string>
+    <string name="rich2_css_hint">Pilih sasaran dokumen untuk menambah peraturannya. Pelengkapan disisipkan pada kursor; pilih nilai warna sebelum menggantikannya.</string>
+    <string name="rich2_css_fix_errors">Betulkan ralat helaian gaya sebelum memformat.</string>
+    <string name="rich2_css_validation_failed">Tidak dapat mengesahkan helaian gaya. Cuba lagi.</string>
+    <string name="rich2_css_header">Pengepala</string>
+</resources>

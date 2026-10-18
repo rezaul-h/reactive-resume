@@ -103,4 +103,9 @@
     <string name="bw_rich_link_text">Text</string>
     <string name="bw_rich_link_address">Adresa</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Vymazať sekciu</string>
+    <string name="bw_sort_date">Zoradiť podľa dátumu</string>
+    <string name="bw_sort_unresolved">Niektoré dátumy sa nepodarilo prečítať. Tieto záznamy zostali na konci.</string>
+    <string name="bw_sort_failed">Záznamy sa nepodarilo zoradiť. Skúste to znova.</string>
+    <string name="builder_export_file_name">Názov súboru</string>
 </resources>

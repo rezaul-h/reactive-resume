@@ -139,4 +139,8 @@
     <string name="set_web_assistant_note">Trợ lý cần một nhà cung cấp AI đã kiểm tra. Không có dịch vụ nâng cao, trợ lý dùng tìm kiếm riêng của nhà cung cấp AI (nếu hỗ trợ) và trình đọc tích hợp.</string>
     <string name="set_remove_connection_title">Xóa kết nối?</string>
     <string name="set_remove_connection_body">Trình đọc tích hợp vẫn hoạt động. Tìm kiếm và đọc nâng cao sẽ dùng các khả năng khác có sẵn.</string>
+    <string name="sign_out_title">Đăng xuất khỏi Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="other">%d tài liệu có thay đổi chưa được lưu lên máy chủ. Đăng xuất sẽ xóa chúng khỏi thiết bị này.</item>
+    </plurals>
 </resources>

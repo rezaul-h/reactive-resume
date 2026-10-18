@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Fletë stili semantike CSS</string>
+    <string name="rich2_css_target">Objektivi i stilit</string>
+    <string name="rich2_css_complete">Plotësoni</string>
+    <string name="rich2_css_format">Formatoni fletën e stilit</string>
+    <string name="rich2_css_colour">Ngjyra e fletës së stilit (#RRGGBB ose #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Futni ngjyrë</string>
+    <string name="rich2_css_hint">Zgjidhni një element të dokumentit për të shtuar rregullin e tij. Plotësimi futet te kursori; zgjidhni një vlerë ngjyre para se ta zëvendësoni.</string>
+    <string name="rich2_css_fix_errors">Korrigjoni gabimet e fletës së stilit para formatimit.</string>
+    <string name="rich2_css_validation_failed">Nuk u verifikua dot fleta e stilit. Provoni sërish.</string>
+    <string name="rich2_css_header">Kreu</string>
+</resources>

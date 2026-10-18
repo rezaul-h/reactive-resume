@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Gyakorlás hangosan</string>
     <string name="cr_story_choose_application">Jelentkezés kiválasztása</string>
     <string name="cr_story_practise_needs_application">Válasz gyakorlása előtt adj hozzá egy jelentkezést.</string>
+    <string name="cr_preferred_location_value">Preferált helyszín: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, nem tartozik a preferált helyszínek közé</string>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Sémantický CSS štýlový hárok</string>
+    <string name="rich2_css_target">Prvok na štýlovanie</string>
+    <string name="rich2_css_complete">Doplniť</string>
+    <string name="rich2_css_format">Formátovať šablónu štýlov</string>
+    <string name="rich2_css_colour">Farba šablóny štýlov (#RRGGBB alebo #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Vložiť farbu</string>
+    <string name="rich2_css_hint">Vyberte prvok dokumentu na pridanie pravidla. Doplnenie sa vloží na pozíciu kurzora; pred nahradením vyberte hodnotu farby.</string>
+    <string name="rich2_css_fix_errors">Pred formátovaním opravte chyby šablóny štýlov.</string>
+    <string name="rich2_css_validation_failed">Šablónu štýlov sa nepodarilo overiť. Skúste to znova.</string>
+    <string name="rich2_css_header">Hlavička</string>
+</resources>

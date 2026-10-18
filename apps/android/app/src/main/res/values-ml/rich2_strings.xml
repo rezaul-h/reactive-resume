@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">സെമാന്റിക് CSS സ്റ്റൈൽഷീറ്റ്</string>
+    <string name="rich2_css_target">ശൈലിയുടെ ലക്ഷ്യം</string>
+    <string name="rich2_css_complete">സ്വയം പൂർത്തിയാക്കുക</string>
+    <string name="rich2_css_format">സ്റ്റൈൽഷീറ്റ് ഫോർമാറ്റ് ചെയ്യുക</string>
+    <string name="rich2_css_colour">സ്റ്റൈൽഷീറ്റ് നിറം (#RRGGBB അല്ലെങ്കിൽ #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">നിറം ചേർക്കുക</string>
+    <string name="rich2_css_hint">നിയമം ചേർക്കാൻ പ്രമാണത്തിലെ ലക്ഷ്യം തിരഞ്ഞെടുക്കുക. സ്വയപൂർത്തീകരണം കർസറിൽ ചേർക്കും; നിറം മാറ്റുന്നതിന് മുമ്പ് നിറത്തിന്റെ മൂല്യം തിരഞ്ഞെടുക്കുക.</string>
+    <string name="rich2_css_fix_errors">ഫോർമാറ്റ് ചെയ്യുന്നതിന് മുമ്പ് സ്റ്റൈൽഷീറ്റ് പിശകുകൾ പരിഹരിക്കുക.</string>
+    <string name="rich2_css_validation_failed">സ്റ്റൈൽഷീറ്റ് സാധൂകരിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="rich2_css_header">തലക്കെട്ട്</string>
+</resources>

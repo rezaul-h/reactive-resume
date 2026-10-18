@@ -236,4 +236,6 @@
     <string name="cr_story_practise">소리 내어 연습</string>
     <string name="cr_story_choose_application">지원 내역 선택</string>
     <string name="cr_story_practise_needs_application">답변을 연습하기 전에 지원 내역을 추가하세요.</string>
+    <string name="cr_preferred_location_value">선호 지역: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, 선호 지역에 포함되지 않음</string>
 </resources>

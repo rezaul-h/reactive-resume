@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Semantisk CSS-stilark</string>
+    <string name="rich2_css_target">Typografimål</string>
+    <string name="rich2_css_complete">Fuldfør</string>
+    <string name="rich2_css_format">Formatér typografiark</string>
+    <string name="rich2_css_colour">Typografiarkets farve (#RRGGBB eller #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Indsæt farve</string>
+    <string name="rich2_css_hint">Vælg et dokumentelement for at tilføje dets regel. Fuldførelse indsætter ved markøren; vælg en farveværdi, før du erstatter den.</string>
+    <string name="rich2_css_fix_errors">Ret fejl i typografiarket før formatering.</string>
+    <string name="rich2_css_validation_failed">Kunne ikke validere typografiark. Prøv igen.</string>
+    <string name="rich2_css_header">Sidehoved</string>
+</resources>

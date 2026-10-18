@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Semantische CSS-stijlpagina</string>
+    <string name="rich2_css_target">Stijldoel</string>
+    <string name="rich2_css_complete">Aanvullen</string>
+    <string name="rich2_css_format">Stylesheet opmaken</string>
+    <string name="rich2_css_colour">Stylesheetkleur (#RRGGBB of #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Kleur invoegen</string>
+    <string name="rich2_css_hint">Kies een documentelement om de bijbehorende regel toe te voegen. Aanvullen voegt tekst bij de cursor in; selecteer een kleurwaarde voordat u deze vervangt.</string>
+    <string name="rich2_css_fix_errors">Los stylesheetfouten op vóór het opmaken.</string>
+    <string name="rich2_css_validation_failed">Stylesheet kon niet worden gevalideerd. Probeer opnieuw.</string>
+    <string name="rich2_css_header">Koptekst</string>
+</resources>

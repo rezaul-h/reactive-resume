@@ -139,4 +139,10 @@
     <string name="set_web_assistant_note">Асистент захтева тестираног АИ провајдера. Без побољшане услуге користи сопствену претрагу Вашег АИ провајдера где је подржана и уграђени читач.</string>
     <string name="set_remove_connection_title">Уклонити везу?</string>
     <string name="set_remove_connection_body">Уграђени читач остаје активан. Претрага и побољшано читање користиће друге доступне могућности.</string>
+    <string name="sign_out_title">Одјавити се из Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d документ има измене које још нису сачуване на серверу. Одјавом ћете их обрисати са овог уређаја.</item>
+        <item quantity="few">%d документа имају измене које још нису сачуване на серверу. Одјавом ћете их обрисати са овог уређаја.</item>
+        <item quantity="other">%d докумената има измене које још нису сачуване на серверу. Одјавом ћете их обрисати са овог уређаја.</item>
+    </plurals>
 </resources>

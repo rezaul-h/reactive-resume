@@ -34,4 +34,8 @@
     <string name="letter_pair">קורות חיים + מכתב</string>
     <string name="letter_pair_hint">שני קובצי PDF, עם שמות תואמים.</string>
     <string name="letter_pair_failed">לא ניתן לייצא את שני הקבצים. אם השמירה הושלמה חלקית, בדוק את התיקייה שנבחרה לפני ניסיון חוזר.</string>
+    <string name="letter_include_selected">כלילת המכתב המקדים שנבחר</string>
+    <string name="letter_checking_application">בדיקת המועמדות המקושרת…</string>
+    <string name="letter_selected_load_failed">לא ניתן לטעון את המכתב המקדים שנבחר.</string>
+    <string name="letter_link_application_first">ראשית יש לקשר את קורות החיים למועמדות ולבחור את המכתב המקדים שלה.</string>
 </resources>

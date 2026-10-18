@@ -139,4 +139,8 @@
     <string name="set_web_assistant_note">ผู้ช่วยต้องใช้ผู้ให้บริการ AI ที่ทดสอบแล้ว หากไม่มีบริการขั้นสูง จะใช้การค้นหาของผู้ให้บริการ AI เองเมื่อรองรับ และตัวอ่านในตัว</string>
     <string name="set_remove_connection_title">นำการเชื่อมต่อออกไหม</string>
     <string name="set_remove_connection_body">ตัวอ่านในตัวยังทำงานอยู่ การค้นหาและการอ่านขั้นสูงจะใช้ความสามารถอื่นที่มี</string>
+    <string name="sign_out_title">ออกจากระบบ Reactive Resume หรือไม่</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="other">เอกสาร %d ฉบับมีการเปลี่ยนแปลงที่ยังไม่ได้บันทึกไปยังเซิร์ฟเวอร์ การออกจากระบบจะลบการเปลี่ยนแปลงเหล่านี้ออกจากอุปกรณ์นี้</item>
+    </plurals>
 </resources>

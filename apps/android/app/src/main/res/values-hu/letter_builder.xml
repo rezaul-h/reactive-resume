@@ -33,4 +33,8 @@
     <string name="letter_pair">önéletrajz + levél</string>
     <string name="letter_pair_hint">Két PDF, egymáshoz illő névvel.</string>
     <string name="letter_pair_failed">Nem sikerült mindkét fájlt exportálni. Ha a mentés részben megtörtént, újrapróbálás előtt nézd meg a választott mappát.</string>
+    <string name="letter_include_selected">Kiválasztott motivációs levél csatolása</string>
+    <string name="letter_checking_application">Kapcsolt jelentkezés ellenőrzése…</string>
+    <string name="letter_selected_load_failed">A kiválasztott motivációs levél betöltése sikertelen.</string>
+    <string name="letter_link_application_first">Először kapcsolja az önéletrajzot egy jelentkezéshez, majd válassza ki a motivációs levelét.</string>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_zoom_in">ବଡ଼ କରନ୍ତୁ</string>
+    <string name="a11y_zoom_out">ଛୋଟ କରନ୍ତୁ</string>
+    <string name="a11y_fit_page">ପୃଷ୍ଠା ଅନୁଯାୟୀ ଫିଟ୍ କରନ୍ତୁ</string>
+</resources>

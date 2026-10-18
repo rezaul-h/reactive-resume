@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Семантичен CSS стилов лист</string>
+    <string name="rich2_css_target">Елемент за стилизиране</string>
+    <string name="rich2_css_complete">Допълване</string>
+    <string name="rich2_css_format">Форматиране на таблицата със стилове</string>
+    <string name="rich2_css_colour">Цвят на таблицата със стилове (#RRGGBB или #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Вмъкване на цвят</string>
+    <string name="rich2_css_hint">Изберете елемент от документа, за да добавите правило за него. Допълването се вмъква при курсора; изберете стойност на цвят, преди да я замените.</string>
+    <string name="rich2_css_fix_errors">Поправете грешките в таблицата със стилове преди форматиране.</string>
+    <string name="rich2_css_validation_failed">Таблицата със стилове не можа да бъде проверена. Опитайте отново.</string>
+    <string name="rich2_css_header">Горен колонтитул</string>
+</resources>

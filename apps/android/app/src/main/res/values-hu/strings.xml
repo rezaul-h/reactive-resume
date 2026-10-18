@@ -57,4 +57,6 @@
     <string name="compatibility_update">Frissítés</string>
     <string name="compatibility_change_server">Szerver módosítása</string>
     <string name="compatibility_old_server">Ezen a szerveren a Reactive Resume régebbi verziója fut. Egyes funkciók nem biztos, hogy működnek.</string>
+    <string name="licences_app">Alkalmazás</string>
+    <string name="licences_engine">PDF- és dokumentummotor</string>
 </resources>

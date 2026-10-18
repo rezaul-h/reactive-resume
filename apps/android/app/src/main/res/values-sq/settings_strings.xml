@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">Asistenti kërkon një ofrues AI të testuar. Pa një shërbim të avancuar, përdor kërkimin e vetë ofruesit tuaj të AI kur mbështetet dhe lexuesin e integruar.</string>
     <string name="set_remove_connection_title">Të hiqet lidhja?</string>
     <string name="set_remove_connection_body">Lexuesi i integruar mbetet aktiv. Kërkimi dhe leximi i avancuar do të përdorin aftësi të tjera të disponueshme.</string>
+    <string name="sign_out_title">Të dilni nga Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d dokument ka ndryshime që ende nuk janë ruajtur në server. Nëse dilni, ato fshihen nga kjo pajisje.</item>
+        <item quantity="other">%d dokumente kanë ndryshime që ende nuk janë ruajtur në server. Nëse dilni, ato fshihen nga kjo pajisje.</item>
+    </plurals>
 </resources>

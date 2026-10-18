@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">Avustaja vaatii testatun tekoälypalveluntarjoajan. Ilman tehostettua palvelua se käyttää tekoälypalveluntarjoajasi omaa hakua, jos sitä tuetaan, sekä sisäänrakennettua lukijaa.</string>
     <string name="set_remove_connection_title">Poistetaanko yhteys?</string>
     <string name="set_remove_connection_body">Sisäänrakennettu lukija pysyy käytössä. Haku ja tehostettu lukeminen käyttävät muita käytettävissä olevia ominaisuuksia.</string>
+    <string name="sign_out_title">Kirjaudutaanko ulos Reactive Resumesta?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d asiakirjassa on muutoksia, joita ei ole vielä tallennettu palvelimelle. Uloskirjautuminen poistaa ne tältä laitteelta.</item>
+        <item quantity="other">%d asiakirjassa on muutoksia, joita ei ole vielä tallennettu palvelimelle. Uloskirjautuminen poistaa ne tältä laitteelta.</item>
+    </plurals>
 </resources>

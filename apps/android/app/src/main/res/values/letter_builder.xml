@@ -33,4 +33,8 @@
     <string name="letter_pair">Resume + letter</string>
     <string name="letter_pair_hint">Two PDFs, named to match.</string>
     <string name="letter_pair_failed">Could not export both files. If saving partly completed, check the chosen folder before retrying.</string>
+    <string name="letter_include_selected">Include the selected cover letter</string>
+    <string name="letter_checking_application">Checking linked application…</string>
+    <string name="letter_selected_load_failed">Could not load the selected cover letter.</string>
+    <string name="letter_link_application_first">Link this resume to an application and select its cover letter first.</string>
 </resources>

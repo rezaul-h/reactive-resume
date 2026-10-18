@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">ಲಾಕ್ಷಣಿಕ CSS ಶೈಲಿ ಹಾಳೆ</string>
+    <string name="rich2_css_target">ಶೈಲಿಯ ಗುರಿ</string>
+    <string name="rich2_css_complete">ಸ್ವಯಂಪೂರ್ಣಗೊಳಿಸಿ</string>
+    <string name="rich2_css_format">ಸ್ಟೈಲ್‌ಶೀಟ್ ಸ್ವರೂಪಗೊಳಿಸಿ</string>
+    <string name="rich2_css_colour">ಸ್ಟೈಲ್‌ಶೀಟ್ ಬಣ್ಣ (#RRGGBB ಅಥವಾ #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">ಬಣ್ಣ ಸೇರಿಸಿ</string>
+    <string name="rich2_css_hint">ನಿಯಮ ಸೇರಿಸಲು ದಾಖಲೆಯ ಗುರಿ ಆಯ್ಕೆಮಾಡಿ. ಸ್ವಯಂಪೂರ್ಣತೆ ಕರ್ಸರ್ ಬಳಿ ಸೇರಿಸುತ್ತದೆ; ಬಣ್ಣ ಬದಲಿಸುವ ಮೊದಲು ಅದರ ಮೌಲ್ಯ ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="rich2_css_fix_errors">ಸ್ವರೂಪಗೊಳಿಸುವ ಮೊದಲು ಸ್ಟೈಲ್‌ಶೀಟ್ ದೋಷಗಳನ್ನು ಸರಿಪಡಿಸಿ.</string>
+    <string name="rich2_css_validation_failed">ಸ್ಟೈಲ್‌ಶೀಟ್ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="rich2_css_header">ಹೆಡರ್</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_zoom_in">जुम बढाउनुहोस्</string>
+    <string name="a11y_zoom_out">जुम घटाउनुहोस्</string>
+    <string name="a11y_fit_page">पृष्ठ मिलाउनुहोस्</string>
+</resources>

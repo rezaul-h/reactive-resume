@@ -33,4 +33,8 @@
     <string name="letter_pair">ሪሱሜ + ደብዳቤ</string>
     <string name="letter_pair_hint">ሁለት PDFዎች፣ እንዲዛመዱ የተሰየሙ።</string>
     <string name="letter_pair_failed">ሁለቱንም ፋይሎች መላክ አልተቻለም። ማስቀመጡ በከፊል ከተጠናቀቀ፣ እንደገና ከመሞከርዎ በፊት የተመረጠውን አቃፊ ያረጋግጡ።</string>
+    <string name="letter_include_selected">የተመረጠውን የሽፋን ደብዳቤ አካትት</string>
+    <string name="letter_checking_application">የተገናኘውን ማመልከቻ በማረጋገጥ ላይ…</string>
+    <string name="letter_selected_load_failed">የተመረጠውን የሽፋን ደብዳቤ መጫን አልተቻለም።</string>
+    <string name="letter_link_application_first">መጀመሪያ ይህን የስራ ልምድ ማስረጃ ከማመልከቻ ጋር ያገናኙ እና የሽፋን ደብዳቤውን ይምረጡ።</string>
 </resources>

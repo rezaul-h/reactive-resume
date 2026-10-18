@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_zoom_in">확대</string>
+    <string name="a11y_zoom_out">축소</string>
+    <string name="a11y_fit_page">페이지에 맞추기</string>
+</resources>

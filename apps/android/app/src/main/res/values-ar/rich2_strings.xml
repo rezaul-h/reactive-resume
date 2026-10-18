@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">ورقة أنماط CSS الدلالية</string>
+    <string name="rich2_css_target">العنصر المستهدف بالنمط</string>
+    <string name="rich2_css_complete">إكمال</string>
+    <string name="rich2_css_format">تنسيق ورقة الأنماط</string>
+    <string name="rich2_css_colour">لون ورقة الأنماط (#RRGGBB أو #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">إدراج لون</string>
+    <string name="rich2_css_hint">اختر عنصرًا في المستند لإضافة قاعدته. يُدرج الإكمال عند المؤشر؛ حدّد قيمة لون قبل استبدالها.</string>
+    <string name="rich2_css_fix_errors">أصلح أخطاء ورقة الأنماط قبل التنسيق.</string>
+    <string name="rich2_css_validation_failed">تعذّر التحقق من ورقة الأنماط. حاول مجددًا.</string>
+    <string name="rich2_css_header">الترويسة</string>
+</resources>

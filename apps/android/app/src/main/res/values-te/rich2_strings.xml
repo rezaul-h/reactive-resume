@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">సెమాంటిక్ CSS స్టైల్‌షీట్</string>
+    <string name="rich2_css_target">శైలి లక్ష్యం</string>
+    <string name="rich2_css_complete">స్వయంపూరణ చేయండి</string>
+    <string name="rich2_css_format">స్టైల్‌షీట్‌ను ఫార్మాట్ చేయండి</string>
+    <string name="rich2_css_colour">స్టైల్‌షీట్ రంగు (#RRGGBB లేదా #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">రంగును చేర్చండి</string>
+    <string name="rich2_css_hint">నియమాన్ని జోడించడానికి పత్ర లక్ష్యాన్ని ఎంచుకోండి. స్వయంపూరణ కర్సర్ వద్ద చేర్చబడుతుంది; రంగును మార్చే ముందు దాని విలువను ఎంచుకోండి.</string>
+    <string name="rich2_css_fix_errors">ఫార్మాట్ చేసే ముందు స్టైల్‌షీట్ లోపాలను సరిచేయండి.</string>
+    <string name="rich2_css_validation_failed">స్టైల్‌షీట్‌ను ధ్రువీకరించలేకపోయాము. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="rich2_css_header">శీర్షిక</string>
+</resources>

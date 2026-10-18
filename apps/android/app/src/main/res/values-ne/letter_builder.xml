@@ -33,4 +33,8 @@
     <string name="letter_pair">रिज्युम + अक्षर</string>
     <string name="letter_pair_hint">दुई PDF, मिल्दो नाम सहित।</string>
     <string name="letter_pair_failed">दुवै फाइल निर्यात गर्न सकिएन। आंशिक रूपमा सुरक्षित भएको भए, फेरि प्रयास गर्नुअघि छानिएको फोल्डर जाँच गर्नुहोस्।</string>
+    <string name="letter_include_selected">छानिएको आवरण पत्र समावेश गर्नुहोस्</string>
+    <string name="letter_checking_application">जोडिएको आवेदन जाँच्दै…</string>
+    <string name="letter_selected_load_failed">छानिएको आवरण पत्र लोड गर्न सकिएन।</string>
+    <string name="letter_link_application_first">पहिले यो बायोडाटालाई आवेदनसँग जोड्नुहोस् र त्यसको आवरण पत्र छान्नुहोस्।</string>
 </resources>

@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Ovoz chiqarib mashq qilish</string>
     <string name="cr_story_choose_application">Ariza tanlash</string>
     <string name="cr_story_practise_needs_application">Javobni mashq qilishdan oldin ariza qoʻshing.</string>
+    <string name="cr_preferred_location_value">Afzal joy: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, afzal ko‘rgan joylaringizdan biri emas</string>
 </resources>

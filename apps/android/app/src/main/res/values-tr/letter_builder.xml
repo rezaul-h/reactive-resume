@@ -33,4 +33,8 @@
     <string name="letter_pair">özgeçmiş + mektup</string>
     <string name="letter_pair_hint">Eşleşecek şekilde adlandırılmış iki PDF.</string>
     <string name="letter_pair_failed">İki dosya da dışa aktarılamadı. Kaydetme kısmen tamamlandıysa, yeniden denemeden önce seçilen klasörü kontrol edin.</string>
+    <string name="letter_include_selected">Seçili ön yazıyı dahil et</string>
+    <string name="letter_checking_application">Bağlı başvuru denetleniyor…</string>
+    <string name="letter_selected_load_failed">Seçili ön yazı yüklenemedi.</string>
+    <string name="letter_link_application_first">Önce bu özgeçmişi bir başvuruya bağlayın ve başvurunun ön yazısını seçin.</string>
 </resources>

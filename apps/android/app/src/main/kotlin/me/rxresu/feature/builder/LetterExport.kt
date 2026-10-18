@@ -164,14 +164,24 @@ internal fun LetterPairExport(
                 onCheckedChange = { includeLetter = it },
                 enabled = enabled && !busy && pending == null && companionId != null,
             )
-            Text("Include the selected cover letter")
+            Text(stringResource(R.string.letter_include_selected))
         }
-        if (loadingCompanion) Text("Checking linked application…", Modifier.padding(horizontal = 16.dp))
+        if (loadingCompanion)
+            Text(
+                stringResource(R.string.letter_checking_application),
+                Modifier.padding(horizontal = 16.dp),
+            )
         else if (companionFailed) {
-            Text("Could not load the selected cover letter.", color = MaterialTheme.colorScheme.error)
-            TextButton(onClick = { reloadCompanion++ }) { Text("Retry") }
+            Text(
+                stringResource(R.string.letter_selected_load_failed),
+                color = MaterialTheme.colorScheme.error,
+            )
+            TextButton(onClick = { reloadCompanion++ }) { Text(stringResource(R.string.retry)) }
         } else if (companionId == null) {
-            Text("Link this resume to an application and select its cover letter first.", Modifier.padding(horizontal = 16.dp))
+            Text(
+                stringResource(R.string.letter_link_application_first),
+                Modifier.padding(horizontal = 16.dp),
+            )
         }
     }
     if ((model.kind == "letter" && draft.document?.get("sourceResumeId").string != null) ||

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">語意化 CSS 樣式表</string>
+    <string name="rich2_css_target">樣式目標</string>
+    <string name="rich2_css_complete">補全</string>
+    <string name="rich2_css_format">格式化樣式表</string>
+    <string name="rich2_css_colour">樣式表顏色（#RRGGBB 或 #RRGGBBAA）</string>
+    <string name="rich2_css_insert_colour">插入顏色</string>
+    <string name="rich2_css_hint">選擇文件目標以新增規則。補全內容會插入游標位置；取代顏色前請先選取顏色值。</string>
+    <string name="rich2_css_fix_errors">格式化前請先修正樣式表錯誤。</string>
+    <string name="rich2_css_validation_failed">無法驗證樣式表。請再試一次。</string>
+    <string name="rich2_css_header">頁首</string>
+</resources>

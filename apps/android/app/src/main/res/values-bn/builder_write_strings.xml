@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">পাঠ্য</string>
     <string name="bw_rich_link_address">ঠিকানা</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">বিভাগ খালি করুন</string>
+    <string name="bw_sort_date">তারিখ অনুযায়ী সাজান</string>
+    <string name="bw_sort_unresolved">কিছু তারিখ পড়া যায়নি। সেই এন্ট্রিগুলো শেষে রাখা হয়েছে।</string>
+    <string name="bw_sort_failed">এন্ট্রি সাজানো যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="builder_export_file_name">ফাইলের নাম</string>
 </resources>

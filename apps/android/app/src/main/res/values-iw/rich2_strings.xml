@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">גיליון סגנונות CSS סמנטי</string>
+    <string name="rich2_css_target">רכיב לעיצוב</string>
+    <string name="rich2_css_complete">השלמה</string>
+    <string name="rich2_css_format">עיצוב גיליון הסגנונות</string>
+    <string name="rich2_css_colour">צבע גיליון הסגנונות (#RRGGBB או #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">הוספת צבע</string>
+    <string name="rich2_css_hint">יש לבחור רכיב במסמך כדי להוסיף כלל עבורו. ההשלמה מוכנסת במיקום הסמן; יש לבחור ערך צבע לפני החלפתו.</string>
+    <string name="rich2_css_fix_errors">יש לתקן שגיאות בגיליון הסגנונות לפני העיצוב.</string>
+    <string name="rich2_css_validation_failed">לא ניתן לאמת את גיליון הסגנונות. יש לנסות שוב.</string>
+    <string name="rich2_css_header">כותרת עליונה</string>
+</resources>

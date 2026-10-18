@@ -33,4 +33,8 @@
     <string name="letter_pair">βιογραφικό + επιστολή</string>
     <string name="letter_pair_hint">Δύο PDF, με αντίστοιχα ονόματα.</string>
     <string name="letter_pair_failed">Δεν ήταν δυνατή η εξαγωγή και των δύο αρχείων. Αν η αποθήκευση ολοκληρώθηκε εν μέρει, ελέγξτε τον επιλεγμένο φάκελο πριν δοκιμάσετε ξανά.</string>
+    <string name="letter_include_selected">Συμπερίληψη της επιλεγμένης συνοδευτικής επιστολής</string>
+    <string name="letter_checking_application">Έλεγχος συνδεδεμένης αίτησης…</string>
+    <string name="letter_selected_load_failed">Δεν ήταν δυνατή η φόρτωση της επιλεγμένης συνοδευτικής επιστολής.</string>
+    <string name="letter_link_application_first">Συνδέστε πρώτα αυτό το βιογραφικό με μια αίτηση και επιλέξτε τη συνοδευτική επιστολή της.</string>
 </resources>

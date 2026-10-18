@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">សន្លឹករចនាប័ទ្ម CSS ន័យវិទ្យា</string>
+    <string name="rich2_css_target">គោលដៅរចនាប័ទ្ម</string>
+    <string name="rich2_css_complete">បំពេញស្វ័យប្រវត្តិ</string>
+    <string name="rich2_css_format">ធ្វើទ្រង់ទ្រាយសន្លឹករចនាប័ទ្ម</string>
+    <string name="rich2_css_colour">ពណ៌សន្លឹករចនាប័ទ្ម (#RRGGBB ឬ #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">បញ្ចូលពណ៌</string>
+    <string name="rich2_css_hint">ជ្រើសរើសគោលដៅក្នុងឯកសារដើម្បីបន្ថែមក្បួន។ ការបំពេញស្វ័យប្រវត្តិបញ្ចូលនៅត្រង់ទស្សន៍ទ្រនិច; ជ្រើសរើសតម្លៃពណ៌មុនពេលជំនួសវា។</string>
+    <string name="rich2_css_fix_errors">កែកំហុសសន្លឹករចនាប័ទ្មមុនពេលធ្វើទ្រង់ទ្រាយ។</string>
+    <string name="rich2_css_validation_failed">មិនអាចផ្ទៀងផ្ទាត់សន្លឹករចនាប័ទ្មបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="rich2_css_header">បឋមកថា</string>
+</resources>

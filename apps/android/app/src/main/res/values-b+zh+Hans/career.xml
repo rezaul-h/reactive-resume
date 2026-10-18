@@ -236,4 +236,6 @@
     <string name="cr_story_practise">大声练习</string>
     <string name="cr_story_choose_application">选择申请</string>
     <string name="cr_story_practise_needs_application">练习回答前，请先添加一个申请。</string>
+    <string name="cr_preferred_location_value">首选地点：%1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s，不属于您的首选地点</string>
 </resources>

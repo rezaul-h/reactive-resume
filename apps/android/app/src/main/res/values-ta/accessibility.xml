@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_zoom_in">பெரிதாக்கு</string>
+    <string name="a11y_zoom_out">சிறிதாக்கு</string>
+    <string name="a11y_fit_page">பக்கத்தைப் பொருத்து</string>
+</resources>

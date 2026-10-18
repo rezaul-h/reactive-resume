@@ -35,4 +35,8 @@
     <string name="letter_pair">резюме + письмо</string>
     <string name="letter_pair_hint">Два PDF с согласованными именами.</string>
     <string name="letter_pair_failed">Не удалось экспортировать оба файла. Если сохранение частично выполнено, проверьте выбранную папку перед повтором.</string>
+    <string name="letter_include_selected">Включить выбранное сопроводительное письмо</string>
+    <string name="letter_checking_application">Проверка связанной заявки…</string>
+    <string name="letter_selected_load_failed">Не удалось загрузить выбранное сопроводительное письмо.</string>
+    <string name="letter_link_application_first">Сначала свяжите резюме с заявкой и выберите её сопроводительное письмо.</string>
 </resources>

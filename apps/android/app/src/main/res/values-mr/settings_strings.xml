@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">सहाय्यकासाठी चाचणी केलेला AI प्रोव्हायडर आवश्यक आहे. प्रगत सेवेशिवाय, तो समर्थित असेल तिथे तुमच्या AI प्रोव्हायडरचा स्वतःचा शोध आणि अंगभूत रीडर वापरतो.</string>
     <string name="set_remove_connection_title">कनेक्शन काढायचे?</string>
     <string name="set_remove_connection_body">अंगभूत रीडर सक्रिय राहतो. शोध आणि प्रगत वाचन इतर उपलब्ध क्षमता वापरतील.</string>
+    <string name="sign_out_title">Reactive Resume मधून साइन आउट करायचे?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d दस्तऐवजामध्ये असे बदल आहेत जे अद्याप सर्व्हरवर जतन झालेले नाहीत. साइन आउट केल्यास ते या डिव्हाइसवरून हटवले जातील.</item>
+        <item quantity="other">%d दस्तऐवजांमध्ये असे बदल आहेत जे अद्याप सर्व्हरवर जतन झालेले नाहीत. साइन आउट केल्यास ते या डिव्हाइसवरून हटवले जातील.</item>
+    </plurals>
 </resources>

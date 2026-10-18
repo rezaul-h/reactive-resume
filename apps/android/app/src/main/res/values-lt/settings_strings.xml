@@ -139,4 +139,11 @@
     <string name="set_web_assistant_note">Padėjėjui reikia patikrinto AI tiekėjo. Be išplėstinės paslaugos jis naudoja jūsų AI tiekėjo paiešką, kur ji palaikoma, ir integruotą skaitytuvą.</string>
     <string name="set_remove_connection_title">Pašalinti ryšį?</string>
     <string name="set_remove_connection_body">Integruotas skaitytuvas lieka aktyvus. Paieškai ir išplėstiniam skaitymui bus naudojamos kitos pasiekiamos galimybės.</string>
+    <string name="sign_out_title">Atsijungti nuo Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">Dokumentų su serveryje dar neišsaugotais pakeitimais: %d. Atsijungus jie bus ištrinti iš šio įrenginio.</item>
+        <item quantity="few">Dokumentų su serveryje dar neišsaugotais pakeitimais: %d. Atsijungus jie bus ištrinti iš šio įrenginio.</item>
+        <item quantity="many">Dokumentų su serveryje dar neišsaugotais pakeitimais: %d. Atsijungus jie bus ištrinti iš šio įrenginio.</item>
+        <item quantity="other">Dokumentų su serveryje dar neišsaugotais pakeitimais: %d. Atsijungus jie bus ištrinti iš šio įrenginio.</item>
+    </plurals>
 </resources>

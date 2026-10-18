@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">Yordamchi uchun sinovdan oʻtgan AI provayderi kerak. Kengaytirilgan xizmat boʻlmasa, u qoʻllab-quvvatlangan joyda AI provayderingizning oʻz qidiruvidan va oʻrnatilgan oʻquvchidan foydalanadi.</string>
     <string name="set_remove_connection_title">Ulanish olib tashlansinmi?</string>
     <string name="set_remove_connection_body">Oʻrnatilgan oʻquvchi faol qoladi. Qidiruv va kengaytirilgan oʻqish boshqa mavjud imkoniyatlardan foydalanadi.</string>
+    <string name="sign_out_title">Reactive Resume hisobidan chiqilsinmi?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d ta hujjatda hali serverga saqlanmagan oʻzgarishlar bor. Chiqsangiz, ular ushbu qurilmadan oʻchiriladi.</item>
+        <item quantity="other">%d ta hujjatda hali serverga saqlanmagan oʻzgarishlar bor. Chiqsangiz, ular ushbu qurilmadan oʻchiriladi.</item>
+    </plurals>
 </resources>

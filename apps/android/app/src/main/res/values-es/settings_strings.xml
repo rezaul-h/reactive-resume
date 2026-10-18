@@ -139,4 +139,10 @@
     <string name="set_web_assistant_note">El asistente requiere un proveedor de IA probado. Sin un servicio mejorado, usa la búsqueda propia de tu proveedor de IA cuando esté disponible y el lector integrado.</string>
     <string name="set_remove_connection_title">¿Quitar la conexión?</string>
     <string name="set_remove_connection_body">El lector integrado sigue activo. La búsqueda y la lectura mejorada usarán otras capacidades disponibles.</string>
+    <string name="sign_out_title">¿Cerrar sesión en Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d documento tiene cambios que aún no se han guardado en el servidor. Al cerrar sesión, se eliminarán de este dispositivo.</item>
+        <item quantity="many">%d documentos tienen cambios que aún no se han guardado en el servidor. Al cerrar sesión, se eliminarán de este dispositivo.</item>
+        <item quantity="other">%d documentos tienen cambios que aún no se han guardado en el servidor. Al cerrar sesión, se eliminarán de este dispositivo.</item>
+    </plurals>
 </resources>

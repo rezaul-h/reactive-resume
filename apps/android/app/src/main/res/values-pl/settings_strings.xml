@@ -139,4 +139,11 @@
     <string name="set_web_assistant_note">Asystent wymaga przetestowanego dostawcy AI. Bez rozszerzonej usługi używa wyszukiwania Twojego dostawcy AI, jeśli jest obsługiwane, oraz wbudowanego czytnika.</string>
     <string name="set_remove_connection_title">Usunąć połączenie?</string>
     <string name="set_remove_connection_body">Wbudowany czytnik pozostaje aktywny. Wyszukiwanie i rozszerzone czytanie będą korzystać z innych dostępnych możliwości.</string>
+    <string name="sign_out_title">Wylogować się z Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d dokument ma zmiany, które nie zostały jeszcze zapisane na serwerze. Wylogowanie usunie je z tego urządzenia.</item>
+        <item quantity="few">%d dokumenty mają zmiany, które nie zostały jeszcze zapisane na serwerze. Wylogowanie usunie je z tego urządzenia.</item>
+        <item quantity="many">%d dokumentów ma zmiany, które nie zostały jeszcze zapisane na serwerze. Wylogowanie usunie je z tego urządzenia.</item>
+        <item quantity="other">%d dokumentu ma zmiany, które nie zostały jeszcze zapisane na serwerze. Wylogowanie usunie je z tego urządzenia.</item>
+    </plurals>
 </resources>

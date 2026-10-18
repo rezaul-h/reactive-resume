@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_zoom_in">Увеличить</string>
+    <string name="a11y_zoom_out">Уменьшить</string>
+    <string name="a11y_fit_page">По размеру страницы</string>
+</resources>

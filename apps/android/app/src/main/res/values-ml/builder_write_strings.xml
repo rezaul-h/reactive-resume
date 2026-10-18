@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">വാചകം</string>
     <string name="bw_rich_link_address">വിലാസം</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">ഭാഗം മായ്‌ക്കുക</string>
+    <string name="bw_sort_date">തീയതി പ്രകാരം അടുക്കുക</string>
+    <string name="bw_sort_unresolved">ചില തീയതികൾ വായിക്കാനായില്ല. ആ ഇനങ്ങൾ അവസാനത്തിൽ തന്നെ നിലനിർത്തി.</string>
+    <string name="bw_sort_failed">ഇനങ്ങൾ ക്രമീകരിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="builder_export_file_name">ഫയലിന്റെ പേര്</string>
 </resources>

@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Səsli məşq et</string>
     <string name="cr_story_choose_application">Müraciət seç</string>
     <string name="cr_story_practise_needs_application">Cavabı məşq etməzdən əvvəl müraciət əlavə edin.</string>
+    <string name="cr_preferred_location_value">Üstünlük verilən məkan: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, üstünlük verdiyiniz məkanlardan deyil</string>
 </resources>

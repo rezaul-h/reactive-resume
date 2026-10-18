@@ -139,4 +139,8 @@
     <string name="set_web_assistant_note">Asisten memerlukan penyedia AI yang sudah diuji. Tanpa layanan yang ditingkatkan, asisten menggunakan pencarian bawaan penyedia AI Anda jika didukung serta pembaca bawaan.</string>
     <string name="set_remove_connection_title">Hapus koneksi?</string>
     <string name="set_remove_connection_body">Pembaca bawaan tetap aktif. Pencarian dan pembacaan yang ditingkatkan akan menggunakan kemampuan lain yang tersedia.</string>
+    <string name="sign_out_title">Keluar dari Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="other">%d dokumen memiliki perubahan yang belum disimpan ke server. Keluar akan menghapusnya dari perangkat ini.</item>
+    </plurals>
 </resources>

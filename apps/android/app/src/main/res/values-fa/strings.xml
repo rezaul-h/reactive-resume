@@ -57,4 +57,6 @@
     <string name="compatibility_update">به‌روزرسانی</string>
     <string name="compatibility_change_server">تغییر سرور</string>
     <string name="compatibility_old_server">این سرور نسخهٔ قدیمی‌تری از Reactive Resume را اجرا می‌کند. ممکن است برخی قابلیت‌ها کار نکنند.</string>
+    <string name="licences_app">برنامه</string>
+    <string name="licences_engine">موتور PDF و اسناد</string>
 </resources>

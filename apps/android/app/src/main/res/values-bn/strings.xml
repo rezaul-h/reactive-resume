@@ -57,4 +57,6 @@
     <string name="compatibility_update">আপডেট করুন</string>
     <string name="compatibility_change_server">সার্ভার বদলান</string>
     <string name="compatibility_old_server">এই সার্ভারে Reactive Resume-এর পুরোনো সংস্করণ চলছে। কিছু সুবিধা কাজ নাও করতে পারে।</string>
+    <string name="licences_app">অ্যাপ</string>
+    <string name="licences_engine">PDF ও নথি ইঞ্জিন</string>
 </resources>

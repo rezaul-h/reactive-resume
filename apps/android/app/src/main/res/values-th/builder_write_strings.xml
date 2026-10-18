@@ -100,4 +100,9 @@
     <string name="bw_rich_link_text">ข้อความ</string>
     <string name="bw_rich_link_address">ที่อยู่</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">ล้างเนื้อหาหัวข้อ</string>
+    <string name="bw_sort_date">เรียงตามวันที่</string>
+    <string name="bw_sort_unresolved">อ่านวันที่บางรายการไม่ได้ รายการเหล่านั้นยังคงอยู่ท้ายสุด</string>
+    <string name="bw_sort_failed">ไม่สามารถเรียงรายการได้ โปรดลองอีกครั้ง</string>
+    <string name="builder_export_file_name">ชื่อไฟล์</string>
 </resources>

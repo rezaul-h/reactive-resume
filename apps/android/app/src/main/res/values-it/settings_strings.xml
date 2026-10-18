@@ -139,4 +139,10 @@
     <string name="set_web_assistant_note">L\'assistente richiede un provider IA testato. Senza un servizio avanzato, usa la ricerca del tuo provider IA dove supportata e il lettore integrato.</string>
     <string name="set_remove_connection_title">Rimuovere la connessione?</string>
     <string name="set_remove_connection_body">Il lettore integrato resta attivo. Ricerca e lettura avanzata useranno le altre funzionalità disponibili.</string>
+    <string name="sign_out_title">Uscire da Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d documento ha modifiche non ancora salvate sul server. Uscendo, verranno eliminate da questo dispositivo.</item>
+        <item quantity="many">%d documenti hanno modifiche non ancora salvate sul server. Uscendo, verranno eliminate da questo dispositivo.</item>
+        <item quantity="other">%d documenti hanno modifiche non ancora salvate sul server. Uscendo, verranno eliminate da questo dispositivo.</item>
+    </plurals>
 </resources>

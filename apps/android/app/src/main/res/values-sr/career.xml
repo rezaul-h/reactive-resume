@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Вежбај наглас</string>
     <string name="cr_story_choose_application">Изаберите пријаву</string>
     <string name="cr_story_practise_needs_application">Додајте пријаву пре вежбања одговора.</string>
+    <string name="cr_preferred_location_value">Жељена локација: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, није међу жељеним локацијама</string>
 </resources>

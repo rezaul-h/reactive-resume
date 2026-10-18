@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">செமாண்டிக் CSS ஸ்டைல்ஷீட்</string>
+    <string name="rich2_css_target">நடை இலக்கு</string>
+    <string name="rich2_css_complete">தானாக நிரப்பவும்</string>
+    <string name="rich2_css_format">நடைதாளை வடிவமைக்கவும்</string>
+    <string name="rich2_css_colour">நடைதாள் நிறம் (#RRGGBB அல்லது #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">நிறத்தைச் செருகவும்</string>
+    <string name="rich2_css_hint">விதியைச் சேர்க்க ஆவண இலக்கைத் தேர்ந்தெடுக்கவும். தானியங்கு நிறைவு கர்சர் இடத்தில் செருகப்படும்; நிறத்தை மாற்றும் முன் அதன் மதிப்பைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="rich2_css_fix_errors">வடிவமைக்கும் முன் நடைதாள் பிழைகளைச் சரிசெய்யவும்.</string>
+    <string name="rich2_css_validation_failed">நடைதாளைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="rich2_css_header">தலைப்பு</string>
+</resources>

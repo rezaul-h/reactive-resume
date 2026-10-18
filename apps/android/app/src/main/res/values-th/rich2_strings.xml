@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">สไตล์ชีต CSS เชิงความหมาย</string>
+    <string name="rich2_css_target">เป้าหมายสไตล์</string>
+    <string name="rich2_css_complete">เติมข้อความ</string>
+    <string name="rich2_css_format">จัดรูปแบบสไตล์ชีต</string>
+    <string name="rich2_css_colour">สีสไตล์ชีต (#RRGGBB หรือ #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">แทรกสี</string>
+    <string name="rich2_css_hint">เลือกเป้าหมายในเอกสารเพื่อเพิ่มกฎ การเติมข้อความจะแทรกที่เคอร์เซอร์ ให้เลือกค่าสีก่อนแทนที่</string>
+    <string name="rich2_css_fix_errors">แก้ไขข้อผิดพลาดในสไตล์ชีตก่อนจัดรูปแบบ</string>
+    <string name="rich2_css_validation_failed">ไม่สามารถตรวจสอบสไตล์ชีตได้ โปรดลองอีกครั้ง</string>
+    <string name="rich2_css_header">ส่วนหัว</string>
+</resources>

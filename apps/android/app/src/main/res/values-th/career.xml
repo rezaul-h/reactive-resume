@@ -236,4 +236,6 @@
     <string name="cr_story_practise">ฝึกพูดออกเสียง</string>
     <string name="cr_story_choose_application">เลือกใบสมัคร</string>
     <string name="cr_story_practise_needs_application">เพิ่มใบสมัครก่อนฝึกตอบ</string>
+    <string name="cr_preferred_location_value">สถานที่ที่ต้องการ: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s ไม่ใช่หนึ่งในสถานที่ที่คุณต้องการ</string>
 </resources>

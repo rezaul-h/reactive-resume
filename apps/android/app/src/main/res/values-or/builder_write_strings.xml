@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">ପାଠ</string>
     <string name="bw_rich_link_address">ଠିକଣା</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">ବିଭାଗ ସଫା କରନ୍ତୁ</string>
+    <string name="bw_sort_date">ତାରିଖ ଅନୁଯାୟୀ ସଜାନ୍ତୁ</string>
+    <string name="bw_sort_unresolved">କିଛି ତାରିଖ ପଢ଼ିହେଲା ନାହିଁ। ସେହି ଏଣ୍ଟ୍ରିଗୁଡ଼ିକ ଶେଷରେ ରହିଲା।</string>
+    <string name="bw_sort_failed">ଏଣ୍ଟ୍ରିଗୁଡ଼ିକ ସଜାଇହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="builder_export_file_name">ଫାଇଲ୍ ନାମ</string>
 </resources>

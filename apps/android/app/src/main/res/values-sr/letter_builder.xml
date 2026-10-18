@@ -34,4 +34,8 @@
     <string name="letter_pair">резиме + писмо</string>
     <string name="letter_pair_hint">Два PDF-а, усклађених назива.</string>
     <string name="letter_pair_failed">Извоз обе датотеке није успео. Ако је чување делимично обављено, проверите изабрану фасциклу пре поновног покушаја.</string>
+    <string name="letter_include_selected">Укључи изабрано пропратно писмо</string>
+    <string name="letter_checking_application">Провера повезане пријаве…</string>
+    <string name="letter_selected_load_failed">Није могуће учитати изабрано пропратно писмо.</string>
+    <string name="letter_link_application_first">Прво повежите резиме са пријавом и изаберите њено пропратно писмо.</string>
 </resources>

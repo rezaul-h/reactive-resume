@@ -102,4 +102,9 @@
     <string name="bw_rich_link_text">Teksts</string>
     <string name="bw_rich_link_address">Adrese</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Notīrīt sadaļu</string>
+    <string name="bw_sort_date">Kārtot pēc datuma</string>
+    <string name="bw_sort_unresolved">Dažus datumus neizdevās nolasīt. Šie ieraksti palika beigās.</string>
+    <string name="bw_sort_failed">Neizdevās sakārtot ierakstus. Mēģiniet vēlreiz.</string>
+    <string name="builder_export_file_name">Faila nosaukums</string>
 </resources>

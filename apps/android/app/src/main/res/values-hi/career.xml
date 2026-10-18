@@ -236,4 +236,6 @@
     <string name="cr_story_practise">ज़ोर से अभ्यास करें</string>
     <string name="cr_story_choose_application">आवेदन चुनें</string>
     <string name="cr_story_practise_needs_application">उत्तर का अभ्यास करने से पहले एक आवेदन जोड़ें।</string>
+    <string name="cr_preferred_location_value">पसंदीदा स्थान: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, आपके पसंदीदा स्थानों में नहीं है</string>
 </resources>

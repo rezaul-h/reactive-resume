@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Luyện nói to</string>
     <string name="cr_story_choose_application">Chọn hồ sơ ứng tuyển</string>
     <string name="cr_story_practise_needs_application">Thêm một hồ sơ ứng tuyển trước khi luyện câu trả lời.</string>
+    <string name="cr_preferred_location_value">Địa điểm ưu tiên: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, không thuộc các địa điểm bạn ưu tiên</string>
 </resources>

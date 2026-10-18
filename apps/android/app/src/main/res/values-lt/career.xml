@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Praktikuotis garsiai</string>
     <string name="cr_story_choose_application">Pasirinkite paraišką</string>
     <string name="cr_story_practise_needs_application">Prieš praktikuodamiesi atsakymą pridėkite paraišką.</string>
+    <string name="cr_preferred_location_value">Pageidaujama vieta: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, ne viena iš pageidaujamų vietų</string>
 </resources>

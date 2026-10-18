@@ -57,4 +57,6 @@
     <string name="compatibility_update">Aktualizovať</string>
     <string name="compatibility_change_server">Zmeniť server</string>
     <string name="compatibility_old_server">Na tomto serveri beží staršia verzia Reactive Resume. Niektoré funkcie nemusia fungovať.</string>
+    <string name="licences_app">Aplikácia</string>
+    <string name="licences_engine">Modul pre PDF a dokumenty</string>
 </resources>

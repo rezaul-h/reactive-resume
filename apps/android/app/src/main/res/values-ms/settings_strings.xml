@@ -139,4 +139,8 @@
     <string name="set_web_assistant_note">Penolong memerlukan penyedia AI yang telah diuji. Tanpa perkhidmatan dipertingkat, ia menggunakan carian penyedia AI anda sendiri jika disokong dan pembaca terbina dalam.</string>
     <string name="set_remove_connection_title">Alih keluar sambungan?</string>
     <string name="set_remove_connection_body">Pembaca terbina dalam kekal aktif. Carian dan bacaan dipertingkat akan menggunakan keupayaan lain yang tersedia.</string>
+    <string name="sign_out_title">Log keluar daripada Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="other">%d dokumen mempunyai perubahan yang belum disimpan ke pelayan. Log keluar akan memadamkannya daripada peranti ini.</item>
+    </plurals>
 </resources>

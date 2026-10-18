@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">Assistenten kräver en testad AI-leverantör. Utan en utökad tjänst använder den din AI-leverantörs egen sökning där det stöds och den inbyggda läsaren.</string>
     <string name="set_remove_connection_title">Ta bort anslutning?</string>
     <string name="set_remove_connection_body">Den inbyggda läsaren är fortfarande aktiv. Sökning och utökad läsning använder andra tillgängliga funktioner.</string>
+    <string name="sign_out_title">Logga ut från Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d dokument har ändringar som inte har sparats på servern än. Om du loggar ut raderas de från den här enheten.</item>
+        <item quantity="other">%d dokument har ändringar som inte har sparats på servern än. Om du loggar ut raderas de från den här enheten.</item>
+    </plurals>
 </resources>

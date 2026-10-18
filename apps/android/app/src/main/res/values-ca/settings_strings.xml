@@ -139,4 +139,10 @@
     <string name="set_web_assistant_note">L\'assistent necessita un proveïdor d\'IA provat. Sense un servei millorat, fa servir la cerca pròpia del vostre proveïdor d\'IA, si és compatible, i el lector integrat.</string>
     <string name="set_remove_connection_title">Voleu eliminar la connexió?</string>
     <string name="set_remove_connection_body">El lector integrat continua actiu. La cerca i la lectura millorada faran servir altres capacitats disponibles.</string>
+    <string name="sign_out_title">Voleu tancar la sessió de Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d document té canvis que encara no s\'han desat al servidor. En tancar la sessió, se suprimiran d\'aquest dispositiu.</item>
+        <item quantity="many">%d documents tenen canvis que encara no s\'han desat al servidor. En tancar la sessió, se suprimiran d\'aquest dispositiu.</item>
+        <item quantity="other">%d documents tenen canvis que encara no s\'han desat al servidor. En tancar la sessió, se suprimiran d\'aquest dispositiu.</item>
+    </plurals>
 </resources>

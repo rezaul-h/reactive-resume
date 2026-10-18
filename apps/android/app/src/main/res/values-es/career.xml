@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Practicar en voz alta</string>
     <string name="cr_story_choose_application">Elegir candidatura</string>
     <string name="cr_story_practise_needs_application">Añade una candidatura antes de practicar una respuesta.</string>
+    <string name="cr_preferred_location_value">Ubicación preferida: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s no es una de tus ubicaciones preferidas</string>
 </resources>

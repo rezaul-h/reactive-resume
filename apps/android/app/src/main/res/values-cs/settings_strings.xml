@@ -139,4 +139,11 @@
     <string name="set_web_assistant_note">Asistent vyžaduje otestovaného poskytovatele AI. Bez rozšířené služby používá vlastní vyhledávání vašeho poskytovatele AI, kde je podporováno, a vestavěnou čtečku.</string>
     <string name="set_remove_connection_title">Odebrat připojení?</string>
     <string name="set_remove_connection_body">Vestavěná čtečka zůstává aktivní. Hledání a rozšířené čtení použijí jiné dostupné možnosti.</string>
+    <string name="sign_out_title">Odhlásit se z Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d dokument má změny, které ještě nejsou uložené na serveru. Odhlášením je z tohoto zařízení smažete.</item>
+        <item quantity="few">%d dokumenty mají změny, které ještě nejsou uložené na serveru. Odhlášením je z tohoto zařízení smažete.</item>
+        <item quantity="many">%d dokumentu má změny, které ještě nejsou uložené na serveru. Odhlášením je z tohoto zařízení smažete.</item>
+        <item quantity="other">%d dokumentů má změny, které ještě nejsou uložené na serveru. Odhlášením je z tohoto zařízení smažete.</item>
+    </plurals>
 </resources>

@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">मजकूर</string>
     <string name="bw_rich_link_address">पत्ता</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">विभाग रिकामा करा</string>
+    <string name="bw_sort_date">तारखेनुसार क्रमवारी लावा</string>
+    <string name="bw_sort_unresolved">काही तारखा वाचता आल्या नाहीत. त्या नोंदी शेवटी ठेवल्या.</string>
+    <string name="bw_sort_failed">नोंदी क्रमवारीत लावता आल्या नाहीत. पुन्हा प्रयत्न करा.</string>
+    <string name="builder_export_file_name">फाइलचे नाव</string>
 </resources>

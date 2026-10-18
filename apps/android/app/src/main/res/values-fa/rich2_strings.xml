@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">شیوه‌نامه CSS معنایی</string>
+    <string name="rich2_css_target">عنصر هدفِ سبک</string>
+    <string name="rich2_css_complete">تکمیل</string>
+    <string name="rich2_css_format">قالب‌بندی شیوه‌نامه</string>
+    <string name="rich2_css_colour">رنگ شیوه‌نامه (#RRGGBB یا #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">درج رنگ</string>
+    <string name="rich2_css_hint">برای افزودن قاعده، یک عنصر سند را انتخاب کنید. تکمیل در محل مکان‌نما درج می‌شود؛ پیش از جایگزینی، مقدار رنگ را انتخاب کنید.</string>
+    <string name="rich2_css_fix_errors">پیش از قالب‌بندی، خطاهای شیوه‌نامه را برطرف کنید.</string>
+    <string name="rich2_css_validation_failed">اعتبارسنجی شیوه‌نامه ممکن نشد. دوباره تلاش کنید.</string>
+    <string name="rich2_css_header">سرصفحه</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Semantisk CSS-stilark</string>
+    <string name="rich2_css_target">Stilmål</string>
+    <string name="rich2_css_complete">Fullfør</string>
+    <string name="rich2_css_format">Formater stilark</string>
+    <string name="rich2_css_colour">Stilarkfarge (#RRGGBB eller #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Sett inn farge</string>
+    <string name="rich2_css_hint">Velg et dokumentelement for å legge til regelen. Fullføring setter inn ved markøren; velg en fargeverdi før du erstatter den.</string>
+    <string name="rich2_css_fix_errors">Rett stilarkfeil før formatering.</string>
+    <string name="rich2_css_validation_failed">Kunne ikke validere stilark. Prøv igjen.</string>
+    <string name="rich2_css_header">Topptekst</string>
+</resources>

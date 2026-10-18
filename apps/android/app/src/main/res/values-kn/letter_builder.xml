@@ -33,4 +33,8 @@
     <string name="letter_pair">ರೆಸ್ಯೂಮ್ + ಪತ್ರ</string>
     <string name="letter_pair_hint">ಎರಡು PDF ಗಳು, ಹೊಂದುವ ಹೆಸರುಗಳೊಂದಿಗೆ.</string>
     <string name="letter_pair_failed">ಎರಡೂ ಫೈಲ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಲಾಗಲಿಲ್ಲ. ಭಾಗಶಃ ಉಳಿಸಿದ್ದರೆ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುವ ಮೊದಲು ಆರಿಸಿದ ಫೋಲ್ಡರ್ ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="letter_include_selected">ಆಯ್ಕೆಮಾಡಿದ ಕವರ್ ಲೆಟರ್ ಸೇರಿಸಿ</string>
+    <string name="letter_checking_application">ಲಿಂಕ್ ಮಾಡಿದ ಅರ್ಜಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="letter_selected_load_failed">ಆಯ್ಕೆಮಾಡಿದ ಕವರ್ ಲೆಟರ್ ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.</string>
+    <string name="letter_link_application_first">ಮೊದಲು ಈ ರೆಸ್ಯೂಮ್ ಅನ್ನು ಅರ್ಜಿಗೆ ಲಿಂಕ್ ಮಾಡಿ ಅದರ ಕವರ್ ಲೆಟರ್ ಆಯ್ಕೆಮಾಡಿ.</string>
 </resources>

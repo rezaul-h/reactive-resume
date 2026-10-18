@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Assaja en veu alta</string>
     <string name="cr_story_choose_application">Tria una candidatura</string>
     <string name="cr_story_practise_needs_application">Afegiu una candidatura abans d\'assajar una resposta.</string>
+    <string name="cr_preferred_location_value">Ubicació preferida: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s no és una de les teves ubicacions preferides</string>
 </resources>

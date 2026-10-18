@@ -35,4 +35,8 @@
     <string name="letter_pair">gyvenimo aprašymas + laiškas</string>
     <string name="letter_pair_hint">Du PDF, pavadinti vienodai.</string>
     <string name="letter_pair_failed">Nepavyko eksportuoti abiejų failų. Jei išsaugota dalinai, prieš bandydami dar kartą patikrinkite pasirinktą aplanką.</string>
+    <string name="letter_include_selected">Įtraukti pasirinktą motyvacinį laišką</string>
+    <string name="letter_checking_application">Tikrinama susieta paraiška…</string>
+    <string name="letter_selected_load_failed">Nepavyko įkelti pasirinkto motyvacinio laiško.</string>
+    <string name="letter_link_application_first">Pirmiausia susiekite šį gyvenimo aprašymą su paraiška ir pasirinkite jos motyvacinį laišką.</string>
 </resources>

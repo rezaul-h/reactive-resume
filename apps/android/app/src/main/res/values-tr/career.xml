@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Sesli çalış</string>
     <string name="cr_story_choose_application">Başvuru seçin</string>
     <string name="cr_story_practise_needs_application">Bir yanıtı çalışmadan önce bir başvuru ekleyin.</string>
+    <string name="cr_preferred_location_value">Tercih edilen konum: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, tercih ettiğiniz konumlardan biri değil</string>
 </resources>

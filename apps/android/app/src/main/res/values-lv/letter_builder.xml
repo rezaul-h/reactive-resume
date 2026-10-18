@@ -34,4 +34,8 @@
     <string name="letter_pair">CV + vēstule</string>
     <string name="letter_pair_hint">Divi PDF ar saskaņotiem nosaukumiem.</string>
     <string name="letter_pair_failed">Neizdevās eksportēt abus failus. Ja saglabāšana daļēji izdevās, pirms atkārtošanas pārbaudiet izvēlēto mapi.</string>
+    <string name="letter_include_selected">Iekļaut izvēlēto motivācijas vēstuli</string>
+    <string name="letter_checking_application">Tiek pārbaudīts saistītais pieteikums…</string>
+    <string name="letter_selected_load_failed">Neizdevās ielādēt izvēlēto motivācijas vēstuli.</string>
+    <string name="letter_link_application_first">Vispirms saistiet šo CV ar pieteikumu un atlasiet tā motivācijas vēstuli.</string>
 </resources>

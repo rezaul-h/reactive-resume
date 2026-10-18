@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">Teksti</string>
     <string name="bw_rich_link_address">Osoite</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Tyhjennä osio</string>
+    <string name="bw_sort_date">Lajittele päivämäärän mukaan</string>
+    <string name="bw_sort_unresolved">Joitakin päivämääriä ei voitu lukea. Nämä merkinnät jäivät loppuun.</string>
+    <string name="bw_sort_failed">Merkintöjä ei voitu järjestää. Yritä uudelleen.</string>
+    <string name="builder_export_file_name">Tiedoston nimi</string>
 </resources>

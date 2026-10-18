@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">सहायकलाई परीक्षण गरिएको AI प्रदाता चाहिन्छ। उन्नत सेवा बिना, यसले समर्थित भएमा तपाईंको AI प्रदाताको आफ्नै खोज र बिल्ट-इन रिडर प्रयोग गर्छ।</string>
     <string name="set_remove_connection_title">जडान हटाउने?</string>
     <string name="set_remove_connection_body">बिल्ट-इन रिडर सक्रिय रहन्छ। खोज र उन्नत पढाइले अन्य उपलब्ध क्षमता प्रयोग गर्नेछन्।</string>
+    <string name="sign_out_title">Reactive Resume बाट साइन आउट गर्ने?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d कागजातमा सर्भरमा अझै सुरक्षित नगरिएका परिवर्तनहरू छन्। साइन आउट गर्दा ती यो उपकरणबाट मेटिन्छन्।</item>
+        <item quantity="other">%d कागजातमा सर्भरमा अझै सुरक्षित नगरिएका परिवर्तनहरू छन्। साइन आउट गर्दा ती यो उपकरणबाट मेटिन्छन्।</item>
+    </plurals>
 </resources>

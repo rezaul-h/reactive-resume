@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">Metin</string>
     <string name="bw_rich_link_address">Adres</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Bölümü temizle</string>
+    <string name="bw_sort_date">Tarihe göre sırala</string>
+    <string name="bw_sort_unresolved">Bazı tarihler okunamadı. Bu kayıtlar sonda kaldı.</string>
+    <string name="bw_sort_failed">Kayıtlar sıralanamadı. Tekrar deneyin.</string>
+    <string name="builder_export_file_name">Dosya adı</string>
 </resources>

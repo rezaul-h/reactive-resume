@@ -57,4 +57,6 @@
     <string name="compatibility_update">ଅପଡେଟ୍ କରନ୍ତୁ</string>
     <string name="compatibility_change_server">ସର୍ଭର ବଦଳାନ୍ତୁ</string>
     <string name="compatibility_old_server">ଏହି ସର୍ଭର ପୁରୁଣା Reactive Resume ଚଲାଉଛି। କିଛି ବୈଶିଷ୍ଟ୍ୟ କାମ ନ କରିପାରେ।</string>
+    <string name="licences_app">ଆପ୍</string>
+    <string name="licences_engine">PDF ଏବଂ ଦଲିଲ ଇଞ୍ଜିନ୍</string>
 </resources>

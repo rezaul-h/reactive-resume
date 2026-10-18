@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Szemantikus CSS stíluslap</string>
+    <string name="rich2_css_target">Stílus célpontja</string>
+    <string name="rich2_css_complete">Kiegészítés</string>
+    <string name="rich2_css_format">Stíluslap formázása</string>
+    <string name="rich2_css_colour">Stíluslap színe (#RRGGBB vagy #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Szín beszúrása</string>
+    <string name="rich2_css_hint">Válasszon dokumentumelemet a szabály hozzáadásához. A kiegészítés a kurzornál jelenik meg; csere előtt jelölje ki a szín értékét.</string>
+    <string name="rich2_css_fix_errors">Formázás előtt javítsa ki a stíluslap hibáit.</string>
+    <string name="rich2_css_validation_failed">A stíluslap ellenőrzése sikertelen. Próbálja újra.</string>
+    <string name="rich2_css_header">Fejléc</string>
+</resources>

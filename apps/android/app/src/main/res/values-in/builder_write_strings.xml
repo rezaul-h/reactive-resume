@@ -100,4 +100,9 @@
     <string name="bw_rich_link_text">Teks</string>
     <string name="bw_rich_link_address">Alamat</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Kosongkan Bagian</string>
+    <string name="bw_sort_date">Urutkan berdasarkan tanggal</string>
+    <string name="bw_sort_unresolved">Beberapa tanggal tidak dapat dibaca. Entri tersebut tetap di bagian akhir.</string>
+    <string name="bw_sort_failed">Tidak dapat mengurutkan entri. Coba lagi.</string>
+    <string name="builder_export_file_name">Nama berkas</string>
 </resources>

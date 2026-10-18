@@ -33,4 +33,8 @@
     <string name="letter_pair">জীবনবৃত্তান্ত + চিঠি</string>
     <string name="letter_pair_hint">দুটি PDF, মিলিয়ে নাম দেওয়া।</string>
     <string name="letter_pair_failed">দুটি ফাইল এক্সপোর্ট করা যায়নি। আংশিক সংরক্ষিত হলে আবার চেষ্টার আগে বেছে নেওয়া ফোল্ডারটি দেখুন।</string>
+    <string name="letter_include_selected">নির্বাচিত কভার লেটার অন্তর্ভুক্ত করুন</string>
+    <string name="letter_checking_application">সংযুক্ত আবেদন পরীক্ষা করা হচ্ছে…</string>
+    <string name="letter_selected_load_failed">নির্বাচিত কভার লেটার লোড করা যায়নি।</string>
+    <string name="letter_link_application_first">আগে এই জীবনবৃত্তান্ত একটি আবেদনের সঙ্গে যুক্ত করে সেটির কভার লেটার নির্বাচন করুন।</string>
 </resources>

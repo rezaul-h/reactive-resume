@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Semantik CSS uslublar jadvali</string>
+    <string name="rich2_css_target">Uslub nishoni</string>
+    <string name="rich2_css_complete">To‘ldirish</string>
+    <string name="rich2_css_format">Uslublar jadvalini formatlash</string>
+    <string name="rich2_css_colour">Uslublar jadvali rangi (#RRGGBB yoki #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Rang kiritish</string>
+    <string name="rich2_css_hint">Qoidasini qo‘shish uchun hujjat elementini tanlang. To‘ldirish kursor joyiga kiritiladi; almashtirishdan oldin rang qiymatini tanlang.</string>
+    <string name="rich2_css_fix_errors">Formatlashdan oldin uslublar jadvalidagi xatolarni tuzating.</string>
+    <string name="rich2_css_validation_failed">Uslublar jadvalini tekshirib bo‘lmadi. Qayta urinib ko‘ring.</string>
+    <string name="rich2_css_header">Yuqori kolontitul</string>
+</resources>

@@ -35,4 +35,8 @@
     <string name="letter_pair">резюме + лист</string>
     <string name="letter_pair_hint">Два PDF з відповідними назвами.</string>
     <string name="letter_pair_failed">Не вдалося експортувати обидва файли. Якщо збереження частково виконано, перевірте вибрану папку перед повторною спробою.</string>
+    <string name="letter_include_selected">Додати вибраний супровідний лист</string>
+    <string name="letter_checking_application">Перевірка пов’язаної заявки…</string>
+    <string name="letter_selected_load_failed">Не вдалося завантажити вибраний супровідний лист.</string>
+    <string name="letter_link_application_first">Спочатку пов’яжіть резюме із заявкою та виберіть її супровідний лист.</string>
 </resources>

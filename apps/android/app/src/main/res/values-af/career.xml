@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Oefen hardop</string>
     <string name="cr_story_choose_application">Kies aansoek</string>
     <string name="cr_story_practise_needs_application">Voeg ’n aansoek by voordat jy ’n antwoord oefen.</string>
+    <string name="cr_preferred_location_value">Voorkeurligging: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, nie een van jou voorkeurliggings nie</string>
 </resources>

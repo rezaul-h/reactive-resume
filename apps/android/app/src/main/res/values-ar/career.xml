@@ -236,4 +236,6 @@
     <string name="cr_story_practise">تمرّن بصوت عالٍ</string>
     <string name="cr_story_choose_application">اختر طلبًا</string>
     <string name="cr_story_practise_needs_application">أضف طلبًا قبل التمرّن على إجابة.</string>
+    <string name="cr_preferred_location_value">موقع مفضل: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s، ليس ضمن المواقع المفضلة لديك</string>
 </resources>

@@ -32,4 +32,8 @@
     <string name="letter_pair">ប្រវត្តិរូបសង្ខេប + សំបុត្រ</string>
     <string name="letter_pair_hint">PDF ពីរ ដាក់ឈ្មោះឱ្យត្រូវគ្នា។</string>
     <string name="letter_pair_failed">មិនអាចនាំចេញឯកសារទាំងពីរបានទេ។ ប្រសិនបើការរក្សាទុកបានបញ្ចប់មួយផ្នែក សូមពិនិត្យថតដែលបានជ្រើសមុនពេលព្យាយាមម្ដងទៀត។</string>
+    <string name="letter_include_selected">រួមបញ្ចូលលិខិតអមដែលបានជ្រើសរើស</string>
+    <string name="letter_checking_application">កំពុងពិនិត្យការដាក់ពាក្យដែលបានភ្ជាប់…</string>
+    <string name="letter_selected_load_failed">មិនអាចផ្ទុកលិខិតអមដែលបានជ្រើសរើសបានទេ។</string>
+    <string name="letter_link_application_first">ភ្ជាប់ប្រវត្តិរូបសង្ខេបនេះទៅការដាក់ពាក្យ ហើយជ្រើសរើសលិខិតអមរបស់វាជាមុនសិន។</string>
 </resources>

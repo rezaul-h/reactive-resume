@@ -236,4 +236,6 @@
     <string name="cr_story_practise">బిగ్గరగా అభ్యసించు</string>
     <string name="cr_story_choose_application">దరఖాస్తును ఎంచుకో</string>
     <string name="cr_story_practise_needs_application">సమాధానాన్ని అభ్యసించే ముందు ఒక దరఖాస్తు జోడించండి.</string>
+    <string name="cr_preferred_location_value">ప్రాధాన్య ప్రాంతం: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, మీ ప్రాధాన్య ప్రాంతాల్లో ఒకటి కాదు</string>
 </resources>

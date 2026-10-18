@@ -32,4 +32,8 @@
     <string name="letter_pair">履歴書+手紙</string>
     <string name="letter_pair_hint">名前をそろえた2つのPDF。</string>
     <string name="letter_pair_failed">両方のファイルをエクスポートできませんでした。一部が保存された場合は、再試行の前に選択したフォルダーを確認してください。</string>
+    <string name="letter_include_selected">選択したカバーレターを含める</string>
+    <string name="letter_checking_application">リンクされた応募を確認中…</string>
+    <string name="letter_selected_load_failed">選択したカバーレターを読み込めませんでした。</string>
+    <string name="letter_link_application_first">まずこのレジュメを応募にリンクし、そのカバーレターを選択してください。</string>
 </resources>

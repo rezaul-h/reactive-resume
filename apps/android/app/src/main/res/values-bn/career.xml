@@ -236,4 +236,6 @@
     <string name="cr_story_practise">জোরে অনুশীলন করুন</string>
     <string name="cr_story_choose_application">আবেদন বেছে নিন</string>
     <string name="cr_story_practise_needs_application">উত্তর অনুশীলনের আগে একটি আবেদন যোগ করুন।</string>
+    <string name="cr_preferred_location_value">পছন্দের স্থান: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, আপনার পছন্দের স্থানগুলোর একটি নয়</string>
 </resources>

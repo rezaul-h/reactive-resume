@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Ćwicz na głos</string>
     <string name="cr_story_choose_application">Wybierz podanie</string>
     <string name="cr_story_practise_needs_application">Dodaj podanie o pracę, zanim zaczniesz ćwiczyć odpowiedź.</string>
+    <string name="cr_preferred_location_value">Preferowana lokalizacja: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, poza preferowanymi lokalizacjami</string>
 </resources>

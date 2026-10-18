@@ -57,4 +57,6 @@
     <string name="compatibility_update">Actualizează</string>
     <string name="compatibility_change_server">Schimbă serverul</string>
     <string name="compatibility_old_server">Acest server rulează o versiune mai veche de Reactive Resume. Unele funcții s-ar putea să nu meargă.</string>
+    <string name="licences_app">Aplicație</string>
+    <string name="licences_engine">Motor PDF și documente</string>
 </resources>

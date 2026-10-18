@@ -33,4 +33,8 @@
     <string name="letter_pair">ansioluettelo + kirje</string>
     <string name="letter_pair_hint">Kaksi PDF-tiedostoa yhteensopivin nimin.</string>
     <string name="letter_pair_failed">Molempia tiedostoja ei voitu viedä. Jos tallennus onnistui osittain, tarkista valittu kansio ennen uutta yritystä.</string>
+    <string name="letter_include_selected">Sisällytä valittu saatekirje</string>
+    <string name="letter_checking_application">Tarkistetaan linkitettyä hakemusta…</string>
+    <string name="letter_selected_load_failed">Valittua saatekirjettä ei voitu ladata.</string>
+    <string name="letter_link_application_first">Linkitä tämä ansioluettelo ensin hakemukseen ja valitse sen saatekirje.</string>
 </resources>

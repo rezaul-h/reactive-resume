@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Semantiskā CSS stila lapa</string>
+    <string name="rich2_css_target">Stila mērķa elements</string>
+    <string name="rich2_css_complete">Papildināt</string>
+    <string name="rich2_css_format">Formatēt stilu lapu</string>
+    <string name="rich2_css_colour">Stilu lapas krāsa (#RRGGBB vai #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Ievietot krāsu</string>
+    <string name="rich2_css_hint">Izvēlieties dokumenta elementu, lai pievienotu tā kārtulu. Pabeigšana ievieto tekstu kursora vietā; pirms aizstāšanas atlasiet krāsas vērtību.</string>
+    <string name="rich2_css_fix_errors">Pirms formatēšanas izlabojiet stilu lapas kļūdas.</string>
+    <string name="rich2_css_validation_failed">Neizdevās pārbaudīt stilu lapu. Mēģiniet vēlreiz.</string>
+    <string name="rich2_css_header">Galvene</string>
+</resources>

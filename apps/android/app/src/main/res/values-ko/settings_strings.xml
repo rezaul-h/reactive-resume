@@ -139,4 +139,8 @@
     <string name="set_web_assistant_note">어시스턴트에는 테스트된 AI 제공자가 필요합니다. 고급 서비스가 없으면 지원되는 경우 AI 제공자의 자체 검색과 기본 제공 리더를 사용합니다.</string>
     <string name="set_remove_connection_title">연결을 삭제할까요?</string>
     <string name="set_remove_connection_body">기본 제공 리더는 계속 활성 상태입니다. 검색과 고급 읽기는 사용 가능한 다른 기능을 사용합니다.</string>
+    <string name="sign_out_title">Reactive Resume에서 로그아웃할까요?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="other">문서 %d개에 아직 서버에 저장되지 않은 변경 사항이 있습니다. 로그아웃하면 이 기기에서 삭제됩니다.</item>
+    </plurals>
 </resources>

@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">ረዳቱ የተፈተነ AI አቅራቢ ይፈልጋል። የተሻሻለ አገልግሎት ከሌለ፣ በሚደገፍበት ቦታ የAI አቅራቢዎን የራሱን ፍለጋ እና አብሮ የተሰራውን አንባቢ ይጠቀማል።</string>
     <string name="set_remove_connection_title">ግንኙነቱ ይወገድ?</string>
     <string name="set_remove_connection_body">አብሮ የተሰራው አንባቢ ንቁ ሆኖ ይቆያል። ፍለጋ እና የተሻሻለ ንባብ ሌሎች የሚገኙ ችሎታዎችን ይጠቀማሉ።</string>
+    <string name="sign_out_title">ከReactive Resume ይውጡ?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d ሰነድ ገና በአገልጋዩ ላይ ያልተቀመጡ ለውጦች አሉት። መውጣት ከዚህ መሣሪያ ይሰርዛቸዋል።</item>
+        <item quantity="other">%d ሰነዶች ገና በአገልጋዩ ላይ ያልተቀመጡ ለውጦች አሏቸው። መውጣት ከዚህ መሣሪያ ይሰርዛቸዋል።</item>
+    </plurals>
 </resources>

@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">Помощникът изисква тестван AI доставчик. Без разширена услуга той използва собственото търсене на вашия AI доставчик, където се поддържа, и вградения четец.</string>
     <string name="set_remove_connection_title">Премахване на връзката?</string>
     <string name="set_remove_connection_body">Вграденият четец остава активен. Търсенето и разширеното четене ще използват другите налични възможности.</string>
+    <string name="sign_out_title">Изход от Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d документ има промени, които още не са запазени на сървъра. При изход те ще бъдат изтрити от това устройство.</item>
+        <item quantity="other">%d документа имат промени, които още не са запазени на сървъра. При изход те ще бъдат изтрити от това устройство.</item>
+    </plurals>
 </resources>

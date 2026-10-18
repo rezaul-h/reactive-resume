@@ -103,4 +103,9 @@
     <string name="bw_rich_link_text">Tekstas</string>
     <string name="bw_rich_link_address">Adresas</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Išvalyti skyrių</string>
+    <string name="bw_sort_date">Rikiuoti pagal datą</string>
+    <string name="bw_sort_unresolved">Nepavyko perskaityti kai kurių datų. Tie įrašai liko pabaigoje.</string>
+    <string name="bw_sort_failed">Nepavyko surikiuoti įrašų. Bandykite dar kartą.</string>
+    <string name="builder_export_file_name">Failo pavadinimas</string>
 </resources>

@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">Az asszisztenshez tesztelt AI-szolgáltató kell. Bővített szolgáltatás nélkül az AI-szolgáltatód saját keresését használja, ahol támogatott, valamint a beépített olvasót.</string>
     <string name="set_remove_connection_title">Eltávolítod a kapcsolatot?</string>
     <string name="set_remove_connection_body">A beépített olvasó aktív marad. A keresés és a bővített olvasás más elérhető lehetőségeket fog használni.</string>
+    <string name="sign_out_title">Kijelentkezel a Reactive Resume alkalmazásból?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d dokumentumban olyan módosítások vannak, amelyek még nincsenek mentve a szerverre. Kijelentkezéskor ezek törlődnek erről az eszközről.</item>
+        <item quantity="other">%d dokumentumban olyan módosítások vannak, amelyek még nincsenek mentve a szerverre. Kijelentkezéskor ezek törlődnek erről az eszközről.</item>
+    </plurals>
 </resources>

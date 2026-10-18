@@ -236,4 +236,6 @@
     <string name="cr_story_practise">ಗಟ್ಟಿಯಾಗಿ ಅಭ್ಯಾಸ ಮಾಡಿ</string>
     <string name="cr_story_choose_application">ಅರ್ಜಿಯನ್ನು ಆರಿಸಿ</string>
     <string name="cr_story_practise_needs_application">ಉತ್ತರವನ್ನು ಅಭ್ಯಾಸ ಮಾಡುವ ಮೊದಲು ಒಂದು ಅರ್ಜಿಯನ್ನು ಸೇರಿಸಿ.</string>
+    <string name="cr_preferred_location_value">ಆದ್ಯತೆಯ ಸ್ಥಳ: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, ನಿಮ್ಮ ಆದ್ಯತೆಯ ಸ್ಥಳಗಳಲ್ಲಿ ಒಂದಲ್ಲ</string>
 </resources>

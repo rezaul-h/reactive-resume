@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Vadite na glas</string>
     <string name="cr_story_choose_application">Izberite prijavo</string>
     <string name="cr_story_practise_needs_application">Pred vajo odgovora dodajte prijavo.</string>
+    <string name="cr_preferred_location_value">Želena lokacija: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, ni med želenimi lokacijami</string>
 </resources>

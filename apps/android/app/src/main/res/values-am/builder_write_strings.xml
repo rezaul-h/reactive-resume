@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">ጽሑፍ</string>
     <string name="bw_rich_link_address">አድራሻ</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">ክፍሉን አጽዳ</string>
+    <string name="bw_sort_date">በቀን ደርድር</string>
+    <string name="bw_sort_unresolved">አንዳንድ ቀኖችን ማንበብ አልተቻለም። እነዚያ ግቤቶች በመጨረሻ ቀርተዋል።</string>
+    <string name="bw_sort_failed">ግቤቶችን መደርደር አልተቻለም። እንደገና ይሞክሩ።</string>
+    <string name="builder_export_file_name">የፋይል ስም</string>
 </resources>

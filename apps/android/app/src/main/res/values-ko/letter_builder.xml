@@ -32,4 +32,8 @@
     <string name="letter_pair">이력서 + 편지</string>
     <string name="letter_pair_hint">이름이 맞춰진 PDF 두 개.</string>
     <string name="letter_pair_failed">두 파일을 모두 내보낼 수 없습니다. 일부만 저장되었다면 다시 시도하기 전에 선택한 폴더를 확인하세요.</string>
+    <string name="letter_include_selected">선택한 커버레터 포함</string>
+    <string name="letter_checking_application">연결된 지원 내역 확인 중…</string>
+    <string name="letter_selected_load_failed">선택한 커버레터를 불러오지 못했습니다.</string>
+    <string name="letter_link_application_first">먼저 이 이력서를 지원 내역에 연결하고 해당 커버레터를 선택하세요.</string>
 </resources>

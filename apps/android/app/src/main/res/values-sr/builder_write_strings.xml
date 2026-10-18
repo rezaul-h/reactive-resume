@@ -102,4 +102,9 @@
     <string name="bw_rich_link_text">Текст</string>
     <string name="bw_rich_link_address">Адреса</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Очистите одељак</string>
+    <string name="bw_sort_date">Сортирај по датуму</string>
+    <string name="bw_sort_unresolved">Неки датуми нису могли да се прочитају. Ти уноси су остали на крају.</string>
+    <string name="bw_sort_failed">Није могуће сортирати уносе. Покушајте поново.</string>
+    <string name="builder_export_file_name">Име датотеке</string>
 </resources>

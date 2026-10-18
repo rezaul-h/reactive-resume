@@ -313,8 +313,9 @@ private fun OfferCard(
             val location = terms.str("location")
             if (places.isNotEmpty() && location.isNotBlank()) {
                 Text(
-                    if (matchingPlace(location, places) != null) "Preferred location: $location"
-                    else "$location, not one of your preferred locations",
+                    if (matchingPlace(location, places) != null)
+                        stringResource(R.string.cr_preferred_location_value, location)
+                    else stringResource(R.string.cr_not_preferred_location_value, location),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }

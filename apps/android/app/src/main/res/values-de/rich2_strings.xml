@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Semantisches CSS-Stylesheet</string>
+    <string name="rich2_css_target">Stilziel</string>
+    <string name="rich2_css_complete">Vervollständigen</string>
+    <string name="rich2_css_format">Stylesheet formatieren</string>
+    <string name="rich2_css_colour">Stylesheet-Farbe (#RRGGBB oder #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Farbe einfügen</string>
+    <string name="rich2_css_hint">Wählen Sie ein Dokumentelement, um seine Regel hinzuzufügen. Die Vervollständigung fügt am Cursor ein; wählen Sie vor dem Ersetzen einen Farbwert aus.</string>
+    <string name="rich2_css_fix_errors">Beheben Sie Stylesheet-Fehler vor dem Formatieren.</string>
+    <string name="rich2_css_validation_failed">Stylesheet konnte nicht geprüft werden. Versuchen Sie es erneut.</string>
+    <string name="rich2_css_header">Kopfzeile</string>
+</resources>

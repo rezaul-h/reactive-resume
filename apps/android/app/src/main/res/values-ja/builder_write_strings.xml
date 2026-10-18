@@ -100,4 +100,9 @@
     <string name="bw_rich_link_text">テキスト</string>
     <string name="bw_rich_link_address">アドレス</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">セクションを空にする</string>
+    <string name="bw_sort_date">日付で並べ替え</string>
+    <string name="bw_sort_unresolved">一部の日付を読み取れませんでした。該当する項目は末尾に残しました。</string>
+    <string name="bw_sort_failed">項目を並べ替えられませんでした。もう一度お試しください。</string>
+    <string name="builder_export_file_name">ファイル名</string>
 </resources>

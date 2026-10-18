@@ -139,4 +139,11 @@
     <string name="set_web_assistant_note">Pomočnik potrebuje preizkušenega ponudnika AI. Brez izboljšane storitve uporablja lastno iskanje vašega ponudnika AI, kjer je podprto, in vgrajeni bralnik.</string>
     <string name="set_remove_connection_title">Odstranim povezavo?</string>
     <string name="set_remove_connection_body">Vgrajeni bralnik ostaja aktiven. Iskanje in izboljšano branje bosta uporabila druge razpoložljive zmožnosti.</string>
+    <string name="sign_out_title">Se želite odjaviti iz Reactive Resume?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d dokument ima spremembe, ki še niso shranjene na strežniku. Z odjavo jih boste izbrisali iz te naprave.</item>
+        <item quantity="two">%d dokumenta imata spremembe, ki še niso shranjene na strežniku. Z odjavo jih boste izbrisali iz te naprave.</item>
+        <item quantity="few">%d dokumenti imajo spremembe, ki še niso shranjene na strežniku. Z odjavo jih boste izbrisali iz te naprave.</item>
+        <item quantity="other">%d dokumentov ima spremembe, ki še niso shranjene na strežniku. Z odjavo jih boste izbrisali iz te naprave.</item>
+    </plurals>
 </resources>

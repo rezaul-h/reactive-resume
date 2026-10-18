@@ -139,4 +139,8 @@
     <string name="set_web_assistant_note">アシスタントにはテスト済みのAIプロバイダーが必要です。拡張サービスがない場合は、対応していればAIプロバイダー自身の検索と内蔵リーダーを使用します。</string>
     <string name="set_remove_connection_title">接続を削除しますか？</string>
     <string name="set_remove_connection_body">内蔵リーダーは引き続き有効です。検索と拡張読み取りには、他の利用可能な機能が使われます。</string>
+    <string name="sign_out_title">Reactive Resumeからサインアウトしますか？</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="other">%d件の書類に、まだサーバーに保存されていない変更があります。サインアウトすると、このデバイスから削除されます。</item>
+    </plurals>
 </resources>

@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">Tekst</string>
     <string name="bw_rich_link_address">Adresse</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Ryd sektion</string>
+    <string name="bw_sort_date">Sortér efter dato</string>
+    <string name="bw_sort_unresolved">Nogle datoer kunne ikke læses. Disse poster blev stående til sidst.</string>
+    <string name="bw_sort_failed">Kunne ikke sortere poster. Prøv igen.</string>
+    <string name="builder_export_file_name">Filnavn</string>
 </resources>

@@ -236,4 +236,6 @@
     <string name="cr_story_practise">உரக்கப் பயிற்சி செய்</string>
     <string name="cr_story_choose_application">விண்ணப்பத்தைத் தேர்வு செய்</string>
     <string name="cr_story_practise_needs_application">பதிலைப் பயிற்சி செய்யும் முன் ஒரு விண்ணப்பத்தைச் சேர்க்கவும்.</string>
+    <string name="cr_preferred_location_value">விருப்ப இடம்: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s, உங்கள் விருப்ப இடங்களில் ஒன்று அல்ல</string>
 </resources>

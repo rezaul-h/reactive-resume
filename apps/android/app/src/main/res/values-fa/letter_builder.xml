@@ -33,4 +33,8 @@
     <string name="letter_pair">رزومه + نامه</string>
     <string name="letter_pair_hint">دو PDF با نام‌های هماهنگ.</string>
     <string name="letter_pair_failed">خروجی گرفتن از هر دو فایل ممکن نشد. اگر ذخیره تا حدی انجام شده، پیش از تلاش دوباره پوشهٔ انتخابی را بررسی کنید.</string>
+    <string name="letter_include_selected">گنجاندن نامهٔ پوششی انتخاب‌شده</string>
+    <string name="letter_checking_application">در حال بررسی درخواست پیوندشده…</string>
+    <string name="letter_selected_load_failed">بارگیری نامهٔ پوششی انتخاب‌شده ممکن نشد.</string>
+    <string name="letter_link_application_first">ابتدا این رزومه را به یک درخواست پیوند دهید و نامهٔ پوششی آن را انتخاب کنید.</string>
 </resources>

@@ -33,4 +33,8 @@
     <string name="letter_pair">CV + brief</string>
     <string name="letter_pair_hint">Twee PDF\'s, met bijpassende namen.</string>
     <string name="letter_pair_failed">Kon niet beide bestanden exporteren. Als het opslaan deels is gelukt, controleer dan de gekozen map voordat u het opnieuw probeert.</string>
+    <string name="letter_include_selected">Geselecteerde sollicitatiebrief toevoegen</string>
+    <string name="letter_checking_application">Gekoppelde sollicitatie controleren…</string>
+    <string name="letter_selected_load_failed">Geselecteerde sollicitatiebrief kon niet worden geladen.</string>
+    <string name="letter_link_application_first">Koppel dit cv eerst aan een sollicitatie en selecteer de bijbehorende sollicitatiebrief.</string>
 </resources>

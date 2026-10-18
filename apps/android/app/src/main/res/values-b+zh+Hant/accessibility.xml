@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_zoom_in">放大</string>
+    <string name="a11y_zoom_out">縮小</string>
+    <string name="a11y_fit_page">符合頁面大小</string>
+</resources>

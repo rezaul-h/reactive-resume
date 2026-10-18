@@ -34,4 +34,8 @@
     <string name="letter_pair">currículum + carta</string>
     <string name="letter_pair_hint">Dos PDF, con nombres a juego.</string>
     <string name="letter_pair_failed">No se pudieron exportar ambos archivos. Si el guardado se completó en parte, revisa la carpeta elegida antes de reintentar.</string>
+    <string name="letter_include_selected">Incluir la carta de presentación seleccionada</string>
+    <string name="letter_checking_application">Comprobando candidatura vinculada…</string>
+    <string name="letter_selected_load_failed">No se pudo cargar la carta de presentación seleccionada.</string>
+    <string name="letter_link_application_first">Primero vincula este currículum a una candidatura y selecciona su carta de presentación.</string>
 </resources>

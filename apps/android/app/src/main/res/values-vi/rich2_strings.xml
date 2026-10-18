@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Bảng định kiểu CSS ngữ nghĩa</string>
+    <string name="rich2_css_target">Đối tượng định kiểu</string>
+    <string name="rich2_css_complete">Hoàn thành</string>
+    <string name="rich2_css_format">Định dạng biểu định kiểu</string>
+    <string name="rich2_css_colour">Màu biểu định kiểu (#RRGGBB hoặc #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Chèn màu</string>
+    <string name="rich2_css_hint">Chọn đối tượng trong tài liệu để thêm quy tắc. Nội dung hoàn thành được chèn tại con trỏ; hãy chọn giá trị màu trước khi thay thế.</string>
+    <string name="rich2_css_fix_errors">Sửa lỗi biểu định kiểu trước khi định dạng.</string>
+    <string name="rich2_css_validation_failed">Không thể xác thực biểu định kiểu. Hãy thử lại.</string>
+    <string name="rich2_css_header">Đầu trang</string>
+</resources>

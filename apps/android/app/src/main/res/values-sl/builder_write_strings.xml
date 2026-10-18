@@ -103,4 +103,9 @@
     <string name="bw_rich_link_text">Besedilo</string>
     <string name="bw_rich_link_address">Naslov</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Počisti razdelek</string>
+    <string name="bw_sort_date">Razvrsti po datumu</string>
+    <string name="bw_sort_unresolved">Nekaterih datumov ni bilo mogoče prebrati. Ti vnosi so ostali na koncu.</string>
+    <string name="bw_sort_failed">Vnosov ni bilo mogoče razvrstiti. Poskusite znova.</string>
+    <string name="builder_export_file_name">Ime datoteke</string>
 </resources>

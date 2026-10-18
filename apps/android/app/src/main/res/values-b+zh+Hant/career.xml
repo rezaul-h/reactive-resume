@@ -236,4 +236,6 @@
     <string name="cr_story_practise">大聲練習</string>
     <string name="cr_story_choose_application">選擇應徵紀錄</string>
     <string name="cr_story_practise_needs_application">練習回答前，請先新增一筆應徵紀錄。</string>
+    <string name="cr_preferred_location_value">偏好地點：%1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s，不屬於您的偏好地點</string>
 </resources>

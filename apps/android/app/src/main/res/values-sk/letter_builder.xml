@@ -35,4 +35,8 @@
     <string name="letter_pair">resumé + list</string>
     <string name="letter_pair_hint">Dve PDF so zhodnými názvami.</string>
     <string name="letter_pair_failed">Oba súbory sa nepodarilo exportovať. Ak sa uloženie čiastočne dokončilo, pred opakovaním skontrolujte zvolený priečinok.</string>
+    <string name="letter_include_selected">Zahrnúť vybraný sprievodný list</string>
+    <string name="letter_checking_application">Kontrola prepojenej žiadosti…</string>
+    <string name="letter_selected_load_failed">Vybraný sprievodný list sa nepodarilo načítať.</string>
+    <string name="letter_link_application_first">Najprv prepojte životopis so žiadosťou a vyberte jej sprievodný list.</string>
 </resources>

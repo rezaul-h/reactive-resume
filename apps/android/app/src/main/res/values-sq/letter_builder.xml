@@ -33,4 +33,8 @@
     <string name="letter_pair">rezyme + letër</string>
     <string name="letter_pair_hint">Dy PDF, me emra që përputhen.</string>
     <string name="letter_pair_failed">Të dy skedarët nuk u eksportuan. Nëse ruajtja u krye pjesërisht, kontrolloni dosjen e zgjedhur para se të provoni sërish.</string>
+    <string name="letter_include_selected">Përfshini letrën motivuese të zgjedhur</string>
+    <string name="letter_checking_application">Po kontrollohet aplikimi i lidhur…</string>
+    <string name="letter_selected_load_failed">Letra motivuese e zgjedhur nuk u ngarkua dot.</string>
+    <string name="letter_link_application_first">Fillimisht lidhni këtë CV me një aplikim dhe zgjidhni letrën e tij motivuese.</string>
 </resources>

@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">ಸಹಾಯಕಕ್ಕೆ ಪರೀಕ್ಷಿಸಿದ AI ಪೂರೈಕೆದಾರರು ಬೇಕು. ಸುಧಾರಿತ ಸೇವೆಯಿಲ್ಲದೆ, ಬೆಂಬಲವಿರುವಲ್ಲಿ ನಿಮ್ಮ AI ಪೂರೈಕೆದಾರರ ಸ್ವಂತ ಹುಡುಕಾಟ ಮತ್ತು ಅಂತರ್ನಿರ್ಮಿತ ರೀಡರ್ ಬಳಸುತ್ತದೆ.</string>
     <string name="set_remove_connection_title">ಸಂಪರ್ಕ ತೆಗೆದುಹಾಕಬೇಕೇ?</string>
     <string name="set_remove_connection_body">ಅಂತರ್ನಿರ್ಮಿತ ರೀಡರ್ ಸಕ್ರಿಯವಾಗಿರುತ್ತದೆ. ಹುಡುಕಾಟ ಮತ್ತು ಸುಧಾರಿತ ಓದುವಿಕೆ ಲಭ್ಯವಿರುವ ಇತರ ಸಾಮರ್ಥ್ಯಗಳನ್ನು ಬಳಸುತ್ತವೆ.</string>
+    <string name="sign_out_title">Reactive Resume ನಿಂದ ಸೈನ್ ಔಟ್ ಮಾಡಬೇಕೇ?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d ದಾಖಲೆಯಲ್ಲಿ ಇನ್ನೂ ಸರ್ವರ್‌ಗೆ ಉಳಿಸದ ಬದಲಾವಣೆಗಳಿವೆ. ಸೈನ್ ಔಟ್ ಮಾಡಿದರೆ ಅವು ಈ ಸಾಧನದಿಂದ ಅಳಿಸಲ್ಪಡುತ್ತವೆ.</item>
+        <item quantity="other">%d ದಾಖಲೆಗಳಲ್ಲಿ ಇನ್ನೂ ಸರ್ವರ್‌ಗೆ ಉಳಿಸದ ಬದಲಾವಣೆಗಳಿವೆ. ಸೈನ್ ಔಟ್ ಮಾಡಿದರೆ ಅವು ಈ ಸಾಧನದಿಂದ ಅಳಿಸಲ್ಪಡುತ್ತವೆ.</item>
+    </plurals>
 </resources>

@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">உரை</string>
     <string name="bw_rich_link_address">முகவரி</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">பகுதியை அழி</string>
+    <string name="bw_sort_date">தேதியின்படி வரிசைப்படுத்து</string>
+    <string name="bw_sort_unresolved">சில தேதிகளைப் படிக்க முடியவில்லை. அந்தப் பதிவுகள் இறுதியிலேயே வைக்கப்பட்டன.</string>
+    <string name="bw_sort_failed">பதிவுகளை வரிசைப்படுத்த முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="builder_export_file_name">கோப்பு பெயர்</string>
 </resources>

@@ -33,4 +33,8 @@
     <string name="letter_pair">ரெஸ்யூம் + கடிதம்</string>
     <string name="letter_pair_hint">இரண்டு PDF-கள், பொருந்தும் பெயர்களுடன்.</string>
     <string name="letter_pair_failed">இரண்டு கோப்புகளையும் ஏற்றுமதி செய்ய முடியவில்லை. பகுதியளவு சேமிக்கப்பட்டிருந்தால், மீண்டும் முயலும் முன் தேர்ந்தெடுத்த கோப்புறையைப் பாருங்கள்.</string>
+    <string name="letter_include_selected">தேர்ந்தெடுத்த கவர் கடிதத்தைச் சேர்க்கவும்</string>
+    <string name="letter_checking_application">இணைத்த விண்ணப்பத்தைச் சரிபார்க்கிறது…</string>
+    <string name="letter_selected_load_failed">தேர்ந்தெடுத்த கவர் கடிதத்தை ஏற்ற முடியவில்லை.</string>
+    <string name="letter_link_application_first">முதலில் இந்த ரெஸ்யூமை ஒரு விண்ணப்பத்துடன் இணைத்து அதன் கவர் கடிதத்தைத் தேர்ந்தெடுக்கவும்.</string>
 </resources>

@@ -33,4 +33,8 @@
     <string name="letter_pair">रेझ्युमे + अक्षर</string>
     <string name="letter_pair_hint">दोन PDF, जुळणाऱ्या नावांसह.</string>
     <string name="letter_pair_failed">दोन्ही फाइल्स निर्यात करता आल्या नाहीत. जतन अंशतः झाले असल्यास, पुन्हा प्रयत्न करण्यापूर्वी निवडलेला फोल्डर तपासा.</string>
+    <string name="letter_include_selected">निवडलेले कव्हर लेटर समाविष्ट करा</string>
+    <string name="letter_checking_application">जोडलेला अर्ज तपासत आहे…</string>
+    <string name="letter_selected_load_failed">निवडलेले कव्हर लेटर लोड करता आले नाही.</string>
+    <string name="letter_link_application_first">प्रथम हा रेझ्युमे अर्जाशी जोडा आणि त्याचे कव्हर लेटर निवडा.</string>
 </resources>

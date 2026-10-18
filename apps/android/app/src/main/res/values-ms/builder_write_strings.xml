@@ -100,4 +100,9 @@
     <string name="bw_rich_link_text">Teks</string>
     <string name="bw_rich_link_address">Alamat</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Kosongkan Bahagian</string>
+    <string name="bw_sort_date">Isih mengikut tarikh</string>
+    <string name="bw_sort_unresolved">Sesetengah tarikh tidak dapat dibaca. Entri tersebut kekal di hujung.</string>
+    <string name="bw_sort_failed">Tidak dapat mengisih entri. Cuba lagi.</string>
+    <string name="builder_export_file_name">Nama fail</string>
 </resources>

@@ -236,4 +236,6 @@
     <string name="cr_story_practise">ហាត់និយាយឮៗ</string>
     <string name="cr_story_choose_application">ជ្រើសការដាក់ពាក្យ</string>
     <string name="cr_story_practise_needs_application">បន្ថែមការដាក់ពាក្យមុនពេលហាត់ចម្លើយ។</string>
+    <string name="cr_preferred_location_value">ទីតាំងដែលចូលចិត្ត៖ %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s មិនមែនជាទីតាំងដែលអ្នកចូលចិត្ត</string>
 </resources>

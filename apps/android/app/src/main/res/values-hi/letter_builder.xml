@@ -33,4 +33,8 @@
     <string name="letter_pair">बायोडाटा + पत्र</string>
     <string name="letter_pair_hint">दो PDF, मेल खाते नामों के साथ।</string>
     <string name="letter_pair_failed">दोनों फ़ाइलें निर्यात नहीं हो सकीं। अगर सहेजना आंशिक रूप से पूरा हुआ, तो दोबारा कोशिश करने से पहले चुना गया फ़ोल्डर देखें।</string>
+    <string name="letter_include_selected">चुना गया कवर लेटर शामिल करें</string>
+    <string name="letter_checking_application">लिंक किए गए आवेदन की जाँच हो रही है…</string>
+    <string name="letter_selected_load_failed">चुना गया कवर लेटर लोड नहीं हो सका।</string>
+    <string name="letter_link_application_first">पहले इस रेज़्यूमे को आवेदन से लिंक करें और उसका कवर लेटर चुनें।</string>
 </resources>

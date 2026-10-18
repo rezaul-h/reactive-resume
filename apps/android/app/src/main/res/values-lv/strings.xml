@@ -57,4 +57,6 @@
     <string name="compatibility_update">Atjaunināt</string>
     <string name="compatibility_change_server">Mainīt serveri</string>
     <string name="compatibility_old_server">Šajā serverī darbojas vecāka Reactive Resume versija. Dažas funkcijas var nedarboties.</string>
+    <string name="licences_app">Lietotne</string>
+    <string name="licences_engine">PDF un dokumentu dzinējs</string>
 </resources>

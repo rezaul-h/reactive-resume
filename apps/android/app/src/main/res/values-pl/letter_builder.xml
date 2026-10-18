@@ -35,4 +35,8 @@
     <string name="letter_pair">CV + list</string>
     <string name="letter_pair_hint">Dwa pliki PDF o pasujących nazwach.</string>
     <string name="letter_pair_failed">Nie udało się wyeksportować obu plików. Jeśli zapis częściowo się udał, sprawdź wybrany folder przed ponowną próbą.</string>
+    <string name="letter_include_selected">Dołącz wybrany list motywacyjny</string>
+    <string name="letter_checking_application">Sprawdzanie powiązanego podania o pracę…</string>
+    <string name="letter_selected_load_failed">Nie udało się wczytać wybranego listu motywacyjnego.</string>
+    <string name="letter_link_application_first">Najpierw połącz CV z podaniem o pracę i wybierz jego list motywacyjny.</string>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Semantinis CSS stiliaus lapas</string>
+    <string name="rich2_css_target">Stiliaus tikslinis elementas</string>
+    <string name="rich2_css_complete">Papildyti</string>
+    <string name="rich2_css_format">Formatuoti stilių lentelę</string>
+    <string name="rich2_css_colour">Stilių lentelės spalva (#RRGGBB arba #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Įterpti spalvą</string>
+    <string name="rich2_css_hint">Pasirinkite dokumento elementą, kad pridėtumėte jo taisyklę. Užbaigimas įterpiamas žymeklio vietoje; prieš keisdami pasirinkite spalvos reikšmę.</string>
+    <string name="rich2_css_fix_errors">Prieš formatuodami ištaisykite stilių lentelės klaidas.</string>
+    <string name="rich2_css_validation_failed">Nepavyko patikrinti stilių lentelės. Bandykite dar kartą.</string>
+    <string name="rich2_css_header">Antraštė</string>
+</resources>

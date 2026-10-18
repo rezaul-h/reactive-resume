@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Sémantický CSS stylový list</string>
+    <string name="rich2_css_target">Prvek pro stylování</string>
+    <string name="rich2_css_complete">Doplnit</string>
+    <string name="rich2_css_format">Formátovat stylopis</string>
+    <string name="rich2_css_colour">Barva stylopisu (#RRGGBB nebo #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Vložit barvu</string>
+    <string name="rich2_css_hint">Vyberte prvek dokumentu pro přidání pravidla. Doplnění se vloží na pozici kurzoru; před nahrazením vyberte hodnotu barvy.</string>
+    <string name="rich2_css_fix_errors">Před formátováním opravte chyby stylopisu.</string>
+    <string name="rich2_css_validation_failed">Stylopis se nepodařilo ověřit. Zkuste to znovu.</string>
+    <string name="rich2_css_header">Záhlaví</string>
+</resources>

@@ -100,4 +100,9 @@
     <string name="bw_rich_link_text">Văn bản</string>
     <string name="bw_rich_link_address">Địa chỉ</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Xóa nội dung mục</string>
+    <string name="bw_sort_date">Sắp xếp theo ngày</string>
+    <string name="bw_sort_unresolved">Không thể đọc một số ngày. Những mục đó vẫn ở cuối.</string>
+    <string name="bw_sort_failed">Không thể sắp xếp các mục. Hãy thử lại.</string>
+    <string name="builder_export_file_name">Tên tập tin</string>
 </resources>

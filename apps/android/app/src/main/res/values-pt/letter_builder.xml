@@ -34,4 +34,8 @@
     <string name="letter_pair">currículo + carta</string>
     <string name="letter_pair_hint">Dois PDFs, com nomes correspondentes.</string>
     <string name="letter_pair_failed">Não foi possível exportar ambos os ficheiros. Se a gravação ficou parcialmente concluída, verifique a pasta escolhida antes de tentar novamente.</string>
+    <string name="letter_include_selected">Incluir a carta de apresentação selecionada</string>
+    <string name="letter_checking_application">A verificar candidatura associada…</string>
+    <string name="letter_selected_load_failed">Não foi possível carregar a carta de apresentação selecionada.</string>
+    <string name="letter_link_application_first">Associe primeiro este currículo a uma candidatura e selecione a respetiva carta de apresentação.</string>
 </resources>

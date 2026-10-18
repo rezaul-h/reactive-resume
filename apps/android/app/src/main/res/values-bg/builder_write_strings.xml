@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">Текст</string>
     <string name="bw_rich_link_address">Адрес</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Изчистване на раздела</string>
+    <string name="bw_sort_date">Сортиране по дата</string>
+    <string name="bw_sort_unresolved">Някои дати не можаха да бъдат прочетени. Тези записи останаха накрая.</string>
+    <string name="bw_sort_failed">Записите не можаха да бъдат сортирани. Опитайте отново.</string>
+    <string name="builder_export_file_name">Име на файла</string>
 </resources>

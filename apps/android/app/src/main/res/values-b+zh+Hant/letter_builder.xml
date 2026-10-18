@@ -32,4 +32,8 @@
     <string name="letter_pair">履歷+信件</string>
     <string name="letter_pair_hint">兩份 PDF，名稱相互對應。</string>
     <string name="letter_pair_failed">無法匯出兩個檔案。若已部分儲存，請在重試前檢查所選的資料夾。</string>
+    <string name="letter_include_selected">包含所選求職信</string>
+    <string name="letter_checking_application">正在檢查連結的應徵紀錄…</string>
+    <string name="letter_selected_load_failed">無法載入所選求職信。</string>
+    <string name="letter_link_application_first">請先將此履歷連結至應徵紀錄，並選擇其求職信。</string>
 </resources>

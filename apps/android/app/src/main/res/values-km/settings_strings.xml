@@ -139,4 +139,8 @@
     <string name="set_web_assistant_note">ជំនួយការត្រូវការអ្នកផ្តល់សេវា AI ដែលបានសាកល្បង។ បើគ្មានសេវាកម្រិតខ្ពស់ វាប្រើការស្វែងរករបស់អ្នកផ្តល់សេវា AI ផ្ទាល់នៅកន្លែងដែលគាំទ្រ និងកម្មវិធីអានភ្ជាប់មកជាមួយ។</string>
     <string name="set_remove_connection_title">ដកការតភ្ជាប់ចេញ?</string>
     <string name="set_remove_connection_body">កម្មវិធីអានភ្ជាប់មកជាមួយនៅតែសកម្ម។ ការស្វែងរក និងការអានកម្រិតខ្ពស់នឹងប្រើសមត្ថភាពផ្សេងទៀតដែលមាន។</string>
+    <string name="sign_out_title">ចាកចេញពី Reactive Resume ឬ?</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="other">ឯកសារ %d មានការផ្លាស់ប្ដូរដែលមិនទាន់បានរក្សាទុកនៅលើម៉ាស៊ីនមេ។ ការចាកចេញនឹងលុបវាចេញពីឧបករណ៍នេះ។</item>
+    </plurals>
 </resources>

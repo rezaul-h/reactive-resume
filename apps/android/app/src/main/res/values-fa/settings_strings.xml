@@ -139,4 +139,9 @@
     <string name="set_web_assistant_note">دستیار به یک ارائه‌دهندهٔ هوش مصنوعی آزموده‌شده نیاز دارد. بدون سرویس پیشرفته، در صورت پشتیبانی از جست‌وجوی خود ارائه‌دهندهٔ هوش مصنوعی و از خوانندهٔ داخلی استفاده می‌کند.</string>
     <string name="set_remove_connection_title">اتصال حذف شود؟</string>
     <string name="set_remove_connection_body">خوانندهٔ داخلی فعال می‌ماند. جست‌وجو و خواندن پیشرفته از قابلیت‌های دیگرِ در دسترس استفاده خواهند کرد.</string>
+    <string name="sign_out_title">از Reactive Resume خارج شوید؟</string>
+    <plurals name="sign_out_unsent">
+        <item quantity="one">%d سند تغییراتی دارد که هنوز در سرور ذخیره نشده‌اند. با خروج، این تغییرات از این دستگاه حذف می‌شوند.</item>
+        <item quantity="other">%d سند تغییراتی دارد که هنوز در سرور ذخیره نشده‌اند. با خروج، این تغییرات از این دستگاه حذف می‌شوند.</item>
+    </plurals>
 </resources>

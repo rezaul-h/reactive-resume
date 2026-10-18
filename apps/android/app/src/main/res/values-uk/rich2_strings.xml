@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">Семантична таблиця стилів CSS</string>
+    <string name="rich2_css_target">Елемент для стилізації</string>
+    <string name="rich2_css_complete">Доповнити</string>
+    <string name="rich2_css_format">Форматувати таблицю стилів</string>
+    <string name="rich2_css_colour">Колір таблиці стилів (#RRGGBB або #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">Вставити колір</string>
+    <string name="rich2_css_hint">Виберіть елемент документа, щоб додати правило. Доповнення вставляється в позиції курсора; перед заміною виділіть значення кольору.</string>
+    <string name="rich2_css_fix_errors">Виправте помилки таблиці стилів перед форматуванням.</string>
+    <string name="rich2_css_validation_failed">Не вдалося перевірити таблицю стилів. Спробуйте ще раз.</string>
+    <string name="rich2_css_header">Заголовок</string>
+</resources>

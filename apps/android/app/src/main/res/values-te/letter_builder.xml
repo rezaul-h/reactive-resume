@@ -33,4 +33,8 @@
     <string name="letter_pair">రెజ్యూమ్ + లేఖ</string>
     <string name="letter_pair_hint">రెండు PDFలు, సరిపోలే పేర్లతో.</string>
     <string name="letter_pair_failed">రెండు ఫైల్‌లను ఎగుమతి చేయలేకపోయాం. పాక్షికంగా సేవ్ అయి ఉంటే, మళ్లీ ప్రయత్నించే ముందు ఎంచుకున్న ఫోల్డర్‌ను చూడండి.</string>
+    <string name="letter_include_selected">ఎంచుకున్న కవర్ లెటర్‌ను చేర్చండి</string>
+    <string name="letter_checking_application">లింక్ చేసిన దరఖాస్తును తనిఖీ చేస్తోంది…</string>
+    <string name="letter_selected_load_failed">ఎంచుకున్న కవర్ లెటర్‌ను లోడ్ చేయలేకపోయాము.</string>
+    <string name="letter_link_application_first">ముందుగా ఈ రెజ్యూమ్‌ను ఒక దరఖాస్తుకు లింక్ చేసి దాని కవర్ లెటర్‌ను ఎంచుకోండి.</string>
 </resources>

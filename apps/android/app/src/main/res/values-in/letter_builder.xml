@@ -32,4 +32,8 @@
     <string name="letter_pair">resume + surat</string>
     <string name="letter_pair_hint">Dua PDF, dengan nama yang serasi.</string>
     <string name="letter_pair_failed">Tidak dapat mengekspor kedua file. Jika penyimpanan sebagian berhasil, periksa folder yang dipilih sebelum mencoba lagi.</string>
+    <string name="letter_include_selected">Sertakan surat lamaran yang dipilih</string>
+    <string name="letter_checking_application">Memeriksa lamaran tertaut…</string>
+    <string name="letter_selected_load_failed">Tidak dapat memuat surat lamaran yang dipilih.</string>
+    <string name="letter_link_application_first">Tautkan CV ini ke lamaran dan pilih surat lamarannya terlebih dahulu.</string>
 </resources>

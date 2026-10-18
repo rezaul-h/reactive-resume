@@ -103,4 +103,9 @@
     <string name="bw_rich_link_text">Текст</string>
     <string name="bw_rich_link_address">Адреса</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">Очистити розділ</string>
+    <string name="bw_sort_date">Сортувати за датою</string>
+    <string name="bw_sort_unresolved">Деякі дати не вдалося розпізнати. Ці записи залишилися в кінці.</string>
+    <string name="bw_sort_failed">Не вдалося відсортувати записи. Спробуйте ще раз.</string>
+    <string name="builder_export_file_name">Ім\'я файлу</string>
 </resources>

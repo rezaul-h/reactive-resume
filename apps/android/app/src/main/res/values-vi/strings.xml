@@ -57,4 +57,6 @@
     <string name="compatibility_update">Cập nhật</string>
     <string name="compatibility_change_server">Đổi máy chủ</string>
     <string name="compatibility_old_server">Máy chủ này chạy phiên bản Reactive Resume cũ hơn. Một số tính năng có thể không hoạt động.</string>
+    <string name="licences_app">Ứng dụng</string>
+    <string name="licences_engine">Bộ máy PDF và tài liệu</string>
 </resources>

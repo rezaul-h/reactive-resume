@@ -33,4 +33,8 @@
     <string name="letter_pair">rezyume + məktub</string>
     <string name="letter_pair_hint">Uyğun adlandırılmış iki PDF.</string>
     <string name="letter_pair_failed">Hər iki faylı ixrac etmək mümkün olmadı. Saxlama qismən tamamlanıbsa, təkrar cəhddən əvvəl seçilmiş qovluğu yoxlayın.</string>
+    <string name="letter_include_selected">Seçilmiş müşayiət məktubunu daxil et</string>
+    <string name="letter_checking_application">Əlaqəli müraciət yoxlanılır…</string>
+    <string name="letter_selected_load_failed">Seçilmiş müşayiət məktubunu yükləmək mümkün olmadı.</string>
+    <string name="letter_link_application_first">Əvvəlcə bu CV-ni müraciətlə əlaqələndirin və onun müşayiət məktubunu seçin.</string>
 </resources>

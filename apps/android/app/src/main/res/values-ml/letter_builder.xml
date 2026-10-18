@@ -33,4 +33,8 @@
     <string name="letter_pair">റെസ്യൂമെ + കത്ത്</string>
     <string name="letter_pair_hint">രണ്ട് PDF-കൾ, പൊരുത്തപ്പെടുന്ന പേരുകളോടെ.</string>
     <string name="letter_pair_failed">രണ്ട് ഫയലുകളും എക്സ്പോർട്ട് ചെയ്യാനായില്ല. ഭാഗികമായി സേവ് ആയെങ്കിൽ, വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് തിരഞ്ഞെടുത്ത ഫോൾഡർ പരിശോധിക്കുക.</string>
+    <string name="letter_include_selected">തിരഞ്ഞെടുത്ത കവർ ലെറ്റർ ഉൾപ്പെടുത്തുക</string>
+    <string name="letter_checking_application">ബന്ധിപ്പിച്ച അപേക്ഷ പരിശോധിക്കുന്നു…</string>
+    <string name="letter_selected_load_failed">തിരഞ്ഞെടുത്ത കവർ ലെറ്റർ ലോഡ് ചെയ്യാനായില്ല.</string>
+    <string name="letter_link_application_first">ആദ്യം ഈ റെസ്യൂമെ ഒരു അപേക്ഷയുമായി ബന്ധിപ്പിച്ച് അതിന്റെ കവർ ലെറ്റർ തിരഞ്ഞെടുക്കുക.</string>
 </resources>

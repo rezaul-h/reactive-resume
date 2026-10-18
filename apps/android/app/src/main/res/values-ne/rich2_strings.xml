@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rich2_css_label">अर्थपूर्ण CSS शैली पाना</string>
+    <string name="rich2_css_target">शैलीको लक्ष्य</string>
+    <string name="rich2_css_complete">स्वतः पूरा गर्नुहोस्</string>
+    <string name="rich2_css_format">स्टाइलसिटको ढाँचा मिलाउनुहोस्</string>
+    <string name="rich2_css_colour">स्टाइलसिटको रङ (#RRGGBB वा #RRGGBBAA)</string>
+    <string name="rich2_css_insert_colour">रङ घुसाउनुहोस्</string>
+    <string name="rich2_css_hint">नियम थप्न कागजातको लक्ष्य छान्नुहोस्। स्वतः पूरा गरिएको पाठ कर्सरमा थपिन्छ; रङ बदल्नुअघि त्यसको मान छान्नुहोस्।</string>
+    <string name="rich2_css_fix_errors">ढाँचा मिलाउनुअघि स्टाइलसिटका त्रुटि सच्याउनुहोस्।</string>
+    <string name="rich2_css_validation_failed">स्टाइलसिट प्रमाणीकरण गर्न सकिएन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="rich2_css_header">शीर्षलेख</string>
+</resources>

@@ -236,4 +236,6 @@
     <string name="cr_story_practise">Exersează cu voce tare</string>
     <string name="cr_story_choose_application">Alege candidatura</string>
     <string name="cr_story_practise_needs_application">Adaugă o candidatură înainte să exersezi un răspuns.</string>
+    <string name="cr_preferred_location_value">Locație preferată: %1$s</string>
+    <string name="cr_not_preferred_location_value">%1$s nu este una dintre locațiile tale preferate</string>
 </resources>

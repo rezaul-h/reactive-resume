@@ -101,4 +101,9 @@
     <string name="bw_rich_link_text">ಪಠ್ಯ</string>
     <string name="bw_rich_link_address">ವಿಳಾಸ</string>
     <string name="bw_history_time_detail">%1$s · %2$s</string>
+    <string name="bw_clear_section">ವಿಭಾಗವನ್ನು ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="bw_sort_date">ದಿನಾಂಕದ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ</string>
+    <string name="bw_sort_unresolved">ಕೆಲವು ದಿನಾಂಕಗಳನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ಆ ನಮೂದುಗಳನ್ನು ಕೊನೆಯಲ್ಲಿ ಇರಿಸಲಾಗಿದೆ.</string>
+    <string name="bw_sort_failed">ನಮೂದುಗಳನ್ನು ವಿಂಗಡಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="builder_export_file_name">ಫೈಲ್ ಹೆಸರು</string>
 </resources>
