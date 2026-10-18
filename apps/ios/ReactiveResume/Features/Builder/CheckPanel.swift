@@ -51,7 +51,7 @@ struct CheckPanel: View {
 			case .issues: if let report { IssuesView(draft: draft, report: report, issues: issues) }
 			case .match: JobMatchView(draft: draft, renderer: renderer)
 			case .writing: WritingReviewSection(draft: draft, renderer: renderer, state: writingReview)
-			case .parser: ParserView(preview: preview, renderer: renderer, issues: issues)
+			case .parser: ParserView(preview: preview, issues: issues)
 			}
 		}
 		.sheet(isPresented: $exportedCheck) {
@@ -537,12 +537,11 @@ private struct JobMatchView: View {
 
 // MARK: Parser
 
-/// What a parser reads, as the web's parser view: the rendered PDF's text layer with its positions (PDFKit), read by
-/// the native core's `ats.parse` (the web's ats-pdf engine), with the fields it recognises, the headings it groups
-/// lines under, and the lines and fields behind open issues.
+/// What a parser reads, as the web's parser view: the rendered PDF's text layer as pdf.js reads it (`ats.extractPdf`),
+/// read by the native core's `ats.parse` (the web's ats-pdf engine), with the fields it recognises, the headings it
+/// groups lines under, and the lines and fields behind open issues. Runs on the PDF-check engine, beside previews.
 private struct ParserView: View {
 	let preview: PreviewModel
-	let renderer: DocumentRenderer
 	let issues: [CheckIssue]
 	@State private var parsed: JSONValue?
 	@State private var failed = false
@@ -678,20 +677,13 @@ private struct ParserView: View {
 
 	private func read() async {
 		guard let pdf = preview.pdf else { return }
-		guard
-			let raw = await Task.detached(
-				priority: .userInitiated, operation: { PDFTextExtraction.raw(pdf) }
-			).value
-		else {
-			failed = true
-			return
-		}
 		do {
-			parsed = try await renderer.core(
-				"ats.parse", .object(["raw": raw, "now": .string(Date.now.ISO8601Format())]))
+			let value = try await LocalAtsCheck.parse(pdf: pdf)
+			guard !Task.isCancelled else { return }
+			parsed = value
 			failed = false
 		} catch {
-			failed = true
+			if !Task.isCancelled { failed = true }
 		}
 	}
 }

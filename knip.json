@@ -1,7 +1,7 @@
 {
 	"$schema": "https://unpkg.com/knip@6/schema.json",
 	"tags": ["-lintignore"],
-	"ignoreBinaries": ["pdftotext"],
+	"ignoreBinaries": ["pdftotext", "swift"],
 	"workspaces": {
 		"packages/native-core": {
 			"entry": ["scripts/*.mjs"]

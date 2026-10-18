@@ -41,6 +41,8 @@ Local server without OAuth: DEBUG builds read `RR_DEBUG_SERVER` and `RR_DEBUG_AP
 
 Local dev server: DEBUG builds accept `http://localhost` / `http://127.0.0.1` servers. Sign-in then uses the `me.rxresu:/auth/native-callback` redirect, which the server only registers with `FLAG_ALLOW_UNSAFE_OAUTH_REDIRECT_URI=true`.
 
+Licences (Settings → Licences) shows `ReactiveResume/Features/Settings/AppNotices.md`, the Swift packages linked into the app, and `packages/native-core/THIRD_PARTY_NOTICES.md`, which the project copies into the bundle. After changing Swift packages, run `node tooling/notices/ios.mjs` (needs the xcframework); CI fails when the file is stale.
+
 ## Structure
 
 Paths below the Kit package refer to `Sources/ReactiveResumeKit/`.

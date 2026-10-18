@@ -11,7 +11,6 @@ struct ATSCheckerView: View {
   @State private var pdf: Data?
   @State private var filename = "resume.pdf"
   @State private var posting = ""
-  @State private var result: LocalAtsResult?
   @State private var report: JSONValue?
   @State private var fullText = ""
   @State private var error: String?
@@ -35,7 +34,7 @@ struct ATSCheckerView: View {
             busy = false
           }
         }
-      } else if result != nil || report != nil {
+      } else if report != nil {
         VStack(spacing: 0) {
           Picker("Results View", selection: $lens) {
             ForEach(["Report", "Original", "As Read"], id: \.self) {
@@ -198,18 +197,6 @@ struct ATSCheckerView: View {
                   .joined(separator: ", ") ?? ""))
           }
         }
-      } else {
-        Section("As Software Reads It") {
-          Text(
-            "Local parser results are available. Full scoring requires the shared PDF checker engine update."
-          )
-          if let parser = result?.parser {
-            LabeledContent(
-              "Pages", value: "\(Int(parser["pageCount"]?.number ?? 0))")
-            LabeledContent(
-              "Words", value: "\(Int(parser["wordCount"]?.number ?? 0))")
-          }
-        }
       }
       Section {
         if session.library != nil, let pdf, pdf.count <= 10_000_000 {
@@ -220,7 +207,6 @@ struct ATSCheckerView: View {
           )
         }
         Button("Check Another File") {
-          result = nil
           report = nil
           pdf = nil
           error = nil
@@ -285,7 +271,6 @@ struct ATSCheckerView: View {
         } else {
           let value = try await LocalAtsCheck.run(pdf: pdf, jobDescription: posting)
           guard !Task.isCancelled else { return }
-          result = value
           report = value.report
           fullText = value.fullText
         }

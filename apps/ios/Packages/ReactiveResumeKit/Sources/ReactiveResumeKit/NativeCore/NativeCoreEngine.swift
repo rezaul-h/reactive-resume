@@ -18,16 +18,28 @@ public struct NativeCoreResult: Sendable {
 	public let blobs: [String: Data]
 }
 
-/// The one native core (QuickJS + Forme) for the app's life. It runs every call on its own thread with a 16 MB stack
-/// (template layout recurses deeply; secondary threads default to 512 KB), so the main actor never waits on it.
-/// Calls are serialized by the actor; a long render delays the next call rather than overlapping it.
+/// A native core (QuickJS + Forme). Each engine runs every call on its own thread with a 16 MB stack (template layout
+/// recurses deeply; secondary threads default to 512 KB), so the main actor never waits on it. Calls are serialized by
+/// the actor; a long call delays the next one on the same engine rather than overlapping it.
 public actor NativeCoreEngine {
-	public static let shared = NativeCoreEngine()
+	/// Previews, exports and every quick method, for the app's life.
+	public static let shared = NativeCoreEngine(name: "me.rxresu.native-core")
+	/// PDF checks (`ats.checkPdf`, `ats.extractPdf`, `ats.parse`), which take a second or more and can't be interrupted,
+	/// so they never hold up a preview. Started on first use and freed after a minute without calls.
+	public static let ats = NativeCoreEngine(name: "me.rxresu.native-core.ats", idleRelease: .seconds(60))
 
-	private let thread = CoreThread()
+	private let thread: CoreThread
+	private let idleRelease: Duration?
 	public nonisolated var unownedExecutor: UnownedSerialExecutor { thread.asUnownedSerialExecutor() }
 
 	private var core: OpaquePointer?
+	/// Counts calls, so an idle release knows whether a call came after it was scheduled.
+	private var calls = 0
+
+	init(name: String, idleRelease: Duration? = nil) {
+		thread = CoreThread(name: name)
+		self.idleRelease = idleRelease
+	}
 	/// How long the core took to start (bytecode load), for the timing report.
 	public private(set) var startDuration: Duration?
 
@@ -54,6 +66,7 @@ public actor NativeCoreEngine {
 	public func call(_ method: String, json: Data, blobs: [String: Data] = [:]) throws(NativeCoreError) -> NativeCoreResult {
 		#if canImport(NativeCore)
 			try start()
+			defer { scheduleRelease() }
 			let state = Self.signposter.beginInterval("call", "\(method)")
 			defer { Self.signposter.endInterval("call", state) }
 			let items = Array(blobs)
@@ -76,6 +89,25 @@ public actor NativeCoreEngine {
 			return NativeCoreResult(json: output, blobs: outputs)
 		#else
 			throw .unavailable
+		#endif
+	}
+
+	private func scheduleRelease() {
+		guard let idleRelease else { return }
+		calls += 1
+		let call = calls
+		Task {
+			try? await Task.sleep(for: idleRelease)
+			release(after: call)
+		}
+	}
+
+	/// Frees the core (pdf.js and cached fonts) when no call came after `call`; the next call starts it again.
+	private func release(after call: Int) {
+		#if canImport(NativeCore)
+			guard call == calls, let core else { return }
+			rr_core_free(core)
+			self.core = nil
 		#endif
 	}
 
@@ -109,9 +141,9 @@ private final class CoreThread: SerialExecutor, @unchecked Sendable {
 	private let condition = NSCondition()
 	private var jobs: [UnownedJob] = []
 
-	init() {
+	init(name: String) {
 		let thread = Thread { [self] in run() }
-		thread.name = "me.rxresu.native-core"
+		thread.name = name
 		thread.stackSize = 16 << 20
 		thread.qualityOfService = .userInitiated
 		thread.start()

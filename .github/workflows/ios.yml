@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "apps/ios/**"
+      - "tooling/notices/**"
       - "apps/server/openapi/app.json"
       # The native core and the packages its core.js bundles.
       - "packages/native-core/**"
@@ -26,6 +27,7 @@ on:
     branches: ["main", "native/rebuild"]
     paths:
       - "apps/ios/**"
+      - "tooling/notices/**"
       - "apps/server/openapi/app.json"
       # The native core and the packages its core.js bundles.
       - "packages/native-core/**"
@@ -101,6 +103,11 @@ jobs:
       - name: Test ReactiveResumeKit
         working-directory: apps/ios/Packages/ReactiveResumeKit
         run: swift test
+
+      - name: App third-party notices are current
+        run: |
+          node tooling/notices/ios.mjs
+          git diff --exit-code -- apps/ios/ReactiveResume/Features/Settings/AppNotices.md
 
       # Build both simulator architectures without booting a device.
       - name: Build App and Test Bundle
