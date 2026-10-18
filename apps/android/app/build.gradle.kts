@@ -1,9 +1,22 @@
+import com.github.triplet.gradle.androidpublisher.ReleaseStatus
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose)
     alias(libs.plugins.serialization)
+    alias(libs.plugins.play.publisher)
     // Collects the app's Gradle dependencies and their licences into R.raw.aboutlibraries.
     alias(libs.plugins.aboutlibraries)
+}
+
+// Only explicit publishing tasks use credentials; normal builds need no Play access.
+play {
+    serviceAccountCredentials.set(
+        layout.file(providers.environmentVariable("RR_PLAY_CREDENTIALS_FILE").map { file(it) })
+    )
+    track.set("internal")
+    releaseStatus.set(ReleaseStatus.DRAFT)
+    defaultToAppBundles.set(true)
 }
 
 // Extra entries (vendored Material Symbols) live in apps/android/aboutlibraries.

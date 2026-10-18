@@ -76,30 +76,24 @@ jobs:
         run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
           ./gradlew :core:buildNativeCore
-      - name: Build signed release bundle
+      - name: Publish signed release bundle to Play internal draft
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           ORG_GRADLE_PROJECT_RR_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
           ORG_GRADLE_PROJECT_RR_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ORG_GRADLE_PROJECT_RR_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           umask 077
           export ORG_GRADLE_PROJECT_RR_STORE_FILE="$RUNNER_TEMP/rel1-upload.keystore"
-          trap 'rm -f "$ORG_GRADLE_PROJECT_RR_STORE_FILE"' EXIT
+          export RR_PLAY_CREDENTIALS_FILE="$RUNNER_TEMP/rel2-play-credentials.json"
+          trap 'rm -f "$ORG_GRADLE_PROJECT_RR_STORE_FILE" "$RR_PLAY_CREDENTIALS_FILE"' EXIT
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ORG_GRADLE_PROJECT_RR_STORE_FILE"
-          unset ANDROID_KEYSTORE_BASE64
+          printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "$RR_PLAY_CREDENTIALS_FILE"
+          unset ANDROID_KEYSTORE_BASE64 PLAY_SERVICE_ACCOUNT_JSON
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
-          ./gradlew --no-daemon --no-configuration-cache :app:bundleRelease -PRR_BUILD_NUMBER="$((100 + GITHUB_RUN_NUMBER))"
-      - name: Upload draft to Play internal track
-        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1
-        with:
-          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: me.rxresu
-          releaseFiles: apps/android/app/build/outputs/bundle/release/app-release.aab
-          track: internal
-          status: draft
-          changesNotSentForReview: true
-      - name: Remove signing material
+          ./gradlew --no-daemon --no-configuration-cache :app:publishReleaseBundle -PRR_BUILD_NUMBER="$((100 + GITHUB_RUN_NUMBER))"
+      - name: Remove signing and Play credentials
         working-directory: .
         if: always()
-        run: rm -f "$RUNNER_TEMP/rel1-upload.keystore"
+        run: rm -f "$RUNNER_TEMP/rel1-upload.keystore" "$RUNNER_TEMP/rel2-play-credentials.json"
