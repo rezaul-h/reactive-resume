@@ -1177,8 +1177,8 @@ private fun PageGroup(
         listOf(
                 Triple("marginX", R.string.design_margin_x, 100.0),
                 Triple("marginY", R.string.design_margin_y, 100.0),
-                Triple("gapX", R.string.design_gap_x, 1000.0),
-                Triple("gapY", R.string.design_gap_y, 1000.0),
+                Triple("gapX", R.string.design_gap_x, Double.MAX_VALUE),
+                Triple("gapY", R.string.design_gap_y, Double.MAX_VALUE),
             )
             .chunked(2)
             .forEach { row ->
