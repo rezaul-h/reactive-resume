@@ -70,7 +70,7 @@ Identity: bundle ID `me.rxresu`, team `654ASRW868`, associated domains `applinks
 Condensed from the coordinator's iOS design note. When it and the HIG disagree, follow the HIG.
 
 - **System first.** Stock SwiftUI controls only; the system draws Liquid Glass for bars, tab bar, sheets, menus and toolbars. Custom glass (`glassEffect`, `.buttonStyle(.glass)`) only for floating builder/preview controls. No WebView screens, no custom chrome, no blur-material fakes.
-- **Content is the brand.** No custom fonts. Colors only through the accent (`AccentColor`: `#2563EB` light, `#60A5FA` dark, set once with `.tint`) and semantic colors.
+- **Content is the brand.** No custom fonts. Colors only through the accent (`AccentColor`: `#337344` light, `#6FC082` dark, the web brand moss green, set once with `.tint`) and semantic colors.
 - **Type and symbols.** SF Pro text styles only, `.monospacedDigit()` for counts and dates. SF Symbols, hierarchical rendering by default, symbol effects for state changes.
 - **Spacing and shape.** System defaults; custom spacing on 4 pt multiples. Continuous corners; document thumbnails 12 pt with a hairline separator stroke.
 - **Structure.** Root `TabView`: Documents, Applications, Career, Settings, plus `Tab(role: .search)`; `.tabBarMinimizeBehavior(.onScrollDown)`; `.tabViewStyle(.sidebarAdaptable)` on iPad. Each tab has its own `NavigationStack` with a typed `[Route]` path. Large titles on tab roots, inline below. iPad: `NavigationSplitView` in Documents and Applications; builder with `.inspector`. Sheets with `[.medium, .large]` detents.
