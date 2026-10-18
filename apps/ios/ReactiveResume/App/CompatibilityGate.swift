@@ -1,5 +1,4 @@
 import ReactiveResumeKit
-import StoreKit
 import SwiftUI
 
 struct CompatibilityRoot<Content: View>: View {
@@ -67,39 +66,19 @@ private struct OldServerNotice: View {
 
 private struct UpdateGate: View {
 	let changeServer: () -> Void
-	@State private var store = false
+	@Environment(\.openURL) private var openURL
 	var body: some View {
 		ScrollView {
 			VStack(spacing: 24) {
 				Image(systemName: "arrow.down.app").font(.largeTitle).accessibilityHidden(true)
 				Text("Update Reactive Resume").font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
 				Text("Update the app to continue using this server.")
-				Button("Update") { store = true }.buttonStyle(.borderedProminent).controlSize(.large)
+				// SKStoreProductViewController crashes inside a SwiftUI sheet; the App Store app shows the update.
+				Button("Update") { openURL(URL(string: "itms-apps://apps.apple.com/app/id6823975835")!) }
+					.buttonStyle(.borderedProminent).controlSize(.large)
 				Button("Change server", action: changeServer).buttonStyle(.bordered).controlSize(.large)
 			}
 			.multilineTextAlignment(.center).padding(32).frame(maxWidth: 560).frame(maxWidth: .infinity)
 		}
-		.sheet(isPresented: $store) { StoreProduct() }
-	}
-}
-
-private struct StoreProduct: UIViewControllerRepresentable {
-	func makeCoordinator() -> Coordinator { Coordinator() }
-	func makeUIViewController(context: Context) -> SKStoreProductViewController {
-		let controller = SKStoreProductViewController()
-		controller.delegate = context.coordinator
-		controller.loadProduct(withParameters: [SKStoreProductParameterITunesItemIdentifier: "6823975835"]) { loaded, _ in
-			if !loaded {
-				Task { @MainActor in
-					controller.dismiss(animated: true)
-					UIApplication.shared.open(URL(string: "itms-apps://apps.apple.com/app/id6823975835")!)
-				}
-			}
-		}
-		return controller
-	}
-	func updateUIViewController(_ controller: SKStoreProductViewController, context: Context) {}
-	final class Coordinator: NSObject, SKStoreProductViewControllerDelegate {
-		func productViewControllerDidFinish(_ viewController: SKStoreProductViewController) { viewController.dismiss(animated: true) }
 	}
 }
