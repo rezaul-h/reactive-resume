@@ -8,14 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		A10000000000000000000001 /* ReactiveResumeKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000002 /* ReactiveResumeKit */; };
-		A10000000000000000000004 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000012 /* THIRD_PARTY_NOTICES.md */; };
+		A10000000000000000000004 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000090 /* THIRD_PARTY_NOTICES.md */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		A10000000000000000000012 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
 		A10000000000000000000010 /* ReactiveResume.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReactiveResume.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000011 /* ReactiveResumeKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Packages/ReactiveResumeKit; sourceTree = "<group>"; };
-		A10000000000000000000012 /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = THIRD_PARTY_NOTICES.md; path = ../../packages/native-core/THIRD_PARTY_NOTICES.md; sourceTree = "<group>"; };
+		A10000000000000000000090 /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = THIRD_PARTY_NOTICES.md; path = ../../packages/native-core/THIRD_PARTY_NOTICES.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -57,7 +57,7 @@
 			children = (
 				A10000000000000000000021 /* ReactiveResume */,
 				A10000000000000000000011 /* ReactiveResumeKit */,
-				A10000000000000000000012 /* THIRD_PARTY_NOTICES.md */,
+				A10000000000000000000090 /* THIRD_PARTY_NOTICES.md */,
 				A10000000000000000000051 /* Products */,
 				A10000000000000000000012 /* Version.xcconfig */,
 			);
