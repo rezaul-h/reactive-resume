@@ -9,8 +9,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.createBitmap
 import java.io.File
-import java.time.LocalDate
-import java.util.Locale
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
@@ -595,43 +593,13 @@ class BuilderModel(
     }
 }
 
-/** The native core's input for a resume (`pdf.*`) or a letter (`letter.*`). */
+/**
+ * The native core's input for a resume (`pdf.*`) or a letter (`letter.*`). The core formats the
+ * letter date in the letter's locale, as the web does.
+ */
 fun renderInput(kind: String, document: JsonObject, resources: Resources): JsonObject =
     if (kind == "resume") buildJsonObject { put("data", document.getValue("data")) }
-    else
-        buildJsonObject {
-            put("letter", document)
-            putJsonObject("words") {
-                (document["letterDate"] as? JsonPrimitive)
-                    ?.contentOrNull
-                    ?.takeIf { it.isNotBlank() }
-                    ?.let {
-                        runCatching {
-                            val locale =
-                                Locale.forLanguageTag(
-                                    document.at("style", "metadata", "page", "locale").string
-                                        ?: "en-US"
-                                )
-                            android.icu.text.DateFormat.getDateInstance(
-                                    android.icu.text.DateFormat.LONG,
-                                    locale,
-                                )
-                                .apply {
-                                    timeZone = android.icu.util.TimeZone.getTimeZone("UTC")
-                                }
-                                .format(
-                                    java.util.Date.from(
-                                        LocalDate.parse(it)
-                                            .atTime(12, 0)
-                                            .toInstant(java.time.ZoneOffset.UTC)
-                                    )
-                                )
-                        }
-                            .getOrNull()
-                            ?.let { date -> put("date", date) }
-                    }
-            }
-        }
+    else buildJsonObject { put("letter", document) }
 
 /**
  * PdfRenderer off the main thread: one white-backed bitmap per page (at most [maxPages]) at [width]
