@@ -9,6 +9,7 @@ struct PreviewPane: View {
 	var draft: DraftSession?
 	var focusRequest: PageFocus.Request?
 	@State private var controller = PDFController()
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 
 	var body: some View {
 		ZStack {
@@ -81,8 +82,8 @@ struct PreviewPane: View {
 				Label(lostCharactersMessage(lost), systemImage: "character.cursor.ibeam").notice()
 			}
 		}
-		.animation(.smooth, value: preview.failure)
-		.animation(.smooth, value: preview.lostCharacters)
+		.animation(reduceMotion ? nil : .smooth, value: preview.failure)
+		.animation(reduceMotion ? nil : .smooth, value: preview.lostCharacters)
 	}
 
 	/// The web's `getLostCharactersMessage`.
@@ -108,41 +109,51 @@ struct PreviewPane: View {
 	/// Page and zoom controls: the one place besides the page indicator where the design note allows custom glass.
 	private var controls: some View {
 		GlassEffectContainer(spacing: 12) {
-			HStack(spacing: 12) {
-				HStack(spacing: 4) {
-					Button("Previous Page", systemImage: "chevron.up") { controller.go(by: -1) }
-						.disabled(controller.page <= 1)
-					Text("\(controller.page) of \(controller.pageCount)")
-						.font(.footnote.monospacedDigit())
-						.contentTransition(.numericText())
-						.accessibilityLabel(
-							Text("Page \(controller.page) of \(controller.pageCount)"))
-					Button("Next Page", systemImage: "chevron.down") { controller.go(by: 1) }
-						.disabled(controller.page >= controller.pageCount)
-				}
-				.padding(.horizontal, 8)
-				.padding(.vertical, 6)
-				.glassEffect(.regular.interactive())
-				HStack(spacing: 4) {
-					Button("Zoom Out", systemImage: "minus.magnifyingglass") {
-						controller.zoom(by: 1 / 1.25)
-					}
-					Button("Fit Page", systemImage: "arrow.up.left.and.down.right.magnifyingglass")
-					{
-						controller.fit()
-					}
-					Button("Zoom In", systemImage: "plus.magnifyingglass") {
-						controller.zoom(by: 1.25)
-					}
-				}
-				.padding(.horizontal, 8)
-				.padding(.vertical, 6)
-				.glassEffect(.regular.interactive())
+			ViewThatFits(in: .horizontal) {
+				controlGroups(horizontal: true)
+				controlGroups(horizontal: false)
 			}
-			.labelStyle(.iconOnly)
-			.buttonStyle(.borderless)
-			.imageScale(.large)
 		}
+	}
+
+	private func controlGroups(horizontal: Bool) -> some View {
+		(horizontal ? AnyLayout(HStackLayout(spacing: 12)) : AnyLayout(VStackLayout(spacing: 8))) {
+			HStack(spacing: 4) {
+				Button { controller.go(by: -1) } label: {
+					Label("Previous Page", systemImage: "chevron.up").frame(minWidth: 44, minHeight: 44)
+				}
+				.disabled(controller.page <= 1)
+				Text("\(controller.page) of \(controller.pageCount)")
+					.font(.footnote.monospacedDigit())
+					.contentTransition(reduceMotion ? .identity : .numericText())
+					.accessibilityLabel(Text("Page \(controller.page) of \(controller.pageCount)"))
+				Button { controller.go(by: 1) } label: {
+					Label("Next Page", systemImage: "chevron.down").frame(minWidth: 44, minHeight: 44)
+				}
+				.disabled(controller.page >= controller.pageCount)
+			}
+			.padding(.horizontal, 8)
+			.padding(.vertical, 6)
+			.glassEffect(.regular.interactive())
+			HStack(spacing: 4) {
+				Button { controller.zoom(by: 1 / 1.25) } label: {
+					Label("Zoom Out", systemImage: "minus.magnifyingglass").frame(minWidth: 44, minHeight: 44)
+				}
+				Button { controller.fit() } label: {
+					Label("Fit Page", systemImage: "arrow.up.left.and.down.right.magnifyingglass")
+						.frame(minWidth: 44, minHeight: 44)
+				}
+				Button { controller.zoom(by: 1.25) } label: {
+					Label("Zoom In", systemImage: "plus.magnifyingglass").frame(minWidth: 44, minHeight: 44)
+				}
+			}
+			.padding(.horizontal, 8)
+			.padding(.vertical, 6)
+			.glassEffect(.regular.interactive())
+		}
+		.labelStyle(.iconOnly)
+		.buttonStyle(.borderless)
+		.imageScale(.large)
 	}
 }
 

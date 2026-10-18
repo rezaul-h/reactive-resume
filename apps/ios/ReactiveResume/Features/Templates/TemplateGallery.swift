@@ -130,7 +130,7 @@ struct TemplateGalleryContent: View {
       Picker("Show Templates", selection: $filter) {
         ForEach(Filter.allCases) { Text($0.title).tag($0) }
       }
-      .pickerStyle(.segmented)
+      .accessiblePickerStyle()
       .padding(.horizontal)
       .padding(.bottom, 8)
     }

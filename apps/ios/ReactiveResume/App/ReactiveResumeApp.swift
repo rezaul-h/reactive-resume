@@ -62,6 +62,7 @@ struct AppCommands: Commands {
 }
 
 struct RootView: View {
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Environment(SessionModel.self) private var session
 	@Environment(Router.self) private var router
 
@@ -77,7 +78,7 @@ struct RootView: View {
 				SignInView()
 			}
 		}
-		.animation(.smooth, value: session.state.isSignedIn)
+		.animation(reduceMotion ? nil : .smooth, value: session.state.isSignedIn)
 		.sheet(item: $router.publicPresentation) { link in
 			NavigationStack {
 				PublicResumeView(username: link.username, slug: link.slug, origin: link.origin)

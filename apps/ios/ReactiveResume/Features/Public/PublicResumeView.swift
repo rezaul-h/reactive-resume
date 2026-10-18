@@ -60,7 +60,7 @@ struct PublicResumeView: View {
             Text("Text").tag("Text")
             Text("PDF").tag("PDF")
           }
-          .pickerStyle(.segmented).padding()
+          .accessiblePickerStyle().padding()
           if let error {
             Text(error).font(.footnote).foregroundStyle(.secondary).padding(.horizontal)
           }

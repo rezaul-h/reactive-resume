@@ -205,7 +205,7 @@ private struct SidebarControls: View {
 			Text("Left").tag("left")
 			Text("Right").tag("right")
 		}
-		.pickerStyle(.segmented)
+		.accessiblePickerStyle()
 		let width = source.number("layout", "sidebarWidth", default: 35)
 		LabeledContent {
 			Text("\(Int(width.wrappedValue.rounded()))%").monospacedDigit().foregroundStyle(.secondary)
@@ -289,7 +289,7 @@ private struct TypeSection: View {
 				Text("Normal").tag(Optional("normal"))
 				Text("Roomy").tag(Optional("roomy"))
 			}
-			.pickerStyle(.segmented)
+			.accessiblePickerStyle()
 		} header: {
 			Text("Type")
 		} footer: {
@@ -333,7 +333,6 @@ private struct TextSizeRow: View {
 private struct ColorSection: View {
 	let source: DesignSource
 	@State private var typed: String?
-	@Environment(\.dynamicTypeSize) private var typeSize
 
 	private var currentHex: String {
 		guard
@@ -351,8 +350,7 @@ private struct ColorSection: View {
 		let tooLight = parsed != nil && ratio < 4.5
 		Section {
 			LazyVGrid(
-				columns: Array(
-					repeating: GridItem(.flexible()), count: typeSize.isAccessibilitySize ? 4 : 8)
+				columns: [GridItem(.adaptive(minimum: 44))]
 			) {
 				ForEach(DesignPresets.accents, id: \.hex) { accent in
 					let selected = accent.hex == currentHex
@@ -368,7 +366,7 @@ private struct ColorSection: View {
 									selected ? Color(hex: accent.hex) : .clear,
 									lineWidth: 2)
 							)
-							.frame(minWidth: 32, minHeight: 32)
+							.frame(width: 44, height: 44)
 					}
 					.buttonStyle(.plain)
 					.accessibilityLabel(Text(verbatim: accent.label))
@@ -451,7 +449,7 @@ private struct PageSection: View {
 				Text(verbatim: "A4").tag("a4")
 				Text("Free-form").tag("free-form")
 			}
-			.pickerStyle(.segmented)
+			.accessiblePickerStyle()
 			Picker("Language", selection: source.string("page", "locale", default: "en-US")) {
 				ForEach(ResumeLocales.all, id: \.self) { code in
 					Text(verbatim: ResumeLocales.name(code)).tag(code)
@@ -473,7 +471,7 @@ private struct PageSection: View {
 				Text("Normal").tag(Optional("normal"))
 				Text("Wide").tag(Optional("wide"))
 			}
-			.pickerStyle(.segmented)
+			.accessiblePickerStyle()
 			Toggle(isOn: source.bool("page", "hideIcons", inverted: true)) {
 				Text("Icons in Contact Line")
 				Text("Also shows the icons on skills, profiles and interests.")

@@ -98,6 +98,7 @@ private struct BuilderContent: View {
 		content
 			.navigationTitle(Text(verbatim: draft.document?["name"]?.string ?? name))
 			.navigationSubtitle(statusText)
+			.announceChanges(statusMessage)
 			.navigationBarTitleDisplayMode(.inline)
 			.toolbar { toolbar }
 			.toolbar(.hidden, for: .tabBar)
@@ -243,7 +244,7 @@ private struct BuilderContent: View {
 					Text(panel.title).tag(panel)
 				}
 			}
-			.pickerStyle(.segmented)
+			.accessiblePickerStyle()
 		}
 		ToolbarSpacer(.flexible, placement: .bottomBar)
 		ToolbarItem(placement: .bottomBar) {
@@ -257,13 +258,15 @@ private struct BuilderContent: View {
 		}
 	}
 
-	private var statusText: Text {
-		if draft.isLocked { return Text("Locked") }
+	private var statusText: Text { Text(verbatim: statusMessage) }
+
+	private var statusMessage: String {
+		if draft.isLocked { return String(localized: "Locked") }
 		return switch draft.status {
-		case .idle, .saved: Text("Saved")
-		case .saving: Text("Saving…")
-		case .offline: Text("Offline · saved on this device")
-		case .error: Text("Not saved")
+		case .idle, .saved: String(localized: "Saved")
+		case .saving: String(localized: "Saving…")
+		case .offline: String(localized: "Offline · saved on this device")
+		case .error: String(localized: "Not saved")
 		}
 	}
 

@@ -1,6 +1,7 @@
 import ReactiveResumeKit
 import SwiftUI
 import UniformTypeIdentifiers
+import UIKit
 
 struct AgentThreadView: View {
   @Environment(SessionModel.self) private var session
@@ -126,6 +127,15 @@ struct AgentThreadView: View {
       contextLoaded = true
       await model.refresh()
       if model.active { model.resume() }
+    }
+    .onChange(of: model.busy) { wasBusy, busy in
+      if wasBusy && !busy {
+        let reply = model.messages.last(where: { $0["role"]?.string == "assistant" })
+        let announcement =
+          error ?? model.error.map(AIErrorText.describe)
+          ?? reply.map(reportText) ?? String(localized: "Reply Complete")
+        UIAccessibility.post(notification: .announcement, argument: announcement)
+      }
     }
     .onDisappear { model.disconnect() }
     .onChange(of: context) { _, value in

@@ -51,7 +51,8 @@ struct ResumeWritePanel: View {
 							Spacer()
 							if ResumeWriteModel.section(data, id: row.id)?["hidden"]?.bool == true { Image(systemName: "eye.slash").accessibilityLabel("Hidden") }
 							if row.id != "summary" { Text("\(ResumeWriteModel.section(data, id: row.id)?["items"]?.array?.count ?? 0)").monospacedDigit().foregroundStyle(Color.secondary) }
-							Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+							Image(systemName: "chevron.forward").font(.caption)
+								.foregroundStyle(.tertiary)
 						}
 					}
 					.contextMenu {

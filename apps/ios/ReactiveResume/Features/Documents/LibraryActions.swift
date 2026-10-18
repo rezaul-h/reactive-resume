@@ -182,6 +182,7 @@ extension View {
 private struct LibraryActionsModifier: ViewModifier {
 	@Bindable var actions: LibraryActions
 	let onOpen: (Route) -> Void
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 
 	func body(content: Content) -> some View {
 		content
@@ -217,14 +218,18 @@ private struct LibraryActionsModifier: ViewModifier {
 			.safeAreaInset(edge: .bottom) {
 				if let notice = actions.notice {
 					NoticeBanner(notice: notice) { Task { await actions.undo(notice) } }
-						.transition(.move(edge: .bottom).combined(with: .opacity))
+						.accessibilityAction(named: Text("Dismiss")) { actions.notice = nil }
+						.transition(.opacity)
 						.task(id: notice.id) {
+							UIAccessibility.post(
+								notification: .announcement, argument: notice.text)
+							guard !UIAccessibility.isVoiceOverRunning else { return }
 							try? await Task.sleep(for: .seconds(6))
 							if actions.notice == notice { actions.notice = nil }
 						}
 				}
 			}
-			.animation(.smooth, value: actions.notice)
+			.animation(reduceMotion ? nil : .smooth, value: actions.notice)
 	}
 }
 

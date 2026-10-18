@@ -23,6 +23,7 @@ struct CareerView: View {
 }
 
 struct CareerTodayView: View {
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(SessionModel.self) private var session
   @State private var notifications: [JSONValue] = []
   @State private var opportunities: [JSONValue] = []
@@ -73,7 +74,7 @@ struct CareerTodayView: View {
               switch CareerNoticeDestination.resolve(notice) {
               case .opportunities:
                 Button("Review Roles") {
-                  withAnimation {
+									withAnimation(reduceMotion ? nil : .default) {
                     scroll.scrollTo("roles", anchor: .top)
                   }
                 }
@@ -100,7 +101,7 @@ struct CareerTodayView: View {
                 }
               case .today:
                 Button("Review Schedules") {
-                  withAnimation {
+									withAnimation(reduceMotion ? nil : .default) {
                     scroll.scrollTo(
                       "schedules", anchor: .top)
                   }

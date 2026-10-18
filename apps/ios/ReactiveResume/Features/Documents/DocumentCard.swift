@@ -9,6 +9,7 @@ struct PaperThumbnail: View {
 	let origin: String
 	@Environment(SessionModel.self) private var session
 	@State private var rendered: UIImage?
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 
 	var body: some View {
 		Rectangle()
@@ -22,7 +23,10 @@ struct PaperThumbnail: View {
 				} else if let template = document.template,
 					let url = URL(string: "\(origin)/templates/jpg/\(template).jpg")
 				{
-					AsyncImage(url: url, transaction: Transaction(animation: .smooth)) { phase in
+					AsyncImage(
+						url: url,
+						transaction: Transaction(animation: reduceMotion ? nil : .smooth)
+					) { phase in
 						if let image = phase.image {
 							image.resizable().scaledToFill().transition(.opacity)
 						}
@@ -50,7 +54,7 @@ struct PaperThumbnail: View {
 			return
 		}
 		let image = await Self.decode(png)
-		withAnimation(.smooth) { rendered = image }
+		withAnimation(reduceMotion ? nil : .smooth) { rendered = image }
 	}
 
 	@concurrent private static func decode(_ png: Data) async -> UIImage? {
@@ -87,6 +91,7 @@ struct DocumentCard: View {
 	var selection: Bool?
 	var isNew = false
 	var compact = false
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 
 	var body: some View {
 		(compact
@@ -110,7 +115,8 @@ struct DocumentCard: View {
 							)
 							.background(Circle().fill(.white).padding(2))
 							.padding(8)
-							.contentTransition(.symbolEffect(.replace))
+							.contentTransition(
+								reduceMotion ? .identity : .symbolEffect(.replace))
 						}
 					}
 				VStack(alignment: .leading, spacing: 2) {
@@ -150,6 +156,7 @@ struct DocumentCard: View {
 private struct Badge: View {
 	let systemImage: String
 	let label: LocalizedStringKey
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 
 	var body: some View {
 		Image(systemName: systemImage)
@@ -157,7 +164,7 @@ private struct Badge: View {
 			.foregroundStyle(.white)
 			.frame(width: 22, height: 22)
 			.background(.black.opacity(0.75), in: .rect(cornerRadius: 4, style: .continuous))
-			.contentTransition(.symbolEffect(.replace))
+			.contentTransition(reduceMotion ? .identity : .symbolEffect(.replace))
 			.accessibilityLabel(Text(label))
 	}
 }

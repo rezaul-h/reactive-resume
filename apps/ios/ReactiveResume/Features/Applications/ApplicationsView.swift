@@ -139,7 +139,7 @@ private struct ApplicationsRoot: View {
       Picker("View", selection: $mode) {
         ForEach(["List", "Board", "Calendar", "Insights"], id: \.self) { Text($0) }
       }
-      .pickerStyle(.segmented).padding(.horizontal)
+      .accessiblePickerStyle().padding(.horizontal)
       if let message = localError ?? store.error?.message {
         HStack {
           Label(
@@ -306,7 +306,7 @@ private struct ApplicationsRoot: View {
           ScrollView(.horizontal) {
             Picker("Board Stage", selection: $stage) {
               ForEach(ApplicationStage.allCases) { Text($0.title).tag($0) }
-            }.pickerStyle(.segmented).fixedSize(horizontal: true, vertical: false).padding(
+            }.accessiblePickerStyle().fixedSize(horizontal: true, vertical: false).padding(
               .horizontal)
           }
           List { ForEach(filtered.filter { $0.stage == stage }) { row($0) } }
@@ -347,6 +347,16 @@ private struct ApplicationsRoot: View {
     }
     .buttonStyle(.plain)
     .accessibilityElement(children: .combine)
+    .accessibilityActions {
+      ForEach(ApplicationStage.pipeline) { stage in
+        Button(stage.title) { move(id: app.id, stage: stage, reason: nil) }
+      }
+      Button("Close Application") { closeTarget = app.id }
+      Button("Select") {
+        selecting = true
+        selection = [app.id]
+      }
+    }
     .contextMenu {
       Menu("Move to Stage") {
         stageActions { stage, reason in move(id: app.id, stage: stage, reason: reason) }

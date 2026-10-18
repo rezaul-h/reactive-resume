@@ -25,6 +25,7 @@ private struct LibraryView: View {
 	@Environment(Router.self) private var router
 	@Environment(\.zoomNamespace) private var zoom
 	@Environment(\.dynamicTypeSize) private var dynamicTypeSize
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@State private var actions: LibraryActions
 	@State private var filter = DocumentFilter()
 	@State private var selecting = false
@@ -63,8 +64,8 @@ private struct LibraryView: View {
 			.toolbar(selecting ? .hidden : .automatic, for: .tabBar)
 			.sheet(isPresented: $showingNew) { NewDocumentSheet(library: library, onOpen: open) }
 			.libraryActions(actions, onOpen: open)
-			.animation(.smooth, value: filter)
-			.animation(.smooth, value: selecting)
+			.animation(reduceMotion ? nil : .smooth, value: filter)
+			.animation(reduceMotion ? nil : .smooth, value: selecting)
 	}
 
 	private var subtitle: Text {
@@ -154,7 +155,7 @@ private struct LibraryView: View {
 		} preview: {
 			PaperThumbnail(document: document, origin: library.origin).frame(width: 300)
 		}
-		.accessibilityElement(children: .ignore)
+		.accessibilityElement(children: .combine)
 		.accessibilityLabel(
 			Text(
 				verbatim: document.accessibilitySummary
@@ -163,13 +164,9 @@ private struct LibraryView: View {
 		)
 		.accessibilityAddTraits(selecting && isSelected ? [.isButton, .isSelected] : .isButton)
 		.accessibilityActions {
-			Button("Rename") { actions.startRename(document) }
-			Button("Duplicate") { Task { await actions.duplicate(document) } }
-			Button("Tags") { actions.tagging = DocumentBatch(documents: [document]) }
-			Button(document.isLocked ? "Unlock" : "Lock Editing") {
-				Task { await actions.setLocked([document], !document.isLocked) }
-			}
-			Button("Move to Trash") { Task { await actions.trash([document]) } }
+			DocumentMenu(
+				document: document, actions: actions, onOpen: { open(document) },
+				onSelect: selecting ? nil : { startSelecting(with: document) })
 		}
 		.task(id: document.updatedAt) { await library.loadTemplate(for: document) }
 	}
