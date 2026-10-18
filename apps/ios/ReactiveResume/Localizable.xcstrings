@@ -186,7 +186,31 @@
     "Accent": {},
     "Accent is used for headings, icons and the header band. Body text stays near-black for print and ATS.": {},
     "Accept": {},
+    "Accomplishment": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accomplishment"
+          }
+        }
+      }
+    },
     "Account Data": {},
+    "Action": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action"
+          }
+        }
+      }
+    },
     "Active Stages": {},
     "Add": {},
     "Add %@": {},
@@ -214,8 +238,10 @@
     "Add a section headed \"Education\". Many systems have a required education field.": {},
     "Add a section headed \"Experience\" or \"Work Experience\". It is the field most systems rank on.": {},
     "Add a section to tell your story.": {},
+    "Add a tested connection with transcription in AI Providers, or type using keyboard dictation.": {},
     "Add an @ and the domain, like name@example.com": {},
     "Add an address.": {},
+    "Add an application before practising an answer.": {},
     "Add an email": {},
     "Add dates": {},
     "Add experience": {},
@@ -231,6 +257,18 @@
     "Additional Details (Optional)": {},
     "Address": {},
     "Advanced": {},
+    "Agent": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent"
+          }
+        }
+      }
+    },
     "All": {},
     "All (%lld)": {},
     "All Applications": {},
@@ -247,6 +285,7 @@
     "An embedded font could not be read.": {},
     "An entry has no dates": {},
     "Another of your resumes uses this address.": {},
+    "Answer Mode": {},
     "Answer in Your Own Words": {},
     "Any font": {},
     "Anyone who opens the public link will need this password.": {},
@@ -262,12 +301,60 @@
     "Application stages reached, including closed applications": {},
     "Applications": {},
     "Applications Unavailable": {},
+    "Apply": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
+          }
+        }
+      }
+    },
     "Apply Selected Changes": {},
     "Apply Suggestions": {},
     "Applying suggestions replaces these fields. Review and edit them before Save.": {},
+    "Area": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area"
+          }
+        }
+      }
+    },
     "Arrange Sections": {},
+    "As Read": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As Read"
+          }
+        }
+      }
+    },
     "As Software Reads It": {},
     "Ask Before Saving": {},
+    "Ask Coach": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask Coach"
+          }
+        }
+      }
+    },
     "Ask Coach About This Application": {},
     "Ask your coach or assistant. Choose the context you want to share.": {},
     "Ask your server administrator to enable credential encryption or configure a shared web connection.": {},
@@ -279,6 +366,18 @@
     "Author Blocked": {},
     "Autosaves are grouped by session and kept for 90 days. Named versions are kept until you delete them. Restoring saves the current state first.": {},
     "Avoid heavy letter-spacing effects, then re-export.": {},
+    "Awarder": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awarder"
+          }
+        }
+      }
+    },
     "Awards": {},
     "Back to Now": {},
     "Background Color": {},
@@ -297,8 +396,19 @@
     "Board Stage": {},
     "Body": {},
     "Body text is very small": {},
-    "Bold, italic and lists from the web editor are removed when you edit the body here.": {},
     "Border": {},
+    "Border Color": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Border Color"
+          }
+        }
+      }
+    },
     "Break the resume into the usual sections so it can be segmented.": {},
     "Breaks long words between syllables, using the language set in Page.": {},
     "Built-in Reader Active": {},
@@ -309,6 +419,8 @@
     "Calendar exports include interviews and follow-up dates, in UTC.": {},
     "Cancel": {},
     "Cancel Editing Answer": {},
+    "Cancel Recording": {},
+    "Cancel Voice Request": {},
     "Career": {},
     "Career Knowledge": {},
     "Career Memory": {},
@@ -350,18 +462,21 @@
     "Checking %@…": {},
     "Checking… Copy is available after saving.": {},
     "Checks by Category": {},
+    "Choose Application": {},
+    "Choose Audio File": {},
+    "Choose Connection": {},
     "Choose Image File": {},
     "Choose Interview": {},
     "Choose PDF": {},
     "Choose Photo": {},
     "Choose a resume in Write to match its design. Until then, the letter has its own.": {},
+    "Choose a supported audio file up to 2 MB: M4A, MP3, WAV, Ogg or WebM.": {},
     "Choose a tested AI provider in Settings → AI Providers, then try again.": {},
     "Choose a tested provider in Settings.": {},
     "Choose another Reactive Resume server": {},
     "Choose date": {},
     "Choose month and year": {},
     "Choose the fields your section needs. Its title can be anything you like.": {},
-    "Choose your theme, language and defaults here in a later update.": {},
     "Circle": {},
     "Clear": {},
     "Clear Filters": {},
@@ -376,7 +491,6 @@
     "Columns can scramble the order text is read in.": {},
     "Columns: %lld": {},
     "Coming Up": {},
-    "Coming next. Until then, use the web app for this.": {},
     "Comma-separated tags": {},
     "Command Palette": {},
     "Compact": {},
@@ -392,7 +506,31 @@
     "Connection": {},
     "Connection Test": {},
     "Contact details": {},
+    "Contacts": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contacts"
+          }
+        }
+      }
+    },
     "Contain (whole picture)": {},
+    "Content": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Content"
+          }
+        }
+      }
+    },
     "Content is laid out in a grid.": {},
     "Content or Public Resume URL": {},
     "Continue as Guest": {},
@@ -425,6 +563,8 @@
     "Couldn't save that change. Try again.": {},
     "Couldn't save this formatting. Your text remains here; remove unsupported formatting and try again.": {},
     "Couldn't sort entries. Try again.": {},
+    "Couldn't start recording. Try again or type your answer.": {},
+    "Couldn't transcribe. Your recording is still here. Retry or type your answer.": {},
     "Couldn't upload this picture. Check your connection and choose it again.": {},
     "Couldn’t Load Applications": {},
     "Couldn’t Load Documents": {},
@@ -459,6 +599,18 @@
     "Daily views over 30 days, peak %lld": {},
     "Dangerous content": {},
     "Dark": {},
+    "Dark Appearance": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark Appearance"
+          }
+        }
+      }
+    },
     "Data Sharing": {},
     "Data sharing cancelled. No new AI request was sent.": {},
     "Date": {},
@@ -468,7 +620,31 @@
     "Dates start in the future": {},
     "Dates won't be read": {},
     "Day": {},
+    "Debrief": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debrief"
+          }
+        }
+      }
+    },
     "Default": {},
+    "Degree": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Degree"
+          }
+        }
+      }
+    },
     "Delete": {},
     "Delete Account": {},
     "Delete Entry": {},
@@ -500,6 +676,7 @@
     "Different currencies, pay periods or unknown pay cannot be compared without guessing.": {},
     "Discard": {},
     "Discard Draft": {},
+    "Discard Recording": {},
     "Discard Suggestions": {},
     "Discard your edits on this device and load the saved version.": {},
     "Discard your edits on this device?": {},
@@ -533,7 +710,6 @@
     "Edit the email": {},
     "Edit the link": {},
     "Edit this field on the web": {},
-    "Edit your name, username, picture and locale here in a later update.": {},
     "Editing session": {},
     "Education": {},
     "Email": {},
@@ -541,6 +717,18 @@
     "Email address won't be recognised": {},
     "Embed all fonts when exporting, so characters map the way you intended.": {},
     "Enabled": {},
+    "End": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End"
+          }
+        }
+      }
+    },
     "Enhanced Reading Failed": {},
     "Enter a number within the allowed range. The last valid value is kept.": {},
     "Enter a web address, like example.com": {},
@@ -570,14 +758,37 @@
     "Filled from the application. The greeting follows the name.": {},
     "Filter": {},
     "Filter and Sort": {},
-    "Find resumes and cover letters by title, tag or application.": {},
     "Firecrawl": {},
+    "First Offer": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First Offer"
+          }
+        }
+      }
+    },
     "Fit": {},
     "Fit Page": {},
     "Fix These in the Editor": {},
     "Fix the date": {},
     "Fix the dates": {},
     "Flatten the form so the text is part of the page.": {},
+    "Fluency": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluency"
+          }
+        }
+      }
+    },
     "Follow-Up / Deadline": {},
     "Follow-Up Note": {},
     "Follow-up": {},
@@ -596,7 +807,18 @@
     "Frame": {},
     "Free-form": {},
     "From": {},
-    "Full Name": {},
+    "Full Name": {
+      "extractionState": "manual",
+      "comment": "Native data-driven control label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full Name"
+          }
+        }
+      }
+    },
     "Full Rectangle": {},
     "Full Width": {},
     "Furthest Stage Reached": {},
@@ -604,11 +826,35 @@
     "Give every role a period, such as \"Jan 2020 - Present\", so your timeline can be reconstructed.": {},
     "Give every role and qualification a date range.": {},
     "Go": {},
+    "Grade": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grade"
+          }
+        }
+      }
+    },
     "Greeting": {},
     "Hard for software to read": {},
     "Hate or harassment": {},
     "Heading": {},
-    "Headline": {},
+    "Headline": {
+      "extractionState": "manual",
+      "comment": "Native data-driven control label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Headline"
+          }
+        }
+      }
+    },
+    "Hear Question": {},
     "Help Translate": {},
     "Hex": {},
     "Hidden": {},
@@ -617,14 +863,73 @@
     "Hide / Show": {},
     "Hide Section Icons": {},
     "Hide the photo": {},
-    "Highlight": {},
+    "Highlight": {
+      "extractionState": "manual",
+      "comment": "Native data-driven control label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highlight"
+          }
+        }
+      }
+    },
     "Hiring team": {},
     "History": {},
     "Hold and drag a section to reorder it. Use its menu to move it to another column or page. Removing a page moves its sections to the first page.": {},
     "Horizontal Position": {},
+    "Hour": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hour"
+          }
+        }
+      }
+    },
     "How It Landed": {},
     "Hyphenation": {},
     "Icon": {},
+    "Icon Color": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icon Color"
+          }
+        }
+      }
+    },
+    "Icon Color Value": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icon Color Value"
+          }
+        }
+      }
+    },
+    "Icon Name": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icon Name"
+          }
+        }
+      }
+    },
     "Icons in Contact Line": {},
     "If it came from a scan, that is expected. Otherwise remove it; recruiters read it as keyword stuffing.": {},
     "If someone sent you this link, ask them for a new one.": {},
@@ -635,6 +940,18 @@
     "Import Applications": {},
     "Import CSV": {},
     "Import Complete": {},
+    "Import Resume…": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Resume…"
+          }
+        }
+      }
+    },
     "Import a Resume": {},
     "Import complete": {},
     "Import may have completed. Close and refresh Applications before importing again.": {},
@@ -662,12 +979,36 @@
     "Interview Preparation": {},
     "Interview Question": {},
     "Interview times, reminders and schedules in Career use it.": {},
+    "Interviews": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interviews"
+          }
+        }
+      }
+    },
     "Issue %lld: %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "new",
             "value": "Issue %1$lld: %2$@"
+          }
+        }
+      }
+    },
+    "Issuer": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Issuer"
           }
         }
       }
@@ -687,7 +1028,9 @@
     "Job Posting": {},
     "Keep": {},
     "Keep Draft": {},
+    "Keep Local Draft": {},
     "Keep Mine": {},
+    "Keep Recording Until I Leave": {},
     "Keep a single address, so software does not have to guess which one to use.": {},
     "Keep in Trash": {},
     "Keep it under 2.5 MB, usually by removing or shrinking images.": {},
@@ -702,6 +1045,18 @@
     "Keyword Layout": {},
     "Keywords": {},
     "Kind": {},
+    "Knowledge": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knowledge"
+          }
+        }
+      }
+    },
     "Language": {},
     "Language changes section titles and date words only, not your content.": {},
     "Languages": {},
@@ -720,19 +1075,66 @@
     "Length is not a defect, and there is no universal one-page rule. Keep the pages that earn their place.": {},
     "Let AI clients like Claude or Cursor read and edit your resumes, using an API key.": {},
     "Letter": {},
-    "Letters": {},
+    "Letter Body": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letter Body"
+          }
+        }
+      }
+    },
+    "Letters": {
+      "extractionState": "manual",
+      "comment": "Native data-driven control label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letters"
+          }
+        }
+      }
+    },
     "Letters (%lld)": {},
     "Level": {},
     "Level Icon": {},
     "Licences": {},
     "Ligatures can drop letters out of words such as \"workflow\".": {},
     "Light": {},
+    "Light Appearance": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light Appearance"
+          }
+        }
+      }
+    },
     "Line Height": {},
     "Lines are packed tightly": {},
     "Lines this close can run together when read. Use at least %@.": {},
     "Link": {},
     "Link %@": {},
     "Link Application": {},
+    "Link Label": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link Label"
+          }
+        }
+      }
+    },
     "Link an Application": {},
     "Link copied": {},
     "Link to Application": {},
@@ -797,12 +1199,38 @@
     "Median Reply Time": {},
     "Message": {},
     "Message Received": {},
+    "Messages": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages"
+          }
+        }
+      }
+    },
+    "Microphone Level": {},
+    "Microphone access is off. Enable it in Settings, or keep typing.": {},
     "Minimum Base Pay (optional)": {},
     "Mixed": {},
     "Model": {},
     "Model ID": {},
     "Model Suggestions": {},
     "Model suggestions are unavailable. You can still enter any model ID.": {},
+    "Month": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month"
+          }
+        }
+      }
+    },
     "More": {},
     "More Panels": {},
     "More Personal": {},
@@ -838,6 +1266,18 @@
     "Named versions are kept until you delete them. This can't be undone.": {},
     "Narrow": {},
     "Needs You": {},
+    "Network": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network"
+          }
+        }
+      }
+    },
     "New": {},
     "New API Key (optional)": {},
     "New Application": {},
@@ -910,6 +1350,18 @@
     "Off": {},
     "Off. Only you can see this resume.": {},
     "Off. The letter keeps its own copy of your details.": {},
+    "Offers": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offers"
+          }
+        }
+      }
+    },
     "Offline": {},
     "Offline · Read Only": {},
     "Offline · saved on this device": {},
@@ -929,25 +1381,60 @@
     "Open": {},
     "Open Application": {},
     "Open Imported Document": {},
+    "Open Microphone Settings": {},
     "Open Posting": {},
     "Open Public Page": {},
-    "Open in Browser": {},
     "Open the exported file and confirm you can select and copy every part of it.": {},
     "Open-source licences for the components in this app will be listed here.": {},
     "OpenDocument": {},
-    "OpenDocument (ODT)": {},
     "Opens in a browser sheet": {},
     "Opens the editor on your name. Nothing else to fill in first.": {},
     "Opportunity Discovery": {},
     "Optional Job Posting": {},
     "Optional Note": {},
     "Optional suggestions from the public models.dev catalog. Model IDs stay unchanged.": {},
+    "Organization": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organization"
+          }
+        }
+      }
+    },
     "Origin": {},
+    "Original": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original"
+          }
+        }
+      }
+    },
     "Original HTML": {},
     "Original formatting is preserved. Your PDF still includes this content.": {},
     "Other": {},
     "Outcomes": {},
     "Outline": {},
+    "Overview": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview"
+          }
+        }
+      }
+    },
     "PDF": {},
     "PDF attachments: up to 10 MiB. Saved documents open in the native builder.": {},
     "PDF only, up to 25 MB. At most 30 pages are checked.": {},
@@ -998,10 +1485,61 @@
     "Picture": {},
     "Plain text with headings. Paste into application forms and notes.": {},
     "Plan What to Ask": {},
+    "Play Recording": {},
+    "Position": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position"
+          }
+        }
+      }
+    },
     "Posting": {},
     "Posting URL": {},
+    "Practise": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practise"
+          }
+        }
+      }
+    },
+    "Practise Story Aloud": {},
+    "Practise a Spoken Answer": {},
     "Prefer a single column, or keep the side column to short, self-contained lists.": {},
+    "Preference": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preference"
+          }
+        }
+      }
+    },
     "Preferences": {},
+    "Prepare": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepare"
+          }
+        }
+      }
+    },
     "Preparing file": {},
     "Preparing picture…": {},
     "Preparing…": {},
@@ -1012,7 +1550,32 @@
     "Primary Color": {},
     "Print or export the form to a flat PDF before sending it.": {},
     "Printed dates": {},
+    "Priorities": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priorities"
+          }
+        }
+      }
+    },
     "Problems": {},
+    "Processing Audio": {},
+    "Proficiency": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proficiency"
+          }
+        }
+      }
+    },
     "Profile": {},
     "Profile Photo": {},
     "Profile photo": {},
@@ -1026,8 +1589,19 @@
     "Public HTTPS Profile URL": {},
     "Public Link": {},
     "Public Resume": {},
-    "Public resumes open here in a later update.": {},
     "Publications": {},
+    "Publisher": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Publisher"
+          }
+        }
+      }
+    },
     "Put a plain email address near the top of the first page. It is what most systems file you under.": {},
     "QR Code": {},
     "QR code for %@": {},
@@ -1041,7 +1615,9 @@
     "Re-export with fonts embedded, then open the file and check that the text copies out cleanly.": {},
     "Reached": {},
     "Reactive Resume": {},
+    "Read Aloud With": {},
     "Read Posting and Suggest Fields": {},
+    "Read aloud supports questions up to 2,000 characters.": {},
     "Readability Score": {},
     "Readability score: %lld out of 100": {},
     "Reading Posting…": {},
@@ -1057,10 +1633,40 @@
     "Reason": {},
     "Reasoning": {},
     "Recalled": {},
+    "Recipient": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recipient"
+          }
+        }
+      }
+    },
+    "Record Your Answer": {},
+    "Record up to 2 minutes. When recording stops, transcription asks for your consent before uploading. The server keeps transcripts, never recordings.": {},
+    "Recorded %lld seconds": {},
+    "Recorded %lld seconds of 120": {},
+    "Recording started": {},
+    "Recording stopped at %lld seconds": {},
     "Recruiters see this name. Your name plus “Cover Letter” works well.": {},
     "Rectangle": {},
     "Redo": {},
     "References": {},
+    "Reflection": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reflection"
+          }
+        }
+      }
+    },
     "Refresh Transcript": {},
     "Reject": {},
     "Reload": {},
@@ -1095,6 +1701,18 @@
     "Reply Rate": {},
     "Reply interrupted. Resume or refresh the transcript; do not resend the message.": {},
     "Replying…": {},
+    "Report": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report"
+          }
+        }
+      }
+    },
     "Report AI Content": {},
     "Report Public Resume": {},
     "Report Resume": {},
@@ -1112,6 +1730,18 @@
     "Restored a version": {},
     "Restored the version from %@. Your previous state is saved as “Before restore”.": {},
     "Restored “%@”": {},
+    "Result": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Result"
+          }
+        }
+      }
+    },
     "Results View": {},
     "Resume": {},
     "Resume + letter": {},
@@ -1119,7 +1749,18 @@
     "Resume Password": {},
     "Resume View": {},
     "Resume and cover letter, shared together.": {},
-    "Resumes": {},
+    "Resumes": {
+      "extractionState": "manual",
+      "comment": "Native data-driven control label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumes"
+          }
+        }
+      }
+    },
     "Resumes (%lld)": {},
     "Resumes always render on white paper, whatever the theme.": {},
     "Retry": {},
@@ -1130,6 +1771,7 @@
     "Review Schedules": {},
     "Review Suggestions": {},
     "Review Writing": {},
+    "Review and edit your transcript before getting feedback. Changes are saved with that transcript.": {},
     "Review imported dates: %@. Enter dates so they sort and print consistently.": {},
     "Revoke an application's access to your account. This server exposes consent management in browser settings.": {},
     "Right": {},
@@ -1154,6 +1796,7 @@
     "Save Posting to Application": {},
     "Save Profile": {},
     "Save Question": {},
+    "Save Recording": {},
     "Save Schedule": {},
     "Save Suggested Question": {},
     "Save Version": {},
@@ -1189,6 +1832,18 @@
     "Scheduled Start": {},
     "Schedules": {},
     "Schedules run on your server and can share data repeatedly while enabled. This does not enable push notifications or device reminders.": {},
+    "School": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "School"
+          }
+        }
+      }
+    },
     "Score": {},
     "Search": {},
     "Search Failed": {},
@@ -1200,6 +1855,18 @@
     "Search covers titles, tags and linked applications.": {},
     "Search for an icon": {},
     "Search from Applications and the assistant, and read pages the built-in reader can't. One service covers both.": {},
+    "Second Offer": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second Offer"
+          }
+        }
+      }
+    },
     "Section Settings": {},
     "Section Title": {},
     "Section headings": {},
@@ -1239,6 +1906,18 @@
     "Setup Guide": {},
     "Sexual content": {},
     "Shadow": {},
+    "Shadow Color": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shadow Color"
+          }
+        }
+      }
+    },
     "Share": {},
     "Share Across Applications": {},
     "Share Context": {},
@@ -1272,6 +1951,30 @@
     "Sign-off": {},
     "Signed Out": {},
     "Simulated": {},
+    "Situation": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Situation"
+          }
+        }
+      }
+    },
+    "Skill": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill"
+          }
+        }
+      }
+    },
     "Skills": {},
     "Skip Column": {},
     "Some application systems ask for one before you can apply.": {},
@@ -1293,6 +1996,7 @@
     "Spacing (Horizontal)": {},
     "Spacing (Vertical)": {},
     "Spell the month, as in \"Mar 2022\".": {},
+    "Spoken": {},
     "Square": {},
     "Stage": {},
     "Stage Date": {},
@@ -1306,8 +2010,11 @@
     "Start time uses this device’s timezone; selected timezone describes the interview context.": {},
     "Start with a question about your career or document.": {},
     "Start writing": {},
+    "Starting Recorder": {},
     "Status": {},
     "Stop": {},
+    "Stop Audio": {},
+    "Stop Recording": {},
     "Stories": {},
     "Story": {},
     "Stronger Verb": {},
@@ -1318,6 +2025,19 @@
     "Swap the start and end dates.": {},
     "Switch to one column": {},
     "System": {},
+    "System Appearance": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Appearance"
+          }
+        }
+      }
+    },
+    "System Voice (On Device)": {},
     "Systems file you under the name at the top of the page.": {},
     "Systems look for an experience section. Projects or volunteering can show the same history.": {},
     "Tags": {},
@@ -1331,7 +2051,21 @@
     "Tailored Resume": {},
     "Take Theirs": {},
     "Target Roles (comma separated)": {},
+    "Task": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Task"
+          }
+        }
+      }
+    },
     "Tavily": {},
+    "Tell me about a piece of work you're proud of. What was your part in it, and how did you measure success?": {},
+    "Tell me about “%@”. What was your part, what did you do, and what changed?": {},
     "Template": {},
     "Template Gallery": {},
     "Template, type and colors follow the resume, so the pair always matches.": {},
@@ -1350,6 +2084,7 @@
     "Text size 10–11 pt is recommended.": {},
     "Text this close to the edge can be cut off. Use at least %@ pt.": {},
     "Text under %@ pt can be misread when a system re-renders it.": {},
+    "That recording was empty or over 2 MB. Try a shorter answer.": {},
     "The built-in reader remains active. Only this service was tested.": {},
     "The checks couldn't run. Edit anything to try again.": {},
     "The connection was interrupted. Try again.": {},
@@ -1367,6 +2102,7 @@
     "The pages are pictures, with no text behind them.": {},
     "The passwords don't match.": {},
     "The posting from the application this resume was made for. The match runs on this device.": {},
+    "The question text may contain personal information. This operation sends it through the selected server to the named speech provider to generate spoken audio.": {},
     "The resume": {},
     "The resume as it is": {},
     "The same line repeats on every page.": {},
@@ -1410,9 +2146,9 @@
     "This is a PDF Portfolio: the visible page is only a cover.": {},
     "This is an XFA form, so most software reads only the empty shell.": {},
     "This is not a common resume page size.": {},
+    "This item changed on the server since this draft was started. Review your local values before replacing it, or discard the draft and reopen.": {},
     "This letter and “%@” as two PDFs, named to match.": {},
     "This letter changed elsewhere": {},
-    "This letter is locked and cannot be updated.": {},
     "This letter is locked. Unlock it from its menu to edit.": {},
     "This page is in columns, and the text extracts out of order.": {},
     "This page is very densely packed.": {},
@@ -1439,16 +2175,53 @@
     "This server’s sign-in settings point to a different address.": {},
     "Threads couldn't refresh. Showing cached titles.": {},
     "Through": {},
+    "Timeline": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timeline"
+          }
+        }
+      }
+    },
     "Timeline, interviews and linked application data will be deleted. This cannot be undone.": {},
     "Timezone": {},
+    "Title": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
+          }
+        }
+      }
+    },
     "Titles, tags and applications": {},
     "To": {},
+    "Today": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        }
+      }
+    },
     "Today %@": {},
     "Too light for headings on white. It may be hard to read and print faintly.": {},
     "Too many requests. Try again later.": {},
     "Track": {},
     "Track jobs from saved to offer.": {},
-    "Track the jobs you apply for, from saved to offer.": {},
+    "Transcribe Recording": {},
+    "Transcribe With": {},
     "Trash": {},
     "Trash Is Empty": {},
     "Try %@": {},
@@ -1460,8 +2233,23 @@
     "Turn on the public link to count views and downloads. Counts are anonymous.": {},
     "Two columns": {},
     "Two-Step Verification": {},
+    "Two-minute limit reached. Review your transcript or retry transcription.": {},
     "Type": {},
+    "Type Instead": {},
+    "Typed": {},
     "Typography": {},
+    "URL": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL"
+          }
+        }
+      }
+    },
     "Unblock": {},
     "Unblock Shared Author": {},
     "Unblock this shared author?": {},
@@ -1562,6 +2350,19 @@
     "Violence": {},
     "Visitors Can Download the PDF": {},
     "Visitors enter it before they see the resume. Share it only with people you trust.": {},
+    "Voice Model": {},
+    "Volunteer": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volunteer"
+          }
+        }
+      }
+    },
     "Volunteering": {},
     "Web Access": {},
     "Web Access & Job Search": {},
@@ -1572,18 +2373,30 @@
     "Wide": {},
     "Without one, you fill in the recipient yourself and drafting uses only your resume.": {},
     "Word": {},
-    "Word (DOCX)": {},
     "Words": {},
     "Words run together when the text is extracted.": {},
     "Working…": {},
     "Write": {},
     "Write \"Present\" as the end date of your current role.": {},
+    "Write Numbers as Digits": {},
     "Write each role as a clear title and company line, with the dates alongside.": {},
     "Write it as one uninterrupted piece, with no special spacing.": {},
     "Write the full address so it is recognised as a link.": {},
     "Writing": {},
     "Writing Review": {},
     "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick a different one.": {},
+    "Year": {
+      "comment": "Native data-driven control label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year"
+          }
+        }
+      }
+    },
     "Yes": {},
     "Yesterday %@": {},
     "You": {},
@@ -1595,14 +2408,12 @@
     "You're up to date.": {},
     "Your Account": {},
     "Your Answer": {},
-    "Your Career Workspace": {},
     "Your Data": {},
     "Your Data & Tools": {},
     "Your Request": {},
     "Your body text is very small.": {},
     "Your bullets are drawn with unusual characters.": {},
     "Your changes on this device will be replaced by the saved version.": {},
-    "Your coach, knowledge and offers will appear here.": {},
     "Your contact details are not on the first page.": {},
     "Your current state is saved as “Before restore” first, so you can go back to it.": {},
     "Your dates are written several different ways.": {},
@@ -1616,6 +2427,7 @@
     "Your name and contact details come from a resume.": {},
     "Your name is missing": {},
     "Your phone number is written in an unusual shape.": {},
+    "Your recording may contain personal information. This operation uploads it through the selected server to the named transcription provider. The server saves the transcript, never the recording.": {},
     "Your request and relevant resume, letter, posting, application, career knowledge, conversation history and attachments can contain personal information. This operation sends data through your server to this provider, according to the feature and context you selected.": {},
     "Your resume has a photo": {},
     "Your resume uses \"I\" and \"my\".": {},
@@ -1664,55 +2476,7 @@
     "“%@” isn't a form systems recognise, such as March 2022.": {},
     "“%@” isn't a heading systems look for": {},
     "“%@” isn't a plain address like name@example.com.": {},
-    "“%@” starts after today. Check the year, or mark it as current.": {},
-    "Add a tested connection with transcription in AI Providers, or type using keyboard dictation.": {},
-    "Add an application before practising an answer.": {},
-    "Answer Mode": {},
-    "Cancel Recording": {},
-    "Cancel Voice Request": {},
-    "Choose Application": {},
-    "Choose Audio File": {},
-    "Choose Connection": {},
-    "Choose a supported audio file up to 2 MB: M4A, MP3, WAV, Ogg or WebM.": {},
-    "Couldn't start recording. Try again or type your answer.": {},
-    "Couldn't transcribe. Your recording is still here. Retry or type your answer.": {},
-    "Discard Recording": {},
-    "Hear Question": {},
-    "Keep Recording Until I Leave": {},
-    "Microphone Level": {},
-    "Microphone access is off. Enable it in Settings, or keep typing.": {},
-    "Open Microphone Settings": {},
-    "Play Recording": {},
-    "Practise Story Aloud": {},
-    "Practise a Spoken Answer": {},
-    "Processing Audio": {},
-    "Read Aloud With": {},
-    "Read aloud supports questions up to 2,000 characters.": {},
-    "Record Your Answer": {},
-    "Record up to 2 minutes. Audio stays on this device until you choose Transcribe. Upload requires separate consent; the server keeps transcripts, never recordings.": {},
-    "Recorded %lld seconds": {},
-    "Recorded %lld seconds of 120": {},
-    "Recording started": {},
-    "Recording stopped at %lld seconds": {},
-    "Review and edit your transcript before getting feedback. Changes are saved with that transcript.": {},
-    "Save Recording": {},
-    "Spoken": {},
-    "Starting Recorder": {},
-    "Stop Audio": {},
-    "Stop Recording": {},
-    "System Voice (On Device)": {},
-    "Tell me about a piece of work you're proud of. What was your part in it, and how did you measure success?": {},
-    "Tell me about “%@”. What was your part, what did you do, and what changed?": {},
-    "That recording was empty or over 2 MB. Try a shorter answer.": {},
-    "The question text may contain personal information. This operation sends it through the selected server to the named speech provider to generate spoken audio.": {},
-    "Transcribe Recording": {},
-    "Transcribe With": {},
-    "Two-minute limit reached. Review or transcribe your answer.": {},
-    "Type Instead": {},
-    "Typed": {},
-    "Voice Model": {},
-    "Write Numbers as Digits": {},
-    "Your recording may contain personal information. This operation uploads it through the selected server to the named transcription provider. The server saves the transcript, never the recording.": {}
+    "“%@” starts after today. Check the year, or mark it as current.": {}
   },
   "version": "1.0"
 }
