@@ -13,6 +13,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -84,14 +85,12 @@ internal fun ApplicationDetail(
                     reminderEnabled = true
                 }
             else
-                model.message(
-                    "Notifications denied. Calendar export remains available; enable notifications in system settings to receive reminders."
-                )
+model.message(R.string.app_notifications_denied)
         }
     val upload =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null)
-                model.run("PDF attached") {
+                model.run(R.string.app_pdf_attached) {
                     val file =
                         withContext(Dispatchers.IO) {
                             val bytes =
@@ -101,7 +100,7 @@ internal fun ApplicationDetail(
                                     var count: Int
                                     while (input.read(buffer).also { count = it } != -1) {
                                         require(output.size() + count <= 10 * 1024 * 1024) {
-                                            "Choose a PDF up to 10 MiB."
+                                            model.string(R.string.app_pdf_too_large)
                                         }
                                         output.write(buffer, 0, count)
                                     }
@@ -110,7 +109,7 @@ internal fun ApplicationDetail(
                             require(
                                 bytes.take(5).toByteArray().toString(Charsets.US_ASCII) == "%PDF-"
                             ) {
-                                "Choose a PDF."
+                                model.string(R.string.app_pdf_invalid)
                             }
                             val displayName =
                                 context.contentResolver
@@ -161,18 +160,18 @@ internal fun ApplicationDetail(
         }
     val tabs =
         listOf(
-            "Overview",
-            "Timeline",
-            "Interviews",
-            "Notes",
-            "Documents",
-            "Fit",
-            "Apply",
-            "Prepare",
-            "Practise",
-            "Debrief",
-            "Messages",
-            "Saved",
+            R.string.app_tab_overview,
+            R.string.app_tab_timeline,
+            R.string.app_tab_interviews,
+            R.string.app_notes,
+            R.string.documents,
+            R.string.ai_tab_fit,
+            R.string.ai_tab_apply,
+            R.string.ai_tab_prepare,
+            R.string.ai_tab_practise,
+            R.string.ai_tab_debrief,
+            R.string.ai_tab_messages,
+            R.string.ai_tab_saved,
         )
     Scaffold(
         topBar = {
@@ -180,7 +179,10 @@ internal fun ApplicationDetail(
                 title = { Text(application.company) },
                 navigationIcon = {
                     IconButton(onClick = back) {
-                        Icon(painterResource(R.drawable.ic_back), "Back to applications")
+                        Icon(
+                            painterResource(R.drawable.ic_back),
+                            stringResource(R.string.app_back_to_list),
+                        )
                     }
                 },
                 actions = {
@@ -191,7 +193,7 @@ internal fun ApplicationDetail(
                         },
                         enabled = !state.busy,
                     ) {
-                        Text("Edit")
+                        Text(stringResource(R.string.app_edit))
                     }
                 },
             )
@@ -205,13 +207,13 @@ internal fun ApplicationDetail(
             )
             ScrollableTabRow(selectedTabIndex = tab, edgePadding = 0.dp) {
                 tabs.forEachIndexed { index, name ->
-                    Tab(selected = tab == index, onClick = { tab = index }, text = { Text(name) })
+                    Tab(selected = tab == index, onClick = { tab = index }, text = { Text(stringResource(name)) })
                 }
             }
             if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             if (state.offline)
                 Text(
-                    "Offline · cached application",
+                    stringResource(R.string.app_offline_cached),
                     modifier = Modifier.padding(16.dp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -259,8 +261,16 @@ internal fun ApplicationDetail(
                         ) { key ->
                             if (application.text(key).isNotBlank()) {
                                 Text(
-                                    key.replace(Regex("([a-z])([A-Z])"), "$1 $2").replaceFirstChar {
-                                        it.uppercase()
+                                    when (key) {
+                                        "sourceUrl" -> stringResource(R.string.app_field_source_url)
+                                        "appliedAt" -> stringResource(R.string.app_field_applied_at)
+                                        "followUpAt" ->
+                                            stringResource(R.string.app_field_follow_up_at)
+                                        "followUpNote" ->
+                                            stringResource(R.string.app_field_follow_up_note)
+                                        "jobDescription" ->
+                                            stringResource(R.string.app_job_description)
+                                        else -> keyLabel(key)
                                     },
                                     style = MaterialTheme.typography.labelLarge,
                                 )
@@ -279,18 +289,14 @@ internal fun ApplicationDetail(
                         }
                         item {
                             ListItem(
-                                headlineContent = { Text("Local reminders") },
+                                headlineContent = { Text(stringResource(R.string.app_reminders)) },
                                 supportingContent = {
-                                    Text(
-                                        "Approximately 15 minutes before interviews and follow-up deadlines. Delivery may be delayed by battery settings."
-                                    )
+                                    Text(stringResource(R.string.app_reminders_body))
                                 },
                                 trailingContent = {
+                                    val label = stringResource(R.string.app_reminders)
                                     Switch(
-                                        modifier =
-                                            Modifier.semantics {
-                                                contentDescription = "Local reminders"
-                                            },
+                                        modifier = Modifier.semantics { contentDescription = label },
                                         checked = reminderEnabled,
                                         onCheckedChange = { value ->
                                             if (
@@ -318,9 +324,12 @@ internal fun ApplicationDetail(
                             )
                         }
                         item {
-                            Text("Contacts", style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                stringResource(R.string.app_contacts),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
                             OutlinedButton(onClick = { contactsEditor = true }) {
-                                Text("Edit contacts")
+                                Text(stringResource(R.string.app_edit_contacts))
                             }
                         }
                         items(application.contacts) { contact ->
@@ -342,7 +351,7 @@ internal fun ApplicationDetail(
                                     shareApplications(context, listOf(application), "ics", model)
                                 }
                             ) {
-                                Text("Share calendar (.ics)")
+                                Text(stringResource(R.string.app_share_calendar))
                             }
                         }
                     }
@@ -357,7 +366,12 @@ internal fun ApplicationDetail(
                                 },
                                 enabled = !state.busy,
                             ) {
-                                Text(if (tab == 2) "Schedule interview" else "Log a note")
+                                Text(
+                                    stringResource(
+                                        if (tab == 2) R.string.app_schedule_interview
+                                        else R.string.app_log_note
+                                    )
+                                )
                             }
                         }
                         val entries =
@@ -367,8 +381,10 @@ internal fun ApplicationDetail(
                         if (entries.isEmpty())
                             item {
                                 Text(
-                                    if (tab == 2) "No interviews scheduled."
-                                    else "No timeline entries."
+                                    stringResource(
+                                        if (tab == 2) R.string.app_no_interviews
+                                        else R.string.app_no_timeline
+                                    )
                                 )
                             }
                         items(entries, key = { it.text("id") }) { event ->
@@ -380,7 +396,10 @@ internal fun ApplicationDetail(
                                     Text(
                                         event.text("text").ifBlank {
                                             event.text("stage").ifBlank {
-                                                event.text("kind") + " interview"
+                                                stringResource(
+                                                    R.string.app_interview_kind,
+                                                    event.text("kind"),
+                                                )
                                             }
                                         },
                                         style = MaterialTheme.typography.titleMedium,
@@ -388,7 +407,12 @@ internal fun ApplicationDetail(
                                     Text(dateLabel(event.text("at")))
                                     if (event.text("type") == "interview")
                                         Text(
-                                            "${event.text("durationMinutes")} min · ${event.text("location")}\n${event.text("notes")}"
+                                            stringResource(
+                                                R.string.app_interview_details,
+                                                event.text("durationMinutes"),
+                                                event.text("location"),
+                                                event.text("notes"),
+                                            )
                                         )
                                     FlowRow {
                                         TextButton(
@@ -400,7 +424,7 @@ internal fun ApplicationDetail(
                                                 else timelineEditor = true
                                             }
                                         ) {
-                                            Text("Edit")
+                                            Text(stringResource(R.string.app_edit))
                                         }
                                         val currentStage =
                                             application
@@ -414,7 +438,7 @@ internal fun ApplicationDetail(
                                                 onClick = { deleteEntry = event },
                                                 enabled = !state.busy,
                                             ) {
-                                                Text("Delete")
+                                                Text(stringResource(R.string.app_delete))
                                             }
                                     }
                                 }
@@ -424,7 +448,7 @@ internal fun ApplicationDetail(
                     3 ->
                         item {
                             Field(
-                                "Notes",
+                                stringResource(R.string.app_notes),
                                 notes,
                                 { value ->
                                     notes = value
@@ -445,11 +469,11 @@ internal fun ApplicationDetail(
                             )
                             if (draftConflict)
                                 Text(
-                                    "Server notes changed since this draft. Review before saving; Save replaces the server notes.",
+                                    stringResource(R.string.app_notes_conflict),
                                     color = MaterialTheme.colorScheme.error,
                                 )
                             Text(
-                                "Unsaved notes stay on this device until you save them.",
+                                stringResource(R.string.app_notes_local),
                                 style = MaterialTheme.typography.bodySmall,
                             )
                             Button(
@@ -471,7 +495,7 @@ internal fun ApplicationDetail(
                                 },
                                 enabled = !state.busy && notes != application.text("notes"),
                             ) {
-                                Text("Save notes")
+                                Text(stringResource(R.string.app_save_notes))
                             }
                         }
                     4 -> {
@@ -483,7 +507,10 @@ internal fun ApplicationDetail(
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
                                     Text(
-                                        if (kind == "resume") "Resume" else "Cover letter",
+                                        stringResource(
+                                            if (kind == "resume") R.string.app_resume
+                                            else R.string.app_cover_letter
+                                        ),
                                         style = MaterialTheme.typography.titleMedium,
                                     )
                                     if (application.text(key).isNotBlank()) {
@@ -494,7 +521,7 @@ internal fun ApplicationDetail(
                                                 )
                                             }
                                         ) {
-                                            Text("Open in builder")
+                                            Text(stringResource(R.string.app_open_builder))
                                         }
                                         TextButton(
                                             onClick = {
@@ -507,19 +534,19 @@ internal fun ApplicationDetail(
                                             },
                                             enabled = !state.busy,
                                         ) {
-                                            Text("Unlink document")
+                                            Text(stringResource(R.string.app_unlink))
                                         }
                                     }
                                     OutlinedButton(
                                         onClick = {
-                                            model.run("Choose a document") {
+                                            model.run(R.string.app_choose_document) {
                                                 documents = model.repository.documents()
                                                 linking = key
                                             }
                                         },
                                         enabled = !state.busy,
                                     ) {
-                                        Text("Link saved document")
+                                        Text(stringResource(R.string.app_link_saved))
                                     }
                                     val urlKey =
                                         if (kind == "resume") "resumeFileUrl" else "coverLetterUrl"
@@ -527,7 +554,11 @@ internal fun ApplicationDetail(
                                         if (kind == "resume") "resumeFileName"
                                         else "coverLetterName"
                                     if (application.text(urlKey).isNotBlank()) {
-                                        Text(application.text(nameKey).ifBlank { "Attached PDF" })
+                                        Text(
+                                            application.text(nameKey).ifBlank {
+                                                stringResource(R.string.app_attached_pdf)
+                                            }
+                                        )
                                         TextButton(
                                             onClick = {
                                                 model.run {
@@ -536,7 +567,7 @@ internal fun ApplicationDetail(
                                             },
                                             enabled = !state.busy,
                                         ) {
-                                            Text("Remove PDF")
+                                            Text(stringResource(R.string.app_remove_pdf))
                                         }
                                     }
                                     OutlinedButton(
@@ -546,15 +577,24 @@ internal fun ApplicationDetail(
                                         },
                                         enabled = !state.busy,
                                     ) {
-                                        Text("Attach PDF")
+                                        Text(stringResource(R.string.app_attach_pdf))
                                     }
                                 }
                             }
                         }
                         item {
-                            Text("Sent documents", style = MaterialTheme.typography.titleMedium)
                             Text(
-                                "Resume version: ${application.text("sentResumeVersionId").ifBlank { "Not captured" }}\nLetter version: ${application.text("sentCoverLetterVersionId").ifBlank { "Not captured" }}\nCheck score at send: ${application.text("sentCheckScore").ifBlank { "Not captured" }}"
+                                stringResource(R.string.app_sent_documents),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            val missing = stringResource(R.string.app_not_captured)
+                            Text(
+                                stringResource(
+                                    R.string.app_sent_versions,
+                                    application.text("sentResumeVersionId").ifBlank { missing },
+                                    application.text("sentCoverLetterVersionId").ifBlank { missing },
+                                    application.text("sentCheckScore").ifBlank { missing },
+                                )
                             )
                         }
                     }
@@ -589,21 +629,23 @@ internal fun ApplicationDetail(
     deleteEntry?.let { event ->
         AlertDialog(
             onDismissRequest = { deleteEntry = null },
-            title = { Text("Delete timeline entry?") },
-            text = { Text("This permanently removes the entry.") },
+            title = { Text(stringResource(R.string.app_delete_entry_title)) },
+            text = { Text(stringResource(R.string.app_delete_entry_body)) },
             confirmButton = {
                 TextButton(
                     onClick = {
-                        model.run("Entry deleted", done = { deleteEntry = null }) {
+                        model.run(R.string.app_entry_deleted, done = { deleteEntry = null }) {
                             model.repository.deleteEntry(application.id, event.text("id"))
                         }
                     },
                     enabled = !state.busy,
                 ) {
-                    Text("Delete")
+                    Text(stringResource(R.string.app_delete))
                 }
             },
-            dismissButton = { TextButton(onClick = { deleteEntry = null }) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = { deleteEntry = null }) { Text(stringResource(R.string.cancel)) }
+            },
         )
     }
     linking?.let { key ->
@@ -614,7 +656,10 @@ internal fun ApplicationDetail(
             ) {
                 item {
                     Text(
-                        "Link ${if (key == "resumeId") "resume" else "cover letter"}",
+                        stringResource(
+                            if (key == "resumeId") R.string.app_link_resume
+                            else R.string.app_link_cover_letter
+                        ),
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
@@ -623,7 +668,7 @@ internal fun ApplicationDetail(
                         it.text("type") == if (key == "resumeId") "resume" else "cover-letter"
                     }
                 if (choices.isEmpty())
-                    item { Text("No saved documents of this type. Create one in Documents first.") }
+                    item { Text(stringResource(R.string.app_no_documents)) }
                 items(choices) { doc ->
                     FilledTonalButton(
                         onClick = {
@@ -649,7 +694,7 @@ internal fun ApplicationDetail(
 internal fun StageActions(status: String, enabled: Boolean, move: (String, String?) -> Unit) {
     var closing by remember { mutableStateOf(false) }
     var reason by remember { mutableStateOf("no-response") }
-    Choice("Stage", status, Stages.all) {
+    Choice(stringResource(R.string.app_stage), status, Stages.all) {
         if (enabled) {
             if (it == "closed") closing = true else move(it, null)
         }
@@ -657,8 +702,10 @@ internal fun StageActions(status: String, enabled: Boolean, move: (String, Strin
     if (closing)
         AlertDialog(
             onDismissRequest = { closing = false },
-            title = { Text("Close application") },
-            text = { Choice("Reason", reason, Stages.reasons) { reason = it } },
+            title = { Text(stringResource(R.string.app_close_application)) },
+            text = {
+                Choice(stringResource(R.string.app_reason), reason, Stages.reasons) { reason = it }
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -666,10 +713,12 @@ internal fun StageActions(status: String, enabled: Boolean, move: (String, Strin
                         closing = false
                     }
                 ) {
-                    Text("Close application")
+                    Text(stringResource(R.string.app_close_application))
                 }
             },
-            dismissButton = { TextButton(onClick = { closing = false }) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = { closing = false }) { Text(stringResource(R.string.cancel)) }
+            },
         )
 }
 
@@ -678,7 +727,7 @@ internal fun ContactsEditor(model: ApplicationsModel, application: Application, 
     val state by model.state.collectAsState()
     var contacts by remember { mutableStateOf(application.contacts) }
     EditorSheet(
-        "Contacts",
+        stringResource(R.string.app_contacts),
         state.busy,
         state.message,
         close,
@@ -696,7 +745,7 @@ internal fun ContactsEditor(model: ApplicationsModel, application: Application, 
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("name", "role", "type", "email", "phone").forEach { key ->
                         Field(
-                            key.replaceFirstChar { it.uppercase() },
+                            keyLabel(key),
                             contact.text(key),
                             { value ->
                                 contacts = contacts.mapIndexed { i, row ->
@@ -709,7 +758,7 @@ internal fun ContactsEditor(model: ApplicationsModel, application: Application, 
                     TextButton(
                         onClick = { contacts = contacts.filterIndexed { i, _ -> i != index } }
                     ) {
-                        Text("Remove contact")
+                        Text(stringResource(R.string.app_remove_contact))
                     }
                 }
             }
@@ -723,7 +772,7 @@ internal fun ContactsEditor(model: ApplicationsModel, application: Application, 
                         }
             }
         ) {
-            Text("Add contact")
+            Text(stringResource(R.string.app_add_contact))
         }
     }
 }

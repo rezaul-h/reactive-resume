@@ -22,6 +22,8 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -48,12 +50,15 @@ fun ApplicationsScreen(
 ) {
     val session by auth.session.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val model =
         remember(session?.sessionId) {
-            session?.let { ApplicationsModel(ApplicationsRepository(auth, it, cache), scope) }
+            session?.let {
+                ApplicationsModel(ApplicationsRepository(auth, it, cache), scope, context.resources)
+            }
         }
     if (model == null) {
-        Box(Modifier.padding(24.dp)) { Text("Sign in to track applications.") }
+        Box(Modifier.padding(24.dp)) { Text(stringResource(R.string.app_sign_in)) }
         return
     }
     key(session?.sessionId) {
@@ -63,7 +68,6 @@ fun ApplicationsScreen(
         val directive = calculatePaneScaffoldDirective(currentWindowAdaptiveInfoV2())
         val expanded = directive.maxHorizontalPartitions > 1
         val snackbar = remember { SnackbarHostState() }
-        val context = LocalContext.current
         val reminders =
             remember(model) { ApplicationReminders(context, model.repository.owner.storageKey) }
         LaunchedEffect(state.rows) { if (state.loaded) reminders.sync(state.rows) }
@@ -160,9 +164,9 @@ fun ApplicationsScreen(
                                         )
                                     }
                                     ?: Column(Modifier.padding(24.dp)) {
-                                        Text("Application no longer available.")
+                                        Text(stringResource(R.string.app_unavailable))
                                         TextButton(onClick = { stack.removeAt(stack.lastIndex) }) {
-                                            Text("Back")
+                                            Text(stringResource(R.string.back))
                                         }
                                     }
                             }
@@ -247,26 +251,33 @@ private fun ApplicationsList(
         topBar = {
             LargeFlexibleTopAppBar(
                 title = {
-                    Text(if (selected.isEmpty()) "Applications" else "${selected.size} selected")
+                    Text(
+                        if (selected.isEmpty()) stringResource(R.string.applications)
+                        else stringResource(R.string.app_selected_count, selected.size)
+                    )
                 },
                 scrollBehavior = scroll,
                 actions = {
                     IconButton(onClick = { filters = true }) {
-                        Icon(painterResource(R.drawable.ic_search), "Search and filters")
+                        Icon(
+                            painterResource(R.drawable.ic_search),
+                            stringResource(R.string.app_search_filters),
+                        )
                     }
                 },
             )
         },
         floatingActionButton = {
+            val saveJob = stringResource(R.string.app_save_job)
             if (selected.isEmpty())
                 ExtendedFloatingActionButton(
-                    modifier = Modifier.semantics { contentDescription = "Save job" },
+                    modifier = Modifier.semantics { contentDescription = saveJob },
                     onClick = {
                         model.message(null)
                         creating = true
                     },
                     icon = { Icon(painterResource(R.drawable.ic_add), null) },
-                    text = { Text("Save job") },
+                    text = { Text(saveJob) },
                 )
         },
     ) { padding ->
@@ -276,7 +287,7 @@ private fun ApplicationsList(
                 FlowRow(Modifier.padding(horizontal = 16.dp)) {
                     AssistChip(
                         onClick = model::refresh,
-                        label = { Text("Offline · cached applications · Retry") },
+                        label = { Text(stringResource(R.string.app_offline_retry)) },
                     )
                 }
             if (selected.isNotEmpty()) {
@@ -285,19 +296,23 @@ private fun ApplicationsList(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     TextButton(onClick = { selected = filtered.take(200).map { it.id } }) {
-                        Text("Select all (up to 200)")
+                        Text(stringResource(R.string.app_select_all))
                     }
-                    TextButton(onClick = { selected = emptyList() }) { Text("Clear") }
-                    StageActions("Move selected", !state.busy) { stage, reason ->
-                        model.run("Applications moved", done = { selected = emptyList() }) {
+                    TextButton(onClick = { selected = emptyList() }) {
+                        Text(stringResource(R.string.app_clear))
+                    }
+                    StageActions(stringResource(R.string.app_move_selected), !state.busy) {
+                        stage,
+                        reason ->
+                        model.run(R.string.app_moved, done = { selected = emptyList() }) {
                             model.repository.bulk(selected, stage, reason = reason)
                         }
                     }
                     TextButton(onClick = { bulkTag = true }, enabled = !state.busy) {
-                        Text("Add tags")
+                        Text(stringResource(R.string.app_add_tags))
                     }
                     TextButton(onClick = { deleting = true }, enabled = !state.busy) {
-                        Text("Delete")
+                        Text(stringResource(R.string.app_delete))
                     }
                 }
             }
@@ -306,13 +321,13 @@ private fun ApplicationsList(
                 edgePadding = 16.dp,
             ) {
                 listOf("List", "Board", "Calendar", "Insights").forEach { name ->
-                    Tab(selected = view == name, onClick = { view = name }, text = { Text(name) })
+                    Tab(selected = view == name, onClick = { view = name }, text = { Text(keyLabel(name)) })
                 }
             }
             OutlinedTextField(
                 query,
                 { query = it },
-                label = { Text("Search company, role, contact or tag") },
+                label = { Text(stringResource(R.string.app_search_label)) },
                 modifier =
                     Modifier.fillMaxWidth()
                         .focusRequester(searchFocus)
@@ -326,11 +341,20 @@ private fun ApplicationsList(
                 FilterChip(
                     selected = showClosed,
                     onClick = { showClosed = !showClosed },
-                    label = { Text("Show closed") },
+                    label = { Text(stringResource(R.string.app_show_closed)) },
                 )
-                AssistChip(onClick = { filters = true }, label = { Text("Filter / sort") })
-                AssistChip(onClick = { importing = true }, label = { Text("Import") })
-                AssistChip(onClick = { exporting = true }, label = { Text("Export") })
+                AssistChip(
+                    onClick = { filters = true },
+                    label = { Text(stringResource(R.string.app_filter_sort)) },
+                )
+                AssistChip(
+                    onClick = { importing = true },
+                    label = { Text(stringResource(R.string.app_import)) },
+                )
+                AssistChip(
+                    onClick = { exporting = true },
+                    label = { Text(stringResource(R.string.app_export)) },
+                )
             }
             PullToRefreshBox(
                 isRefreshing = state.loading && state.loaded,
@@ -350,8 +374,8 @@ private fun ApplicationsList(
                             Modifier.padding(24.dp),
                             verticalArrangement = Arrangement.spacedBy(16.dp),
                         ) {
-                            Text("Could not load applications.")
-                            Button(onClick = model::refresh) { Text("Retry") }
+                            Text(stringResource(R.string.app_load_failed))
+                            Button(onClick = model::refresh) { Text(stringResource(R.string.retry)) }
                         }
                     state.rows.isEmpty() ->
                         Column(
@@ -364,17 +388,21 @@ private fun ApplicationsList(
                                 tint = MaterialTheme.colorScheme.primary,
                             )
                             Text(
-                                "Track your first job",
+                                stringResource(R.string.app_empty_title),
                                 style = MaterialTheme.typography.headlineSmall,
                             )
-                            Text("Save a posting, plan interviews and follow each opportunity.")
-                            FilledTonalButton(onClick = { creating = true }) { Text("Save job") }
-                            OutlinedButton(onClick = { importing = true }) { Text("Import CSV") }
+                            Text(stringResource(R.string.app_empty_body))
+                            FilledTonalButton(onClick = { creating = true }) {
+                                Text(stringResource(R.string.app_save_job))
+                            }
+                            OutlinedButton(onClick = { importing = true }) {
+                                Text(stringResource(R.string.app_import_csv))
+                            }
                         }
                     view == "Insights" -> InsightsView(model, state.rows)
                     filtered.isEmpty() ->
                         Column(Modifier.padding(24.dp)) {
-                            Text("No applications match these filters.")
+                            Text(stringResource(R.string.app_no_match))
                             TextButton(
                                 onClick = {
                                     query = ""
@@ -383,7 +411,7 @@ private fun ApplicationsList(
                                     showClosed = true
                                 }
                             ) {
-                                Text("Clear filters")
+                                Text(stringResource(R.string.app_clear_filters))
                             }
                         }
                     view == "Calendar" -> ApplicationCalendar(filtered, open)
@@ -411,8 +439,14 @@ private fun ApplicationsList(
                             if (nudge != null)
                                 item {
                                     ElevatedCard(onClick = { open(nudge) }) {
+                                        val days = nextStep(nudge).days.toInt()
                                         Text(
-                                            "${nudge.company}: no reply in ${nextStep(nudge).days} days. A short follow-up is usually fine now.",
+                                            pluralStringResource(
+                                                R.plurals.app_nudge,
+                                                days,
+                                                nudge.company,
+                                                days,
+                                            ),
                                             Modifier.padding(16.dp),
                                         )
                                     }
@@ -425,7 +459,7 @@ private fun ApplicationsList(
                                             color = MaterialTheme.colorScheme.surfaceContainer
                                         ) {
                                             Text(
-                                                "${stage.replaceFirstChar { it.uppercase() }} · ${rows.size}",
+                                                "${keyLabel(stage)} · ${rows.size}",
                                                 Modifier.fillMaxWidth().padding(12.dp),
                                                 style = MaterialTheme.typography.titleSmall,
                                             )
@@ -458,28 +492,28 @@ private fun ApplicationsList(
     if (filters)
         ModalBottomSheet(onDismissRequest = { filters = false }) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("Filters and sort", style = MaterialTheme.typography.headlineSmall)
-                Choice("Stage", stageFilter, listOf("All") + Stages.all) {
+                Text(stringResource(R.string.app_filters_title), style = MaterialTheme.typography.headlineSmall)
+                Choice(stringResource(R.string.app_stage), stageFilter, listOf("All") + Stages.all) {
                     stageFilter = it
                     if (it == "closed") showClosed = true
                 }
-                Field("All tags (comma separated)", tagFilter, { tagFilter = it })
-                Choice("Sort", sort, listOf("Updated", "Created", "Company", "Next step")) {
+                Field(stringResource(R.string.app_all_tags), tagFilter, { tagFilter = it })
+                Choice(stringResource(R.string.app_sort), sort, listOf("Updated", "Created", "Company", "Next step")) {
                     sort = it
                 }
-                Button(onClick = { filters = false }) { Text("Done") }
+                Button(onClick = { filters = false }) { Text(stringResource(R.string.app_done)) }
             }
         }
     if (bulkTag)
         AlertDialog(
             onDismissRequest = { bulkTag = false },
-            title = { Text("Add tags to selected") },
-            text = { Field("Tags (comma separated)", tag, { tag = it }) },
+            title = { Text(stringResource(R.string.app_add_tags_title)) },
+            text = { Field(stringResource(R.string.app_tags), tag, { tag = it }) },
             confirmButton = {
                 TextButton(
                     onClick = {
                         model.run(
-                            "Tags added",
+                            R.string.app_tags_added,
                             done = {
                                 bulkTag = false
                                 selected = emptyList()
@@ -493,21 +527,25 @@ private fun ApplicationsList(
                     },
                     enabled = !state.busy,
                 ) {
-                    Text("Save")
+                    Text(stringResource(R.string.app_save))
                 }
             },
-            dismissButton = { TextButton(onClick = { bulkTag = false }) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = { bulkTag = false }) { Text(stringResource(R.string.cancel)) }
+            },
         )
     if (deleting)
         AlertDialog(
             onDismissRequest = { deleting = false },
-            title = { Text("Delete ${selected.size} applications?") },
-            text = { Text("Applications and their timelines will be permanently deleted.") },
+            title = {
+                Text(pluralStringResource(R.plurals.app_delete_title, selected.size, selected.size))
+            },
+            text = { Text(stringResource(R.string.app_delete_body)) },
             confirmButton = {
                 TextButton(
                     onClick = {
                         model.run(
-                            "Applications deleted",
+                            R.string.app_deleted,
                             done = {
                                 deleting = false
                                 selected = emptyList()
@@ -518,10 +556,12 @@ private fun ApplicationsList(
                     },
                     enabled = !state.busy,
                 ) {
-                    Text("Delete")
+                    Text(stringResource(R.string.app_delete))
                 }
             },
-            dismissButton = { TextButton(onClick = { deleting = false }) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = { deleting = false }) { Text(stringResource(R.string.cancel)) }
+            },
         )
     if (importing) CsvImportSheet(model) { importing = false }
     if (exporting) ExportSheet(model, state.rows, filtered) { exporting = false }
@@ -531,22 +571,27 @@ private fun toggleSelection(ids: List<String>, id: String, model: ApplicationsMo
     if (id in ids) ids - id
     else if (ids.size < 200) ids + id
     else {
-        model.message("Select up to 200 applications.")
+        model.message(R.string.app_select_limit)
         ids
     }
 
+@Composable
 internal fun nextStepText(application: Application): String {
     val step = nextStep(application)
+    val days = step.days.toInt()
     return when (step.kind) {
-        "closed" -> application.text("closedReason").ifBlank { "Closed" }
-        "not-applied" -> "Not applied yet"
+        "closed" ->
+            application.text("closedReason").ifBlank { stringResource(R.string.app_key_closed) }
+        "not-applied" -> stringResource(R.string.app_not_applied)
         "interview" ->
-            "${step.note.replaceFirstChar { it.uppercase() }} interview · ${dateLabel(step.at.toString())}"
-        "follow-up" -> "${step.note.ifBlank { "Follow up" }} · ${dateLabel(step.at.toString())}"
-        "no-reply" -> "No reply in ${step.days} days"
+            "${stringResource(R.string.app_interview_kind, keyLabel(step.note))} · ${dateLabel(step.at.toString())}"
+        "follow-up" ->
+            "${step.note.ifBlank { stringResource(R.string.app_follow_up) }} · ${dateLabel(step.at.toString())}"
+        "no-reply" -> pluralStringResource(R.plurals.app_no_reply, days, days)
         else ->
-            if (application.status == "applied") "Applied ${step.days} days ago"
-            else "Waiting to hear back · ${step.days} days"
+            if (application.status == "applied")
+                pluralStringResource(R.plurals.app_applied_ago, days, days)
+            else pluralStringResource(R.plurals.app_waiting, days, days)
     }
 }
 
@@ -563,6 +608,9 @@ internal fun ApplicationCard(
 ) {
     val haptic = LocalHapticFeedback.current
     val state by model.state.collectAsStateWithLifecycle()
+    val selectLabel = stringResource(R.string.app_select_application)
+    val selectNamed =
+        stringResource(R.string.app_select_named, application.company, application.role)
     OutlinedCard(
         modifier =
             modifier
@@ -570,7 +618,7 @@ internal fun ApplicationCard(
                 .semantics(mergeDescendants = true) {
                     customActions =
                         listOf(
-                            CustomAccessibilityAction("Select application") {
+                            CustomAccessibilityAction(selectLabel) {
                                 select()
                                 true
                             }
@@ -591,7 +639,7 @@ internal fun ApplicationCard(
                     onCheckedChange = { select() },
                     modifier =
                         Modifier.semantics {
-                            contentDescription = "Select ${application.company} ${application.role}"
+                            contentDescription = selectNamed
                         },
                 )
             Text(application.company, style = MaterialTheme.typography.titleMedium)
@@ -607,8 +655,12 @@ internal fun ApplicationCard(
                     style = MaterialTheme.typography.labelMedium,
                 )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = open) { Text("Open") }
-                TextButton(onClick = select) { Text(if (selected) "Deselect" else "Select") }
+                TextButton(onClick = open) { Text(stringResource(R.string.app_open)) }
+                TextButton(onClick = select) {
+                    Text(
+                        stringResource(if (selected) R.string.app_deselect else R.string.app_select)
+                    )
+                }
                 StageActions(application.status, !state.busy) { stage, reason ->
                     model.run {
                         model.repository.update(

@@ -15,11 +15,14 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import me.rxresu.R
 import me.rxresu.core.applications.*
 
 internal fun shareApplications(
@@ -28,7 +31,7 @@ internal fun shareApplications(
     format: String,
     model: ApplicationsModel,
 ) {
-    model.run("Ready to share") {
+    model.run(R.string.app_ready_share) {
         val file =
             withContext(Dispatchers.IO) {
                 val directory = File(context.cacheDir, "exports").apply { mkdirs() }
@@ -45,7 +48,7 @@ internal fun shareApplications(
                     when (format) {
                         "csv" -> writeText(ApplicationCsv.export(rows), Charsets.UTF_8)
                         "ics" -> writeText(ApplicationIcs.export(rows), Charsets.UTF_8)
-                        "png" -> pipelineImage(rows, this)
+                        "png" -> pipelineImage(context, rows, this)
                         else -> error("Unsupported export")
                     }
                 }
@@ -63,14 +66,14 @@ internal fun shareApplications(
                     .setType(mime)
                     .putExtra(Intent.EXTRA_STREAM, uri)
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
-                "Share applications",
+                context.getString(R.string.app_share_applications),
             )
         )
     }
 }
 
 /** Platform bitmap renderer owns the portable pipeline image; no screenshots or personal extras. */
-private fun pipelineImage(rows: List<Application>, target: File) {
+private fun pipelineImage(context: Context, rows: List<Application>, target: File) {
     val insights = ApplicationInsights(rows)
     val image = Bitmap.createBitmap(1200, 1000, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(image)
@@ -78,16 +81,19 @@ private fun pipelineImage(rows: List<Application>, target: File) {
     canvas.drawColor(android.graphics.Color.WHITE)
     paint.color = android.graphics.Color.BLACK
     paint.textSize = 48f
-    canvas.drawText("Reactive Resume · Applications", 60f, 90f, paint)
+    canvas.drawText(context.getString(R.string.app_image_title), 60f, 90f, paint)
     paint.textSize = 30f
     canvas.drawText(
-        "${insights.sent.size} sent · ${insights.responseRate}% heard back",
+        context.getString(R.string.app_image_sent, insights.sent.size, insights.responseRate),
         60f,
         150f,
         paint,
     )
     canvas.drawText(
-        "Median to first reply: ${insights.medianDays?.let { "$it days" } ?: "—"}",
+        context.getString(
+            R.string.app_image_median,
+            insights.medianDays?.let { context.getString(R.string.app_days, "$it") } ?: "—",
+        ),
         60f,
         200f,
         paint,
@@ -95,7 +101,9 @@ private fun pipelineImage(rows: List<Application>, target: File) {
     insights.reached.forEachIndexed { index, (stage, count) ->
         val y = 290f + index * 140f
         paint.color = android.graphics.Color.BLACK
-        canvas.drawText("${stage.replaceFirstChar { it.uppercase() }} · $count", 60f, y, paint)
+        val label =
+            keyLabelRes(stage)?.let(context::getString) ?: stage.replaceFirstChar { it.uppercase() }
+        canvas.drawText("$label · $count", 60f, y, paint)
         paint.color = android.graphics.Color.LTGRAY
         canvas.drawRoundRect(60f, y + 18f, 1120f, y + 68f, 18f, 18f, paint)
         paint.color = android.graphics.Color.DKGRAY
@@ -111,7 +119,12 @@ private fun pipelineImage(rows: List<Application>, target: File) {
     }
     paint.color = android.graphics.Color.DKGRAY
     paint.textSize = 24f
-    canvas.drawText("Includes closed applications · ${java.time.LocalDate.now()}", 60f, 940f, paint)
+    canvas.drawText(
+        context.getString(R.string.app_image_footer, java.time.LocalDate.now().toString()),
+        60f,
+        940f,
+        paint,
+    )
     target.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
     image.recycle()
 }
@@ -122,7 +135,7 @@ private fun shareSkippedRows(
     rows: List<List<String>>,
     model: ApplicationsModel,
 ) {
-    model.run("Skipped rows ready to share") {
+    model.run(R.string.app_skipped_ready) {
         val file =
             withContext(Dispatchers.IO) {
                 File(context.cacheDir, "exports")
@@ -137,7 +150,7 @@ private fun shareSkippedRows(
                     .setType("text/csv")
                     .putExtra(Intent.EXTRA_STREAM, uri)
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
-                "Share skipped rows",
+                context.getString(R.string.app_share_skipped),
             )
         )
     }
@@ -162,13 +175,16 @@ internal fun ExportSheet(
         }
     ModalBottomSheet(onDismissRequest = close) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Export applications", style = MaterialTheme.typography.headlineSmall)
-            Choice("Scope", scope, listOf("Filtered", "All")) { scope = it }
-            DateField("From application date", from, { from = it })
-            DateField("To application date", to, { to = it })
             Text(
-                "${rows.size} applications. CSV contains personal notes and contacts; choose where to share it."
+                stringResource(R.string.app_export_title),
+                style = MaterialTheme.typography.headlineSmall,
             )
+            Choice(stringResource(R.string.app_scope), scope, listOf("Filtered", "All")) {
+                scope = it
+            }
+            DateField(stringResource(R.string.app_from_date), from, { from = it })
+            DateField(stringResource(R.string.app_to_date), to, { to = it })
+            Text(pluralStringResource(R.plurals.app_export_notice, rows.size, rows.size))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     onClick = {
@@ -177,7 +193,7 @@ internal fun ExportSheet(
                     },
                     enabled = rows.isNotEmpty(),
                 ) {
-                    Text("Share CSV")
+                    Text(stringResource(R.string.app_share_csv))
                 }
                 OutlinedButton(
                     onClick = {
@@ -186,7 +202,7 @@ internal fun ExportSheet(
                     },
                     enabled = rows.isNotEmpty(),
                 ) {
-                    Text("Share ICS")
+                    Text(stringResource(R.string.app_share_ics))
                 }
             }
         }
@@ -204,7 +220,7 @@ internal fun CsvImportSheet(model: ApplicationsModel, close: () -> Unit) {
     val picker =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null)
-                model.run("Review columns before importing") {
+                model.run(R.string.app_review_columns) {
                     val text =
                         withContext(Dispatchers.IO) {
                             context.contentResolver.openInputStream(uri)?.use { input ->
@@ -213,12 +229,12 @@ internal fun CsvImportSheet(model: ApplicationsModel, close: () -> Unit) {
                                 var count: Int
                                 while (input.read(buffer).also { count = it } != -1) {
                                     require(out.size() + count <= 5 * 1024 * 1024) {
-                                        "Choose a CSV up to 5 MiB."
+                                        model.string(R.string.app_csv_too_large)
                                     }
                                     out.write(buffer, 0, count)
                                 }
                                 out.toString(Charsets.UTF_8.name())
-                            } ?: throw IllegalArgumentException("Could not read the CSV.")
+                            } ?: throw IllegalArgumentException(model.string(R.string.app_csv_unreadable))
                         }
                     table = withContext(Dispatchers.Default) { ApplicationCsv.parse(text) }
                     mapping = ApplicationCsv.autoMap(table.firstOrNull().orEmpty())
@@ -232,10 +248,11 @@ internal fun CsvImportSheet(model: ApplicationsModel, close: () -> Unit) {
             Modifier.fillMaxHeight(.92f).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("Import CSV", style = MaterialTheme.typography.headlineSmall)
             Text(
-                "Match columns, review skipped rows, then import. Maximum 500 applications per import."
+                stringResource(R.string.app_import_csv),
+                style = MaterialTheme.typography.headlineSmall,
             )
+            Text(stringResource(R.string.app_import_notice))
             OutlinedButton(
                 onClick = {
                     picker.launch(
@@ -249,7 +266,7 @@ internal fun CsvImportSheet(model: ApplicationsModel, close: () -> Unit) {
                 },
                 enabled = !state.busy,
             ) {
-                Text("Choose CSV")
+                Text(stringResource(R.string.app_choose_csv))
             }
             LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 itemsIndexed(table.firstOrNull().orEmpty()) { index, header ->
@@ -265,7 +282,12 @@ internal fun CsvImportSheet(model: ApplicationsModel, close: () -> Unit) {
                 }
                 item {
                     Text(
-                        "${result.rows.size} ready · ${result.skipped.size} missing company/role · ${result.contactsSkipped} invalid contacts omitted"
+                        stringResource(
+                            R.string.app_import_summary,
+                            result.rows.size,
+                            result.skipped.size,
+                            result.contactsSkipped,
+                        )
                     )
                 }
                 if (result.skipped.isNotEmpty())
@@ -280,7 +302,7 @@ internal fun CsvImportSheet(model: ApplicationsModel, close: () -> Unit) {
                                 )
                             }
                         ) {
-                            Text("Share skipped rows to fix")
+                            Text(stringResource(R.string.app_share_skipped_fix))
                         }
                     }
                 itemsIndexed(result.errors) { _, error ->
@@ -288,7 +310,11 @@ internal fun CsvImportSheet(model: ApplicationsModel, close: () -> Unit) {
                 }
                 itemsIndexed(result.skipped.take(10)) { index, row ->
                     Text(
-                        "Skipped ${index + 1}: ${row.take(3).joinToString(" · ")}",
+                        stringResource(
+                            R.string.app_skipped_row,
+                            index + 1,
+                            row.take(3).joinToString(" · "),
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
@@ -301,10 +327,12 @@ internal fun CsvImportSheet(model: ApplicationsModel, close: () -> Unit) {
             }
             state.message?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = close, enabled = !state.busy) { Text("Cancel") }
+                TextButton(onClick = close, enabled = !state.busy) {
+                    Text(stringResource(R.string.cancel))
+                }
                 Button(
                     onClick = {
-                        model.run("Applications imported", done = close) {
+                        model.run(R.string.app_imported, done = close) {
                             model.repository.import(result.rows)
                         }
                     },
@@ -315,7 +343,7 @@ internal fun CsvImportSheet(model: ApplicationsModel, close: () -> Unit) {
                             "company" in mapping &&
                             "role" in mapping,
                 ) {
-                    Text("Import ${result.rows.size}")
+                    Text(stringResource(R.string.app_import_count, result.rows.size))
                 }
             }
         }

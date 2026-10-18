@@ -8,10 +8,61 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.*
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import java.time.*
 import kotlinx.serialization.json.*
+import me.rxresu.R
 import me.rxresu.core.applications.*
+
+/** Display label for an option or field key; keys themselves stay unchanged. */
+internal fun keyLabelRes(key: String): Int? =
+    when (key) {
+        "saved" -> R.string.app_key_saved
+        "applied" -> R.string.app_key_applied
+        "screening" -> R.string.app_key_screening
+        "interview" -> R.string.app_key_interview
+        "offer" -> R.string.app_key_offer
+        "closed" -> R.string.app_key_closed
+        "accepted" -> R.string.app_key_accepted
+        "not-selected" -> R.string.app_key_not_selected
+        "withdrew" -> R.string.app_key_withdrew
+        "accepted-other" -> R.string.app_key_accepted_other
+        "no-response" -> R.string.app_key_no_response
+        "technical" -> R.string.app_key_technical
+        "behavioral" -> R.string.app_key_behavioral
+        "onsite" -> R.string.app_key_onsite
+        "other" -> R.string.app_key_other
+        "recruiter" -> R.string.app_key_recruiter
+        "hiring-manager" -> R.string.app_key_hiring_manager
+        "practitioner" -> R.string.app_key_practitioner
+        "panel" -> R.string.app_key_panel
+        "Updated" -> R.string.app_key_updated
+        "Created" -> R.string.app_key_created
+        "Company",
+        "company" -> R.string.app_key_company
+        "Next step" -> R.string.app_key_next_step
+        "List" -> R.string.app_key_list
+        "Board" -> R.string.app_key_board
+        "Calendar" -> R.string.app_key_calendar
+        "Insights" -> R.string.app_key_insights
+        "Filtered" -> R.string.app_key_filtered
+        "All" -> R.string.app_key_all
+        "Skip" -> R.string.app_key_skip
+        "role" -> R.string.app_key_role
+        "location" -> R.string.app_key_location
+        "salary" -> R.string.app_key_salary
+        "source" -> R.string.app_key_source
+        "name" -> R.string.app_key_name
+        "type" -> R.string.app_key_type
+        "email" -> R.string.app_key_email
+        "phone" -> R.string.app_key_phone
+        else -> null
+    }
+
+@Composable
+internal fun keyLabel(key: String): String =
+    keyLabelRes(key)?.let { stringResource(it) } ?: key.replaceFirstChar { it.uppercase() }
 
 @Composable
 internal fun Choice(
@@ -23,12 +74,12 @@ internal fun Choice(
     var expanded by remember { mutableStateOf(false) }
     Box {
         OutlinedButton(onClick = { expanded = true }) {
-            Text("$label: ${value.replaceFirstChar { it.uppercase() }}")
+            Text(stringResource(R.string.app_label_value, label, keyLabel(value)))
         }
         DropdownMenu(expanded, { expanded = false }) {
             choices.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(option.replaceFirstChar { it.uppercase() }) },
+                    text = { Text(keyLabel(option)) },
                     onClick = {
                         expanded = false
                         onSelect(option)
@@ -79,11 +130,18 @@ internal fun DateField(
     Column {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { picking = true }) {
+                val choose = stringResource(R.string.app_choose)
                 Text(
-                    "$label: ${if (withTime) dateLabel(value).ifBlank { "Choose" } else value.ifBlank { "Choose" }}"
+                    stringResource(
+                        R.string.app_label_value,
+                        label,
+                        if (withTime) dateLabel(value).ifBlank { choose } else value.ifBlank { choose },
+                    )
                 )
             }
-            if (value.isNotBlank()) TextButton(onClick = { onChange("") }) { Text("Clear $label") }
+            if (value.isNotBlank()) TextButton(onClick = { onChange("") }) {
+                    Text(stringResource(R.string.app_clear_label, label))
+                }
         }
     }
     if (picking)
@@ -103,10 +161,12 @@ internal fun DateField(
                         picking = false
                     }
                 ) {
-                    Text("Next")
+                    Text(stringResource(R.string.app_next))
                 }
             },
-            dismissButton = { TextButton(onClick = { picking = false }) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = { picking = false }) { Text(stringResource(R.string.cancel)) }
+            },
         ) {
             DatePicker(picker)
         }
@@ -122,7 +182,9 @@ internal fun DateField(
                     )
                     TimeInput(time)
                     FlowRow {
-                        TextButton(onClick = { timePicking = false }) { Text("Cancel") }
+                        TextButton(onClick = { timePicking = false }) {
+                            Text(stringResource(R.string.cancel))
+                        }
                         TextButton(
                             onClick = {
                                 onChange(
@@ -135,7 +197,7 @@ internal fun DateField(
                                 timePicking = false
                             }
                         ) {
-                            Text("Done")
+                            Text(stringResource(R.string.app_done))
                         }
                     }
                 }
@@ -181,8 +243,10 @@ internal fun EditorSheet(
                 Modifier.fillMaxWidth().padding(bottom = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedButton(onClick = close, enabled = !busy) { Text("Cancel") }
-                Button(onClick = save, enabled = !busy) { Text(if (busy) "Saving…" else "Save") }
+                OutlinedButton(onClick = close, enabled = !busy) { Text(stringResource(R.string.cancel)) }
+                Button(onClick = save, enabled = !busy) {
+                    Text(stringResource(if (busy) R.string.app_saving else R.string.app_save))
+                }
             }
         }
     }
@@ -231,13 +295,13 @@ internal fun ApplicationEditor(
         values = values + (key to value)
     }
     EditorSheet(
-        if (initial == null) "Save job" else "Edit application",
+        stringResource(if (initial == null) R.string.app_save_job else R.string.app_edit_application),
         state.busy,
         state.message,
         close,
         save = {
             if (values["company"].isNullOrBlank() || values["role"].isNullOrBlank())
-                model.message("Company and role are required.")
+                model.message(R.string.app_company_role_required)
             else
                 model.run(
                     done = {
@@ -278,15 +342,15 @@ internal fun ApplicationEditor(
                 }
         },
     ) {
-        Field("Job URL or pasted posting", values["sourceUrl"].orEmpty(), { set("sourceUrl", it) })
+        Field(stringResource(R.string.app_posting_field), values["sourceUrl"].orEmpty(), { set("sourceUrl", it) })
         Text(
-            "Reading a link sends it to your server and may use your configured AI provider. Review suggested fields before saving.",
+            stringResource(R.string.app_posting_notice),
             style = MaterialTheme.typography.bodySmall,
         )
         OutlinedButton(
             enabled = !state.busy && values["sourceUrl"].orEmpty().isNotBlank(),
             onClick = {
-                model.run("Posting read. Review the fields before saving.") {
+                model.run(R.string.app_posting_read) {
                     val result = model.repository.posting(values["sourceUrl"].orEmpty())
                     posting = result
                     set("sourceUrl", result.text("sourceUrl"))
@@ -297,36 +361,37 @@ internal fun ApplicationEditor(
                 }
             },
         ) {
-            Text("Read posting / autofill")
+            Text(stringResource(R.string.app_read_posting))
         }
         keys.take(2).forEach { key ->
             Field(
-                key.replaceFirstChar { it.uppercase() } + " *",
+                keyLabel(key) + " *",
                 values[key].orEmpty(),
                 { set(key, it) },
             )
         }
-        Choice("Stage", stage, Stages.all) { stage = it }
-        if (stage == "closed") Choice("Reason", reason, Stages.reasons) { reason = it }
-        DateField("Stage date", stageDate, { stageDate = it })
+        Choice(stringResource(R.string.app_stage), stage, Stages.all) { stage = it }
+        if (stage == "closed")
+            Choice(stringResource(R.string.app_reason), reason, Stages.reasons) { reason = it }
+        DateField(stringResource(R.string.app_stage_date), stageDate, { stageDate = it })
         listOf("location", "salary", "source").forEach { key ->
-            Field(key.replaceFirstChar { it.uppercase() }, values[key].orEmpty(), { set(key, it) })
+            Field(keyLabel(key), values[key].orEmpty(), { set(key, it) })
         }
-        Field("Tags (comma separated)", tags, { tags = it })
+        Field(stringResource(R.string.app_tags), tags, { tags = it })
         DateField(
-            "Follow up / deadline",
+            stringResource(R.string.app_follow_up_deadline),
             values["followUpAt"].orEmpty(),
             { set("followUpAt", it) },
             withTime = true,
         )
-        Field("Follow-up note", values["followUpNote"].orEmpty(), { set("followUpNote", it) })
+        Field(stringResource(R.string.app_follow_up_note), values["followUpNote"].orEmpty(), { set("followUpNote", it) })
         Field(
-            "Job description",
+            stringResource(R.string.app_job_description),
             values["jobDescription"].orEmpty(),
             { set("jobDescription", it.take(20_000)) },
             5,
         )
-        Field("Notes", values["notes"].orEmpty(), { set("notes", it) }, 4)
+        Field(stringResource(R.string.app_notes), values["notes"].orEmpty(), { set("notes", it) }, 4)
     }
 }
 
@@ -367,17 +432,19 @@ internal fun TimelineEditor(
         rememberSaveable(entry?.text("id")) { mutableStateOf(entry?.text("audience") ?: "other") }
     var participants by remember { mutableStateOf(entry?.objects("participants").orEmpty()) }
     EditorSheet(
-        if (interview) "Schedule interview" else "Timeline entry",
+        stringResource(
+            if (interview) R.string.app_schedule_interview else R.string.app_timeline_entry
+        ),
         state.busy,
         state.message,
         close,
         save = {
             model.run(done = close) {
-                require(date.isNotBlank()) { "Choose a date." }
+                require(date.isNotBlank()) { model.string(R.string.app_choose_date) }
                 if (interview) {
                     val minutes = duration.toIntOrNull()
                     require(minutes != null && minutes in 5..1440) {
-                        "Duration must be 5–1440 minutes."
+                        model.string(R.string.app_duration_range)
                     }
                     require(!timezone.startsWith("+") && !timezone.startsWith("-"))
                     ZoneId.of(timezone)
@@ -413,7 +480,7 @@ internal fun TimelineEditor(
                     val body = buildJsonObject {
                         put("date", date)
                         if (entry?.text("type") != "stage") {
-                            require(text.isNotBlank()) { "Enter a note." }
+                            require(text.isNotBlank()) { model.string(R.string.app_enter_note) }
                             put("text", text)
                         }
                     }
@@ -423,30 +490,30 @@ internal fun TimelineEditor(
             }
         },
     ) {
-        DateField(if (interview) "Start" else "Date", date, { date = it }, interview)
+        DateField(stringResource(if (interview) R.string.app_start else R.string.app_date), date, { date = it }, interview)
         if (interview) {
             Choice(
-                "Kind",
+                stringResource(R.string.app_kind),
                 kind,
                 listOf("screening", "technical", "behavioral", "onsite", "other"),
             ) {
                 kind = it
             }
-            Field("Duration (minutes)", duration, { duration = it })
-            Field("Location or meeting link", location, { location = it })
-            Field("IANA timezone", timezone, { timezone = it })
+            Field(stringResource(R.string.app_duration), duration, { duration = it })
+            Field(stringResource(R.string.app_location_link), location, { location = it })
+            Field(stringResource(R.string.app_timezone), timezone, { timezone = it })
             Text(
-                "Chosen start uses device timezone ${ZoneId.systemDefault().id}; saved timezone labels the interview.",
+                stringResource(R.string.app_timezone_notice, ZoneId.systemDefault().id),
                 style = MaterialTheme.typography.bodySmall,
             )
             Choice(
-                "Audience",
+                stringResource(R.string.app_audience),
                 audience,
                 listOf("recruiter", "hiring-manager", "practitioner", "panel", "other"),
             ) {
                 audience = it
             }
-            Text("Participants", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.app_participants), style = MaterialTheme.typography.titleMedium)
             participants.forEachIndexed { index, participant ->
                 OutlinedCard {
                     Column(
@@ -454,9 +521,9 @@ internal fun TimelineEditor(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         listOf(
-                                "name" to "Name",
-                                "role" to "Role",
-                                "profileUrl" to "Public HTTPS profile URL",
+                                "name" to stringResource(R.string.app_key_name),
+                                "role" to stringResource(R.string.app_key_role),
+                                "profileUrl" to stringResource(R.string.app_profile_url),
                             )
                             .forEach { (key, label) ->
                                 Field(
@@ -476,7 +543,7 @@ internal fun TimelineEditor(
                                 participants = participants.filterIndexed { i, _ -> i != index }
                             }
                         ) {
-                            Text("Remove participant")
+                            Text(stringResource(R.string.app_remove_participant))
                         }
                     }
                 }
@@ -492,12 +559,16 @@ internal fun TimelineEditor(
                 },
                 enabled = participants.size < 20,
             ) {
-                Text("Add participant")
+                Text(stringResource(R.string.app_add_participant))
             }
         }
         if (entry?.text("type") != "stage")
-            Field(if (interview) "Interview notes" else "Note", text, { text = it }, 4)
-        else
-            Text("Stage: ${entry.text("stage")}. Editing its date preserves current-stage history.")
+            Field(
+                stringResource(if (interview) R.string.app_interview_notes else R.string.app_note),
+                text,
+                { text = it },
+                4,
+            )
+        else Text(stringResource(R.string.app_stage_entry, entry.text("stage")))
     }
 }

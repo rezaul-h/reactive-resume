@@ -14,10 +14,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draganddrop.*
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import java.time.*
 import kotlinx.serialization.json.*
+import me.rxresu.R
 import me.rxresu.core.applications.*
 
 @Composable
@@ -40,7 +44,7 @@ internal fun ApplicationBoard(
                     Tab(
                         selected = stage == name,
                         onClick = { choose(name) },
-                        text = { Text(name.replaceFirstChar { it.uppercase() }) },
+                        text = { Text(keyLabel(name)) },
                     )
                 }
             }
@@ -96,7 +100,7 @@ internal fun ApplicationBoard(
                         )
                 ) {
                     Text(
-                        "${column.replaceFirstChar { it.uppercase() }} · ${rows.count { it.status == column }}",
+                        "${keyLabel(column)} · ${rows.count { it.status == column }}",
                         Modifier.padding(16.dp),
                         style = MaterialTheme.typography.titleMedium,
                     )
@@ -129,7 +133,7 @@ internal fun ApplicationBoard(
                                                 }
                                             ),
                                     ) {
-                                        Text("Hold and drag to move")
+                                        Text(stringResource(R.string.app_hold_drag))
                                     }
                             }
                         }
@@ -141,8 +145,12 @@ internal fun ApplicationBoard(
     closingId?.let { id ->
         AlertDialog(
             onDismissRequest = { closingId = null },
-            title = { Text("Close application") },
-            text = { Choice("Reason", closingReason, Stages.reasons) { closingReason = it } },
+            title = { Text(stringResource(R.string.app_close_application)) },
+            text = {
+                Choice(stringResource(R.string.app_reason), closingReason, Stages.reasons) {
+                    closingReason = it
+                }
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -157,10 +165,12 @@ internal fun ApplicationBoard(
                         }
                     }
                 ) {
-                    Text("Close application")
+                    Text(stringResource(R.string.app_close_application))
                 }
             },
-            dismissButton = { TextButton(onClick = { closingId = null }) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = { closingId = null }) { Text(stringResource(R.string.cancel)) }
+            },
         )
     }
 }
@@ -170,6 +180,7 @@ internal fun ApplicationCalendar(rows: List<Application>, open: (Application) ->
     var monthText by rememberSaveable { mutableStateOf(YearMonth.now().toString()) }
     var selected by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
     val month = YearMonth.parse(monthText)
+    val context = LocalContext.current
     val events =
         rows
             .flatMap { app ->
@@ -178,7 +189,7 @@ internal fun ApplicationCalendar(rows: List<Application>, open: (Application) ->
                         Triple(
                             it.atZone(ZoneId.systemDefault()).toLocalDate().toString(),
                             app,
-                            "${event.text("kind")} interview · ${dateLabel(event.text("at"))}",
+                            "${context.getString(R.string.app_interview_kind, event.text("kind"))} · ${dateLabel(event.text("at"))}",
                         )
                     }
                 } +
@@ -187,7 +198,7 @@ internal fun ApplicationCalendar(rows: List<Application>, open: (Application) ->
                             Triple(
                                 it.atZone(ZoneId.systemDefault()).toLocalDate().toString(),
                                 app,
-                                "Follow up · ${app.text("followUpNote")}",
+                                "${context.getString(R.string.app_follow_up)} · ${app.text("followUpNote")}",
                             )
                         }
                     )
@@ -200,7 +211,7 @@ internal fun ApplicationCalendar(rows: List<Application>, open: (Application) ->
         item {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { monthText = month.minusMonths(1).toString() }) {
-                    Text("Previous month")
+                    Text(stringResource(R.string.app_previous_month))
                 }
                 Text(
                     month.month.name.lowercase().replaceFirstChar { it.uppercase() } +
@@ -210,7 +221,7 @@ internal fun ApplicationCalendar(rows: List<Application>, open: (Application) ->
                     modifier = Modifier.padding(12.dp),
                 )
                 OutlinedButton(onClick = { monthText = month.plusMonths(1).toString() }) {
-                    Text("Next month")
+                    Text(stringResource(R.string.app_next_month))
                 }
             }
         }
@@ -219,7 +230,7 @@ internal fun ApplicationCalendar(rows: List<Application>, open: (Application) ->
             val start = first.minusDays((first.dayOfWeek.value % 7).toLong())
             Column {
                 Row(Modifier.fillMaxWidth()) {
-                    listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa").forEach {
+                    stringArrayResource(R.array.app_weekdays).forEach {
                         Text(
                             it,
                             modifier = Modifier.weight(1f).padding(4.dp),
@@ -232,13 +243,20 @@ internal fun ApplicationCalendar(rows: List<Application>, open: (Application) ->
                         repeat(7) { weekday ->
                             val day = start.plusDays((week * 7 + weekday).toLong())
                             val count = events.count { it.first == day.toString() }
+                            val description =
+                                pluralStringResource(
+                                    R.plurals.app_day_events,
+                                    count,
+                                    day.toString(),
+                                    count,
+                                )
                             // Stock text buttons keep calendar cells operable with TalkBack and
                             // large fonts.
                             TextButton(
                                 onClick = { selected = day.toString() },
                                 modifier =
                                     Modifier.weight(1f).semantics {
-                                        contentDescription = "$day, $count events"
+                                        contentDescription = description
                                     },
                                 contentPadding = PaddingValues(0.dp),
                                 colors =
@@ -270,7 +288,7 @@ internal fun ApplicationCalendar(rows: List<Application>, open: (Application) ->
             )
         }
         val dayEvents = events.filter { it.first == selected }
-        if (dayEvents.isEmpty()) item { Text("No interviews or follow-up deadlines this day.") }
+        if (dayEvents.isEmpty()) item { Text(stringResource(R.string.app_no_events_day)) }
         items(dayEvents) { (_, app, title) ->
             OutlinedCard(onClick = { open(app) }, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
@@ -280,7 +298,7 @@ internal fun ApplicationCalendar(rows: List<Application>, open: (Application) ->
                 }
             }
         }
-        item { Text("Upcoming", style = MaterialTheme.typography.titleMedium) }
+        item { Text(stringResource(R.string.app_upcoming), style = MaterialTheme.typography.titleMedium) }
         items(events.filter { it.first >= LocalDate.now().toString() }.take(20)) { (day, app, title)
             ->
             ListItem(
@@ -294,7 +312,7 @@ internal fun ApplicationCalendar(rows: List<Application>, open: (Application) ->
                             open(app)
                         }
                     ) {
-                        Text("Open")
+                        Text(stringResource(R.string.app_open))
                     }
                 },
             )
@@ -319,30 +337,45 @@ internal fun InsightsView(model: ApplicationsModel, rows: List<Application>) {
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item {
-            Text("How far applications get", style = MaterialTheme.typography.titleLarge)
             Text(
-                "Includes closed applications and furthest recorded stages.",
+                stringResource(R.string.app_insights_title),
+                style = MaterialTheme.typography.titleLarge,
+            )
+            Text(
+                stringResource(R.string.app_insights_note),
                 style = MaterialTheme.typography.bodySmall,
             )
         }
         items(insights.reached) { (stage, count) ->
-            MetricBar(stage.replaceFirstChar { it.uppercase() }, count, insights.sent.size)
+            MetricBar(keyLabel(stage), count, insights.sent.size)
         }
         item {
             ElevatedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        "${insights.responseRate}% heard back",
+                        stringResource(R.string.app_heard_back, insights.responseRate),
                         style = MaterialTheme.typography.headlineSmall,
                     )
-                    Text("${insights.medianDays?.let { "$it days" } ?: "—"} median to first reply")
-                    Text("${insights.sent.size} sent · ${insights.replied.size} replies")
+                    val median =
+                        insights.medianDays?.let { stringResource(R.string.app_days, "$it") }
+                            ?: "—"
+                    Text(stringResource(R.string.app_median_reply, median))
+                    Text(
+                        stringResource(
+                            R.string.app_sent_replies,
+                            insights.sent.size,
+                            insights.replied.size,
+                        )
+                    )
                 }
             }
         }
         item {
-            Text("Tailored vs. base resume", style = MaterialTheme.typography.titleMedium)
-            if (documents == null) Text("Document comparison unavailable offline.")
+            Text(
+                stringResource(R.string.app_tailored_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            if (documents == null) Text(stringResource(R.string.app_comparison_offline))
             else {
                 val tailored =
                     documents.orEmpty().associate {
@@ -356,41 +389,47 @@ internal fun InsightsView(model: ApplicationsModel, rows: List<Application>) {
                         }
                     }
                 Text(
-                    "${groups[0].count { it.replyAt() != null }} of ${groups[0].size} tailored applications got a reply; ${groups[1].count { it.replyAt() != null }} of ${groups[1].size} sent with another resume."
+                    stringResource(
+                        R.string.app_tailored_summary,
+                        groups[0].count { it.replyAt() != null },
+                        groups[0].size,
+                        groups[1].count { it.replyAt() != null },
+                        groups[1].size,
+                    )
                 )
                 if (groups.sumOf { it.size } < 10)
                     Text(
-                        "Small numbers; interpret cautiously.",
+                        stringResource(R.string.app_small_numbers),
                         style = MaterialTheme.typography.bodySmall,
                     )
             }
         }
-        item { Text("Active pipeline", style = MaterialTheme.typography.titleMedium) }
+        item { Text(stringResource(R.string.app_active_pipeline), style = MaterialTheme.typography.titleMedium) }
         val active = rows.count { it.status != "closed" }
         items(Stages.pipeline) { stage ->
             val count = rows.count { it.status == stage }
-            MetricBar(stage, count, active)
+            MetricBar(keyLabel(stage).lowercase(), count, active)
         }
         item {
             Text(
-                "${rows.count { it.status == "closed" }} closed",
+                stringResource(R.string.app_closed_count, rows.count { it.status == "closed" }),
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
         item {
             Text(
-                "Applications sent per week · last 8 weeks",
+                stringResource(R.string.app_weekly),
                 style = MaterialTheme.typography.titleMedium,
             )
         }
         val weeks = insights.weeks()
         val maximum = weeks.maxOfOrNull { it.second } ?: 1
         items(weeks) { (week, count) -> MetricBar(week, count, maximum) }
-        item { Text("Where applications come from", style = MaterialTheme.typography.titleMedium) }
+        item { Text(stringResource(R.string.app_sources_title), style = MaterialTheme.typography.titleMedium) }
         items(insights.sources) { (source, count) -> MetricBar(source, count, rows.size) }
         item {
             Button(onClick = { shareApplications(context, rows, "png", model) }) {
-                Text("Share pipeline image")
+                Text(stringResource(R.string.app_share_image))
             }
         }
     }

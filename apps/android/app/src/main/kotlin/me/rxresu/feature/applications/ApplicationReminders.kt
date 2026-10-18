@@ -120,7 +120,7 @@ class ApplicationReminderWorker(context: Context, params: WorkerParameters) :
         manager.createNotificationChannel(
             NotificationChannel(
                 "applications",
-                "Application reminders",
+                app.getString(R.string.app_reminder_channel),
                 NotificationManager.IMPORTANCE_DEFAULT,
             )
         )
@@ -139,7 +139,7 @@ class ApplicationReminderWorker(context: Context, params: WorkerParameters) :
                 .setSmallIcon(R.drawable.ic_work)
                 .setContentTitle("${row.company} · ${row.role}")
                 .setContentText(
-                    "${if (event == null) "Follow up" else event.text("kind") + " interview"} · ${dateLabel(at.orEmpty())}"
+                    "${if (event == null) app.getString(R.string.app_follow_up) else app.getString(R.string.app_interview_kind, event.text("kind"))} · ${dateLabel(at.orEmpty())}"
                 )
                 .setContentIntent(pending)
                 .setOnlyAlertOnce(true)

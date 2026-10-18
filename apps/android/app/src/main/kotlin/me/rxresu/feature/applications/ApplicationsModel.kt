@@ -1,7 +1,10 @@
 package me.rxresu.feature.applications
 
+import android.content.res.Resources
+import androidx.annotation.StringRes
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
+import me.rxresu.R
 import me.rxresu.core.ApiError
 import me.rxresu.core.applications.*
 
@@ -23,6 +26,7 @@ internal data class ApplicationsState(
 internal class ApplicationsModel(
     val repository: ApplicationsRepository,
     private val scope: CoroutineScope,
+    private val resources: Resources,
 ) {
     val state = MutableStateFlow(ApplicationsState())
 
@@ -55,7 +59,7 @@ internal class ApplicationsModel(
             state.value =
                 state.value.copy(
                     offline = true,
-                    message = "Could not refresh. Cached applications remain available.",
+                    message = string(R.string.app_refresh_failed),
                 )
         } finally {
             state.value = state.value.copy(loading = false)
@@ -66,7 +70,11 @@ internal class ApplicationsModel(
         state.value = state.value.copy(message = value)
     }
 
-    fun run(success: String = "Saved", done: () -> Unit = {}, action: suspend () -> Unit) {
+    fun message(@StringRes id: Int) = message(string(id))
+
+    fun string(@StringRes id: Int, vararg args: Any): String = resources.getString(id, *args)
+
+    fun run(@StringRes success: Int = R.string.app_saved, done: () -> Unit = {}, action: suspend () -> Unit) {
         if (state.value.busy) return
         scope.launch {
             state.value = state.value.copy(busy = true, message = null)
@@ -74,17 +82,17 @@ internal class ApplicationsModel(
                 action()
                 refreshNow()
                 done()
-                if (!state.value.offline) message(success)
+                if (!state.value.offline) message(string(success))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 message(
                     when (e) {
-                        is IllegalArgumentException -> e.message ?: "Check the entered values."
+                        is IllegalArgumentException -> e.message ?: string(R.string.app_error_check_values)
                         is ApiError.Offline ->
-                            "Connection lost. Refresh before retrying to check whether the change saved."
-                        is ApiError -> e.message ?: "Could not save. Try again."
-                        else -> "Could not complete the action. Refresh before retrying."
+                            string(R.string.app_error_offline)
+                        is ApiError -> e.message ?: string(R.string.app_error_save)
+                        else -> string(R.string.app_error_generic)
                     }
                 )
             } finally {
