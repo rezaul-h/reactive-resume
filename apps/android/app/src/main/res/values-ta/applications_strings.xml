@@ -12,7 +12,7 @@
     <string name="app_key_interview">நேர்காணல்</string>
     <string name="app_key_offer">சலுகை</string>
     <string name="app_key_closed">மூடப்பட்டது</string>
-    <string name="app_key_accepted">ஏற்றுக்கொள்ளப்பட்டது</string>
+    <string name="app_key_accepted">ஏற்றுக்கொண்ட சலுகை</string>
     <string name="app_key_not_selected">தேர்வாகவில்லை</string>
     <string name="app_key_withdrew">திரும்பப் பெற்றது</string>
     <string name="app_key_accepted_other">வேறொன்றை ஏற்றது</string>

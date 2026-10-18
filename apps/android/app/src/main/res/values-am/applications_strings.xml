@@ -12,7 +12,7 @@
     <string name="app_key_interview">ቃለ መጠይቅ</string>
     <string name="app_key_offer">የሥራ ቅናሽ</string>
     <string name="app_key_closed">ዝግ</string>
-    <string name="app_key_accepted">ተቀባይነት አግኝቷል</string>
+    <string name="app_key_accepted">ቅናሹን ተቀብሏል</string>
     <string name="app_key_not_selected">አልተመረጠም</string>
     <string name="app_key_withdrew">ራሴን አገለልኩ</string>
     <string name="app_key_accepted_other">ሌላ ተቀብያለሁ</string>

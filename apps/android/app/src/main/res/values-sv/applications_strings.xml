@@ -12,7 +12,7 @@
     <string name="app_key_interview">Intervju</string>
     <string name="app_key_offer">Erbjudande</string>
     <string name="app_key_closed">Avslutad</string>
-    <string name="app_key_accepted">Accepterad</string>
+    <string name="app_key_accepted">Accepterat erbjudande</string>
     <string name="app_key_not_selected">Ej vald</string>
     <string name="app_key_withdrew">Drog tillbaka</string>
     <string name="app_key_accepted_other">Tackade ja till annat</string>

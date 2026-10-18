@@ -12,7 +12,7 @@
     <string name="app_key_interview">면접</string>
     <string name="app_key_offer">오퍼</string>
     <string name="app_key_closed">종료됨</string>
-    <string name="app_key_accepted">수락됨</string>
+    <string name="app_key_accepted">오퍼 수락함</string>
     <string name="app_key_not_selected">불합격</string>
     <string name="app_key_withdrew">지원 철회</string>
     <string name="app_key_accepted_other">다른 곳 수락</string>

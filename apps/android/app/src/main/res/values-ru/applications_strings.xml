@@ -12,7 +12,7 @@
     <string name="app_key_interview">Собеседование</string>
     <string name="app_key_offer">Предложение</string>
     <string name="app_key_closed">Закрыто</string>
-    <string name="app_key_accepted">Принято</string>
+    <string name="app_key_accepted">Предложение принято</string>
     <string name="app_key_not_selected">Не выбрали</string>
     <string name="app_key_withdrew">Отозвал(а)</string>
     <string name="app_key_accepted_other">Принял(а) другое</string>

@@ -19,11 +19,12 @@
     <string name="app_key_interview">Interview</string>
     <string name="app_key_offer">Offer</string>
     <string name="app_key_closed">Closed</string>
-    <string name="app_key_accepted">Accepted</string>
-    <string name="app_key_not_selected">Not-selected</string>
-    <string name="app_key_withdrew">Withdrew</string>
-    <string name="app_key_accepted_other">Accepted-other</string>
-    <string name="app_key_no_response">No-response</string>
+    <!-- Close reasons for a job application, as on the web: why it ended. -->
+    <string name="app_key_accepted">Accepted offer</string>
+    <string name="app_key_not_selected">Not selected</string>
+    <string name="app_key_withdrew">I withdrew</string>
+    <string name="app_key_accepted_other">Accepted another offer</string>
+    <string name="app_key_no_response">No response</string>
     <string name="app_key_technical">Technical</string>
     <string name="app_key_behavioral">Behavioral</string>
     <string name="app_key_onsite">Onsite</string>

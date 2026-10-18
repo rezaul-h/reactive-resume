@@ -12,7 +12,7 @@
     <string name="app_key_interview">Interjú</string>
     <string name="app_key_offer">Ajánlat</string>
     <string name="app_key_closed">Lezárva</string>
-    <string name="app_key_accepted">Elfogadva</string>
+    <string name="app_key_accepted">Elfogadott ajánlat</string>
     <string name="app_key_not_selected">Nem választották ki</string>
     <string name="app_key_withdrew">Visszalépett</string>
     <string name="app_key_accepted_other">Máshol fogadta el</string>

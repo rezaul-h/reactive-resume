@@ -12,7 +12,7 @@
     <string name="app_key_interview">Intervyu bosqichi</string>
     <string name="app_key_offer">Taklif bosqichi</string>
     <string name="app_key_closed">Yopiq</string>
-    <string name="app_key_accepted">Qabul qilingan</string>
+    <string name="app_key_accepted">Taklif qabul qilindi</string>
     <string name="app_key_not_selected">Tanlanmadi</string>
     <string name="app_key_withdrew">Voz kechildi</string>
     <string name="app_key_accepted_other">Boshqa taklifni qabul qildi</string>

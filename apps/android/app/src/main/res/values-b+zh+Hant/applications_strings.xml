@@ -12,7 +12,7 @@
     <string name="app_key_interview">面試</string>
     <string name="app_key_offer">錄取</string>
     <string name="app_key_closed">已結束</string>
-    <string name="app_key_accepted">已接受</string>
+    <string name="app_key_accepted">已接受錄取</string>
     <string name="app_key_not_selected">未錄取</string>
     <string name="app_key_withdrew">已撤回</string>
     <string name="app_key_accepted_other">已接受其他職位</string>

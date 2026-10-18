@@ -12,7 +12,7 @@
     <string name="app_key_interview">การสัมภาษณ์</string>
     <string name="app_key_offer">ข้อเสนอ</string>
     <string name="app_key_closed">ปิดแล้ว</string>
-    <string name="app_key_accepted">ตอบรับแล้ว</string>
+    <string name="app_key_accepted">ข้อเสนอที่ตอบรับแล้ว</string>
     <string name="app_key_not_selected">ไม่ผ่านการคัดเลือก</string>
     <string name="app_key_withdrew">ถอนตัว</string>
     <string name="app_key_accepted_other">รับงานอื่นแล้ว</string>

@@ -12,7 +12,7 @@
     <string name="app_key_interview">Wawancara</string>
     <string name="app_key_offer">Penawaran</string>
     <string name="app_key_closed">Ditutup</string>
-    <string name="app_key_accepted">Diterima</string>
+    <string name="app_key_accepted">Penawaran diterima</string>
     <string name="app_key_not_selected">Tidak terpilih</string>
     <string name="app_key_withdrew">Mengundurkan diri</string>
     <string name="app_key_accepted_other">Menerima tawaran lain</string>

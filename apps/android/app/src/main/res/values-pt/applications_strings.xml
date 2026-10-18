@@ -12,7 +12,7 @@
     <string name="app_key_interview">Entrevista</string>
     <string name="app_key_offer">Oferta</string>
     <string name="app_key_closed">Encerrada</string>
-    <string name="app_key_accepted">Aceite</string>
+    <string name="app_key_accepted">Oferta aceite</string>
     <string name="app_key_not_selected">Não selecionado</string>
     <string name="app_key_withdrew">Desistiu</string>
     <string name="app_key_accepted_other">Aceitou outra</string>

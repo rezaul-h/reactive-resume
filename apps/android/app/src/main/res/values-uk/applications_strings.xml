@@ -12,7 +12,7 @@
     <string name="app_key_interview">Співбесіда</string>
     <string name="app_key_offer">Пропозиція</string>
     <string name="app_key_closed">Закрито</string>
-    <string name="app_key_accepted">Прийнято</string>
+    <string name="app_key_accepted">Пропозицію прийнято</string>
     <string name="app_key_not_selected">Не вибрано</string>
     <string name="app_key_withdrew">Відкликано</string>
     <string name="app_key_accepted_other">Прийнято іншу</string>

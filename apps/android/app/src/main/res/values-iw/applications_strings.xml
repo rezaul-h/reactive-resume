@@ -12,7 +12,7 @@
     <string name="app_key_interview">ראיון</string>
     <string name="app_key_offer">הצעה</string>
     <string name="app_key_closed">סגור</string>
-    <string name="app_key_accepted">התקבל</string>
+    <string name="app_key_accepted">הצעה התקבלה</string>
     <string name="app_key_not_selected">לא נבחר</string>
     <string name="app_key_withdrew">נסוג</string>
     <string name="app_key_accepted_other">קיבל הצעה אחרת</string>

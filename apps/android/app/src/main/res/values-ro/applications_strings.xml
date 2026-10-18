@@ -12,7 +12,7 @@
     <string name="app_key_interview">Interviu</string>
     <string name="app_key_offer">Ofertă</string>
     <string name="app_key_closed">Închis</string>
-    <string name="app_key_accepted">Acceptat</string>
+    <string name="app_key_accepted">Ofertă acceptată</string>
     <string name="app_key_not_selected">Neselectat</string>
     <string name="app_key_withdrew">Retras</string>
     <string name="app_key_accepted_other">Am acceptat altă ofertă</string>

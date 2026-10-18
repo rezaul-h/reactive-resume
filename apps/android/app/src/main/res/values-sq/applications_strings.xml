@@ -12,7 +12,7 @@
     <string name="app_key_interview">Intervistë</string>
     <string name="app_key_offer">Ofertë</string>
     <string name="app_key_closed">Mbyllur</string>
-    <string name="app_key_accepted">Pranuar</string>
+    <string name="app_key_accepted">Ofertë e pranuar</string>
     <string name="app_key_not_selected">Jo i përzgjedhur</string>
     <string name="app_key_withdrew">U tërhoq</string>
     <string name="app_key_accepted_other">Pranoi tjetër</string>

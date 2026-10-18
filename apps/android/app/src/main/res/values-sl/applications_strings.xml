@@ -12,7 +12,7 @@
     <string name="app_key_interview">Intervju</string>
     <string name="app_key_offer">Ponudba</string>
     <string name="app_key_closed">Zaprto</string>
-    <string name="app_key_accepted">Sprejeto</string>
+    <string name="app_key_accepted">Sprejeta ponudba</string>
     <string name="app_key_not_selected">Niste izbrani</string>
     <string name="app_key_withdrew">Umaknjeno</string>
     <string name="app_key_accepted_other">Sprejeto drugje</string>

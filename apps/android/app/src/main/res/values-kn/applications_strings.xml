@@ -12,7 +12,7 @@
     <string name="app_key_interview">ಸಂದರ್ಶನ</string>
     <string name="app_key_offer">ಆಫರ್</string>
     <string name="app_key_closed">ಮುಚ್ಚಲಾಗಿದೆ</string>
-    <string name="app_key_accepted">ಸ್ವೀಕರಿಸಲಾಗಿದೆ</string>
+    <string name="app_key_accepted">ಸ್ವೀಕರಿಸಿದ ಆಫರ್</string>
     <string name="app_key_not_selected">ಆಯ್ಕೆಯಾಗಿಲ್ಲ</string>
     <string name="app_key_withdrew">ಹಿಂಪಡೆಯಲಾಗಿದೆ</string>
     <string name="app_key_accepted_other">ಬೇರೆಯದನ್ನು ಸ್ವೀಕರಿಸಲಾಗಿದೆ</string>

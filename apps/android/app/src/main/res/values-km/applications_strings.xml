@@ -12,7 +12,7 @@
     <string name="app_key_interview">សម្ភាសន៍</string>
     <string name="app_key_offer">ផ្តល់ការងារ</string>
     <string name="app_key_closed">បានបិទ</string>
-    <string name="app_key_accepted">បានទទួលយក</string>
+    <string name="app_key_accepted">បានទទួលយកការផ្តល់ការងារ</string>
     <string name="app_key_not_selected">មិនត្រូវបានជ្រើសរើស</string>
     <string name="app_key_withdrew">បានដកខ្លួន</string>
     <string name="app_key_accepted_other">ទទួលការងារផ្សេង</string>

@@ -12,7 +12,7 @@
     <string name="app_key_interview">मुलाखत</string>
     <string name="app_key_offer">ऑफर</string>
     <string name="app_key_closed">बंद</string>
-    <string name="app_key_accepted">स्वीकारले</string>
+    <string name="app_key_accepted">स्वीकारलेली ऑफर</string>
     <string name="app_key_not_selected">निवड झाली नाही</string>
     <string name="app_key_withdrew">माघार घेतली</string>
     <string name="app_key_accepted_other">दुसरीकडे स्वीकारले</string>

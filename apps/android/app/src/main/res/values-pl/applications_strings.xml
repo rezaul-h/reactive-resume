@@ -12,7 +12,7 @@
     <string name="app_key_interview">Rozmowa kwalifikacyjna</string>
     <string name="app_key_offer">Oferta</string>
     <string name="app_key_closed">Zamknięte</string>
-    <string name="app_key_accepted">Przyjęto</string>
+    <string name="app_key_accepted">Przyjęta oferta</string>
     <string name="app_key_not_selected">Nie wybrano</string>
     <string name="app_key_withdrew">Wycofano</string>
     <string name="app_key_accepted_other">Przyjęto inną ofertę</string>

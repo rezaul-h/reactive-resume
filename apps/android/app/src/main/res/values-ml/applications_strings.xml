@@ -12,7 +12,7 @@
     <string name="app_key_interview">അഭിമുഖം</string>
     <string name="app_key_offer">ഓഫർ</string>
     <string name="app_key_closed">അടച്ചു</string>
-    <string name="app_key_accepted">സ്വീകരിച്ചു</string>
+    <string name="app_key_accepted">ഓഫർ സ്വീകരിച്ചു</string>
     <string name="app_key_not_selected">തിരഞ്ഞെടുത്തില്ല</string>
     <string name="app_key_withdrew">പിൻവലിച്ചു</string>
     <string name="app_key_accepted_other">മറ്റൊന്ന് സ്വീകരിച്ചു</string>

@@ -12,7 +12,7 @@
     <string name="app_key_interview">Intervija</string>
     <string name="app_key_offer">Piedāvājums</string>
     <string name="app_key_closed">Slēgts</string>
-    <string name="app_key_accepted">Pieņemts</string>
+    <string name="app_key_accepted">Pieņemts piedāvājums</string>
     <string name="app_key_not_selected">Nav atlasīts</string>
     <string name="app_key_withdrew">Atsaukts</string>
     <string name="app_key_accepted_other">Pieņemts cits</string>

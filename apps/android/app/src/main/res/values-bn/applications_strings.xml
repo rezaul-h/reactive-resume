@@ -12,7 +12,7 @@
     <string name="app_key_interview">ইন্টারভিউ</string>
     <string name="app_key_offer">অফার</string>
     <string name="app_key_closed">বন্ধ</string>
-    <string name="app_key_accepted">গৃহীত</string>
+    <string name="app_key_accepted">গৃহীত অফার</string>
     <string name="app_key_not_selected">নির্বাচিত হয়নি</string>
     <string name="app_key_withdrew">প্রত্যাহার করেছেন</string>
     <string name="app_key_accepted_other">অন্যত্র গ্রহণ করেছেন</string>

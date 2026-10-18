@@ -12,7 +12,7 @@
     <string name="app_key_interview">面试</string>
     <string name="app_key_offer">录用</string>
     <string name="app_key_closed">已结束</string>
-    <string name="app_key_accepted">已接受</string>
+    <string name="app_key_accepted">已接受录用</string>
     <string name="app_key_not_selected">未录用</string>
     <string name="app_key_withdrew">已撤回</string>
     <string name="app_key_accepted_other">已接受其他职位</string>

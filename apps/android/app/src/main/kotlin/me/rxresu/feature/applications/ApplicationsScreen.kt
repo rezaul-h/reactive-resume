@@ -581,7 +581,7 @@ internal fun nextStepText(application: Application): String {
     val days = step.days.toInt()
     return when (step.kind) {
         "closed" ->
-            application.text("closedReason").ifBlank { stringResource(R.string.app_key_closed) }
+            application.text("closedReason").ifBlank { "closed" }.let { keyLabel(it) }
         "not-applied" -> stringResource(R.string.app_not_applied)
         "interview" ->
             "${stringResource(R.string.app_interview_kind, keyLabel(step.note))} · ${dateLabel(step.at.toString())}"

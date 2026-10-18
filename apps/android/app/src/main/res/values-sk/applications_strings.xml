@@ -12,7 +12,7 @@
     <string name="app_key_interview">Pohovor</string>
     <string name="app_key_offer">Ponuka</string>
     <string name="app_key_closed">Uzavreté</string>
-    <string name="app_key_accepted">Prijaté</string>
+    <string name="app_key_accepted">Prijatá ponuka</string>
     <string name="app_key_not_selected">Nevybraté</string>
     <string name="app_key_withdrew">Odstúpené</string>
     <string name="app_key_accepted_other">Prijaté inde</string>

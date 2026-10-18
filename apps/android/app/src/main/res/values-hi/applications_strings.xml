@@ -12,7 +12,7 @@
     <string name="app_key_interview">साक्षात्कार</string>
     <string name="app_key_offer">ऑफ़र</string>
     <string name="app_key_closed">बंद किया हुआ</string>
-    <string name="app_key_accepted">स्वीकृत</string>
+    <string name="app_key_accepted">ऑफ़र स्वीकार किया</string>
     <string name="app_key_not_selected">चयन नहीं हुआ</string>
     <string name="app_key_withdrew">वापस लिया</string>
     <string name="app_key_accepted_other">कहीं और स्वीकार किया</string>

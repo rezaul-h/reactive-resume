@@ -12,7 +12,7 @@
     <string name="app_key_interview">Interview</string>
     <string name="app_key_offer">Angebot</string>
     <string name="app_key_closed">Abgeschlossen</string>
-    <string name="app_key_accepted">Akzeptiert</string>
+    <string name="app_key_accepted">Angebot angenommen</string>
     <string name="app_key_not_selected">Nicht ausgewählt</string>
     <string name="app_key_withdrew">Zurückgezogen</string>
     <string name="app_key_accepted_other">Anderes angenommen</string>

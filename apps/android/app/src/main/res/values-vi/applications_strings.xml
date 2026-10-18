@@ -12,7 +12,7 @@
     <string name="app_key_interview">Phỏng vấn</string>
     <string name="app_key_offer">Lời mời làm việc</string>
     <string name="app_key_closed">Đã đóng</string>
-    <string name="app_key_accepted">Đã chấp nhận</string>
+    <string name="app_key_accepted">Đã nhận lời đề nghị</string>
     <string name="app_key_not_selected">Không được chọn</string>
     <string name="app_key_withdrew">Đã rút</string>
     <string name="app_key_accepted_other">Nhận việc khác</string>

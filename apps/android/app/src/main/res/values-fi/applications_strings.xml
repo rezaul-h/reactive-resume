@@ -12,7 +12,7 @@
     <string name="app_key_interview">Haastattelu</string>
     <string name="app_key_offer">Tarjous</string>
     <string name="app_key_closed">Suljettu</string>
-    <string name="app_key_accepted">Hyväksytty</string>
+    <string name="app_key_accepted">Hyväksytty tarjous</string>
     <string name="app_key_not_selected">Ei valittu</string>
     <string name="app_key_withdrew">Vetäytyi</string>
     <string name="app_key_accepted_other">Hyväksyi toisen</string>

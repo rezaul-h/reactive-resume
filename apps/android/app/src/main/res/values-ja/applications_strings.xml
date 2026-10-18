@@ -12,7 +12,7 @@
     <string name="app_key_interview">面接</string>
     <string name="app_key_offer">内定</string>
     <string name="app_key_closed">終了</string>
-    <string name="app_key_accepted">承諾</string>
+    <string name="app_key_accepted">内定を承諾</string>
     <string name="app_key_not_selected">不採用</string>
     <string name="app_key_withdrew">辞退</string>
     <string name="app_key_accepted_other">他社に決定</string>

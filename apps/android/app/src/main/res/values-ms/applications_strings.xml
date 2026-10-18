@@ -12,7 +12,7 @@
     <string name="app_key_interview">Temu duga</string>
     <string name="app_key_offer">Tawaran</string>
     <string name="app_key_closed">Ditutup</string>
-    <string name="app_key_accepted">Diterima</string>
+    <string name="app_key_accepted">Tawaran diterima</string>
     <string name="app_key_not_selected">Tidak dipilih</string>
     <string name="app_key_withdrew">Menarik diri</string>
     <string name="app_key_accepted_other">Menerima tawaran lain</string>

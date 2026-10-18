@@ -12,7 +12,7 @@
     <string name="app_key_interview">Darbo pokalbis</string>
     <string name="app_key_offer">Pasiūlymas</string>
     <string name="app_key_closed">Uždaryta</string>
-    <string name="app_key_accepted">Priimta</string>
+    <string name="app_key_accepted">Priimtas pasiūlymas</string>
     <string name="app_key_not_selected">Neatrinkta</string>
     <string name="app_key_withdrew">Atsiimta</string>
     <string name="app_key_accepted_other">Priimtas kitas pasiūlymas</string>

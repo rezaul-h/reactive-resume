@@ -12,7 +12,7 @@
     <string name="app_key_interview">مصاحبه</string>
     <string name="app_key_offer">پیشنهاد</string>
     <string name="app_key_closed">بسته‌شده</string>
-    <string name="app_key_accepted">پذیرفته شد</string>
+    <string name="app_key_accepted">پیشنهاد پذیرفته‌شده</string>
     <string name="app_key_not_selected">انتخاب‌نشده</string>
     <string name="app_key_withdrew">انصراف‌داده</string>
     <string name="app_key_accepted_other">پذیرش پیشنهاد دیگر</string>

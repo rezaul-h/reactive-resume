@@ -12,7 +12,7 @@
     <string name="app_key_interview">Pohovor</string>
     <string name="app_key_offer">Nabídka</string>
     <string name="app_key_closed">Uzavřeno</string>
-    <string name="app_key_accepted">Přijato</string>
+    <string name="app_key_accepted">Přijatá nabídka</string>
     <string name="app_key_not_selected">Nevybráno</string>
     <string name="app_key_withdrew">Odstoupeno</string>
     <string name="app_key_accepted_other">Přijata jiná nabídka</string>

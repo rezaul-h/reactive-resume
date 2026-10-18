@@ -12,7 +12,7 @@
     <string name="app_key_interview">مقابلة</string>
     <string name="app_key_offer">عرض وظيفي</string>
     <string name="app_key_closed">مغلق</string>
-    <string name="app_key_accepted">مقبول</string>
+    <string name="app_key_accepted">قبلت العرض</string>
     <string name="app_key_not_selected">لم يتم الاختيار</string>
     <string name="app_key_withdrew">انسحاب</string>
     <string name="app_key_accepted_other">قبول عرض آخر</string>

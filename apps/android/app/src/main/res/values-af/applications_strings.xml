@@ -12,7 +12,7 @@
     <string name="app_key_interview">Onderhoud</string>
     <string name="app_key_offer">Aanbod</string>
     <string name="app_key_closed">Gesluit</string>
-    <string name="app_key_accepted">Aanvaar</string>
+    <string name="app_key_accepted">Aanbod aanvaar</string>
     <string name="app_key_not_selected">Nie gekies nie</string>
     <string name="app_key_withdrew">Onttrek</string>
     <string name="app_key_accepted_other">Ander aanvaar</string>

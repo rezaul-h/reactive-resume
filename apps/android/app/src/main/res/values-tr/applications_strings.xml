@@ -12,7 +12,7 @@
     <string name="app_key_interview">Görüşme</string>
     <string name="app_key_offer">Teklif</string>
     <string name="app_key_closed">Kapalı</string>
-    <string name="app_key_accepted">Kabul edildi</string>
+    <string name="app_key_accepted">Kabul edilen teklif</string>
     <string name="app_key_not_selected">Seçilmedi</string>
     <string name="app_key_withdrew">Geri çekildi</string>
     <string name="app_key_accepted_other">Başka teklif kabul edildi</string>
