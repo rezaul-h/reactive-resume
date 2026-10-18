@@ -131,11 +131,14 @@ fun PublicResumeScreen(
     }
 
     val setBlocked: (Boolean) -> Unit = { value ->
-        try {
-            safety.block(username, value)
-            blocked = value
-        } catch (_: Exception) {
-            scope.launch { snackbar.showSnackbar(blockFailed) }
+        scope.launch {
+            try {
+                safety.block(username, value)
+                blocked = value
+            } catch (error: Exception) {
+                if (error is kotlinx.coroutines.CancellationException) throw error
+                snackbar.showSnackbar(blockFailed)
+            }
         }
     }
 

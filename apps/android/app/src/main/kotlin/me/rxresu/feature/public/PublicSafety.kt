@@ -15,6 +15,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import me.rxresu.R
+import me.rxresu.app
 import me.rxresu.core.DiscoverApi
 
 /**
@@ -23,31 +24,28 @@ import me.rxresu.core.DiscoverApi
  */
 interface PublicSafetyActions {
     /** Throws when the device setting can't be read; callers show that instead of the resume. */
-    fun isBlocked(author: String): Boolean
+    suspend fun isBlocked(author: String): Boolean
 
-    fun block(author: String, blocked: Boolean)
+    suspend fun block(author: String, blocked: Boolean)
 
     suspend fun report(reason: String, content: String, note: String)
 }
 
 /**
- * Device-only blocks scoped to account and server (old app `safety.ts`); reports go to the server's
- * private `POST /ai/content-reports` queue as `public-resume`.
+ * Blocks live in the account's [me.rxresu.core.safety.BlockedAuthors] store, the one Settings →
+ * Blocked authors lists and sign-out clears; reports go to the server's private
+ * `POST /ai/content-reports` queue as `public-resume`.
  */
 class LocalPublicSafety(context: Context, private val api: DiscoverApi) : PublicSafetyActions {
-    private val prefs = context.getSharedPreferences("public-resume-blocks", Context.MODE_PRIVATE)
+    private val blocks = context.app.blockedAuthors
 
-    /** Null when signed out: blocks belong to an account, so there is nothing to read. */
-    private fun key(author: String) = api.owner?.let { "${it.storageKey}:${author.lowercase()}" }
+    /** Signed out: blocks belong to an account, so nothing is blocked. */
+    override suspend fun isBlocked(author: String) =
+        api.owner?.let { blocks.isBlocked(it, author) } == true
 
-    override fun isBlocked(author: String) =
-        key(author)?.let { prefs.getBoolean(it, false) } == true
-
-    override fun block(author: String, blocked: Boolean) {
-        val key = checkNotNull(key(author)) { "Sign in to block authors." }
-        val saved =
-            prefs.edit().run { if (blocked) putBoolean(key, true) else remove(key) }.commit()
-        check(saved) { "Blocked-author setting not saved." }
+    override suspend fun block(author: String, blocked: Boolean) {
+        val owner = checkNotNull(api.owner) { "Sign in to block authors." }
+        if (blocked) blocks.block(owner, author) else blocks.unblock(owner, author)
     }
 
     override suspend fun report(reason: String, content: String, note: String) =
