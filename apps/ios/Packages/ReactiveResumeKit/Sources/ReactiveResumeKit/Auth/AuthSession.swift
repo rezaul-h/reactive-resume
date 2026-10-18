@@ -314,14 +314,21 @@ public actor AuthSession {
 
 	/// Sends `request` with the bearer token. A 401 refreshes once and retries; a second 401 ends the session.
 	public func send(_ request: URLRequest) async throws -> HTTPResponse {
+		try await authorized { token in
+			let response = try await self.transport(Self.authorized(request, token))
+			return (response, Self.rejectsToken(status: response.status, body: response.data))
+		}
+	}
+
+	/// Runs `perform` with a bearer token. When it reports the token rejected, refreshes once (shared with other
+	/// callers) and runs it again; a second rejection ends the session. Returns the last result either way.
+	public func authorized<Result: Sendable>(
+		_ perform: @Sendable (_ token: String) async throws -> (Result, rejected: Bool)
+	) async throws -> Result {
 		guard let token = await accessToken() else { throw AuthError.signedOut }
 		let account = generation
-		let first = try await transport(Self.authorized(request, token))
-		// `NEED_PASSWORD` and the like are about the resource, not the token.
-		guard first.status == 401, !String(decoding: first.data, as: UTF8.self).contains("NEED_PASSWORD") else {
-			return first
-		}
-		guard account == generation else { return first }
+		let first = try await perform(token)
+		guard first.rejected, account == generation else { return first.0 }
 
 		let retryToken: String?
 		if let current = tokens?.accessToken, current != token {
@@ -331,11 +338,17 @@ public actor AuthSession {
 		}
 		guard account == generation, let retryToken, retryToken != token else {
 			if account == generation { expire() }
-			return first
+			return first.0
 		}
-		let second = try await transport(Self.authorized(request, retryToken))
-		if second.status == 401, account == generation { expire() }
-		return second
+		let second = try await perform(retryToken)
+		if second.rejected, account == generation { expire() }
+		return second.0
+	}
+
+	/// Any 401 is a rejected token except document-password errors (`NEED_PASSWORD` and the like), which are about the
+	/// resource and need input from the person instead.
+	public static func rejectsToken(status: Int, body: Data) -> Bool {
+		status == 401 && !String(decoding: body, as: UTF8.self).contains("NEED_PASSWORD")
 	}
 
 	static func authorized(_ request: URLRequest, _ token: String) -> URLRequest {

@@ -2,15 +2,19 @@ import Observation
 import ReactiveResumeKit
 import SwiftUI
 
-/// The UI's view of `AuthSession`: state, the signed-in user's profile and the server chosen for the next sign-in.
+/// The UI's view of `AuthSession`: state, the signed-in user's profile, their document library and the server chosen
+/// for the next sign-in.
 @MainActor @Observable
 final class SessionModel {
 	private(set) var state: SessionState = .loading
 	private(set) var user: UserInfo?
+	/// The signed-in account's documents; nil while signed out.
+	private(set) var library: DocumentLibrary?
 	/// The server the sign-in screen targets. Becomes current only when a sign-in succeeds.
 	var targetServer = ServerConfig.defaultOrigin
 
 	@ObservationIgnored let auth: AuthSession
+	@ObservationIgnored private var libraryScope: String?
 
 	init(auth: AuthSession = AuthSession()) {
 		self.auth = auth
@@ -18,6 +22,16 @@ final class SessionModel {
 			if ProcessInfo.processInfo.arguments.contains("-demo-account") {
 				state = .signedIn(Account(server: ServerConfig.defaultOrigin, userID: "demo"))
 				user = UserInfo(sub: "demo", name: "Alex Morgan", email: "alex.morgan@example.com", picture: nil)
+				return
+			}
+			// Local testing: a server URL and API key, because the OAuth callback cannot reach a local http server.
+			let environment = ProcessInfo.processInfo.environment
+			if let server = environment["RR_DEBUG_SERVER"].flatMap(ServerConfig.origin(from:)), let key = environment["RR_DEBUG_API_KEY"] {
+				// Scoped by a key prefix, so two test keys never share a cache.
+				let account = Account(server: server, userID: "api-key-\(key.prefix(8))")
+				state = .signedIn(account)
+				user = UserInfo(sub: "api-key", name: "API key", email: nil, picture: nil)
+				openLibrary(account, credential: .apiKey(key))
 				return
 			}
 		#endif
@@ -29,8 +43,22 @@ final class SessionModel {
 		for await next in auth.states {
 			state = next
 			if let server = next.server { targetServer = server }
-			if case .signedIn = next { await loadUser() } else { user = nil }
+			if case let .signedIn(account) = next {
+				openLibrary(account, credential: .session(auth))
+				await loadUser()
+			} else {
+				user = nil
+				library = nil
+				libraryScope = nil
+			}
 		}
+	}
+
+	private func openLibrary(_ account: Account, credential: APICredential) {
+		guard libraryScope != account.scope else { return }
+		libraryScope = account.scope
+		library = try? DocumentLibrary(origin: account.server, scope: account.scope, credential: credential)
+		Task { await library?.start() }
 	}
 
 	private func loadUser() async {
@@ -47,7 +75,17 @@ final class SessionModel {
 		await auth.cancelSignIn()
 	}
 
+	/// Signs out and deletes the account's cached documents.
 	func signOut() async {
+		let scope = libraryScope
+		#if DEBUG
+			if case let .signedIn(account) = state, account.userID.hasPrefix("api-key-") {
+				state = .signedOut(server: account.server)
+				library = nil
+				libraryScope = nil
+			}
+		#endif
 		await auth.signOut()
+		if let scope { DocumentLibrary.removeCache(scope: scope) }
 	}
 }

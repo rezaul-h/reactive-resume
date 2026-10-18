@@ -9,6 +9,9 @@ enum AppTab: Hashable {
 /// Screens pushed onto a tab's `NavigationStack`.
 enum Route: Hashable {
 	case publicResume(username: String, slug: String)
+	/// The builder for a resume or letter; `name` shows while it loads.
+	case document(kind: DocumentSummary.Kind, id: String, name: String)
+	case trash
 	case profile
 	case preferences
 	case licences
@@ -33,6 +36,12 @@ final class Router {
 			return
 		}
 		route(link)
+	}
+
+	/// Opens a document from `tab`'s stack (Documents, or Search).
+	func open(_ document: DocumentSummary, from tab: AppTab = .documents) {
+		let route = Route.document(kind: document.kind, id: document.documentID, name: document.name)
+		if tab == .search { search.append(route) } else { documents.append(route) }
 	}
 
 	func openPending() {

@@ -3,7 +3,7 @@ import Synchronization
 import Testing
 @testable import ReactiveResumeKit
 
-private let origin = "https://resume.example.org"
+let origin = "https://resume.example.org"
 
 private let discovery = Discovery(
 	issuer: "\(origin)/api/auth",
@@ -61,7 +61,7 @@ private let discovery = Discovery(
 }
 
 /// A fake authorization server. Counts registrations and refreshes; the token endpoint answers what `tokenReply` says.
-private final class FakeServer: Sendable {
+final class FakeServer: Sendable {
 	struct Counts { var registrations = 0, refreshes = 0, codeExchanges = 0 }
 	let counts = Mutex(Counts())
 	let rejectNextExchange = Mutex(false)

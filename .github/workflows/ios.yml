@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - "apps/ios/**"
+      - "apps/server/openapi/app.json"
       - ".github/workflows/ios.yml"
   push:
     branches: ["main", "native/rebuild"]
     paths:
       - "apps/ios/**"
+      - "apps/server/openapi/app.json"
       - ".github/workflows/ios.yml"
 
 permissions:
@@ -52,4 +54,5 @@ jobs:
             -scheme ReactiveResume \
             -destination "platform=iOS Simulator,name=$device" \
             -derivedDataPath build \
+            -skipPackagePluginValidation \
             CODE_SIGNING_ALLOWED=NO

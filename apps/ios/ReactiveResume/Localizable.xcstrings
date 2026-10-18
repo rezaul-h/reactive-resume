@@ -1,201 +1,568 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "API Keys": {
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ (copy)" : {
 
     },
-    "About": {
+    "%@ · %lld days left" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld days left"
+          }
+        }
+      }
+    },
+    "%@ · Edited %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · Edited %2$@"
+          }
+        }
+      }
+    },
+    "%lld Selected" : {
+
+    },
+    "API Keys" : {
+
+    },
+    "About" : {
+
+    },
+    "Add Tag" : {
+
+    },
+    "All" : {
+
+    },
+    "Applications" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Career" : {
+
+    },
+    "Checking %@…" : {
+
+    },
+    "Choose another Reactive Resume server" : {
+
+    },
+    "Choose your theme, language and defaults here in a later update." : {
+
+    },
+    "Clear Filters" : {
+
+    },
+    "Clear Search and Filters" : {
+
+    },
+    "Continue as Guest" : {
+
+    },
+    "Continue in Browser" : {
+
+    },
+    "Copy Public Link" : {
+
+    },
+    "Copy a Resume for a Job" : {
+
+    },
+    "Copy for a Job" : {
+
+    },
+    "Copy for a Job…" : {
+
+    },
+    "Couldn’t Load Documents" : {
+
+    },
+    "Couldn’t Load Trash" : {
+
+    },
+    "Couldn’t reach the AI provider. Try again in a moment." : {
+
+    },
+    "Couldn’t reach the server. Check your connection and try again." : {
+
+    },
+    "Couldn’t refresh" : {
+
+    },
+    "Couldn’t restore “%@”" : {
+
+    },
+    "Create Copy" : {
+
+    },
+    "Created" : {
+
+    },
+    "Delete Account" : {
+
+    },
+    "Delete Now" : {
+
+    },
+    "Delete Now…" : {
+
+    },
+    "Delete “%@” now?" : {
+
+    },
+    "Deleted “%@”" : {
+
+    },
+    "Deselect All" : {
+
+    },
+    "Documents" : {
+
+    },
+    "Done" : {
+
+    },
+    "Duplicate" : {
+
+    },
+    "Duplicated" : {
+
+    },
+    "Edit your name, username, picture and locale here in a later update." : {
+
+    },
+    "Email" : {
+
+    },
+    "Enter an address like resume.example.org." : {
+
+    },
+    "Enter the address you open Reactive Resume at in a browser. The app checks that the server allows app sign-in." : {
+
+    },
+    "Filter" : {
+
+    },
+    "Find resumes and cover letters by title, tag or application." : {
+
+    },
+    "For" : {
+
+    },
+    "Go" : {
+
+    },
+    "Import a Resume" : {
+
+    },
+    "Import the resume you have, or start a new one." : {
+
+    },
+    "Importing %@…" : {
+
+    },
+    "It will be deleted for good and can’t be restored." : {
+
+    },
+    "Items are deleted permanently after 30 days." : {
+
+    },
+    "Items you move here stay for 30 days." : {
+
+    },
+    "Job" : {
+
+    },
+    "Keep in Trash" : {
+
+    },
+    "Last Edited" : {
+
+    },
+    "Legacy Word files aren’t supported. Open the file in Word and save it as .docx first." : {
+
+    },
+    "Letter" : {
+
+    },
+    "Letters" : {
+
+    },
+    "Licences" : {
+
+    },
+    "Link copied" : {
+
+    },
+    "Link to Application" : {
+
+    },
+    "Link to Application…" : {
+
+    },
+    "Linked Accounts" : {
+
+    },
+    "Lock" : {
+
+    },
+    "Lock Editing" : {
+
+    },
+    "Locked" : {
+
+    },
+    "Make Private" : {
+
+    },
+    "Make Public" : {
+
+    },
+    "Move to Trash" : {
+
+    },
+    "Moved %lld of %lld to Trash. Locked documents were skipped." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Moved %1$lld of %2$lld to Trash. Locked documents were skipped."
+          }
+        }
+      }
+    },
+    "Name" : {
+
+    },
+    "New" : {
+
+    },
+    "New Cover Letter" : {
+
+    },
+    "New Document" : {
+
+    },
+    "New Resume" : {
+
+    },
+    "New sign-ups are turned off on this server. You can still sign in with an existing account." : {
+
+    },
+    "No Applications Yet" : {
+
+    },
+    "No Documents Yet" : {
+
+    },
+    "No Reactive Resume server answered at this address." : {
+
+    },
+    "No Results for “%@”" : {
+
+    },
+    "No applications yet. Add one in Applications first." : {
+
+    },
+    "No job yet" : {
+
+    },
+    "Nothing Matches These Filters" : {
+
+    },
+    "Offline" : {
+
+    },
+    "Open" : {
+
+    },
+    "Open in Browser" : {
+
+    },
+    "Open-source licences for the components in this app will be listed here." : {
+
+    },
+    "Opens in a browser sheet" : {
+
+    },
+    "Opens the editor on your name. Nothing else to fill in first." : {
+
+    },
+    "PDF, Word, Reactive Resume or JSON Resume, or a LinkedIn export. Every section is filled in." : {
+
+    },
+    "Passkeys" : {
+
+    },
+    "Password" : {
+
+    },
+    "Preferences" : {
+
+    },
+    "Profile" : {
+
+    },
+    "Public" : {
+
+    },
+    "Public Resume" : {
+
+    },
+    "Public resumes open here in a later update." : {
+
+    },
+    "Reactive Resume" : {
+
+    },
+    "Reading Word files needs an AI provider. Set one up on the web in Settings, or import a PDF or JSON file instead." : {
+
+    },
+    "Ready for sign-in" : {
+
+    },
+    "Rename" : {
+
+    },
+    "Restore" : {
+
+    },
+    "Restored “%@”" : {
+
+    },
+    "Resume" : {
+
+    },
+    "Resumes" : {
+
+    },
+    "Sample resume" : {
+
+    },
+    "Save" : {
+
+    },
+    "Search" : {
+
+    },
+    "Search covers titles, tags and linked applications." : {
 
     },
-    "Applications": {
+    "Security & Sign-In" : {
 
     },
-    "Cancel": {
+    "Select" : {
 
     },
-    "Career": {
+    "Select All" : {
 
     },
-    "Checking %@…": {
+    "Selected" : {
 
     },
-    "Choose another Reactive Resume server": {
+    "Self-Hosted Server" : {
 
     },
-    "Choose your theme, language and defaults here in a later update.": {
+    "Server" : {
 
     },
-    "Continue as Guest": {
+    "Server: %@" : {
 
     },
-    "Continue in Browser": {
+    "Settings" : {
 
     },
-    "Couldn’t reach the server. Check your connection and try again.": {
+    "Sharing" : {
 
     },
-    "Delete Account": {
+    "Shows the tags they all share. Tags you add go on every document; tags you remove come off every one. Locked documents are left as they are." : {
 
     },
-    "Documents": {
+    "Sign Out" : {
 
     },
-    "Edit your name, username, picture and locale here in a later update.": {
+    "Sign in or create an account in the browser. You come back here when you’re done." : {
 
     },
-    "Email": {
+    "Sign out of Reactive Resume?" : {
 
     },
-    "Enter an address like resume.example.org.": {
+    "Sign-in was declined in the browser." : {
 
     },
-    "Enter the address you open Reactive Resume at in a browser. The app checks that the server allows app sign-in.": {
+    "Sort By" : {
 
     },
-    "Find documents, applications and conversations.": {
+    "Sort and Filter" : {
 
     },
-    "Go": {
+    "Start Blank" : {
 
     },
-    "Licences": {
+    "Start From" : {
 
     },
-    "Linked Accounts": {
+    "Start from one you have and link the application." : {
 
     },
-    "New sign-ups are turned off on this server. You can still sign in with an existing account.": {
+    "Suggestions" : {
 
     },
-    "No Applications Yet": {
+    "Tags" : {
 
     },
-    "No Documents Yet": {
+    "Tags for %lld Documents" : {
 
     },
-    "No Reactive Resume server answered at this address.": {
+    "Tags group documents in the library; filter by one from the Sort and Filter menu." : {
 
     },
-    "Open in Browser": {
+    "Tags: %@" : {
 
     },
-    "Open-source licences for the components in this app will be listed here.": {
+    "Tags…" : {
 
     },
-    "Opens in a browser sheet": {
+    "The connection was interrupted. Try again." : {
 
     },
-    "Passkeys": {
+    "The editor arrives in a coming update. Until then, edit this document on the web." : {
 
     },
-    "Password": {
+    "The file couldn’t be opened." : {
 
     },
-    "Preferences": {
+    "The file couldn’t be read as a resume." : {
 
     },
-    "Profile": {
+    "The official server" : {
 
     },
-    "Public Resume": {
+    "The server couldn’t complete the request. Try again." : {
 
     },
-    "Public resumes open here in a later update.": {
+    "The server didn’t accept the sign-in. Try again." : {
 
     },
-    "Reactive Resume": {
+    "The server sent something this app can’t read. Update the app and try again." : {
 
     },
-    "Ready for sign-in": {
+    "The sign-in response couldn’t be verified. Try again." : {
 
     },
-    "Search": {
+    "These open your account settings on %@ in a browser sheet. You may need to sign in there." : {
 
     },
-    "Security & Sign-In": {
+    "This file type can’t be imported. Use a PDF, Word, Reactive Resume or JSON Resume file, or a LinkedIn export (.zip)." : {
 
     },
-    "Selected": {
+    "This server doesn’t support app sign-in yet. Ask its owner to update it." : {
 
     },
-    "Self-Hosted Server": {
+    "This server uses http. The app needs https." : {
 
     },
-    "Server": {
+    "This server’s sign-in settings point to a different address." : {
 
     },
-    "Server: %@": {
+    "Titles, tags and applications" : {
 
     },
-    "Settings": {
+    "Track the jobs you apply for, from saved to offer." : {
 
     },
-    "Sign Out": {
+    "Trash" : {
 
     },
-    "Sign in or create an account in the browser. You come back here when you’re done.": {
+    "Trash Is Empty" : {
 
     },
-    "Sign out of Reactive Resume?": {
+    "Try Again" : {
 
     },
-    "Sign-in was declined in the browser.": {
+    "Try with a Sample Resume" : {
 
     },
-    "The official server": {
+    "Two-Step Verification" : {
 
     },
-    "The server didn’t accept the sign-in. Try again.": {
+    "Type" : {
 
     },
-    "The sign-in response couldn’t be verified. Try again.": {
+    "Undo" : {
 
     },
-    "These open your account settings on %@ in a browser sheet. You may need to sign in there.": {
+    "Unlink" : {
 
+    },
+    "Unlock" : {
+
+    },
+    "Untitled letter" : {
+
+    },
+    "Untitled resume" : {
+
+    },
+    "Updated %lld of %lld. Locked documents, and letters for public links, were skipped." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Updated %1$lld of %2$lld. Locked documents, and letters for public links, were skipped."
+          }
+        }
+      }
     },
-    "This server doesn’t support app sign-in yet. Ask its owner to update it.": {
+    "Use Server" : {
 
     },
-    "This server uses http. The app needs https.": {
+    "Version" : {
 
     },
-    "This server’s sign-in settings point to a different address.": {
+    "You don’t have a resume to copy yet. Import or create a resume first, then return to copy it for this job." : {
 
     },
-    "Track the jobs you apply for, from saved to offer.": {
+    "Your Account" : {
 
     },
-    "Two-Step Verification": {
+    "Your Career Workspace" : {
 
     },
-    "Use Server": {
+    "Your coach, knowledge and offers will appear here." : {
 
     },
-    "Version": {
+    "Your resumes and cover letters will appear here." : {
 
     },
-    "Your Account": {
+    "Your resumes, letters and applications, on %@." : {
 
     },
-    "Your Career Workspace": {
+    "Your session ended. Sign in again to continue." : {
 
     },
-    "Your coach, knowledge and offers will appear here.": {
+    "Your session ended. Sign in again." : {
 
     },
-    "Your resumes and cover letters will appear here.": {
+    "You’re offline. Check your connection and try again." : {
 
     },
-    "Your resumes, letters and applications, on %@.": {
+    "^[%lld document](inflect: true) moved to Trash" : {
 
     },
-    "Your session ended. Sign in again to continue.": {
+    "^[%lld document](inflect: true) updated" : {
 
     },
-    "resume.example.org": {
+    "resume.example.org" : {
 
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

@@ -2,6 +2,8 @@ import SwiftUI
 
 struct MainTabView: View {
 	@Environment(Router.self) private var router
+	/// Shared by document cards (zoom sources) and the builder destination in every tab's stack.
+	@Namespace private var zoom
 
 	var body: some View {
 		@Bindable var router = router
@@ -22,14 +24,23 @@ struct MainTabView: View {
 				TabStack(path: $router.search) { SearchView() }
 			}
 		}
+		.environment(\.zoomNamespace, zoom)
 		.tabViewStyle(.sidebarAdaptable)
+		// iPad: start in the sidebar, which lists every tab; the top tab bar has room for only two or three of them.
+		.defaultAdaptableTabBarPlacement(.sidebar)
 		.tabBarMinimizeBehavior(.onScrollDown)
 		.onAppear { router.openPending() }
 	}
 }
 
+extension EnvironmentValues {
+	@Entry var zoomNamespace: Namespace.ID?
+}
+
 /// A tab's `NavigationStack` with its typed path and every `Route` destination.
 private struct TabStack<Root: View>: View {
+	@Environment(\.zoomNamespace) private var zoom
+	@Namespace private var fallbackZoom
 	@Binding var path: [Route]
 	@ViewBuilder var root: Root
 
@@ -38,6 +49,10 @@ private struct TabStack<Root: View>: View {
 			root.navigationDestination(for: Route.self) { route in
 				switch route {
 				case let .publicResume(username, slug): PublicResumeView(username: username, slug: slug)
+				case let .document(kind, id, name):
+					BuilderPlaceholderView(kind: kind, id: id, name: name)
+						.navigationTransition(.zoom(sourceID: "\(kind.rawValue):\(id)", in: zoom ?? fallbackZoom))
+				case .trash: TrashView()
 				case .profile: ProfileView()
 				case .preferences: PreferencesView()
 				case .licences: LicencesView()

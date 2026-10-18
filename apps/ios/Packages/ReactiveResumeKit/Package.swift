@@ -9,9 +9,25 @@ let package = Package(
 	products: [
 		.library(name: "ReactiveResumeKit", targets: ["ReactiveResumeKit"]),
 	],
+	dependencies: [
+		// Pinned exactly: the versions API-N1 verified against the committed spec.
+		.package(url: "https://github.com/apple/swift-openapi-generator", exact: "1.14.1"),
+		.package(url: "https://github.com/apple/swift-openapi-runtime", exact: "1.13.1"),
+		.package(url: "https://github.com/apple/swift-openapi-urlsession", exact: "1.3.2"),
+		// Already resolved through the runtime; named because the auth middleware's signature uses its types.
+		.package(url: "https://github.com/apple/swift-http-types", from: "1.0.0"),
+	],
 	targets: [
-		// Folders: Auth, Server, DeepLink, HTTP. Later tasks add API (generated OpenAPI client) and NativeCore.
-		.target(name: "ReactiveResumeKit"),
+		// Folders: Auth, Server, DeepLink, HTTP, API (generated client + middleware), Library (documents + cache).
+		.target(
+			name: "ReactiveResumeKit",
+			dependencies: [
+				.product(name: "OpenAPIRuntime", package: "swift-openapi-runtime"),
+				.product(name: "OpenAPIURLSession", package: "swift-openapi-urlsession"),
+				.product(name: "HTTPTypes", package: "swift-http-types"),
+			],
+			plugins: [.plugin(name: "OpenAPIGenerator", package: "swift-openapi-generator")]
+		),
 		.testTarget(name: "ReactiveResumeKitTests", dependencies: ["ReactiveResumeKit"]),
 	],
 	swiftLanguageModes: [.v6]

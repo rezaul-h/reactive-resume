@@ -1,6 +1,6 @@
 # Reactive Resume for iOS
 
-Native SwiftUI app for iPhone and iPad. iOS 26.0+, Swift 6 language mode with complete strict concurrency, Swift Package Manager only, no third-party packages yet.
+Native SwiftUI app for iPhone and iPad. iOS 26.0+, Swift 6 language mode with complete strict concurrency, Swift Package Manager only. Packages: Apple's swift-openapi-generator 1.14.1 (build plugin), swift-openapi-runtime 1.13.1, swift-openapi-urlsession 1.3.2 and swift-http-types.
 
 ## Build, run, test
 
@@ -10,13 +10,14 @@ Requires Xcode 26 or later (the iOS 26 SDK).
 # Logic tests (host, no simulator)
 cd apps/ios/Packages/ReactiveResumeKit && swift test
 
-# App build for a simulator (no signing needed)
+# App build for a simulator (no signing needed). The OpenAPI generator is a build plugin: on the command line pass
+# -skipPackagePluginValidation; in Xcode, trust and enable the plugin once when asked.
 xcodebuild -project apps/ios/ReactiveResume.xcodeproj -scheme ReactiveResume \
-  -destination 'platform=iOS Simulator,name=iPhone 17' build
+  -destination 'platform=iOS Simulator,name=iPhone 17' -skipPackagePluginValidation build
 
 # What CI runs (.github/workflows/ios.yml): the scheme's test action runs the ReactiveResumeKit tests on the simulator
 xcodebuild build test -project apps/ios/ReactiveResume.xcodeproj -scheme ReactiveResume \
-  -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGNING_ALLOWED=NO
+  -destination 'platform=iOS Simulator,name=iPhone 17' -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO
 
 # Install and launch on a booted simulator
 xcrun simctl install booted <DerivedData>/Build/Products/Debug-iphonesimulator/ReactiveResume.app
@@ -27,6 +28,8 @@ DEBUG-only launch argument: `-demo-account` shows the signed-in shell with a fak
 
 Deep links on the simulator: `xcrun simctl openurl booted me.rxresu://someuser/someslug` (custom scheme) or `https://rxresu.me/someuser/someslug` (Universal Link; Safari offers "Open in Reactive Resume").
 
+Local server without OAuth: DEBUG builds read `RR_DEBUG_SERVER` and `RR_DEBUG_API_KEY` from the environment and sign in with that server API key (`x-api-key`), so data screens can be tested against `pnpm dev`. Pass them through simctl: `SIMCTL_CHILD_RR_DEBUG_SERVER=http://localhost:3000 SIMCTL_CHILD_RR_DEBUG_API_KEY=… xcrun simctl launch booted me.rxresu`. Compiled out of Release builds.
+
 Local dev server: DEBUG builds accept `http://localhost` / `http://127.0.0.1` servers. Sign-in then uses the `me.rxresu:/auth/native-callback` redirect, which the server only registers with `FLAG_ALLOW_UNSAFE_OAUTH_REDIRECT_URI=true`.
 
 ## Structure
@@ -36,12 +39,12 @@ ReactiveResume.xcodeproj    Synchronized folder group: adding a file never edits
 ReactiveResume/             App target (UI only)
   App/                      Entry point, session model, router, tab shell, keyboard commands
   Features/Auth             Sign-in, server picker
-  Features/Documents        Documents tab
+  Features/Documents        Documents library: grid, search/filters, selection, card menus, Trash, New sheet, builder placeholder
   Features/Applications     Applications tab
   Features/Career           Career tab
   Features/Settings         Settings tab (web rows open the server's settings pages)
   Features/Public           Public resume viewer (from /{username}/{slug} links)
-  Shared/                   Search tab, browser session helpers
+  Shared/                   Search tab (cached documents), browser session helpers, API error messages
   Assets.xcassets           AppIcon (light + dark), AccentColor, AppLogo
   Localizable.xcstrings     String Catalog (English source); InfoPlist.xcstrings for the app name
 Packages/ReactiveResumeKit/ Non-UI logic, unit-tested with `swift test`
@@ -49,7 +52,10 @@ Packages/ReactiveResumeKit/ Non-UI logic, unit-tested with `swift test`
   Server/                   Server origins, discovery, flags
   DeepLink/                 Link parsing
   HTTP/                     Request helpers and the transport seam
-  (API/, NativeCore/)       Later: generated OpenAPI client, native-core binding
+  API/                      Generated OpenAPI client (build plugin; `openapi.json` symlinks apps/server/openapi/app.json,
+                            `openapi-generator-config.yaml` lists the operations), auth middleware, `APIError`
+  Library/                  Document list model and filters, SwiftData read cache (one store per account), actions, import
+  (NativeCore/)             Later: native-core binding
 ```
 
 Identity: bundle ID `me.rxresu`, team `654ASRW868`, associated domains `applinks:rxresu.me` and `webcredentials:rxresu.me`, custom scheme `me.rxresu`.
