@@ -6,7 +6,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import me.rxresu.R
 import me.rxresu.core.generated.model.*
 import me.rxresu.core.settings.SettingsRepository
 
@@ -21,19 +24,16 @@ internal fun ProvidersSettings(
     var adding by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<ListAiProviders200ResponseInner?>(null) }
     var deleting by remember { mutableStateOf<ListAiProviders200ResponseInner?>(null) }
-    Text(
-        "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick another."
-    )
-    Text(
-        "AI sends the context you choose to your provider. Without a connection, nothing is sent to an AI service. Keys are encrypted on the server and never shown again."
-    )
+    val context = LocalContext.current
+    Text(stringResource(R.string.set_ai_intro))
+    Text(stringResource(R.string.set_ai_privacy))
     if (providers?.isEmpty() == true)
         Text(
-            "No AI providers. Add a connection to get started.",
+            stringResource(R.string.set_ai_empty),
             style = MaterialTheme.typography.titleLarge,
         )
     if (providers?.none { it.managed } == true) {
-        Button(onClick = { adding = true }, enabled = enabled) { Text("Add AI provider") }
+        Button(onClick = { adding = true }, enabled = enabled) { Text(stringResource(R.string.set_add_ai_provider)) }
     }
     val default = providers?.firstOrNull { it.enabled && it.testStatus == "success" }?.id
     providers?.forEach { provider ->
@@ -42,19 +42,24 @@ internal fun ProvidersSettings(
                 Text(provider.label, style = MaterialTheme.typography.titleLarge)
                 Text("${provider.provider.value} · ${provider.model}")
                 Text(
-                    if (provider.managed) "Managed by your server"
-                    else "Key: ${provider.apiKeyPreview}"
+                    if (provider.managed) stringResource(R.string.set_managed_by_server)
+                    else stringResource(R.string.set_key_preview, provider.apiKeyPreview.toString())
                 )
+                val status =
+                    stringResource(
+                        when {
+                            provider.testStatus == "failure" -> R.string.set_needs_attention
+                            provider.enabled -> R.string.set_ready
+                            else -> R.string.set_off
+                        }
+                    )
                 Text(
-                    when {
-                        provider.testStatus == "failure" -> "Needs attention"
-                        provider.enabled -> "Ready"
-                        else -> "Off"
-                    } + if (provider.id == default) " · Default" else ""
+                    if (provider.id == default) stringResource(R.string.set_status_default, status)
+                    else status
                 )
                 if (provider.testStatus == "failure")
                     Text(
-                        "Connection test failed. Check key, model and base URL.",
+                        stringResource(R.string.set_provider_test_failed),
                         color = MaterialTheme.colorScheme.error,
                     )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -63,13 +68,13 @@ internal fun ProvidersSettings(
                             run {
                                 val result = repo!!.testProvider(provider.id)
                                 actions.notice =
-                                    if (result.testStatus == "success") "Connection works"
-                                    else "Test failed. Check key, model and base URL."
+                                    if (result.testStatus == "success") context.getString(R.string.set_connection_works)
+                                    else context.getString(R.string.set_test_failed)
                             }
                         },
                         enabled = enabled && !provider.managed,
                     ) {
-                        Text("Test")
+                        Text(stringResource(R.string.set_test))
                     }
                     if (
                         provider.enabled &&
@@ -80,22 +85,22 @@ internal fun ProvidersSettings(
                             onClick = { run { repo!!.defaultProvider(provider.id) } },
                             enabled = enabled,
                         ) {
-                            Text("Make default")
+                            Text(stringResource(R.string.set_make_default))
                         }
                     if (!provider.managed) {
                         TextButton(onClick = { editing = provider }, enabled = enabled) {
-                            Text("Edit")
+                            Text(stringResource(R.string.set_edit))
                         }
                         TextButton(onClick = { deleting = provider }, enabled = enabled) {
-                            Text("Delete")
+                            Text(stringResource(R.string.set_delete))
                         }
                     }
                 }
                 if (!provider.managed) {
                     ListItem(
-                        content = { Text("Use this provider") },
+                        content = { Text(stringResource(R.string.set_use_provider)) },
                         supportingContent = {
-                            Text("Only providers that pass their test can be turned on.")
+                            Text(stringResource(R.string.set_use_provider_hint))
                         },
                         trailingContent = {
                             Switch(
@@ -137,16 +142,16 @@ internal fun ProvidersSettings(
                 editing = null
                 val tested = repo.testProvider(saved)
                 actions.notice =
-                    if (tested.testStatus == "success") "Provider saved and tested."
-                    else "Provider saved. Test failed; check key, model and base URL."
+                    if (tested.testStatus == "success") context.getString(R.string.set_provider_saved_tested)
+                    else context.getString(R.string.set_provider_saved_failed)
             }
         }
     deleting?.let { provider ->
         AlertDialog(
             onDismissRequest = { deleting = null },
-            title = { Text("Delete provider?") },
+            title = { Text(stringResource(R.string.set_delete_provider_title)) },
             text = {
-                Text("Its saved key is deleted. Conversations using it need another provider.")
+                Text(stringResource(R.string.set_delete_provider_body))
             },
             confirmButton = {
                 TextButton(
@@ -156,10 +161,10 @@ internal fun ProvidersSettings(
                     },
                     enabled = enabled,
                 ) {
-                    Text("Delete")
+                    Text(stringResource(R.string.set_delete))
                 }
             },
-            dismissButton = { TextButton(onClick = { deleting = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
@@ -186,17 +191,17 @@ private fun ProviderEditor(
         )
     }
     var suggestions by remember(kind) { mutableStateOf<List<String>>(emptyList()) }
-    var suggestionsState by remember(kind) { mutableStateOf("Loading model suggestions…") }
+    var suggestionsState by remember(kind) { mutableIntStateOf(R.string.set_suggestions_loading) }
     LaunchedEffect(kind) {
         try {
             suggestions = repo?.modelSuggestions(kind).orEmpty()
             suggestionsState =
-                if (suggestions.isEmpty()) "No model suggestions. Enter any supported model ID."
-                else "Enter any supported model ID or choose a suggestion."
+                if (suggestions.isEmpty()) R.string.set_suggestions_empty
+                else R.string.set_suggestions_ready
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (_: Exception) {
-            suggestionsState = "Model suggestions unavailable. Enter any supported model ID."
+            suggestionsState = R.string.set_suggestions_unavailable
         }
     }
     // Deliberately not saveable: secret must never enter saved-instance state.
@@ -210,16 +215,16 @@ private fun ProviderEditor(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
-                if (provider == null) "Add AI provider" else "Edit AI provider",
+                stringResource(
+                    if (provider == null) R.string.set_add_ai_provider else R.string.set_edit_ai_provider
+                ),
                 style = MaterialTheme.typography.headlineSmall,
             )
-            Text(
-                "The key is encrypted on the server and never shown again. Saving tests the connection."
-            )
+            Text(stringResource(R.string.set_provider_key_note))
             actions.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             if (provider == null)
                 SettingsChoice(
-                    "Provider",
+                    stringResource(R.string.set_provider),
                     kind,
                     CreateAiProviderRequest.Provider.entries.map { it.value },
                     enabled,
@@ -229,21 +234,24 @@ private fun ProviderEditor(
                     url = providerDefaults.getValue(it).second
                     key = ""
                 }
-            SettingsField("Name", label, enabled) { label = it }
+            SettingsField(stringResource(R.string.set_name), label, enabled) { label = it }
             SettingsField(
-                "API key${if (provider != null || kind == "ollama") " (optional)" else ""}",
+                stringResource(
+                    if (provider != null || kind == "ollama") R.string.set_api_key_optional
+                    else R.string.set_api_key
+                ),
                 key,
                 enabled,
                 secret = true,
             ) {
                 key = it
             }
-            if (provider != null) Text("Leave key blank to keep existing key.")
-            SettingsField("Model", model, enabled) { model = it }
-            Text(suggestionsState)
+            if (provider != null) Text(stringResource(R.string.set_keep_existing_key))
+            SettingsField(stringResource(R.string.set_model), model, enabled) { model = it }
+            Text(stringResource(suggestionsState))
             if (suggestions.isNotEmpty())
-                SettingsChoice("Suggested model", model, suggestions, enabled) { model = it }
-            SettingsField("Base URL (optional)", url, enabled) { url = it }
+                SettingsChoice(stringResource(R.string.set_suggested_model), model, suggestions, enabled) { model = it }
+            SettingsField(stringResource(R.string.set_base_url_optional), url, enabled) { url = it }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     onClick = { save(kind, label.ifBlank { kind }, model, url, key) },
@@ -252,9 +260,9 @@ private fun ProviderEditor(
                             model.isNotBlank() &&
                             (provider != null || kind == "ollama" || key.isNotBlank()),
                 ) {
-                    Text("Save and test")
+                    Text(stringResource(R.string.set_save_and_test))
                 }
-                TextButton(onClick = onClose, enabled = !actions.busy) { Text("Cancel") }
+                TextButton(onClick = onClose, enabled = !actions.busy) { Text(stringResource(R.string.cancel)) }
             }
         }
     }
@@ -274,22 +282,19 @@ internal fun WebSettings(
         remember(status.provider) { mutableStateOf(status.provider?.value ?: "firecrawl") }
     var key by remember { mutableStateOf("") }
     var deleting by remember { mutableStateOf(false) }
-    Text("Built-in reader · Active", style = MaterialTheme.typography.titleLarge)
-    Text(
-        "Reads supported public job pages. No account needed. Saving and preparing jobs works without a connection."
-    )
+    val context = LocalContext.current
+    Text(stringResource(R.string.set_web_builtin), style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.set_web_builtin_body))
     HorizontalDivider()
-    Text("Search and enhanced reading", style = MaterialTheme.typography.titleLarge)
-    Text(
-        "Search from Applications and the assistant, and read pages the built-in reader can't. One service covers both."
-    )
+    Text(stringResource(R.string.set_web_enhanced), style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.set_web_enhanced_body))
     Text(
         when {
             status.managed ->
-                "Provided by your server: ${status.provider?.value}. Ask your administrator about changes."
+                stringResource(R.string.set_web_managed, status.provider?.value.toString())
             status.configured ->
-                "${status.provider?.value} · Connection saved · Key stored encrypted"
-            else -> "Optional connection"
+                stringResource(R.string.set_web_configured, status.provider?.value.toString())
+            else -> stringResource(R.string.set_web_optional)
         }
     )
     if (status.configured) {
@@ -297,13 +302,24 @@ internal fun WebSettings(
             onClick = {
                 run {
                     val result = repo.testWeb()
+                    fun outcome(success: Boolean, error: String?) =
+                        if (success) context.getString(R.string.set_web_works)
+                        else
+                            context.getString(
+                                R.string.set_web_failed,
+                                error ?: context.getString(R.string.set_web_unavailable),
+                            )
                     actions.notice =
-                        "Search: ${if(result.search.success) "works" else "failed (${result.search.error ?: "unavailable"})"}. Reading: ${if(result.read.success) "works" else "failed (${result.read.error ?: "unavailable"})"}. Built-in reader remains active. Only this service was tested."
+                        context.getString(
+                            R.string.set_web_test_result,
+                            outcome(result.search.success, result.search.error),
+                            outcome(result.read.success, result.read.error),
+                        )
                 }
             },
             enabled = enabled,
         ) {
-            Text("Test connection")
+            Text(stringResource(R.string.set_test_connection))
         }
     }
     if (!status.managed && status.canSave) {
@@ -314,21 +330,23 @@ internal fun WebSettings(
             },
             enabled = enabled,
         ) {
-            Text(if (status.configured) "Change connection" else "Connect a service")
+            Text(
+                stringResource(
+                    if (status.configured) R.string.set_change_connection else R.string.set_connect_service
+                )
+            )
         }
         if (status.configured)
             TextButton(onClick = { deleting = true }, enabled = enabled) {
-                Text("Remove connection")
+                Text(stringResource(R.string.set_remove_connection))
             }
         if (editing) {
-            SettingsChoice("Provider", provider, listOf("firecrawl", "tavily", "exa"), enabled) {
+            SettingsChoice(stringResource(R.string.set_provider), provider, listOf("firecrawl", "tavily", "exa"), enabled) {
                 provider = it
                 key = ""
             }
-            SettingsField("API key", key, enabled, secret = true) { key = it.take(2000) }
-            Text(
-                "Stored encrypted and used only for your requests. Save first, then test; no test runs automatically."
-            )
+            SettingsField(stringResource(R.string.set_api_key), key, enabled, secret = true) { key = it.take(2000) }
+            Text(stringResource(R.string.set_web_key_note))
             TextButton(
                 onClick = {
                     open(
@@ -340,7 +358,7 @@ internal fun WebSettings(
                     )
                 }
             ) {
-                Text("Get a key")
+                Text(stringResource(R.string.set_get_key))
             }
             Button(
                 onClick = {
@@ -348,12 +366,12 @@ internal fun WebSettings(
                         repo.saveWeb(provider, key.trim())
                         key = ""
                         editing = false
-                        actions.notice = "Connection saved. Test search and reading when ready."
+                        actions.notice = context.getString(R.string.set_web_saved)
                     }
                 },
                 enabled = enabled && key.isNotBlank(),
             ) {
-                Text("Save connection")
+                Text(stringResource(R.string.set_save_connection))
             }
             TextButton(
                 onClick = {
@@ -362,24 +380,18 @@ internal fun WebSettings(
                 },
                 enabled = enabled,
             ) {
-                Text("Cancel")
+                Text(stringResource(R.string.cancel))
             }
         }
     } else if (!status.managed)
-        Text(
-            "Ask your administrator to enable credential encryption or configure a shared connection."
-        )
-    Text(
-        "Assistant requires a tested AI provider. Without an enhanced service, it uses your AI provider's own search where supported and the built-in reader."
-    )
+        Text(stringResource(R.string.set_web_admin))
+    Text(stringResource(R.string.set_web_assistant_note))
     if (deleting)
         AlertDialog(
             onDismissRequest = { deleting = false },
-            title = { Text("Remove connection?") },
+            title = { Text(stringResource(R.string.set_remove_connection_title)) },
             text = {
-                Text(
-                    "Built-in reader remains active. Search and enhanced reading will use other available capabilities."
-                )
+                Text(stringResource(R.string.set_remove_connection_body))
             },
             confirmButton = {
                 TextButton(
@@ -389,10 +401,10 @@ internal fun WebSettings(
                     },
                     enabled = enabled,
                 ) {
-                    Text("Remove")
+                    Text(stringResource(R.string.set_remove))
                 }
             },
-            dismissButton = { TextButton(onClick = { deleting = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { deleting = false }) { Text(stringResource(R.string.cancel)) } },
         )
 }
 

@@ -1,0 +1,162 @@
+<resources>
+    <!-- Settings pages -->
+    <string name="set_page_account_data">Account data</string>
+    <string name="set_page_ai_providers">AI providers</string>
+    <string name="set_page_connected_apps">Connected applications</string>
+    <string name="set_page_mcp_server">MCP server</string>
+    <string name="set_page_web_access">Web access</string>
+    <string name="set_page_report_ai">Report AI content</string>
+    <string name="set_page_blocked_authors">Blocked authors</string>
+
+    <!-- Shared -->
+    <string name="set_changes_saved">Changes saved.</string>
+    <string name="set_sign_in_required">Sign in to load account settings.</string>
+    <string name="set_export_saved">Account export saved. Attachments remain references.</string>
+    <string name="set_offline_chip">Offline · showing last fetched settings</string>
+    <string name="set_choice_value">%1$s: %2$s</string>
+    <string name="set_choice_search">Search %1$s</string>
+    <string name="set_delete">Delete</string>
+    <string name="set_edit">Edit</string>
+    <string name="set_remove">Remove</string>
+    <string name="set_name">Name</string>
+    <string name="set_provider">Provider</string>
+    <string name="set_api_key">API key</string>
+    <string name="set_api_key_optional">API key (optional)</string>
+
+    <!-- Errors -->
+    <string name="set_error_offline">Cannot reach server. Reconnect to edit settings.</string>
+    <string name="set_error_session">Session expired. Sign in again.</string>
+    <string name="set_error_encryption">Credential encryption is not configured on this server. Contact your administrator.</string>
+    <string name="set_error_bad_request">Check the entered values and try again.</string>
+    <string name="set_error_username_taken">That username is unavailable.</string>
+    <string name="set_error_status">Request failed (%1$d). Try again.</string>
+    <string name="set_error_check_values">Check entered values.</string>
+    <string name="set_error_generic">Couldn\'t complete this request. Try again.</string>
+
+    <!-- Preferences -->
+    <string name="set_timezone">Timezone</string>
+    <string name="set_timezone_hint">Interview times, reminders and schedules in Career use it.</string>
+    <string name="set_timezone_saved">Timezone saved.</string>
+    <string name="set_save_timezone">Save timezone</string>
+    <string name="set_use_device_timezone">Use device timezone</string>
+    <string name="set_appearance">Appearance</string>
+    <string name="set_theme">Theme</string>
+    <string name="set_theme_system">System</string>
+    <string name="set_theme_light">Light</string>
+    <string name="set_theme_dark">Dark</string>
+    <string name="set_theme_follows_device">Theme follows your device. Change appearance in Android Display settings.</string>
+    <string name="set_paper_white">Resumes always render on white paper, whatever the theme.</string>
+    <string name="set_interface_language">Interface language</string>
+    <string name="set_interface_language_body">Native Settings currently supports English. Android manages interface language preferences. Each resume sets its own language in Design.</string>
+    <string name="set_language_settings">Language settings</string>
+    <string name="set_help_translate">Help translate</string>
+
+    <!-- Account data -->
+    <string name="set_export_everything">Export everything</string>
+    <string name="set_export_body">All documents, applications and career records as JSON, in one ZIP. Attachments remain references.</string>
+    <string name="set_export">Export</string>
+    <string name="set_delete_warning">Permanently removes everything. Export first if you want a copy.</string>
+    <string name="set_delete_account_browser">Delete account · opens browser</string>
+
+    <!-- Connected applications -->
+    <string name="set_connected_revoke">Revoke an application\'s access to your account.</string>
+    <string name="set_connected_browser">Connected applications use browser sign-in settings on this server.</string>
+    <string name="set_connected_manage">Manage connected applications</string>
+
+    <!-- MCP server -->
+    <string name="set_mcp_body">Let AI clients like Claude or Cursor read and edit your resumes, using an API key.</string>
+    <string name="set_copied">Copied</string>
+    <string name="set_copy_address">Copy address</string>
+    <string name="set_setup_guide">Setup guide</string>
+
+    <!-- Profile -->
+    <string name="set_photo_too_large">Choose an image up to 10 MiB.</string>
+    <string name="set_profile_photo">Profile photo</string>
+    <string name="set_photo_hint">Account photo. Resumes keep their own picture.</string>
+    <string name="set_change_photo">Change photo</string>
+    <string name="set_remove_photo">Remove photo</string>
+    <string name="set_username">Username</string>
+    <string name="set_username_hint">Your username is part of every public resume link.</string>
+    <string name="set_profile_invalid">Name: 1–64 characters. Username: 3–64 lowercase letters, numbers, dots, hyphens or underscores.</string>
+    <string name="set_save_profile">Save profile</string>
+    <string name="set_email_value">Email: %1$s</string>
+    <string name="set_email_verified">Email verified</string>
+    <string name="set_email_not_verified">Email not verified</string>
+    <string name="set_change_email_browser">Change email / verify · opens browser</string>
+
+    <!-- API keys -->
+    <string name="set_keys_intro">API keys connect outside tools to your account. Keep keys private.</string>
+    <string name="set_create_key_browser">Create API key · opens browser</string>
+    <string name="set_no_keys">No API keys.</string>
+    <string name="set_unnamed_key">Unnamed key</string>
+    <string name="set_key_summary">%1$s… · %2$s</string>
+    <string name="set_enabled">Enabled</string>
+    <string name="set_disabled">Disabled</string>
+    <string name="set_key_dates">Created: %1$s\nExpires: %2$s\nLast used: %3$s</string>
+    <string name="set_never">Never</string>
+    <string name="set_key_permissions">Permissions: %1$s</string>
+    <string name="set_account_access">Account access</string>
+    <string name="set_delete_key">Delete key</string>
+    <string name="set_delete_key_title">Delete API key?</string>
+    <string name="set_this_key">This key</string>
+    <string name="set_delete_key_body">%1$s will stop working immediately. Tools using it will lose access.</string>
+
+    <!-- AI providers -->
+    <string name="set_ai_intro">Writing help, tailored suggestions and the assistant. The default provider is used wherever you don\'t pick another.</string>
+    <string name="set_ai_privacy">AI sends the context you choose to your provider. Without a connection, nothing is sent to an AI service. Keys are encrypted on the server and never shown again.</string>
+    <string name="set_ai_empty">No AI providers. Add a connection to get started.</string>
+    <string name="set_add_ai_provider">Add AI provider</string>
+    <string name="set_edit_ai_provider">Edit AI provider</string>
+    <string name="set_managed_by_server">Managed by your server</string>
+    <string name="set_key_preview">Key: %1$s</string>
+    <string name="set_needs_attention">Needs attention</string>
+    <string name="set_ready">Ready</string>
+    <string name="set_off">Off</string>
+    <string name="set_status_default">%1$s · Default</string>
+    <string name="set_provider_test_failed">Connection test failed. Check key, model and base URL.</string>
+    <string name="set_connection_works">Connection works</string>
+    <string name="set_test_failed">Test failed. Check key, model and base URL.</string>
+    <string name="set_test">Test</string>
+    <string name="set_make_default">Make default</string>
+    <string name="set_use_provider">Use this provider</string>
+    <string name="set_use_provider_hint">Only providers that pass their test can be turned on.</string>
+    <string name="set_provider_saved_tested">Provider saved and tested.</string>
+    <string name="set_provider_saved_failed">Provider saved. Test failed; check key, model and base URL.</string>
+    <string name="set_delete_provider_title">Delete provider?</string>
+    <string name="set_delete_provider_body">Its saved key is deleted. Conversations using it need another provider.</string>
+    <string name="set_suggestions_loading">Loading model suggestions…</string>
+    <string name="set_suggestions_empty">No model suggestions. Enter any supported model ID.</string>
+    <string name="set_suggestions_ready">Enter any supported model ID or choose a suggestion.</string>
+    <string name="set_suggestions_unavailable">Model suggestions unavailable. Enter any supported model ID.</string>
+    <string name="set_provider_key_note">The key is encrypted on the server and never shown again. Saving tests the connection.</string>
+    <string name="set_keep_existing_key">Leave key blank to keep existing key.</string>
+    <string name="set_model">Model</string>
+    <string name="set_suggested_model">Suggested model</string>
+    <string name="set_base_url_optional">Base URL (optional)</string>
+    <string name="set_save_and_test">Save and test</string>
+
+    <!-- Web access -->
+    <string name="set_web_builtin">Built-in reader · Active</string>
+    <string name="set_web_builtin_body">Reads supported public job pages. No account needed. Saving and preparing jobs works without a connection.</string>
+    <string name="set_web_enhanced">Search and enhanced reading</string>
+    <string name="set_web_enhanced_body">Search from Applications and the assistant, and read pages the built-in reader can\'t. One service covers both.</string>
+    <string name="set_web_managed">Provided by your server: %1$s. Ask your administrator about changes.</string>
+    <string name="set_web_configured">%1$s · Connection saved · Key stored encrypted</string>
+    <string name="set_web_optional">Optional connection</string>
+    <string name="set_web_test_result">Search: %1$s. Reading: %2$s. Built-in reader remains active. Only this service was tested.</string>
+    <string name="set_web_works">works</string>
+    <string name="set_web_failed">failed (%1$s)</string>
+    <string name="set_web_unavailable">unavailable</string>
+    <string name="set_test_connection">Test connection</string>
+    <string name="set_change_connection">Change connection</string>
+    <string name="set_connect_service">Connect a service</string>
+    <string name="set_remove_connection">Remove connection</string>
+    <string name="set_web_key_note">Stored encrypted and used only for your requests. Save first, then test; no test runs automatically.</string>
+    <string name="set_get_key">Get a key</string>
+    <string name="set_web_saved">Connection saved. Test search and reading when ready.</string>
+    <string name="set_save_connection">Save connection</string>
+    <string name="set_web_admin">Ask your administrator to enable credential encryption or configure a shared connection.</string>
+    <string name="set_web_assistant_note">Assistant requires a tested AI provider. Without an enhanced service, it uses your AI provider\'s own search where supported and the built-in reader.</string>
+    <string name="set_remove_connection_title">Remove connection?</string>
+    <string name="set_remove_connection_body">Built-in reader remains active. Search and enhanced reading will use other available capabilities.</string>
+</resources>

@@ -7,10 +7,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import me.rxresu.R
 import me.rxresu.core.generated.model.*
 import me.rxresu.core.settings.SettingsRepository
 
@@ -42,7 +44,7 @@ internal fun ProfileSettings(
                                         val count = it.read(buffer)
                                         if (count < 0) break
                                         require(output.size() + count <= 10 * 1024 * 1024) {
-                                            "Choose an image up to 10 MiB."
+                                            context.getString(R.string.set_photo_too_large)
                                         }
                                         output.write(buffer, 0, count)
                                     }
@@ -56,27 +58,27 @@ internal fun ProfileSettings(
     profile.image?.let {
         AsyncImage(
             model = it,
-            contentDescription = "Profile photo",
+            contentDescription = stringResource(R.string.set_profile_photo),
             modifier = Modifier.size(80.dp),
         )
     }
-    Text("Account photo. Resumes keep their own picture.")
+    Text(stringResource(R.string.set_photo_hint))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(onClick = { picker.launch("image/*") }, enabled = enabled) {
-            Text("Change photo")
+            Text(stringResource(R.string.set_change_photo))
         }
         if (profile.image != null)
             TextButton(onClick = { run { repo.removePhoto() } }, enabled = enabled) {
-                Text("Remove photo")
+                Text(stringResource(R.string.set_remove_photo))
             }
     }
-    SettingsField("Name", name, enabled) { name = it }
-    SettingsField("Username", username, enabled) { username = it }
-    Text("Your username is part of every public resume link.")
+    SettingsField(stringResource(R.string.set_name), name, enabled) { name = it }
+    SettingsField(stringResource(R.string.set_username), username, enabled) { username = it }
+    Text(stringResource(R.string.set_username_hint))
     val valid = name.trim().length in 1..64 && Regex("[a-z0-9._-]{3,64}").matches(username.trim())
     if (!valid)
         Text(
-            "Name: 1–64 characters. Username: 3–64 lowercase letters, numbers, dots, hyphens or underscores.",
+            stringResource(R.string.set_profile_invalid),
             color = MaterialTheme.colorScheme.error,
         )
     Button(
@@ -90,12 +92,16 @@ internal fun ProfileSettings(
         },
         enabled = enabled && valid,
     ) {
-        Text("Save profile")
+        Text(stringResource(R.string.set_save_profile))
     }
-    Text("Email: ${profile.email}")
-    Text(if (profile.emailVerified) "Email verified" else "Email not verified")
+    Text(stringResource(R.string.set_email_value, profile.email))
+    Text(
+        stringResource(
+            if (profile.emailVerified) R.string.set_email_verified else R.string.set_email_not_verified
+        )
+    )
     TextButton(onClick = { open("$origin/dashboard/settings/account") }) {
-        Text("Change email / verify · opens browser")
+        Text(stringResource(R.string.set_change_email_browser))
     }
 }
 
@@ -109,35 +115,52 @@ internal fun ApiKeysSettings(
     origin: String,
 ) {
     var deleting by remember { mutableStateOf<ListApiKeys200ResponseApiKeysInner?>(null) }
-    Text("API keys connect outside tools to your account. Keep keys private.")
+    Text(stringResource(R.string.set_keys_intro))
     OutlinedButton(onClick = { open("$origin/dashboard/settings/ai") }) {
-        Text("Create API key · opens browser")
+        Text(stringResource(R.string.set_create_key_browser))
     }
-    if (keys?.isEmpty() == true) Text("No API keys.", style = MaterialTheme.typography.titleLarge)
+    if (keys?.isEmpty() == true) Text(stringResource(R.string.set_no_keys), style = MaterialTheme.typography.titleLarge)
     keys?.forEach { key ->
         OutlinedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(key.name ?: "Unnamed key", style = MaterialTheme.typography.titleMedium)
+                Text(key.name ?: stringResource(R.string.set_unnamed_key), style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "${key.prefix.orEmpty()}${key.start.orEmpty()}… · ${if (key.enabled) "Enabled" else "Disabled"}"
+                    stringResource(
+                        R.string.set_key_summary,
+                        "${key.prefix.orEmpty()}${key.start.orEmpty()}",
+                        stringResource(if (key.enabled) R.string.set_enabled else R.string.set_disabled),
+                    )
+                )
+                val never = stringResource(R.string.set_never)
+                Text(
+                    stringResource(
+                        R.string.set_key_dates,
+                        key.createdAt.toString(),
+                        key.expiresAt?.toString() ?: never,
+                        key.lastRequest?.toString() ?: never,
+                    )
                 )
                 Text(
-                    "Created: ${key.createdAt}\nExpires: ${key.expiresAt?.toString() ?: "Never"}\nLast used: ${key.lastRequest?.toString() ?: "Never"}"
+                    stringResource(
+                        R.string.set_key_permissions,
+                        key.permissions?.entries?.joinToString { "${it.key}: ${it.value.joinToString()}" }
+                            ?: stringResource(R.string.set_account_access),
+                    )
                 )
-                Text(
-                    "Permissions: ${key.permissions?.entries?.joinToString { "${it.key}: ${it.value.joinToString()}" } ?: "Account access"}"
-                )
-                TextButton(onClick = { deleting = key }, enabled = enabled) { Text("Delete key") }
+                TextButton(onClick = { deleting = key }, enabled = enabled) { Text(stringResource(R.string.set_delete_key)) }
             }
         }
     }
     deleting?.let { key ->
         AlertDialog(
             onDismissRequest = { deleting = null },
-            title = { Text("Delete API key?") },
+            title = { Text(stringResource(R.string.set_delete_key_title)) },
             text = {
                 Text(
-                    "${key.name ?: "This key"} will stop working immediately. Tools using it will lose access."
+                    stringResource(
+                        R.string.set_delete_key_body,
+                        key.name ?: stringResource(R.string.set_this_key),
+                    )
                 )
             },
             confirmButton = {
@@ -148,10 +171,10 @@ internal fun ApiKeysSettings(
                     },
                     enabled = enabled,
                 ) {
-                    Text("Delete")
+                    Text(stringResource(R.string.set_delete))
                 }
             },
-            dismissButton = { TextButton(onClick = { deleting = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }

@@ -24,7 +24,6 @@ internal fun SettingsRoot(
 ) {
     val profile = stringResource(R.string.profile)
     val preferences = stringResource(R.string.preferences)
-    val apiKeys = stringResource(R.string.api_keys)
     val licences = stringResource(R.string.licences)
     LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
         item {
@@ -65,7 +64,7 @@ internal fun SettingsRoot(
             listOf(
                 "Account data",
                 "AI providers",
-                apiKeys,
+                "API keys",
                 "Connected applications",
                 "MCP server",
                 "Web access",
@@ -74,7 +73,7 @@ internal fun SettingsRoot(
             )) {
             item {
                 ListItem(
-                    content = { Text(page) },
+                    content = { Text(settingsPageTitle(page)) },
                     modifier = Modifier.clickable { placeholder(page) },
                 )
             }

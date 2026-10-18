@@ -1,6 +1,7 @@
 package me.rxresu.feature.settings
 
 import android.app.UiModeManager
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
@@ -148,12 +149,12 @@ private fun SettingsDetail(
                 actions.notice = null
                 try {
                     operation()
-                    if (actions.notice == null) actions.notice = "Changes saved."
+                    if (actions.notice == null) actions.notice = context.getString(R.string.set_changes_saved)
                     actions.revision++
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    actions.error = settingsError(e)
+                    actions.error = settingsError(context, e)
                 } finally {
                     actions.busy = false
                 }
@@ -162,7 +163,7 @@ private fun SettingsDetail(
     LaunchedEffect(repo, actions.revision) {
         if (repo == null) {
             loading = false
-            actions.error = "Sign in to load account settings."
+            actions.error = context.getString(R.string.set_sign_in_required)
             return@LaunchedEffect
         }
         try {
@@ -173,7 +174,7 @@ private fun SettingsDetail(
             throw e
         } catch (e: Exception) {
             offline = e is ApiError.Offline
-            actions.error = settingsError(e)
+            actions.error = settingsError(context, e)
         } finally {
             loading = false
         }
@@ -188,15 +189,15 @@ private fun SettingsDetail(
                         context.contentResolver.openOutputStream(uri)
                             ?: error("Cannot open destination.")
                     }
-                    actions.notice = "Account export saved. Attachments remain references."
+                    actions.notice = context.getString(R.string.set_export_saved)
                 }
         }
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(title) },
+                title = { Text(settingsPageTitle(title)) },
                 navigationIcon = {
-                    IconButton(onClick = back) { Icon(painterResource(R.drawable.ic_back), "Back") }
+                    IconButton(onClick = back) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
                 },
             )
         }
@@ -222,12 +223,12 @@ private fun SettingsDetail(
                 if (offline && data != null)
                     AssistChip(
                         onClick = { actions.revision++ },
-                        label = { Text("Offline · showing last fetched settings") },
+                        label = { Text(stringResource(R.string.set_offline_chip)) },
                     )
                 actions.error?.let {
                     Text(it, color = MaterialTheme.colorScheme.error)
                     TextButton(onClick = { actions.revision++ }, enabled = !actions.busy) {
-                        Text("Retry")
+                        Text(stringResource(R.string.retry))
                     }
                 }
                 actions.notice?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
@@ -243,49 +244,47 @@ private fun SettingsDetail(
                             var timezone by
                                 remember(profile.timezone) { mutableStateOf(profile.timezone) }
                             SettingsChoice(
-                                "Timezone",
+                                stringResource(R.string.set_timezone),
                                 timezone,
                                 java.time.ZoneId.getAvailableZoneIds().sorted(),
                                 enabled,
                             ) {
                                 timezone = it
                             }
-                            Text("Interview times, reminders and schedules in Career use it.")
+                            Text(stringResource(R.string.set_timezone_hint))
                             Button(
                                 onClick = {
                                     run {
                                         repo!!.profile(timezone = timezone)
-                                        actions.notice = "Timezone saved."
+                                        actions.notice = context.getString(R.string.set_timezone_saved)
                                     }
                                 },
                                 enabled = enabled,
                             ) {
-                                Text("Save timezone")
+                                Text(stringResource(R.string.set_save_timezone))
                             }
                             TextButton(
                                 onClick = { timezone = java.time.ZoneId.systemDefault().id },
                                 enabled = enabled,
                             ) {
-                                Text("Use device timezone")
+                                Text(stringResource(R.string.set_use_device_timezone))
                             }
                         }
                     }
                     "Account data" -> {
-                        Text("Export everything", style = MaterialTheme.typography.titleLarge)
-                        Text(
-                            "All documents, applications and career records as JSON, in one ZIP. Attachments remain references."
-                        )
+                        Text(stringResource(R.string.set_export_everything), style = MaterialTheme.typography.titleLarge)
+                        Text(stringResource(R.string.set_export_body))
                         Button(
                             onClick = {
                                 export.launch("reactive-resume-${java.time.LocalDate.now()}.zip")
                             },
                             enabled = enabled,
                         ) {
-                            Text("Export")
+                            Text(stringResource(R.string.set_export))
                         }
-                        Text("Permanently removes everything. Export first if you want a copy.")
+                        Text(stringResource(R.string.set_delete_warning))
                         OutlinedButton(onClick = { open("$origin/dashboard/settings/account") }) {
-                            Text("Delete account · opens browser")
+                            Text(stringResource(R.string.set_delete_account_browser))
                         }
                     }
                     "AI providers" ->
@@ -312,16 +311,14 @@ private fun SettingsDetail(
                             WebSettings(it, repo!!, enabled, actions, run, open)
                         }
                     "Connected applications" -> {
-                        Text("Revoke an application's access to your account.")
-                        Text("Connected applications use browser sign-in settings on this server.")
+                        Text(stringResource(R.string.set_connected_revoke))
+                        Text(stringResource(R.string.set_connected_browser))
                         Button(onClick = { open("$origin/dashboard/settings/ai") }) {
-                            Text("Manage connected applications")
+                            Text(stringResource(R.string.set_connected_manage))
                         }
                     }
                     "MCP server" -> {
-                        Text(
-                            "Let AI clients like Claude or Cursor read and edit your resumes, using an API key."
-                        )
+                        Text(stringResource(R.string.set_mcp_body))
                         Text("$origin/mcp", style = MaterialTheme.typography.bodyLarge)
                         Button(
                             onClick = {
@@ -329,19 +326,19 @@ private fun SettingsDetail(
                                     .getSystemService(android.content.ClipboardManager::class.java)
                                     .setPrimaryClip(
                                         android.content.ClipData.newPlainText(
-                                            "MCP server",
+                                            context.getString(R.string.set_page_mcp_server),
                                             "$origin/mcp",
                                         )
                                     )
-                                actions.notice = "Copied"
+                                actions.notice = context.getString(R.string.set_copied)
                             }
                         ) {
-                            Text("Copy address")
+                            Text(stringResource(R.string.set_copy_address))
                         }
                         OutlinedButton(
                             onClick = { open("https://docs.rxresu.me/guides/using-the-mcp-server") }
                         ) {
-                            Text("Setup guide")
+                            Text(stringResource(R.string.set_setup_guide))
                         }
                     }
                 }
@@ -350,21 +347,38 @@ private fun SettingsDetail(
     }
 }
 
-internal fun settingsError(error: Exception): String =
+internal fun settingsError(context: Context, error: Exception): String =
     when (error) {
-        is ApiError.Offline -> "Cannot reach server. Reconnect to edit settings."
-        is ApiError.SessionExpired -> "Session expired. Sign in again."
+        is ApiError.Offline -> context.getString(R.string.set_error_offline)
+        is ApiError.SessionExpired -> context.getString(R.string.set_error_session)
         is ApiError.Server ->
             when (error.code) {
-                "PRECONDITION_FAILED" ->
-                    "Credential encryption is not configured on this server. Contact your administrator."
-                "BAD_REQUEST" -> "Check the entered values and try again."
+                "PRECONDITION_FAILED" -> context.getString(R.string.set_error_encryption)
+                "BAD_REQUEST" -> context.getString(R.string.set_error_bad_request)
                 "CONFLICT",
-                "USERNAME_IS_ALREADY_TAKEN" -> "That username is unavailable."
-                else -> "Request failed (${error.status}). Try again."
+                "USERNAME_IS_ALREADY_TAKEN" -> context.getString(R.string.set_error_username_taken)
+                else -> context.getString(R.string.set_error_status, error.status)
             }
-        is IllegalArgumentException -> error.message ?: "Check entered values."
-        else -> "Couldn't complete this request. Try again."
+        is IllegalArgumentException ->
+            error.message ?: context.getString(R.string.set_error_check_values)
+        else -> context.getString(R.string.set_error_generic)
+    }
+
+/** Display title for a settings page; [key] stays English because navigation and search use it. */
+@Composable
+internal fun settingsPageTitle(key: String): String =
+    when (key) {
+        "Profile" -> stringResource(R.string.profile)
+        "Preferences" -> stringResource(R.string.preferences)
+        "Account data" -> stringResource(R.string.set_page_account_data)
+        "AI providers" -> stringResource(R.string.set_page_ai_providers)
+        "API keys" -> stringResource(R.string.api_keys)
+        "Connected applications" -> stringResource(R.string.set_page_connected_apps)
+        "MCP server" -> stringResource(R.string.set_page_mcp_server)
+        "Web access" -> stringResource(R.string.set_page_web_access)
+        "Report AI content" -> stringResource(R.string.set_page_report_ai)
+        "Blocked authors" -> stringResource(R.string.set_page_blocked_authors)
+        else -> key
     }
 
 @Composable
@@ -402,6 +416,7 @@ internal fun SettingsChoice(
     value: String,
     values: List<String>,
     enabled: Boolean = true,
+    display: (String) -> String = { it },
     select: (String) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -412,12 +427,12 @@ internal fun SettingsChoice(
             enabled = enabled,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("$label: $value")
+            Text(stringResource(R.string.set_choice_value, label, display(value)))
         }
         if (expanded)
             ModalBottomSheet(onDismissRequest = { expanded = false }) {
                 Column(Modifier.padding(horizontal = 24.dp)) {
-                    SettingsField("Search $label", query) { query = it }
+                    SettingsField(stringResource(R.string.set_choice_search, label), query) { query = it }
                     androidx.compose.foundation.lazy.LazyColumn(Modifier.heightIn(max = 420.dp)) {
                         items(values.size) { index ->
                             val option = values[index]
@@ -430,7 +445,7 @@ internal fun SettingsChoice(
                                     },
                                     modifier = Modifier.fillMaxWidth(),
                                 ) {
-                                    Text(option)
+                                    Text(display(option))
                                 }
                         }
                     }
@@ -442,7 +457,7 @@ internal fun SettingsChoice(
 @Composable
 private fun AppearanceSettings(open: (String) -> Unit) {
     val context = LocalContext.current
-    Text("Appearance", style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.set_appearance), style = MaterialTheme.typography.titleLarge)
     if (Build.VERSION.SDK_INT >= 31) {
         val manager = context.getSystemService(UiModeManager::class.java)
         val scope = rememberCoroutineScope()
@@ -458,7 +473,18 @@ private fun AppearanceSettings(open: (String) -> Unit) {
                         .getString("theme", "System") ?: "System"
                 }
         }
-        SettingsChoice("Theme", theme, listOf("System", "Light", "Dark")) { next ->
+        val themeLabels =
+            mapOf(
+                "System" to stringResource(R.string.set_theme_system),
+                "Light" to stringResource(R.string.set_theme_light),
+                "Dark" to stringResource(R.string.set_theme_dark),
+            )
+        SettingsChoice(
+            stringResource(R.string.set_theme),
+            theme,
+            listOf("System", "Light", "Dark"),
+            display = { themeLabels[it] ?: it },
+        ) { next ->
             scope.launch {
                 kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                     context
@@ -481,13 +507,11 @@ private fun AppearanceSettings(open: (String) -> Unit) {
             }
         }
     } else {
-        Text("Theme follows your device. Change appearance in Android Display settings.")
+        Text(stringResource(R.string.set_theme_follows_device))
     }
-    Text("Resumes always render on white paper, whatever the theme.")
-    Text("Interface language", style = MaterialTheme.typography.titleLarge)
-    Text(
-        "Native Settings currently supports English. Android manages interface language preferences. Each resume sets its own language in Design."
-    )
+    Text(stringResource(R.string.set_paper_white))
+    Text(stringResource(R.string.set_interface_language), style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.set_interface_language_body))
     OutlinedButton(
         onClick = {
             val intent =
@@ -500,9 +524,9 @@ private fun AppearanceSettings(open: (String) -> Unit) {
             context.startActivity(intent)
         }
     ) {
-        Text("Language settings")
+        Text(stringResource(R.string.set_language_settings))
     }
     TextButton(onClick = { open("https://crowdin.com/project/reactive-resume") }) {
-        Text("Help translate")
+        Text(stringResource(R.string.set_help_translate))
     }
 }
