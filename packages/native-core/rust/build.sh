@@ -2,10 +2,12 @@
 # Builds the native core for the apps: dist/ios/NativeCore.xcframework (device arm64 + simulator arm64, static, with
 # a module map for `import NativeCore`) and dist/android/<abi>/libnative_core.so (arm64-v8a, armeabi-v7a, x86_64;
 # API 29; 16 KB pages). Needs dist/core.js first: `pnpm --filter @reactive-resume/native-core build`.
+# `build.sh android` builds only the Android libraries (the Android app's Gradle build uses it; no Xcode needed).
 set -euo pipefail
+PLATFORM="${1:-all}"
 cd "$(dirname "$0")"
 CBINDGEN_VERSION=0.29.4
-if [[ "$(cbindgen --version 2>/dev/null || true)" != "cbindgen $CBINDGEN_VERSION" ]]; then
+if [[ "$PLATFORM" != android ]] && [[ "$(cbindgen --version 2>/dev/null || true)" != "cbindgen $CBINDGEN_VERSION" ]]; then
   echo "Install cbindgen $CBINDGEN_VERSION: cargo install cbindgen --version $CBINDGEN_VERSION --locked" >&2
   exit 1
 fi
@@ -16,6 +18,7 @@ export ANDROID_NDK_HOME="${ANDROID_NDK_HOME:-$ANDROID_HOME/ndk/28.2.13676358}"
 JOBS="${CARGO_BUILD_JOBS:-4}"
 OUT=../dist
 
+if [[ "$PLATFORM" != android ]]; then
 headers="$(mktemp -d)"
 trap 'rm -rf "$headers"' EXIT
 cbindgen --config cbindgen.toml --crate native-core --output "$headers/native_core.h"
@@ -37,6 +40,7 @@ xcodebuild -create-xcframework \
   -library target/aarch64-apple-ios/release/libnative_core.a -headers "$headers" \
   -library target/aarch64-apple-ios-sim/release/libnative_core.a -headers "$headers" \
   -output "$OUT/ios/NativeCore.xcframework"
+fi
 
 # 16 KB page alignment for Android 15+ devices (NDK 28 defaults to it; stated so a toolchain change can't drop it).
 # Static libc++ (plus its ABI library), so the app needn't package libc++_shared.so; --no-undefined fails the
@@ -49,5 +53,5 @@ rm -rf "$OUT/android"
 cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 --platform 29 -o "$OUT/android" build --locked --release -j "$JOBS"
 rm -f "$OUT"/android/*/libforme-*.so # forme-pdf's own cdylib, not ours
 for library in "$OUT"/android/*/libnative_core.so; do
-  "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-strip" --strip-unneeded "$library"
+  "$(echo "$ANDROID_NDK_HOME"/toolchains/llvm/prebuilt/*/bin/llvm-strip)" --strip-unneeded "$library"
 done
