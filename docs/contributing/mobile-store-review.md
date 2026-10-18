@@ -24,7 +24,17 @@ An external donation link is not automatically a policy violation. Apple §3.2.1
 
 ## Open release gates from this audit
 
-Consent and reporting implementations now have local boundary coverage. Signed iOS/Android binaries are uploaded and artifact checks passed. Remaining release gates are native installation checks, production deployment and login, reviewer access, store declarations, screenshots, and actual provider safety evaluation. Local checks do not establish these external gates.
+The signed uploads and artifact checks recorded below belong to the superseded Expo builds, not the native rebuild. Native source includes consent/reporting, voice, licence screens and an iOS privacy manifest. Native submission still requires signed archives/AABs, store installation checks, production deployment and login, reviewer access, store declarations, screenshots, accessibility verification and actual provider safety evaluation. Source presence and host checks do not establish these external gates.
+
+## Native release review: 2026-10-18
+
+Use the [release handoff](./mobile-release-handoff.md#releasing-a-new-version) for protected environment secrets and manual dispatch. Android Release uses Gradle Play Publisher 4.1.1 (`:app:publishReleaseBundle`) to create an internal-track draft; the owner must review it and roll it out to testers in Play Console. iOS Release archives and uploads with Xcode to App Store Connect. Neither workflow submits the app for production review or proves a store-installed build works.
+
+The app privacy manifest at `apps/ios/ReactiveResume/PrivacyInfo.xcprivacy` declares no tracking, app-functionality collection and required-reason API uses (`CA92.1`, `C617.1`, `35F9.1`). Inspect the final archive's combined privacy report and SDK resources; labels and Data safety declarations must separately cover the deployed backend, AI/voice providers and user-selected servers. See [Privacy archive check](./mobile-release-handoff.md#privacy-archive-check).
+
+For review, open **Settings → Licences** on iOS and **Settings → Open source licences** on Android. Both expose app-library and PDF/document-engine notices, including bundled JavaScript and HarfBuzz. Confirm both sections load in the signed build; generated source notices alone are insufficient.
+
+Exercise larger text and VoiceOver/TalkBack card actions, save/reply announcements, preview zoom actions, reduced motion and RTL. Review localized strings and complex-script exports on actual supported devices. Reopen unsent assistant drafts in the same conversation after relaunch and switch accounts/servers to check isolation. Review offer comparisons with matching and different pay terms, missing-term questions and available Undo actions. These checks supplement the existing signed-build matrix.
 
 ## Current binary requirements
 
@@ -48,7 +58,7 @@ Use a dedicated installation with fictional documents and disposable accounts. A
 
 ### Manual checks on signed builds
 
-- [ ] Install through TestFlight and Play internal testing; cold-launch without development server or Metro.
+- [ ] Install through TestFlight and Play internal testing; cold-launch without a development server.
 - [ ] Sign in through the exact reviewer server/account; cancel browser login; reopen callback; expire session; sign out; sign in as another user.
 - [ ] Create/import/edit/save a resume and letter; restart; verify persistence; render PDF; export/share; verify downloaded content.
 - [ ] Navigate every visible tab/action; no stubs, dead buttons, inaccessible error states, or broken links.
@@ -140,9 +150,9 @@ The old launch-kit phone/tablet panels were editable reconstructions of the remo
 
 ## Release artifact verification: 2026-10-17 (superseded Expo builds)
 
-Current iOS build `afe7e122-ebf2-44fa-906d-dbcada3a8b20`, version 1.0.0 (4), includes launch-kit icons/splash and shared-resume reporting/blocking. Deep strict code-signature verification passed; SDK is iOS 27.1, associated domains and team/bundle entitlements match, development Bonjour/local-network strings are absent, and all 14 privacy manifests declare no tracking. SHA-256: `455a1e71eda35aa21e5be644802c61f5ad46ff6d484632b0a3bef1abac1bdbcd`. App Store Connect processed build as VALID and attached it to version 1.0.0 (build resource `dbaa48a2-520f-4109-9756-aa1c1dc036ca`; EAS submission `1e5b261a-4200-4bdf-9ff4-9f9abcbb3a0d`). TestFlight installation remains outstanding.
+Superseded Expo iOS build `afe7e122-ebf2-44fa-906d-dbcada3a8b20`, version 1.0.0 (4), includes launch-kit icons/splash and shared-resume reporting/blocking. Deep strict code-signature verification passed; SDK is iOS 27.1, associated domains and team/bundle entitlements match, development Bonjour/local-network strings are absent, and all 14 privacy manifests declare no tracking. SHA-256: `455a1e71eda35aa21e5be644802c61f5ad46ff6d484632b0a3bef1abac1bdbcd`. App Store Connect processed build as VALID and attached it to version 1.0.0 (build resource `dbaa48a2-520f-4109-9756-aa1c1dc036ca`; EAS submission `1e5b261a-4200-4bdf-9ff4-9f9abcbb3a0d`). TestFlight installation remains outstanding.
 
-Current Android build `1bd29d31-4d2c-4bc7-9e3f-2bbe5a5ff061`, version code 5, includes the same branding/safety updates. Bundletool and upload-signature checks passed; targets API 36, minimum API 24, non-debuggable. All 68 packaged 64-bit ELF libraries and all 68 uncompressed library ZIP entries in the generated inspection APK pass 16 KB alignment checks. Inspection APK is locally debug-signed, not Play-signed. AAB SHA-256: `da8a204762e7173d0cc43ee4f58f344ed08c010304bf86aeb96cbc801c8ce4fb`. Uploaded and processed in Play internal-track draft release 1, track `4701728381949252022`; preview reports only missing testers. No internal rollout or store installation yet. Play app signing fingerprint above was read from Play Console's Digital Asset Links JSON on 2026-10-17; it differs from the upload identity.
+Superseded Expo Android build `1bd29d31-4d2c-4bc7-9e3f-2bbe5a5ff061`, version code 5, includes the same branding/safety updates. Bundletool and upload-signature checks passed; targets API 36, minimum API 24, non-debuggable. All 68 packaged 64-bit ELF libraries and all 68 uncompressed library ZIP entries in the generated inspection APK pass 16 KB alignment checks. Inspection APK is locally debug-signed, not Play-signed. AAB SHA-256: `da8a204762e7173d0cc43ee4f58f344ed08c010304bf86aeb96cbc801c8ce4fb`. Uploaded and processed in Play internal-track draft release 1, track `4701728381949252022`; preview reports only missing testers. No internal rollout or store installation yet. Play app signing fingerprint above was read from Play Console's Digital Asset Links JSON on 2026-10-17; it differs from the upload identity.
 
 Local source verification: API unit run passed 399 tests; all 71 database-gated integration cases subsequently passed against the dedicated migrated test database (five suites). Auth package passed 33, PDF passed 361, AI passed 7, focused web account tests passed 4, and real report/export/deletion browser E2E passed. These are separate from native runtime verification.
 
@@ -161,7 +171,7 @@ Local artifacts and machine-readable checks are in `/tmp/rxresu-store-artifacts`
 
 Use these notes only after production and signed-build verification. Put credentials in the stores' private sign-in fields, never this file.
 
-> Reactive Resume is a free resume and cover-letter builder with job-application tracking and optional AI career tools. Choose the default server, https://rxresu.me, then sign in with the supplied review account. Sample fictional documents are available in Documents. Open a resume to edit, preview, and export PDF using the native renderer. Applications and Career demonstrate tracking and preparation. AI features require a tested provider; data sharing requires explicit consent for each operation. Offensive AI output can be reported inside the app, including Settings → AI → Report AI content. Account deletion is available in Settings → Account and opens the direct browser confirmation page. Do not delete the primary review account; create a separate disposable account to test erasure. No paid digital features or subscriptions are sold in this build.
+> Reactive Resume is a free resume and cover-letter builder with job-application tracking and optional AI career tools. Choose the default server, https://rxresu.me, then sign in with the supplied review account. Sample fictional documents are available in Documents. Open a resume to edit, preview, and export PDF using the native renderer. Applications and Career demonstrate tracking and preparation. AI features require a tested provider; data sharing requires explicit consent for each operation. Offensive AI output can be reported inside the app, including the AI safety controls in Settings. Account deletion is available in Settings and opens the direct browser confirmation page. Do not delete the primary review account; create a separate disposable account to test erasure. No paid digital features or subscriptions are sold in this build.
 
 Intended audience confirmed by owner: ages 13–17 and adults; not under 13. Content ratings must still reflect the questionnaire and actual AI functionality. Support email `amruth@rxresu.me` and review contact Raja Rajan Ashokan, `+4917680468274`, were supplied by owner and entered in store forms.
 

@@ -13,6 +13,7 @@ This is the operational handoff. See [mobile-store-review.md](./mobile-store-rev
 - [ ] Complete the signed-device matrix below. Record device/OS, build, result and any remaining failure. A successful upload or simulator run does not close this gate.
 - [ ] Capture release-build screenshots of the new native UI for every supported device slot and requested locale. Review translations with native-language readers, especially RTL and script shaping.
 - [ ] Test real AI/provider behavior with fictional data and adversarial prompts. Verify disclosure/decline, output reporting, moderation receipt and chosen providers' retention/data-use practices. Keep reviewer AI access usable without personal API keys.
+- [ ] Inspect the final iOS archive privacy report and both apps’ bundled licence notices; see [Privacy archive check](#privacy-archive-check) and [Licences review](#licences-review).
 - [ ] Recheck Apple/Google declarations against the deployed behavior, selected providers and final screenshots. Retest private reviewer credentials immediately before submitting.
 - [ ] Resolve console validation errors and pre-launch/device failures. Only then send for review.
 
@@ -108,11 +109,17 @@ Protected Apple deployment values are local at `/Users/amruth/.config/rxresu/app
 
 4. In Actions, select **iOS Release** (`ios-release.yml`) or **Android Release** (`android-release.yml`), choose the reviewed branch/ref, then **Run workflow**. These workflows run only through manual dispatch, never PRs. They fail before building when a required secret is absent. Both build native-core from source.
    - iOS: archives Release for generic iOS, then `xcodebuild -exportArchive` uses `apps/ios/ExportOptions.plist` (`app-store-connect`, destination `upload`) with API-key automatic signing and cloud-managed certificates. This uploads to App Store Connect/TestFlight; no fastlane or local signing credentials required.
-   - Android: uses Gradle Play Publisher (Triple-T, `com.github.triplet.play`, pinned in the Android version catalog) to build and upload a signed AAB with `:app:publishReleaseBundle` using existing `RR_STORE_*` / `RR_KEY_*` Gradle inputs, supplied as `ORG_GRADLE_PROJECT_*` environment properties. GPP creates an **internal-track draft**. No listing/metadata is managed. Normal builds, tests and lint need no Play credentials. Open Play Console to review and roll it out to internal testers.
+   - Android: uses Gradle Play Publisher (Triple-T, `com.github.triplet.play` 4.1.1, pinned in the Android version catalog) to build and upload a signed AAB with `:app:publishReleaseBundle` using existing `RR_STORE_*` / `RR_KEY_*` Gradle inputs, supplied as `ORG_GRADLE_PROJECT_*` environment properties. GPP creates an **internal-track draft**. No listing/metadata is managed. Normal builds, tests and lint need no Play credentials. Open Play Console to review and roll it out to internal testers.
    - Signing files and the Play service-account JSON exist only in runner temporary storage (`RR_PLAY_CREDENTIALS_FILE` supplies the JSON path to GPP) and are deleted on exit and in an `always()` cleanup step. No store binaries are attached to GitHub Releases. The Android workflow retains its signed AAB as an Actions artifact for 7 days after a successful upload; iOS does not upload an Actions artifact.
 5. Each platform workflow sets its build number to **100 + `github.run_number`**, overriding iOS `CURRENT_PROJECT_VERSION` or Android `-PRR_BUILD_NUMBER`. Xcode automatic version management is disabled during export so the uploaded number stays identical to the archive. Workflow concurrency serializes uploads per platform. **Use a new dispatch after any successful upload, not “Re-run jobs”** (a rerun keeps the same number). Never rename/recreate the workflows or upload manually with a competing number without first increasing the offset above every uploaded number. Run numbers are independent between platforms; they need not match.
 6. **App Store Connect:** wait for processing, inspect validation/privacy warnings, distribute through TestFlight, create the app version, attach the build and write “What's New”. **Play Console:** inspect the internal draft and roll out to testers. Upload success is not installation or production approval.
 7. Run the [signed-device test matrix](#signed-device-test-matrix) on store-installed builds. Only after acceptance submit for App Review / promote Play to production, with a staged rollout where appropriate. Raise the server minimum only after each required build is available to its users; see [Raising the native minimum build](#raising-the-native-minimum-build).
+
+### Licences review
+
+Before archiving, regenerate engine and SwiftPM notices following [native development](./native-development.mdx#licences-localization-and-accessibility). Native Core and iOS CI check their generated notices for drift; Android collects dependencies through AboutLibraries during its build. This covers bundled Rust, HarfBuzz and JavaScript dependencies as well as native app libraries.
+
+In each final store-installed build, open **Settings → Licences** (iOS) or **Settings → Open source licences** (Android). Read both the app and PDF/document-engine sections, including pdf.js and bundled helper notices. Missing or empty resources are release failures even if a source notice file exists. The owner must check the packaged resources and licence obligations after dependency changes.
 
 ### Privacy archive check
 
@@ -141,8 +148,9 @@ Test through TestFlight/Play internal testing with fictional documents, not only
 - iPhone/iPad and Android phone/tablet; minimum supported and current OS; Android 16 KB environment; cold launch, background/restore, rotation and safe areas.
 - Clean reviewer login; Apple and GitHub OAuth; canceled login, callback reopening, session expiry, account/server switching, sign-out, and cross-account cache isolation.
 - Create/import/edit resume and cover letter; save, force-close/relaunch, preview PDF, export/share, offline/interrupted saves and conflict recovery. Inspect actual exported files.
-- Deny/revoke camera, photo, microphone, and notification permissions. Unrelated workflows must remain usable.
-- Large text, font/density changes, VoiceOver/TalkBack focus/labels, keyboard, light/dark themes, RTL and Arabic/CJK/Devanagari fonts.
+- Deny/revoke microphone and notification permissions and cancel system photo/document pickers. Unrelated workflows must remain usable. Confirm no camera permission is requested.
+- Large text, font/density changes, VoiceOver/TalkBack focus/labels/card actions and save/reply announcements, preview zoom actions, keyboard, reduced motion, light/dark themes, RTL and Arabic/CJK/Devanagari fonts. Host PDF parity does not establish device accessibility or translation quality.
+- Reopen assistant conversations after force-close and interrupted sends; unsent text and attachment references must remain scoped to the exact server/account/thread. Verify newer edits survive reply completion. Exercise offer comparison with different currencies/pay periods and Career Undo actions.
 - AI consent with accept/decline/cancel and changed provider/account; ensure declined operations never transmit. Report generated content and a shared resume; test block/relaunch/unblock and report receipt.
 - Account deletion via Settings → Account opens a browser confirmation; it does not silently erase on navigation. Test separately with disposable credentials and Apple-linked account revocation/fallback where applicable.
 
