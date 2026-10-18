@@ -287,7 +287,7 @@ struct ApplicationAIView: View {
       }
       generateButton(
         tab == "Practise" ? "Get Practice Feedback" : "Reflect on Answer", task: practiceTask
-      ).disabled(voiceWorking || question.isEmpty || answer.count < (tab == "Practise" ? 10 : 1))
+      ).disabled(voiceWorking || question.isEmpty || answer.utf16.count < (tab == "Practise" ? 10 : 1))
     }
   }
   private var practiceTask: JSONValue {
