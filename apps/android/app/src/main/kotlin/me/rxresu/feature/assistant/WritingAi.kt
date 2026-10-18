@@ -96,7 +96,9 @@ fun ImproveSheet(
     fun replace(text: String) {
         val original = block?.string("html") ?: return
         scope.launch {
-            val data = model.store.state.value.document?.get("data") ?: return@launch
+            // A resume's fields live under `data`; a letter's (body, recipient) at the top.
+            val document = model.store.state.value.document ?: return@launch
+            val data = if (model.kind == "resume") document["data"] ?: return@launch else document
             val current = (WriteData.get(data, path) as? JsonPrimitive)?.contentOrNull.orEmpty()
             if (!current.contains(original)) {
                 changed = true
