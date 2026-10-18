@@ -69,6 +69,7 @@ internal fun SettingsRoot(
                 "Connected applications",
                 "MCP server",
                 "Web access",
+                "Report AI content",
             )) {
             item {
                 ListItem(

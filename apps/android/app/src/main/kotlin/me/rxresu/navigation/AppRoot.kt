@@ -123,6 +123,7 @@ internal fun AppContent(model: MainViewModel) {
                 }
             },
     )
+    me.rxresu.feature.assistant.AiConsentHost()
     if (browserError)
         AlertDialog(
             onDismissRequest = { browserError = false },
@@ -224,6 +225,10 @@ private fun Shell(
     var newRequest by remember { mutableIntStateOf(0) }
     var openApplication by remember { mutableStateOf<String?>(null) }
     var settingsPage by remember { mutableStateOf<String?>(null) }
+    val openAiProviders: () -> Unit = {
+        selected = 3
+        settingsPage = "AI providers"
+    }
     var dismissRequest by remember { mutableIntStateOf(0) }
     val openDocument: (CreatedDocument) -> Unit = { stack.add(Builder(it.id, it.type)) }
 
@@ -289,7 +294,10 @@ private fun Shell(
                 NavigationSuiteType.WideNavigationRailExpanded
             else NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(window),
     ) {
-        CompositionLocalProvider(LocalThumbnails provides thumbnails) {
+        CompositionLocalProvider(
+            LocalThumbnails provides thumbnails,
+            me.rxresu.feature.assistant.LocalOpenAiProviders provides openAiProviders,
+        ) {
             SharedTransitionLayout {
                 val shared = this
                 NavDisplay(

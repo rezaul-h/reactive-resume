@@ -21,6 +21,12 @@ sealed class ApiError(message: String) : IOException(message) {
 
     class InvalidResponse : ApiError("Server returned an unreadable response.")
 
+    /** AI consent declined or abandoned. Nothing was sent. */
+    class ConsentDeclined : ApiError("Data sharing cancelled. Nothing was sent to the AI provider.")
+
+    /** No enabled, tested AI provider: the provider-setup flow applies. */
+    class NoAiProvider : ApiError("Choose a tested AI provider before sharing data.")
+
     companion object {
         fun envelope(status: Int, body: String): Server {
             val value = runCatching { Json.parseToJsonElement(body).jsonObject }.getOrNull()

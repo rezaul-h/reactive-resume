@@ -81,6 +81,7 @@ dependencies {
     implementation(libs.serialization)
     implementation(libs.work)
     implementation(libs.zxing)
+    implementation(libs.markdown)
     debugImplementation(libs.compose.tooling)
 }
 

@@ -121,7 +121,7 @@ fun NewDocumentSheet(
                                 }
                             }
                         if (file.extension == "json") import(file, false)
-                        else if (ai == true) pending = file
+                        else if (ai == true) import(file, true)
                         else {
                             file.delete()
                             fileError =

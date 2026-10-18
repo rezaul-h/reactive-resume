@@ -20,6 +20,9 @@ fun apiHttpClient(
             ?: throw ApiError.AccountChanged()
     return base
         .newBuilder()
+        // Per-request read timeouts instead (AiConsent.gate): AI work and streams outlast 15 s, and
+        // a consent dialog must not count against the request.
+        .callTimeout(0, java.util.concurrent.TimeUnit.SECONDS)
         .followRedirects(false)
         .followSslRedirects(false)
         .addInterceptor { chain ->
@@ -105,6 +108,23 @@ fun apiHttpClient(
                 .build()
         }
         .build()
+        .let { plain ->
+            // Store-review safety: AI transmissions ask first, per operation, for every repository.
+            plain
+                .newBuilder()
+                .apply {
+                    interceptors()
+                        .add(
+                            0,
+                            me.rxresu.core.agent.AiConsent.gate(
+                                owner,
+                                { auth.session.value },
+                                plain,
+                            ),
+                        )
+                }
+                .build()
+        }
 }
 
 /** Omit optional default-null fields while retaining required explicit nulls (e.g. unlink). */

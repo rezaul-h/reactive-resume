@@ -27,7 +27,7 @@ import {
 import { getResumeExportData } from "@reactive-resume/resume/export-sections";
 import letterWordCatalog from "@reactive-resume/resume/letter-words";
 import { buildMarkdown } from "@reactive-resume/resume/markdown";
-import { applyProposal, getProposalState, splitBlocks } from "@reactive-resume/resume/proposals";
+import { applyProposal, applyTo, getProposalState, getStateIn, splitBlocks } from "@reactive-resume/resume/proposals";
 import { sortSectionItemsByPeriod } from "@reactive-resume/resume/section-sort";
 import { compileStylesheet, isFatalStylesheetDiagnostic } from "@reactive-resume/resume/stylesheet";
 import { parseResumeData } from "@reactive-resume/schema/resume/data";
@@ -248,6 +248,11 @@ const methods: Record<string, Method> = {
 		return json({ applied, data });
 	},
 	"proposals.splitBlocks": ({ html }: { html: string }) => json(splitBlocks(html)),
+	// Letters: the body is one rich-text value.
+	"proposals.stateIn": ({ value, proposals }: { value: string; proposals: Proposal[] }) =>
+		json(proposals.map((proposal) => getStateIn(value, proposal))),
+	"proposals.applyTo": ({ value, proposal }: { value: string; proposal: Proposal }) =>
+		json({ value: applyTo(value, proposal) ?? null }),
 	"ats.lint": ({ data, now }: { data: ResumeData; now?: string }) =>
 		json(lintResumeForAts(data, now ? { now: new Date(now) } : {})),
 	"ats.match": (input: Parameters<typeof matchJobDescription>[0]) => json(matchJobDescription(input)),

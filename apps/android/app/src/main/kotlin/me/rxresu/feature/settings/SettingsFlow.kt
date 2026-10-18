@@ -92,6 +92,7 @@ fun SettingsScreen(
                                         "Connected applications",
                                         "MCP server",
                                         "Web access",
+                                        "Report AI content",
                                     )
                             )
                                 stack.add(SettingsPage(title))
@@ -101,9 +102,14 @@ fun SettingsScreen(
                     )
                 }
                 entry<SettingsPage> { page ->
-                    SettingsDetail(page.title, repository, origin, open) {
-                        stack.removeAt(stack.lastIndex)
-                    }
+                    if (page.title == "Report AI content")
+                        me.rxresu.feature.assistant.ReportPage(auth) {
+                            stack.removeAt(stack.lastIndex)
+                        }
+                    else
+                        SettingsDetail(page.title, repository, origin, open) {
+                            stack.removeAt(stack.lastIndex)
+                        }
                 }
             },
     )
