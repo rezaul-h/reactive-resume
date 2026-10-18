@@ -11,6 +11,14 @@ Install the repository's Node 24 and pnpm version, then run `pnpm install --froz
 
 For native-core, use the Rust toolchain and targets pinned in `packages/native-core/rust/rust-toolchain.toml`, `cbindgen` 0.29.4 and libclang. iOS requires macOS, Xcode 26 or later with the iOS 26 SDK and Swift 6.2 or later. Android requires JDK 17, SDK platform 37, NDK 28.2 and `cargo-ndk`; set `ANDROID_HOME` or an ignored `apps/android/local.properties` with `sdk.dir`. Gradle can provision its Java toolchain.
 
+HarfBuzz sources are a shallow Git submodule at `packages/native-core/rust/harfbuzz`. `rust/build.rs` initializes a missing checkout automatically. To prepare it explicitly from the repository root:
+
+```sh
+git submodule update --init --depth 1 packages/native-core/rust/harfbuzz
+```
+
+The pinned HarfBuzz 14.6.0 source and `HB_TINY` configuration match the web's harfbuzzjs subsetter; do not substitute a system HarfBuzz or the older harfbuzz-sys bundled source. Letter dates also come from the engine's frozen ICU data rather than platform formatters.
+
 ## Build the shared engine
 
 From the repository root:
@@ -29,7 +37,13 @@ pnpm --filter @reactive-resume/native-core test:parity
 
 Outputs under `packages/native-core/dist` are ignored. Do not commit binaries or `core.js`. iOS expects `dist/ios/NativeCore.xcframework`; Android Gradle builds and copies `dist/android/<abi>/libnative_core.so` automatically as variant inputs. The iOS xcframework includes device arm64 and simulator arm64/x86_64 slices.
 
-Keep PDF work, network, disk and engine calls off the UI thread. Calls on one engine instance must be serialized. Use the existing native bindings and asset caches rather than creating another renderer. See the [native-core README](https://github.com/reactive-resume/reactive-resume/blob/main/packages/native-core/README.md) for ABI and parity details.
+For another worktree with identical native-core inputs (including bundled workspace dependencies, lockfile and HarfBuzz pin), copy `dist/ios/NativeCore.xcframework` and `dist/core.js` from an already built checkout using `cp -R`, not symlinks. Rebuild when inputs differ; never reuse an artifact merely because its directory exists. Android Gradle builds its own shared libraries.
+
+`test:parity` covers 75 PDF cases: every template, a two-page resume, cover letters, and Japanese, Simplified Chinese, Korean, Arabic, Hebrew, Hindi, Tamil, Thai and emoji fixtures. It compares bytes, page maps and asset lists with Node's web engine. It also compares composed letter dates for all 55 resume locales and ATS report JSON for six PDFs. These are host checks, not signed-device results.
+
+Complex-script fonts download on first use into `packages/native-core/rust/target/parity-fonts` (about 120 MB); SHA-256 checks run even for cached files. Retain that cache for repeat runs; a matching copy from another worktree avoids downloading it again. The Native Core CI cache includes `rust/target`.
+
+Keep PDF work, network, disk and engine calls off the UI thread. Calls on one engine instance must be serialized. The apps use a separate lazy ATS/parser engine on its own thread, released after 60 seconds idle, so a PDF check cannot block previews. Checks cannot interrupt an engine call; cancellation discards its result. Use the existing native bindings and asset caches rather than creating another renderer. See the [native-core README](https://github.com/reactive-resume/reactive-resume/blob/main/packages/native-core/README.md) for ABI and parity details.
 
 ## iOS
 
@@ -58,7 +72,7 @@ From `apps/android`:
 ./gradlew assembleDebug testDebugUnitTest lint
 ```
 
-The build generates the API client and packages native-core. Open `apps/android` in Android Studio to run on a device once the device pause is lifted. For a connected development device, the debug APK is `app/build/outputs/apk/debug/app-debug.apk`.
+The build generates the API client and packages native-core. Open `apps/android` in Android Studio to run on a device. For a connected development device, the debug APK is `app/build/outputs/apk/debug/app-debug.apk`.
 
 Use stock Material 3 Expressive components, Navigation 3 and adaptive layouts. Keep domain/transport/cache code in `:core`, screen state and Compose UI in `:app`. Respect TalkBack, large fonts, RTL, predictive back and the system animation scale. Store signing material outside Git; release builds read the documented `RR_*` signing variables in the app README.
 
@@ -71,6 +85,18 @@ Use stock Material 3 Expressive components, Navigation 3 and adaptive layouts. K
 - Bind clients, credentials, caches and drafts to the selected server and user. Reuse existing refresh, error and compatibility handling. Preserve arbitrary JSON fields in open-ended documents.
 
 The repository's [Native API reference](https://github.com/reactive-resume/reactive-resume/blob/main/docs/contributing/native-api.md) covers uploads, streams, scopes, conflicts and error envelopes.
+
+## Licences, localization and accessibility
+
+After changing engine dependencies, build `core.js` then run `node packages/native-core/scripts/notices.mjs`. It generates `THIRD_PARTY_NOTICES.md` from Cargo metadata, bundled HarfBuzz and the esbuild metafile's npm inputs, including pdf.js and its bundled helpers. Native Core CI regenerates it and requires a clean diff.
+
+After changing Swift packages, run `node tooling/notices/ios.mjs` with the xcframework present and SwiftPM dependencies resolved. It generates `apps/ios/ReactiveResume/Features/Settings/AppNotices.md` from linked Swift packages, excluding build-only tools. iOS CI regenerates it and checks for drift. Android's AboutLibraries plugin collects app dependencies at build time; extra notices live under `apps/android/aboutlibraries/libraries`. Both apps bundle the engine notices and expose Settings licence screens. Do not edit generated notices by hand.
+
+Native UI translations live in iOS `Localizable.xcstrings` / `InfoPlist.xcstrings` and Android `res/values*/strings.xml`, independently of the web catalogs. The iOS catalogs contain 54 locales; engine resume/letter data covers 55 locale identifiers. These counts describe different surfaces. Preserve format arguments and plural rules, and have native-language readers review release translations.
+
+Preserve accessible card actions, save/reply announcements, adaptive choices at large text sizes, labelled controls and preview zoom actions. Verify VoiceOver/TalkBack, RTL, Reduce Motion/system animator settings, and touch targets on devices; a source audit or successful build does not establish runtime accessibility.
+
+Server-bound string limits count UTF-16 code units, matching JavaScript and Kotlin, rather than Swift grapheme clusters. Use the existing Swift `utf16.count` and `prefixUTF16` helper (which does not split surrogate pairs); shared emoji/ZWJ fixtures cover this contract. Assistant composer drafts belong to the exact thread within its server/account cache and retain attachment metadata, not local copies of uploaded files. A server transcript acknowledges a send; do not clear newer composer edits on an optimistic request result.
 
 ## Compatibility and feature parity
 

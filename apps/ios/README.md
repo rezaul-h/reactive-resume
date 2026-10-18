@@ -13,16 +13,17 @@ to run. Its simulator library includes arm64 and x86_64; no architecture exclusi
 pnpm --filter @reactive-resume/native-core build:ios
 
 # Logic tests (host, no simulator)
-cd apps/ios/Packages/ReactiveResumeKit && swift test
+(cd apps/ios/Packages/ReactiveResumeKit && swift test)
 
 # App build for a simulator (no signing needed). The OpenAPI generator is a build plugin: on the command line pass
 # -skipPackagePluginValidation; in Xcode, trust and enable the plugin once when asked.
 xcodebuild -project apps/ios/ReactiveResume.xcodeproj -scheme ReactiveResume \
   -destination 'generic/platform=iOS Simulator' -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO build
 
-# What CI runs (.github/workflows/ios.yml): the scheme's test action runs the ReactiveResumeKit tests on the simulator
-xcodebuild build test -project apps/ios/ReactiveResume.xcodeproj -scheme ReactiveResume \
-  -destination 'platform=iOS Simulator,name=iPhone 17' -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO
+# What CI runs (.github/workflows/ios.yml): build app and test bundle without booting a simulator
+xcodebuild build build-for-testing -project apps/ios/ReactiveResume.xcodeproj -scheme ReactiveResume \
+  -destination 'generic/platform=iOS Simulator' -derivedDataPath apps/ios/build \
+  -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO
 
 # Install and launch on a booted simulator
 xcrun simctl install booted <DerivedData>/Build/Products/Debug-iphonesimulator/ReactiveResume.app
@@ -64,7 +65,7 @@ ReactiveResume/             App target (UI only)
   Features/ATSChecker       Local PDF ATS checker
   Shared/                   Cached document/thread search, browser helpers, API error messages, frame monitor
   Assets.xcassets           AppIcon (light + dark), AccentColor, AppLogo
-  Localizable.xcstrings     String Catalog (English source); InfoPlist.xcstrings for the app name
+  Localizable.xcstrings     String Catalog (54 locales, English source); InfoPlist.xcstrings for app metadata
 Packages/ReactiveResumeKit/ Non-UI logic, unit-tested with `swift test`
   Auth/                     OAuth 2.1 + PKCE + DCR, Keychain store, session actor (single-flight refresh)
   Server/                   Server origins, discovery, flags
@@ -73,7 +74,7 @@ Packages/ReactiveResumeKit/ Non-UI logic, unit-tested with `swift test`
   API/                      Generated OpenAPI client (build plugin; `openapi.json` symlinks apps/server/openapi/app.json,
                             `openapi-generator-config.yaml` lists the operations), auth middleware, `APIError`
   Library/                  Document list model and filters, SwiftData read cache (one store per account), actions, import
-  NativeCore/               NativeCore.xcframework binding: `NativeCoreEngine` (one core on its own 16 MB-stack thread),
+  NativeCore/               NativeCore.xcframework binding: `NativeCoreEngine` (preview core plus lazy ATS core, each on its own 16 MB-stack thread),
                             font/picture disk cache, renderer (assets then render), live-preview queue, thumbnails
   Drafts/                   Documents as JSON, per-account SwiftData drafts, save/undo/conflict rules (web draft.ts),
                             replay on reconnect, foreground and background refresh (`me.rxresu.drafts.replay`)
@@ -113,10 +114,10 @@ Condensed from the coordinator's iOS design note. When it and the HIG disagree, 
 - **Lists and forms.** Documents: `LazyVGrid` of paper thumbnails (adaptive, min 150 pt) with context menus. Applications: `List` by stage on iPhone, board on iPad, swipe actions. Settings and editors: `Form`, `LabeledContent`, `Toggle`, menu `Picker`, compact `DatePicker`.
 - **Accessibility.** Dynamic Type to AX5 (no fixed text heights; switch rows to stacks at accessibility sizes). VoiceOver labels on every icon-only button. Leading/trailing only (RTL). iPad keyboard: ⌘1–⌘4 tabs, ⌘F search, ⌘, settings, ⌘N/⌘S/⌘E/⌘W as features land. Check light and dark.
 
-## Documentation and current gaps
+## Documentation and release verification
 
 - [Native development](../../docs/contributing/native-development.mdx): prerequisites, generic builds, code generation and compatibility.
 - [User guide](../../docs/guides/native-apps.mdx) and [self-hosted servers](../../docs/self-hosting/native-apps.mdx).
 - [Release handoff](../../docs/contributing/mobile-release-handoff.md): submission gates and store build procedure.
 
-The rebuild is not ready for store submission. Career, assistant, AI consent/reporting and voice recording, transcript review and playback are implemented in source. Microphone access requires permission; camera capture is not implemented. Local application reminders do not use remote push. Device checks/screenshots remain paused by the coordinator; build success alone does not prove device behavior.
+The rebuild is not ready for store submission. Career, assistant, AI consent/reporting and voice recording, transcript review and playback are implemented in source. Microphone access requires permission; camera capture is not implemented. Local application reminders do not use remote push. Signed-device checks, accessibility walkthroughs and release screenshots remain release gates; build success alone does not prove device behavior.

@@ -5,14 +5,9 @@ description: "Sign in to your server, edit offline, sync drafts, and manage perm
 
 Reactive Resume has separate SwiftUI and Android apps for phones and tablets. They connect to the same account and documents as the website.
 
-<Warning>
-  The native rebuild is not ready for store submission yet. Store availability is not confirmed. This guide describes
-  the current development builds; features can differ between platforms.
-</Warning>
-
 ## Install and choose a server
 
-The iOS app requires iOS or iPadOS 26 or later. Android requires Android 10 or later. During development, use a build supplied through the project's testing channels or [build from source](/contributing/native-development). When public releases are available, install through the official App Store or Google Play listing. A home-screen installation of the website is a separate option; see [Editing on a phone or tablet](/guides/editing-on-mobile).
+The iOS app requires iOS or iPadOS 26 or later. Android requires Android 10 or later. For store releases, use the official App Store or Google Play listing. You can also [build from source](/contributing/native-development). A home-screen installation of the website is a separate option; see [Editing on a phone or tablet](/guides/editing-on-mobile).
 
 On the sign-in screen, keep **rxresu.me** or open the server picker and enter your self-hosted server's HTTPS origin, such as `https://resume.example.com`. Accounts on different servers are separate. Choosing another server does not move your documents.
 
@@ -20,7 +15,25 @@ Select **Continue in Browser** and sign in on the selected server. Approve the a
 
 For self-hosted accounts, sign-in still returns through `https://rxresu.me/auth/native-callback`. This is the official apps' verified return address; authentication and token exchange use your selected server. See [Native app server requirements](/self-hosting/native-apps) if the browser cannot return to the app.
 
-{/* TODO: Add native iPhone/iPad and Android phone/tablet sign-in captures after the device pause is lifted. */}
+## Documents, applications and Career
+
+Use **Documents** to organize resumes and cover letters, then open a document to edit its content, design, sharing and version history. Export PDF, Word, OpenDocument, Markdown or JSON; you can also export a resume with its companion cover letter. Formatting the native editor cannot safely change stays read-only so the original content is preserved.
+
+**Applications** keeps your job pipeline, interviews, contacts, notes and linked documents together. Its workspace helps review fit, prepare interviews, practise answers, draft application answers and respond to messages. Review proposed text before using it.
+
+In **Career → Offers**, select two saved offers to compare pay, benefits, office days and response deadlines. Pay differences are shown only for matching currencies and pay periods. Check your minimum base pay and office-day preferences, copy questions about missing terms, and read the original offers; bonus and equity are uncertain and are not added into a total.
+
+Assistant conversations keep unsent text and attachment references on this device for the same server, account and conversation. Return to that conversation to continue. This does not make sending messages or opening uploaded attachments available offline. Where an **Undo** action appears after a Career change, use it before the notice disappears.
+
+The **ATS checker** reads a PDF on your device. If a local check fails, sending the PDF to the server requires your permission.
+
+## Languages and accessibility
+
+The app uses your device's preferred language when a matching translation is available. Document language is separate: choose it in the builder for resume labels and cover-letter wording and dates.
+
+Use your device's larger-text, VoiceOver or TalkBack, and reduced-animation settings. Document cards expose screen-reader actions; the PDF preview also offers zoom actions. Keyboard shortcuts support search and common actions on tablets.
+
+Open **Settings → Licences** on iOS or **Settings → Open source licences** on Android to read notices for the app and its PDF and document engine.
 
 ## Edit and export offline
 
@@ -54,9 +67,9 @@ Offline or failed checks do not invent a new minimum, but a previously known upd
 
 The app asks permission before operations that send content to an AI provider. The disclosure identifies your server, provider/destination and data involved. Decline to cancel the operation. Choose only the document, posting, application, memory or web context you intend to share. Enabling a recurring career schedule authorizes processing while it remains enabled; disable it to stop future runs.
 
-Use a reply's **Report** action, or **Settings → AI & developer → Report AI content**, to submit selected content and an explanation privately to your server operator. Reporting is separate from sending a prompt to an AI provider.
+Use a reply's **Report** action or open the AI safety controls in **Settings** to submit selected content and an explanation privately to your server operator. Reporting is separate from sending a prompt to an AI provider.
 
-In the public resume viewer on either platform, **Report This Resume** sends the report to your selected server, and **Block Author** hides that author's shared resumes on this device. Reading a shared resume needs no account; sign-in to that server is required only for these safety actions. Blocking does not remove a resume from the website or other devices. Manage blocked authors in **Settings**.
+In the public resume viewer on either platform, **Report This Resume** sends the report to the server hosting that resume, and **Block Author** hides that author's shared resumes on this device. Reading a shared resume needs no account; sign-in to that server is required only for these safety actions. Blocking does not remove a resume from the website or other devices. Manage blocked authors in **Settings**.
 
 ## Reminders and permissions
 
