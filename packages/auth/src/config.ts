@@ -535,12 +535,15 @@ type ProfileUpdate = { name?: string; username?: string; image?: string | null; 
 
 // Only these server calls can install the identity; their cookie headers never leave this module.
 export const accountAuth = {
-	updateProfile: (user: User, body: ProfileUpdate) =>
-		accountUser.run(user, () =>
-			auth.api.updateUser({
-				body: { ...body, ...(body.username !== undefined ? { displayUsername: body.username } : {}) },
-			}),
-		),
+	updateProfile: async (user: User, { username, ...body }: ProfileUpdate) => {
+		// Better Auth's username plugin rejects re-saving the caller's own username as taken, and an empty update as an
+		// error, so send only real changes and treat "nothing changed" as saved.
+		const current = (user as User & { username?: string | null }).username;
+		const changed = username !== undefined && username.toLowerCase() !== current?.toLowerCase();
+		const update = { ...body, ...(changed ? { username, displayUsername: username } : {}) };
+		if (Object.keys(update).length === 0) return { status: true };
+		return await accountUser.run(user, () => auth.api.updateUser({ body: update }));
+	},
 	listApiKeys: (user: User) => accountUser.run(user, () => auth.api.listApiKeys({})),
 	deleteApiKey: (user: User, keyId: string) => accountUser.run(user, () => auth.api.deleteApiKey({ body: { keyId } })),
 };

@@ -180,6 +180,19 @@ describe.skipIf(!process.env.OAUTH_TEST_DATABASE_URL)("account wrapper ownership
 					await expect(client.updateProfile({ name: "Saved", username, image: null })).resolves.toEqual({
 						status: true,
 					});
+					const saved = createRouterClient(authRouter, {
+						context: {
+							locale: "en-US",
+							reqHeaders: headers,
+							resHeaders,
+							authentication: {
+								user: { ...user, username } as typeof user,
+								method,
+								permissions: ["read", "write", "delete"],
+							},
+						},
+					});
+					await expect(saved.updateProfile({ username })).resolves.toEqual({ status: true });
 					await expect(client.updateProfile({ username: foreign.username })).rejects.toMatchObject({
 						code: "USERNAME_IS_ALREADY_TAKEN",
 						status: 400,
