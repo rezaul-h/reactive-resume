@@ -36,7 +36,7 @@ struct CheckPanel: View {
 				.pickerStyle(.segmented)
 			}
 			switch tab {
-			case .issues: if let report { IssuesView(draft: draft, report: report, issues: issues, openBasics: openBasics) }
+			case .issues: if let report { IssuesView(draft: draft, report: report, issues: issues) }
 			case .match: JobMatchView(draft: draft, renderer: renderer)
 			case .parser: ParserView(preview: preview, renderer: renderer, issues: issues)
 			}
@@ -94,7 +94,6 @@ private struct IssuesView: View {
 	let draft: DraftSession
 	let report: AtsReport
 	let issues: [CheckIssue]
-	let openBasics: () -> Void
 	@State private var notice: String?
 
 	var body: some View {
@@ -134,10 +133,10 @@ private struct IssuesView: View {
 		if let fix = issue.fix {
 			draft.update(newStep: true, fix)
 			notice = nil
-		} else if issue.target == .basics {
-			openBasics()
-		} else {
-			notice = String(localized: "This part of the resume will be editable in Write in a later update. Until then, edit it on the web.")
+		} else if issue.target != nil {
+			// Write resolves the finding's JSON pointer to the section, item and field, and opens on it.
+			WriteFocus.request(documentID: draft.id, path: issue.finding.pointer)
+			notice = nil
 		}
 	}
 }
