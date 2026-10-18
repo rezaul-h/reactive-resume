@@ -181,6 +181,7 @@ internal fun ApplicationCalendar(rows: List<Application>, open: (Application) ->
     var selected by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
     val month = YearMonth.parse(monthText)
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val events =
         rows
             .flatMap { app ->
@@ -189,7 +190,7 @@ internal fun ApplicationCalendar(rows: List<Application>, open: (Application) ->
                         Triple(
                             it.atZone(ZoneId.systemDefault()).toLocalDate().toString(),
                             app,
-                            "${context.getString(R.string.app_interview_kind, event.text("kind"))} · ${dateLabel(event.text("at"))}",
+                            "${resources.getString(R.string.app_interview_kind, event.text("kind"))} · ${dateLabel(event.text("at"))}",
                         )
                     }
                 } +
@@ -198,7 +199,7 @@ internal fun ApplicationCalendar(rows: List<Application>, open: (Application) ->
                             Triple(
                                 it.atZone(ZoneId.systemDefault()).toLocalDate().toString(),
                                 app,
-                                "${context.getString(R.string.app_follow_up)} · ${app.text("followUpNote")}",
+                                "${resources.getString(R.string.app_follow_up)} · ${app.text("followUpNote")}",
                             )
                         }
                     )

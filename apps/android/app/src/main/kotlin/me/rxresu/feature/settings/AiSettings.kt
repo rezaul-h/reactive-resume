@@ -25,6 +25,7 @@ internal fun ProvidersSettings(
     var editing by remember { mutableStateOf<ListAiProviders200ResponseInner?>(null) }
     var deleting by remember { mutableStateOf<ListAiProviders200ResponseInner?>(null) }
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     Text(stringResource(R.string.set_ai_intro))
     Text(stringResource(R.string.set_ai_privacy))
     if (providers?.isEmpty() == true)
@@ -68,8 +69,8 @@ internal fun ProvidersSettings(
                             run {
                                 val result = repo!!.testProvider(provider.id)
                                 actions.notice =
-                                    if (result.testStatus == "success") context.getString(R.string.set_connection_works)
-                                    else context.getString(R.string.set_test_failed)
+                                    if (result.testStatus == "success") resources.getString(R.string.set_connection_works)
+                                    else resources.getString(R.string.set_test_failed)
                             }
                         },
                         enabled = enabled && !provider.managed,
@@ -142,8 +143,8 @@ internal fun ProvidersSettings(
                 editing = null
                 val tested = repo.testProvider(saved)
                 actions.notice =
-                    if (tested.testStatus == "success") context.getString(R.string.set_provider_saved_tested)
-                    else context.getString(R.string.set_provider_saved_failed)
+                    if (tested.testStatus == "success") resources.getString(R.string.set_provider_saved_tested)
+                    else resources.getString(R.string.set_provider_saved_failed)
             }
         }
     deleting?.let { provider ->
@@ -283,6 +284,7 @@ internal fun WebSettings(
     var key by remember { mutableStateOf("") }
     var deleting by remember { mutableStateOf(false) }
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     Text(stringResource(R.string.set_web_builtin), style = MaterialTheme.typography.titleLarge)
     Text(stringResource(R.string.set_web_builtin_body))
     HorizontalDivider()
@@ -303,14 +305,14 @@ internal fun WebSettings(
                 run {
                     val result = repo.testWeb()
                     fun outcome(success: Boolean, error: String?) =
-                        if (success) context.getString(R.string.set_web_works)
+                        if (success) resources.getString(R.string.set_web_works)
                         else
-                            context.getString(
+                            resources.getString(
                                 R.string.set_web_failed,
-                                error ?: context.getString(R.string.set_web_unavailable),
+                                error ?: resources.getString(R.string.set_web_unavailable),
                             )
                     actions.notice =
-                        context.getString(
+                        resources.getString(
                             R.string.set_web_test_result,
                             outcome(result.search.success, result.search.error),
                             outcome(result.read.success, result.read.error),
@@ -366,7 +368,7 @@ internal fun WebSettings(
                         repo.saveWeb(provider, key.trim())
                         key = ""
                         editing = false
-                        actions.notice = context.getString(R.string.set_web_saved)
+                        actions.notice = resources.getString(R.string.set_web_saved)
                     }
                 },
                 enabled = enabled && key.isNotBlank(),

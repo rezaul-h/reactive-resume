@@ -28,6 +28,7 @@ internal fun ProfileSettings(
     var name by remember(profile.name) { mutableStateOf(profile.name) }
     var username by remember(profile.username) { mutableStateOf(profile.username) }
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val picker =
         rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
             if (uri != null)
@@ -44,7 +45,7 @@ internal fun ProfileSettings(
                                         val count = it.read(buffer)
                                         if (count < 0) break
                                         require(output.size() + count <= 10 * 1024 * 1024) {
-                                            context.getString(R.string.set_photo_too_large)
+                                            resources.getString(R.string.set_photo_too_large)
                                         }
                                         output.write(buffer, 0, count)
                                     }

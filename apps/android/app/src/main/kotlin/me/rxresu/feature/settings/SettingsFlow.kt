@@ -141,6 +141,7 @@ private fun SettingsDetail(
     var loading by remember { mutableStateOf(data == null) }
     var offline by remember { mutableStateOf(false) }
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val run: (suspend () -> Unit) -> Unit = { operation ->
         if (!actions.busy)
             scope.launch {
@@ -149,7 +150,7 @@ private fun SettingsDetail(
                 actions.notice = null
                 try {
                     operation()
-                    if (actions.notice == null) actions.notice = context.getString(R.string.set_changes_saved)
+                    if (actions.notice == null) actions.notice = resources.getString(R.string.set_changes_saved)
                     actions.revision++
                 } catch (e: CancellationException) {
                     throw e
@@ -163,7 +164,7 @@ private fun SettingsDetail(
     LaunchedEffect(repo, actions.revision) {
         if (repo == null) {
             loading = false
-            actions.error = context.getString(R.string.set_sign_in_required)
+            actions.error = resources.getString(R.string.set_sign_in_required)
             return@LaunchedEffect
         }
         try {
@@ -189,7 +190,7 @@ private fun SettingsDetail(
                         context.contentResolver.openOutputStream(uri)
                             ?: error("Cannot open destination.")
                     }
-                    actions.notice = context.getString(R.string.set_export_saved)
+                    actions.notice = resources.getString(R.string.set_export_saved)
                 }
         }
     Scaffold(
@@ -256,7 +257,7 @@ private fun SettingsDetail(
                                 onClick = {
                                     run {
                                         repo!!.profile(timezone = timezone)
-                                        actions.notice = context.getString(R.string.set_timezone_saved)
+                                        actions.notice = resources.getString(R.string.set_timezone_saved)
                                     }
                                 },
                                 enabled = enabled,
@@ -326,11 +327,11 @@ private fun SettingsDetail(
                                     .getSystemService(android.content.ClipboardManager::class.java)
                                     .setPrimaryClip(
                                         android.content.ClipData.newPlainText(
-                                            context.getString(R.string.set_page_mcp_server),
+                                            resources.getString(R.string.set_page_mcp_server),
                                             "$origin/mcp",
                                         )
                                     )
-                                actions.notice = context.getString(R.string.set_copied)
+                                actions.notice = resources.getString(R.string.set_copied)
                             }
                         ) {
                             Text(stringResource(R.string.set_copy_address))
