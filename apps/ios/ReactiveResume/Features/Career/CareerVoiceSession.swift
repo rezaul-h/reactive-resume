@@ -76,6 +76,8 @@ final class CareerVoiceSession: NSObject, AVAudioPlayerDelegate, AVSpeechSynthes
   var denied = false
   var error: String?
   var atLimit = false
+  /// Emits only after a successful stop, including the hardware duration limit. Discard/import never emits.
+  private(set) var completedRecordings = 0
   override init() {
     super.init()
     speech.delegate = self
@@ -141,6 +143,7 @@ final class CareerVoiceSession: NSObject, AVAudioPlayerDelegate, AVSpeechSynthes
       guard token == generation else { return }
       audio = data
       pending = false
+      if data != nil { completedRecordings += 1 }
     } catch {
       guard generation == token else { return }
       pending = false

@@ -83,6 +83,11 @@ struct CareerVoiceControls: View {
           : String(localized: "Recording stopped at \(voice.seconds) seconds")
       ).post()
     }
+    .onChange(of: voice.completedRecordings) { _, _ in
+      guard spoken, let audio = voice.audio, !voice.recording, !busy else { return }
+      // Transcription still goes through the existing per-operation consent middleware before upload.
+      transcribe(audio)
+    }
     .onChange(of: voice.starting) { _, _ in updateWorking() }
     .onChange(of: busy) { _, _ in updateWorking() }
     .onChange(of: voice.seconds) { _, seconds in
@@ -131,7 +136,7 @@ struct CareerVoiceControls: View {
   private var recordingControls: some View {
     Group {
       Text(
-        "Record up to 2 minutes. Audio stays on this device until you choose Transcribe. Upload requires separate consent; the server keeps transcripts, never recordings."
+        "Record up to 2 minutes. When recording stops, transcription asks for your consent before uploading. The server keeps transcripts, never recordings."
       ).font(.footnote)
       if voice.denied {
         Text("Microphone access is off. Enable it in Settings, or keep typing.")
@@ -157,7 +162,8 @@ struct CareerVoiceControls: View {
         if voice.starting { ProgressView("Starting Recorder") }
       }
       if voice.atLimit {
-        Text("Two-minute limit reached. Review or transcribe your answer.").font(.caption)
+        Text("Two-minute limit reached. Review your transcript or retry transcription.").font(
+          .caption)
       }
       if let audio = voice.audio {
         Button(
