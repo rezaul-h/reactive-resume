@@ -53,7 +53,7 @@ struct ApplicationEditor: View {
           if stage == .closed {
             Picker("Closed Reason", selection: $reason) {
               ForEach(ApplicationStage.closedReasons, id: \.self) {
-                Text($0.replacingOccurrences(of: "-", with: " ").capitalized).tag($0)
+                Text(ApplicationStage.closedReasonTitle($0)).tag($0)
               }
             }
           }

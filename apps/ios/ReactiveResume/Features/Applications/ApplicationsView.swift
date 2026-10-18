@@ -104,7 +104,7 @@ private struct ApplicationsRoot: View {
       titleVisibility: .visible
     ) {
       ForEach(ApplicationStage.closedReasons, id: \.self) { reason in
-        Button(reason.replacingOccurrences(of: "-", with: " ").capitalized) {
+        Button(ApplicationStage.closedReasonTitle(reason)) {
           if let id = closeTarget { move(id: id, stage: .closed, reason: reason) }
           closeTarget = nil
         }
@@ -404,7 +404,7 @@ private struct ApplicationsRoot: View {
   ForEach(ApplicationStage.pipeline) { stage in Button(stage.title) { action(stage, nil) } }
   Menu("Close Application") {
     ForEach(ApplicationStage.closedReasons, id: \.self) { reason in
-      Button(reason.replacingOccurrences(of: "-", with: " ").capitalized) {
+      Button(ApplicationStage.closedReasonTitle(reason)) {
         action(.closed, reason)
       }
     }

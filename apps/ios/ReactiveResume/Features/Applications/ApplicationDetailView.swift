@@ -102,7 +102,7 @@ struct ApplicationDetailView: View {
       }
       Section("Stage") {
         LabeledContent("Current", value: app.stage.title)
-        if app.stage == .closed { LabeledContent("Reason", value: app.text("closedReason").replacingOccurrences(of: "-", with: " ").capitalized) }
+        if app.stage == .closed { LabeledContent("Reason", value: ApplicationStage.closedReasonTitle(app.text("closedReason"))) }
         Menu("Change Stage") {
           stageActions { stage, reason in
             Task {

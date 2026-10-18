@@ -83,11 +83,6 @@ struct ApplicationPreparationActions: View {
           workspace["questions"]?.array?.contains { $0["text"] == question["text"] } == true)
       }
     }
-    ForEach(["focus", "opening", "honesty"], id: \.self) { field in
-      if let text = data[field]?.string, !text.isEmpty {
-        LabeledContent(field.capitalized, value: text)
-      }
-    }
     ShareLink("Copy or Share Briefing", item: ["focus", "opening", "honesty"].compactMap { data[$0]?.string }.joined(separator: "\n\n"))
   }
 }

@@ -131,12 +131,12 @@ struct ApplicationAIView: View {
           ForEach(
             ["all", "fit", "briefing", "practice", "debrief", "answers", "reply", "offer"],
             id: \.self
-          ) { Text($0.capitalized) }
+          ) { Text(ApplicationAIResult.kindLabel($0)).tag($0) }
         }
       }
       if let result {
         Section("Latest Result") {
-          AIResultView(value: result)
+          ApplicationAIResult(data: result["item"]?["data"] ?? result)
           if let item = result["item"] {
             workActions(item)
             if let reply = item["data"]?["reply"]?.string {
@@ -200,10 +200,9 @@ struct ApplicationAIView: View {
   private func savedCard(_ item: JSONValue) -> some View {
     let data = item["data"] ?? .null
     let title =
-      item["title"]?.string ?? data["title"]?.string ?? data["kind"]?.string?.capitalized
-      ?? "Saved Work"
+      item["title"]?.string ?? data["title"]?.string ?? ApplicationAIResult.kindLabel(data["kind"]?.string ?? "")
     return DisclosureGroup(title) {
-      AIResultView(value: data)
+      ApplicationAIResult(data: data)
       workActions(item)
       if data["kind"]?.string == "reply", data["applied"] == .null { replyChanges(item) }
       if let reply = data["reply"]?.string {
@@ -467,7 +466,7 @@ struct ApplicationAIView: View {
                 selectedChanges[item["id"]?.string ?? "", default: []].remove(index)
               }
             })
-        ) { AIResultView(value: change) }
+        ) { ApplicationReplyChange(change: change) }
       }
       Button("Apply Selected Changes") {
         Task {

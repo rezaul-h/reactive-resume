@@ -66,7 +66,7 @@ public struct ApplicationEntry: Identifiable, Hashable, Sendable {
   public var end: Date { at.addingTimeInterval((data["durationMinutes"]?.number ?? 60) * 60) }
   public var title: String {
     switch type {
-    case "stage": text("stage").capitalized
+    case "stage": ApplicationStage(rawValue: text("stage"))?.title ?? text("stage")
     case "interview": text("kind").capitalized + " interview"
     default: text("text")
     }
@@ -75,7 +75,26 @@ public struct ApplicationEntry: Identifiable, Hashable, Sendable {
 public enum ApplicationStage: String, CaseIterable, Identifiable, Codable, Sendable {
   case saved, applied, screening, interview, offer, closed
   public var id: String { rawValue }
-  public var title: String { rawValue.capitalized }
+  public var title: String {
+    switch self {
+    case .saved: String(localized: "Saved")
+    case .applied: String(localized: "Applied")
+    case .screening: String(localized: "Screening")
+    case .interview: String(localized: "Interview")
+    case .offer: String(localized: "Offer")
+    case .closed: String(localized: "Closed")
+    }
+  }
+  public static func closedReasonTitle(_ reason: String) -> String {
+    switch reason {
+    case "accepted": String(localized: "Accepted offer")
+    case "not-selected": String(localized: "Not selected")
+    case "withdrew": String(localized: "I withdrew")
+    case "accepted-other": String(localized: "Accepted another offer")
+    case "no-response": String(localized: "No response")
+    default: String(localized: "Unknown")
+    }
+  }
   public static let pipeline: [Self] = [.saved, .applied, .screening, .interview, .offer]
   public static let listOrder: [Self] = [.interview, .offer, .screening, .applied, .saved, .closed]
   public static let closedReasons = [

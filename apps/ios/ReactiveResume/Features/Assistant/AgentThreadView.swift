@@ -251,7 +251,7 @@ private struct AgentPartView: View {
     } else if CareerToolCard.handles(part) {
       CareerToolCard(part: part, api: model.api).id(part["toolCallId"]?.string ?? "")
     } else if type.hasPrefix("tool-") || type == "dynamic-tool" {
-      DisclosureGroup(type.replacingOccurrences(of: "tool-", with: "").capitalized) {
+      DisclosureGroup(AssistantLabels.tool(type == "dynamic-tool" ? part["toolName"]?.string ?? "" : String(type.dropFirst(5)))) {
         if let output = part["output"], proposals.isEmpty { AIResultView(value: output) }
         if let error = part["errorText"]?.string { Text(error).foregroundStyle(.red) }
         if part["output"] == nil { Text("Working…").foregroundStyle(.secondary) }
@@ -259,7 +259,7 @@ private struct AgentPartView: View {
       ForEach(Array(proposals.enumerated()), id: \.offset) { _, proposal in
         VStack(alignment: .leading, spacing: 8) {
           Text(proposal["location"]?.string ?? "Suggested Edit").font(.headline)
-          Text(states[proposal["id"]?.string ?? ""] ?? "Pending").font(.caption).foregroundStyle(
+          Text(AssistantLabels.proposal(states[proposal["id"]?.string ?? ""] ?? proposal["status"]?.string ?? "pending")).font(.caption).foregroundStyle(
             .secondary)
           ProposalPassageView(html: proposal["before"]?.string ?? "").font(.caption)
             .foregroundStyle(.secondary)
@@ -305,7 +305,7 @@ private struct AgentPartView: View {
       let values = try await renderer.core(method, payload).array ?? []
       var next: [String: String] = [:]
       for (proposal, state) in zip(proposals, values) {
-        if let id = proposal["id"]?.string, let status = state.string { next[id] = status }
+        if let id = proposal["id"]?.string, let status = state.string { next[id] = status == "pending" && proposal["status"]?.string == "rejected" ? "rejected" : status }
       }
       states = next
     } catch { self.error = AIErrorText.describe(error) }

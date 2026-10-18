@@ -28,12 +28,13 @@ struct ApplicationFitActions: View {
           systemImage: check["met"] == .bool(true) ? "checkmark.circle" :
             check["met"] == .bool(false) ? "xmark.circle" : "questionmark.circle")
         Text(check["text"]?.string ?? "")
-        Text(check["met"] == .bool(true) ? "Met" : check["met"] == .bool(false) ? "Not Met" : "Unknown")
+        Text(LocalizedStringKey(check["met"] == .bool(true) ? "Met" : check["met"] == .bool(false) ? "Not Met" : "Unknown"))
           .font(.caption).foregroundStyle(.secondary)
       }
     }
     if let ask = data["ask"]?["text"]?.string {
-      Text(ask)
+      LabeledContent("Question", value: ask)
+      if let person = data["ask"]?["person"]?.string, !person.isEmpty { Text(person).font(.caption) }
       Button("Save Suggested Question") {
         Task {
           var questions = workspace["questions"]?.array ?? []
@@ -60,9 +61,9 @@ private struct ApplicationEvidenceRow: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       Text(requirement["text"]?.string ?? "Requirement").font(.headline)
-      Text(fact == nil ? (requirement["status"]?.string ?? "missing").capitalized : "Added Evidence")
+      Text(fact != nil ? String(localized: "Added Evidence") : ApplicationAIResult.evidenceStatus(requirement["status"]?.string ?? "missing"))
         .font(.caption)
-      Text(requirement["origin"]?.string == "posting" ? "From Posting" : "Inferred")
+      Text(LocalizedStringKey(requirement["origin"]?.string == "posting" ? "From Posting" : "Inferred"))
         .font(.caption).foregroundStyle(.secondary)
       Text(fact?["text"]?.string ?? requirement["evidence"]?.string ?? "")
       if editing {
