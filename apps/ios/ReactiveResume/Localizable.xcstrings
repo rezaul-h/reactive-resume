@@ -27,6 +27,16 @@
     "%lld Selected" : {
 
     },
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
     "API Keys" : {
 
     },
@@ -42,10 +52,25 @@
     "Applications" : {
 
     },
+    "Basics" : {
+
+    },
+    "Body" : {
+
+    },
+    "Bold, italic and lists from the web editor are removed when you edit the body here." : {
+
+    },
     "Cancel" : {
 
     },
     "Career" : {
+
+    },
+    "Changes to “%@” were saved on another device. Your edits are still on this device. Choose which version to keep." : {
+
+    },
+    "Check" : {
 
     },
     "Checking %@…" : {
@@ -61,6 +86,9 @@
 
     },
     "Clear Search and Filters" : {
+
+    },
+    "Coming next. Until then, use the web app for this." : {
 
     },
     "Continue as Guest" : {
@@ -79,6 +107,15 @@
 
     },
     "Copy for a Job…" : {
+
+    },
+    "Couldn't Open This Document" : {
+
+    },
+    "Couldn't Show the Page" : {
+
+    },
+    "Couldn't reach the server. Your edits are still on this device. Try again." : {
 
     },
     "Couldn’t Load Documents" : {
@@ -123,6 +160,15 @@
     "Deselect All" : {
 
     },
+    "Design" : {
+
+    },
+    "Discard your edits on this device and load the saved version." : {
+
+    },
+    "Discard your edits on this device?" : {
+
+    },
     "Documents" : {
 
     },
@@ -147,16 +193,31 @@
     "Enter the address you open Reactive Resume at in a browser. The app checks that the server allows app sign-in." : {
 
     },
+    "Export" : {
+
+    },
     "Filter" : {
 
     },
     "Find resumes and cover letters by title, tag or application." : {
 
     },
+    "Fit Page" : {
+
+    },
     "For" : {
 
     },
+    "Full Name" : {
+
+    },
     "Go" : {
+
+    },
+    "Headline" : {
+
+    },
+    "History" : {
 
     },
     "Import a Resume" : {
@@ -177,7 +238,13 @@
     "Items you move here stay for 30 days." : {
 
     },
+    "JSON" : {
+
+    },
     "Job" : {
+
+    },
+    "Keep Mine" : {
 
     },
     "Keep in Trash" : {
@@ -210,6 +277,9 @@
     "Linked Accounts" : {
 
     },
+    "Location" : {
+
+    },
     "Lock" : {
 
     },
@@ -223,6 +293,12 @@
 
     },
     "Make Public" : {
+
+    },
+    "Markdown" : {
+
+    },
+    "More Panels" : {
 
     },
     "Move to Trash" : {
@@ -256,6 +332,9 @@
     "New sign-ups are turned off on this server. You can still sign in with an existing account." : {
 
     },
+    "Next Page" : {
+
+    },
     "No Applications Yet" : {
 
     },
@@ -274,10 +353,16 @@
     "No job yet" : {
 
     },
+    "Not saved" : {
+
+    },
     "Nothing Matches These Filters" : {
 
     },
     "Offline" : {
+
+    },
+    "Offline · saved on this device" : {
 
     },
     "Open" : {
@@ -289,13 +374,35 @@
     "Open-source licences for the components in this app will be listed here." : {
 
     },
+    "OpenDocument (ODT)" : {
+
+    },
     "Opens in a browser sheet" : {
 
     },
     "Opens the editor on your name. Nothing else to fill in first." : {
 
     },
+    "PDF" : {
+
+    },
     "PDF, Word, Reactive Resume or JSON Resume, or a LinkedIn export. Every section is filled in." : {
+
+    },
+    "Page" : {
+
+    },
+    "Page %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Page %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Panel" : {
 
     },
     "Passkeys" : {
@@ -304,7 +411,16 @@
     "Password" : {
 
     },
+    "Phone" : {
+
+    },
     "Preferences" : {
+
+    },
+    "Preparing…" : {
+
+    },
+    "Previous Page" : {
 
     },
     "Profile" : {
@@ -328,6 +444,9 @@
     "Ready for sign-in" : {
 
     },
+    "Redo" : {
+
+    },
     "Rename" : {
 
     },
@@ -343,10 +462,28 @@
     "Resumes" : {
 
     },
+    "Retry Saving" : {
+
+    },
     "Sample resume" : {
 
     },
     "Save" : {
+
+    },
+    "Save a Copy" : {
+
+    },
+    "Save your version over theirs." : {
+
+    },
+    "Save yours as a new document and keep theirs here." : {
+
+    },
+    "Saved" : {
+
+    },
+    "Saving…" : {
 
     },
     "Search" : {
@@ -379,6 +516,9 @@
     "Settings" : {
 
     },
+    "Share" : {
+
+    },
     "Sharing" : {
 
     },
@@ -395,6 +535,9 @@
 
     },
     "Sign-in was declined in the browser." : {
+
+    },
+    "Signed Out" : {
 
     },
     "Sort By" : {
@@ -430,10 +573,10 @@
     "Tags…" : {
 
     },
-    "The connection was interrupted. Try again." : {
+    "Take Theirs" : {
 
     },
-    "The editor arrives in a coming update. Until then, edit this document on the web." : {
+    "The connection was interrupted. Try again." : {
 
     },
     "The file couldn’t be opened." : {
@@ -460,7 +603,22 @@
     "These open your account settings on %@ in a browser sheet. You may need to sign in there." : {
 
     },
+    "This document is locked. Unlock it before keeping your edits here, or save a copy." : {
+
+    },
     "This file type can’t be imported. Use a PDF, Word, Reactive Resume or JSON Resume file, or a LinkedIn export (.zip)." : {
+
+    },
+    "This letter changed elsewhere" : {
+
+    },
+    "This letter is locked and cannot be updated." : {
+
+    },
+    "This resume changed elsewhere" : {
+
+    },
+    "This resume is locked and cannot be updated." : {
 
     },
     "This server doesn’t support app sign-in yet. Ask its owner to update it." : {
@@ -527,6 +685,15 @@
     "Version" : {
 
     },
+    "Website" : {
+
+    },
+    "Word (DOCX)" : {
+
+    },
+    "Write" : {
+
+    },
     "You don’t have a resume to copy yet. Import or create a resume first, then return to copy it for this job." : {
 
     },
@@ -534,6 +701,9 @@
 
     },
     "Your Career Workspace" : {
+
+    },
+    "Your changes on this device will be replaced by the saved version." : {
 
     },
     "Your coach, knowledge and offers will appear here." : {
@@ -545,6 +715,15 @@
     "Your resumes, letters and applications, on %@." : {
 
     },
+    "Your selected font can't display %@. It shows as “?”. In Design, choose a font that has it." : {
+
+    },
+    "Your selected font can't display %@. They show as “?”. In Design, choose a font that has them." : {
+
+    },
+    "Your selected font can't display some characters. They show as “?”. In Design, choose a font that has them." : {
+
+    },
     "Your session ended. Sign in again to continue." : {
 
     },
@@ -552,6 +731,12 @@
 
     },
     "You’re offline. Check your connection and try again." : {
+
+    },
+    "Zoom In" : {
+
+    },
+    "Zoom Out" : {
 
     },
     "^[%lld document](inflect: true) moved to Trash" : {

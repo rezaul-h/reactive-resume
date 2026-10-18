@@ -50,7 +50,7 @@ private struct TabStack<Root: View>: View {
 				switch route {
 				case let .publicResume(username, slug): PublicResumeView(username: username, slug: slug)
 				case let .document(kind, id, name):
-					BuilderPlaceholderView(kind: kind, id: id, name: name)
+					BuilderView(kind: kind, id: id, name: name)
 						.navigationTransition(.zoom(sourceID: "\(kind.rawValue):\(id)", in: zoom ?? fallbackZoom))
 				case .trash: TrashView()
 				case .profile: ProfileView()

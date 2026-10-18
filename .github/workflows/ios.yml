@@ -5,12 +5,18 @@ on:
     paths:
       - "apps/ios/**"
       - "apps/server/openapi/app.json"
+      # The native core and the packages its core.js bundles.
+      - "packages/native-core/**"
+      - "packages/{pdf,resume,schema,fonts,docx,odt,utils}/**"
       - ".github/workflows/ios.yml"
   push:
     branches: ["main", "native/rebuild"]
     paths:
       - "apps/ios/**"
       - "apps/server/openapi/app.json"
+      # The native core and the packages its core.js bundles.
+      - "packages/native-core/**"
+      - "packages/{pdf,resume,schema,fonts,docx,odt,utils}/**"
       - ".github/workflows/ios.yml"
 
 permissions:
@@ -26,7 +32,7 @@ env:
 jobs:
   ios:
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 60
 
     steps:
       - name: Checkout Repository
@@ -40,6 +46,28 @@ jobs:
           xcode="$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
           sudo xcode-select -s "$xcode"
           xcodebuild -version
+
+      # NativeCore.xcframework (gitignored) is built from packages/native-core before anything links it.
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+      - name: Install Rust tools
+        working-directory: packages/native-core/rust
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          cargo install cbindgen --version 0.29.4 --locked
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            packages/native-core/rust/target
+          key: ${{ runner.os }}-native-core-ios-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}
+      - run: pnpm install --frozen-lockfile
+      - name: Build NativeCore.xcframework
+        run: pnpm --filter @reactive-resume/native-core build:ios
 
       - name: Test ReactiveResumeKit
         working-directory: apps/ios/Packages/ReactiveResumeKit

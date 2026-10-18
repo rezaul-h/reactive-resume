@@ -5,6 +5,15 @@ import SwiftUI
 struct ReactiveResumeApp: App {
 	@State private var session = SessionModel()
 	@State private var router = Router()
+	@Environment(\.scenePhase) private var scenePhase
+
+	init() {
+		// Start the native core now, off the main actor, so the first preview doesn't wait for it.
+		Task.detached(priority: .utility) { try? await NativeCoreEngine.shared.start() }
+		#if DEBUG
+			if ProcessInfo.processInfo.arguments.contains("-frame-monitor") { FrameMonitor.shared.start() }
+		#endif
+	}
 
 	var body: some Scene {
 		WindowGroup {
@@ -15,6 +24,14 @@ struct ReactiveResumeApp: App {
 				.task { SettingsAppearance.apply(await SettingsAppearance.load()) }
 		}
 		.commands { AppCommands(router: router, signedIn: session.state.isSignedIn) }
+		.onChange(of: scenePhase) { _, phase in
+			if phase == .active { Task { await session.drafts?.replay() } }
+			if phase == .background, session.drafts?.pending.isEmpty == false { DraftReplay.schedule() }
+		}
+		// Edits made offline are sent when the system wakes the app, even if it isn't opened again.
+		.backgroundTask(.appRefresh(DraftReplay.taskIdentifier)) {
+			await session.drafts?.replay()
+		}
 	}
 }
 

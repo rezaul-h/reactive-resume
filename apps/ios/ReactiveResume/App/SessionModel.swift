@@ -10,6 +10,8 @@ final class SessionModel {
 	private(set) var user: UserInfo?
 	/// The signed-in account's documents; nil while signed out.
 	private(set) var library: DocumentLibrary?
+	/// The signed-in account's drafts, on-device rendering and thumbnails; nil while signed out.
+	private(set) var drafts: DraftStore?
 	/// The server the sign-in screen targets. Becomes current only when a sign-in succeeds.
 	var targetServer = ServerConfig.defaultOrigin
 
@@ -49,6 +51,7 @@ final class SessionModel {
 			} else {
 				user = nil
 				library = nil
+				drafts = nil
 				libraryScope = nil
 			}
 		}
@@ -58,6 +61,7 @@ final class SessionModel {
 		guard libraryScope != account.scope else { return }
 		libraryScope = account.scope
 		library = try? DocumentLibrary(origin: account.server, scope: account.scope, credential: credential)
+		drafts = DraftStore(origin: account.server, scope: account.scope, credential: credential)
 		Task { await library?.start() }
 	}
 
@@ -82,10 +86,14 @@ final class SessionModel {
 			if case let .signedIn(account) = state, account.userID.hasPrefix("api-key-") {
 				state = .signedOut(server: account.server)
 				library = nil
+				drafts = nil
 				libraryScope = nil
 			}
 		#endif
 		await auth.signOut()
-		if let scope { DocumentLibrary.removeCache(scope: scope) }
+		if let scope {
+			DocumentLibrary.removeCache(scope: scope)
+			DraftStore.removeCache(scope: scope)
+		}
 	}
 }

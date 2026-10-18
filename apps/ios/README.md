@@ -4,9 +4,14 @@ Native SwiftUI app for iPhone and iPad. iOS 26.0+, Swift 6 language mode with co
 
 ## Build, run, test
 
-Requires Xcode 26 or later (the iOS 26 SDK).
+Requires Xcode 26 or later (the iOS 26 SDK), and the native core built once (Rust + cbindgen 0.29.4, see
+`packages/native-core/README.md`). `NativeCore.xcframework` is gitignored; without it the package stops with the command
+to run. Its simulator slice is arm64 only, so simulator builds exclude x86_64.
 
 ```sh
+# The native core (QuickJS + Forme): packages/native-core/dist/ios/NativeCore.xcframework
+pnpm --filter @reactive-resume/native-core build:ios
+
 # Logic tests (host, no simulator)
 cd apps/ios/Packages/ReactiveResumeKit && swift test
 
@@ -24,6 +29,10 @@ xcrun simctl install booted <DerivedData>/Build/Products/Debug-iphonesimulator/R
 xcrun simctl launch booted me.rxresu
 ```
 
+DEBUG-only launch argument `-frame-monitor` logs frame pacing every 5 s (frames, hitches, longest frame) under
+`log show --predicate 'subsystem == "me.rxresu" AND category == "frames"'`; preview render and core start times log
+under category `preview`.
+
 DEBUG-only launch argument: `-demo-account` shows the signed-in shell with a fake account and makes no network calls (used for screenshots). It is compiled out of Release builds.
 
 Deep links on the simulator: `xcrun simctl openurl booted me.rxresu://someuser/someslug` (custom scheme) or `https://rxresu.me/someuser/someslug` (Universal Link; Safari offers "Open in Reactive Resume").
@@ -39,7 +48,8 @@ ReactiveResume.xcodeproj    Synchronized folder group: adding a file never edits
 ReactiveResume/             App target (UI only)
   App/                      Entry point, session model, router, tab shell, keyboard commands
   Features/Auth             Sign-in, server picker
-  Features/Documents        Documents library: grid, search/filters, selection, card menus, Trash, New sheet, builder placeholder
+  Features/Documents        Documents library: grid (first pages rendered on the device), search/filters, selection, card menus, Trash, New sheet
+  Features/Builder          Builder shell: panels, live page (PDFKit + glass controls), Basics / letter body, Export, conflict sheet
   Features/Applications     Applications tab
   Features/Career           Career tab
   Features/Settings         Settings tab (web rows open the server's settings pages)
@@ -55,7 +65,10 @@ Packages/ReactiveResumeKit/ Non-UI logic, unit-tested with `swift test`
   API/                      Generated OpenAPI client (build plugin; `openapi.json` symlinks apps/server/openapi/app.json,
                             `openapi-generator-config.yaml` lists the operations), auth middleware, `APIError`
   Library/                  Document list model and filters, SwiftData read cache (one store per account), actions, import
-  (NativeCore/)             Later: native-core binding
+  NativeCore/               NativeCore.xcframework binding: `NativeCoreEngine` (one core on its own 16 MB-stack thread),
+                            font/picture disk cache, renderer (assets then render), live-preview queue, thumbnails
+  Drafts/                   Documents as JSON, per-account SwiftData drafts, save/undo/conflict rules (web draft.ts),
+                            replay on reconnect, foreground and background refresh (`me.rxresu.drafts.replay`)
 ```
 
 Identity: bundle ID `me.rxresu`, team `654ASRW868`, associated domains `applinks:rxresu.me` and `webcredentials:rxresu.me`, custom scheme `me.rxresu`.

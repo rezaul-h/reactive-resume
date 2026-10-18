@@ -1,18 +1,23 @@
 import ReactiveResumeKit
 import SwiftUI
 
-/// A page of paper: the template's preview for resumes (until on-device rendering lands), drawn lines for letters.
-/// The paper is white in both themes, as on the web, so it reads as a document rather than chrome.
+/// A page of paper: the first page rendered on the device, with the template's preview (resumes) or drawn lines
+/// (letters) until the render arrives. The paper is white in both themes, as on the web, so it reads as a document
+/// rather than chrome.
 struct PaperThumbnail: View {
 	let document: DocumentSummary
 	let origin: String
+	@Environment(SessionModel.self) private var session
+	@State private var rendered: UIImage?
 
 	var body: some View {
 		Rectangle()
 			.fill(.white)
 			.aspectRatio(1 / 1.4142, contentMode: .fit)
 			.overlay {
-				if document.kind == .letter {
+				if let rendered {
+					Image(uiImage: rendered).resizable().scaledToFill().transition(.opacity)
+				} else if document.kind == .letter {
 					LetterLines()
 				} else if let template = document.template, let url = URL(string: "\(origin)/templates/jpg/\(template).jpg") {
 					AsyncImage(url: url, transaction: Transaction(animation: .smooth)) { phase in
@@ -27,6 +32,23 @@ struct PaperThumbnail: View {
 				RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color(.separator), lineWidth: 0.5)
 			}
 			.accessibilityHidden(true)
+			.task(id: renderKey) { await loadRender() }
+	}
+
+	/// Re-renders after an edit on the server or a new draft on this device.
+	private var renderKey: String {
+		let draftKey = "\(document.kind == .resume ? "resume" : "letter"):\(document.documentID)"
+		return "\(document.id)@\(document.updatedAt.timeIntervalSince1970)@\(session.drafts?.pending.contains(draftKey) == true)"
+	}
+
+	private func loadRender() async {
+		guard let drafts = session.drafts, let png = await drafts.thumbnail(for: document) else { return }
+		let image = await Self.decode(png)
+		withAnimation(.smooth) { rendered = image }
+	}
+
+	@concurrent private static func decode(_ png: Data) async -> UIImage? {
+		UIImage(data: png)?.preparingForDisplay()
 	}
 }
 

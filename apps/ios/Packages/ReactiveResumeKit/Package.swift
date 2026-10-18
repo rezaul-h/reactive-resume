@@ -1,5 +1,14 @@
 // swift-tools-version: 6.2
+import Foundation
 import PackageDescription
+
+// The native core (QuickJS + Forme) is built from packages/native-core, never committed. Stop here with the command
+// rather than with SwiftPM's "does not exist" error.
+let nativeCore = "../../../../packages/native-core/dist/ios/NativeCore.xcframework"
+let packageDirectory = URL(filePath: #filePath).deletingLastPathComponent()
+guard FileManager.default.fileExists(atPath: packageDirectory.appending(path: nativeCore).path(percentEncoded: false)) else {
+	fatalError("NativeCore.xcframework is missing. Build it first: pnpm --filter @reactive-resume/native-core build:ios")
+}
 
 let package = Package(
 	name: "ReactiveResumeKit",
@@ -27,9 +36,12 @@ let package = Package(
 				.product(name: "OpenAPIRuntime", package: "swift-openapi-runtime"),
 				.product(name: "OpenAPIURLSession", package: "swift-openapi-urlsession"),
 				.product(name: "HTTPTypes", package: "swift-http-types"),
+				// iOS slices only (device + simulator); `swift test` on the Mac builds without it.
+				.target(name: "NativeCore", condition: .when(platforms: [.iOS])),
 			],
 			plugins: [.plugin(name: "OpenAPIGenerator", package: "swift-openapi-generator")]
 		),
+		.binaryTarget(name: "NativeCore", path: nativeCore),
 		.testTarget(name: "ReactiveResumeKitTests", dependencies: ["ReactiveResumeKit"]),
 	],
 	swiftLanguageModes: [.v6]
