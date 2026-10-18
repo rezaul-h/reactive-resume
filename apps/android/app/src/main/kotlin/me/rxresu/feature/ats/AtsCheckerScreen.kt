@@ -139,7 +139,7 @@ fun AtsCheckerScreen(
                     try {
                         Check.Done(
                             file,
-                            reading(name) { checkOnDevice(context.app.engine, file, posting) },
+                            reading(name) { checkOnDevice(context.app.atsEngine, file, posting) },
                         )
                     } catch (_: DeviceUnreadable) {
                         Check.Unreadable(file, name)

@@ -36,6 +36,9 @@ class App : Application(), SingletonImageLoader.Factory {
         )
     }
     val engine = NativeCoreEngine()
+
+    /** PDF checks run on their own core, so a long check never holds up a preview. */
+    val atsEngine by lazy { NativeCoreEngine("native-core-ats", idleReleaseMillis = 60_000) }
     val renderer by lazy {
         DocumentRenderer(engine, AssetCache(File(noBackupFilesDir, "asset-cache")))
     }

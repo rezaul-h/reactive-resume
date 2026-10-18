@@ -1,0 +1,7 @@
+{
+	"uniqueId": "google:material-symbols",
+	"name": "Material Symbols",
+	"description": "Material Symbols Rounded vector assets, from Google's material-design-icons repository.",
+	"website": "https://github.com/google/material-design-icons",
+	"licenses": ["Apache-2.0"]
+}

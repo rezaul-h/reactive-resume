@@ -867,9 +867,11 @@ private fun ParserView(model: BuilderModel, issues: List<AtsIssue>) {
     LaunchedEffect(document) {
         delay(if (parsed == null) 0 else 600)
         try {
-            // The web parser view's reading: pdf.js text layer only (no operator pass).
+            // The web parser view's reading: pdf.js text layer only (no operator pass), on the
+            // PDF-check core so it never holds up a preview render.
+            val engine = context.app.atsEngine
             val raw =
-                context.app.engine
+                engine
                     .call(
                         "ats.extractPdf",
                         buildJsonObject { put("operatorBudgetMs", 0) }.toString(),
@@ -881,7 +883,11 @@ private fun ParserView(model: BuilderModel, issues: List<AtsIssue>) {
                 failed = true
                 return@LaunchedEffect
             }
-            parsed = model.core("ats.parse", buildJsonObject { put("raw", raw) })
+            parsed =
+                Json.parseToJsonElement(
+                    engine.call("ats.parse", buildJsonObject { put("raw", raw) }.toString()).json
+                        ?: "null"
+                )
             failed = false
         } catch (error: CancellationException) {
             throw error

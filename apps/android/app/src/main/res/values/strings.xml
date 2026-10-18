@@ -29,6 +29,8 @@
     <string name="profile">Profile</string>
     <string name="preferences">Preferences</string>
     <string name="licences">Open source licences</string>
+    <string name="licences_app">App</string>
+    <string name="licences_engine">PDF and document engine</string>
     <string name="security">Security &amp; sign-in</string>
     <string name="password">Password</string>
     <string name="two_factor">Two-factor authentication</string>

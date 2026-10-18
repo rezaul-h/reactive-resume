@@ -47,6 +47,7 @@ fun SettingsScreen(
 ) {
     val profileLabel = stringResource(R.string.profile)
     val preferencesLabel = stringResource(R.string.preferences)
+    val licencesLabel = stringResource(R.string.licences)
     val session by auth.session.collectAsStateWithLifecycle()
     val repository = remember(session?.sessionId) { session?.let { SettingsRepository(auth, it) } }
     val freshProfile by
@@ -80,6 +81,7 @@ fun SettingsScreen(
                                 when (rawTitle) {
                                     profileLabel -> "Profile"
                                     preferencesLabel -> "Preferences"
+                                    licencesLabel -> "Licences"
                                     else -> rawTitle
                                 }
                             if (
@@ -95,6 +97,7 @@ fun SettingsScreen(
                                         "Web access",
                                         "Report AI content",
                                         "Blocked authors",
+                                        "Licences",
                                     )
                             )
                                 stack.add(SettingsPage(title))
@@ -104,7 +107,8 @@ fun SettingsScreen(
                     )
                 }
                 entry<SettingsPage> { page ->
-                    if (page.title == "Report AI content")
+                    if (page.title == "Licences") LicencesPage { stack.removeAt(stack.lastIndex) }
+                    else if (page.title == "Report AI content")
                         me.rxresu.feature.safety.ReportPage { stack.removeAt(stack.lastIndex) }
                     else if (page.title == "Blocked authors")
                         me.rxresu.feature.safety.BlockedAuthorsPage {

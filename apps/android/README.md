@@ -82,7 +82,7 @@ Native documents, resume/letter builders, previews/exports, applications, Career
 
 Auth JVM tests exercise RFC PKCE vectors, callback rejection, DCR invalidation/re-registration, concurrent refresh rotation and interrupted-refresh recovery. MockWebServer/TLS are test-only dependencies for the real HTTP auth boundary.
 
-Material Symbols Rounded vector assets come from Google’s `material-design-icons` repository, licensed under Apache 2.0; see `licenses/material-symbols.txt`. Adaptive icon layers reuse this project’s original Android assets.
+Material Symbols Rounded vector assets come from Google’s `material-design-icons` repository, licensed under Apache 2.0; see `licenses/material-symbols.txt`. Settings → Open source licences lists the Gradle dependencies (collected at build time by the AboutLibraries plugin; extra entries such as Material Symbols live in `aboutlibraries/libraries`) and the native core's `THIRD_PARTY_NOTICES.md`, which `:core` packages as an asset. Adaptive icon layers reuse this project’s original Android assets.
 
 ## Documents and local development
 

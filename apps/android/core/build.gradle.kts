@@ -209,6 +209,31 @@ val buildNativeCore =
         )
     }
 
+// The native core's third-party notices (Rust crates and core.js packages), for the Licences screen.
+abstract class NativeCoreNotices : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val notices: RegularFileProperty
+
+    @get:OutputDirectory abstract val assets: DirectoryProperty
+
+    @get:Inject abstract val files: FileSystemOperations
+
+    @TaskAction
+    fun copy() {
+        files.sync {
+            from(notices)
+            into(assets)
+        }
+    }
+}
+
+val nativeCoreNotices =
+    tasks.register<NativeCoreNotices>("nativeCoreNotices") {
+        notices.set(workspace.file("packages/native-core/THIRD_PARTY_NOTICES.md"))
+    }
+
 androidComponents.onVariants { variant ->
     variant.sources.jniLibs?.addGeneratedSourceDirectory(buildNativeCore, BuildNativeCore::jniLibs)
+    variant.sources.assets?.addGeneratedSourceDirectory(nativeCoreNotices, NativeCoreNotices::assets)
 }

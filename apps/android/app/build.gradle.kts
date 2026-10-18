@@ -2,7 +2,12 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose)
     alias(libs.plugins.serialization)
+    // Collects the app's Gradle dependencies and their licences into R.raw.aboutlibraries.
+    alias(libs.plugins.aboutlibraries)
 }
+
+// Extra entries (vendored Material Symbols) live in apps/android/aboutlibraries.
+aboutLibraries { collect { configPath = file("../aboutlibraries") } }
 
 android {
     namespace = "me.rxresu"
@@ -62,6 +67,7 @@ kotlin { jvmToolchain(17) }
 
 dependencies {
     implementation(project(":core"))
+    implementation(libs.aboutlibraries.core)
     implementation(libs.play.update)
     implementation(libs.image.cropper)
     implementation(libs.reorderable)
