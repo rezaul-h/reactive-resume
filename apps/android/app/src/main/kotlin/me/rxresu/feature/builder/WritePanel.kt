@@ -14,6 +14,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
@@ -89,8 +90,8 @@ fun WritePanel(model: BuilderModel, document: JsonObject, locked: Boolean) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                Text("Write", style = MaterialTheme.typography.headlineMedium)
-                Text("Your story, section by section", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.builder_write), style = MaterialTheme.typography.headlineMedium)
+                Text(stringResource(R.string.bw_panel_subtitle), style = MaterialTheme.typography.bodyMedium)
             }
             item {
                 OutlinedCard(
@@ -104,7 +105,7 @@ fun WritePanel(model: BuilderModel, document: JsonObject, locked: Boolean) {
                                 (data.jsonObject["basics"] as? JsonObject)
                                     ?.writeText("name")
                                     .orEmpty()
-                                    .ifBlank { "Name, headline and contact details" }
+                                    .ifBlank { stringResource(R.string.bw_basics_placeholder) }
                             )
                         },
                     )
@@ -123,9 +124,7 @@ fun WritePanel(model: BuilderModel, document: JsonObject, locked: Boolean) {
             }
             if (rows.isEmpty())
                 item {
-                    Text(
-                        "Start with a summary, experience or skills. Empty entries stay as drafts until you give them a name."
-                    )
+                    Text(stringResource(R.string.bw_empty_outline))
                 }
             items(rows, key = { it.id }) { row ->
                 val section = WriteData.section(data, row.id) ?: return@items
@@ -133,6 +132,8 @@ fun WritePanel(model: BuilderModel, document: JsonObject, locked: Boolean) {
                     section.writeText("title").ifBlank {
                         writeLabel(row.id)
                     }
+                val moveUp = stringResource(R.string.write_b4f57cd0cd)
+                val moveDown = stringResource(R.string.write_260ff8ae71)
                 ReorderableItem(reorder, key = row.id) {
                     OutlinedCard(
                         onClick = { selected = row.id },
@@ -140,11 +141,11 @@ fun WritePanel(model: BuilderModel, document: JsonObject, locked: Boolean) {
                             Modifier.fillMaxWidth().semantics {
                                 customActions =
                                     listOf(
-                                        CustomAccessibilityAction("Move up") {
+                                        CustomAccessibilityAction(moveUp) {
                                             if (!locked) move(row.id, -1)
                                             !locked
                                         },
-                                        CustomAccessibilityAction("Move down") {
+                                        CustomAccessibilityAction(moveDown) {
                                             if (!locked) move(row.id, 1)
                                             !locked
                                         },
@@ -154,12 +155,17 @@ fun WritePanel(model: BuilderModel, document: JsonObject, locked: Boolean) {
                         ListItem(
                             headlineContent = { Text(title) },
                             supportingContent = {
+                                val count = (section["items"] as? JsonArray)?.size ?: 0
                                 Text(
-                                    "Page ${row.page + 1} · ${writeLabel(row.column)} · " +
-                                        if (section.flag("hidden")) "Hidden"
-                                        else if (row.id == "summary") "Summary"
-                                        else
-                                            "${(section["items"] as? JsonArray)?.size ?: 0} entries"
+                                    stringResource(
+                                        R.string.bw_section_meta,
+                                        row.page + 1,
+                                        writeLabel(row.column),
+                                        if (section.flag("hidden")) stringResource(R.string.bw_hidden)
+                                        else if (row.id == "summary")
+                                            stringResource(R.string.write_label_summary)
+                                        else pluralStringResource(R.plurals.bw_entries, count, count),
+                                    )
                                 )
                             },
                             leadingContent = {
@@ -178,12 +184,13 @@ fun WritePanel(model: BuilderModel, document: JsonObject, locked: Boolean) {
                             },
                             trailingContent = {
                                 var menu by remember { mutableStateOf(false) }
+                                val optionsFor = stringResource(R.string.bw_options_for, title)
                                 Box {
                                     TextButton(onClick = { menu = true }) {
                                         Text(
                                             "⋮",
                                             Modifier.semantics {
-                                                contentDescription = "Options for $title"
+                                                contentDescription = optionsFor
                                             },
                                         )
                                     }
@@ -199,7 +206,12 @@ fun WritePanel(model: BuilderModel, document: JsonObject, locked: Boolean) {
                                         )
                                         DropdownMenuItem(
                                             text = {
-                                                Text(if (section.flag("hidden")) "Show" else "Hide")
+                                                Text(
+                                                    stringResource(
+                                                        if (section.flag("hidden")) R.string.bw_show
+                                                        else R.string.bw_hide
+                                                    )
+                                                )
                                             },
                                             enabled = !locked,
                                             onClick = {
@@ -275,11 +287,11 @@ fun WritePanel(model: BuilderModel, document: JsonObject, locked: Boolean) {
                     .navigationBarsPadding(),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("Add section", style = MaterialTheme.typography.headlineSmall)
-                WriteSwitch("Custom section", custom, true) { custom = it }
+                Text(stringResource(R.string.write_f2cd7c777e), style = MaterialTheme.typography.headlineSmall)
+                WriteSwitch(stringResource(R.string.bw_custom_section), custom, true) { custom = it }
                 if (custom) {
-                    WriteChoice("Entry type", type, WriteData.types + "summary", true) { type = it }
-                    WriteText("Section name", title, false, { title = it })
+                    WriteChoice(stringResource(R.string.bw_entry_type), type, WriteData.types + "summary", true) { type = it }
+                    WriteText(stringResource(R.string.bw_section_name), title, false, { title = it })
                     Button(
                         onClick = {
                             change("section:add") { current ->
@@ -325,10 +337,11 @@ fun WritePanel(model: BuilderModel, document: JsonObject, locked: Boolean) {
 /** Library owns hit-testing, item measurements and drag gestures. */
 @Composable
 internal fun ReorderHandle(label: String, modifier: Modifier) {
+    val description = stringResource(R.string.bw_reorder, label)
     Text(
         "≡",
         modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).wrapContentSize().semantics {
-            contentDescription = "Reorder $label. Long press and drag."
+            contentDescription = description
         },
         style = MaterialTheme.typography.headlineSmall,
     )
@@ -389,6 +402,10 @@ internal fun writeLabel(key: String): String {
             "keepTogether" -> R.string.write_label_keeptogether
             "startOnNewPage" -> R.string.write_label_startonnewpage
             "customFields" -> R.string.write_label_customfields
+            "text" -> R.string.bw_label_text
+            "link" -> R.string.write_d0517071aa
+            "borderColor" -> R.string.bw_label_border_color
+            "shadowColor" -> R.string.bw_label_shadow_color
             else -> null
         }
     return resource?.let { stringResource(it) }

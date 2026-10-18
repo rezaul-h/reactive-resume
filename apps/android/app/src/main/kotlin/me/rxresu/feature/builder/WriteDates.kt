@@ -30,8 +30,9 @@ internal fun WriteDates(
         put("locale", page.writeText("locale").ifBlank { "en-US" })
         put("format", page.writeText("dateFormat").ifBlank { "short" })
     }
+    val presentFallback = stringResource(R.string.bw_present)
     val presentLabel by
-        produceState("Present", options) {
+        produceState(presentFallback, options) {
             value =
                 try {
                     model.writeServices
@@ -44,7 +45,7 @@ internal fun WriteDates(
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (_: Exception) {
-                    "Present"
+                    presentFallback
                 }
         }
     var error by remember { mutableStateOf<String?>(null) }
@@ -64,7 +65,7 @@ internal fun WriteDates(
             result.onSuccess(saved).onFailure { failed() }
         }
     }
-    Text(if (single) "Date" else "Dates", style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(if (single) R.string.bw_date else R.string.bw_dates), style = MaterialTheme.typography.titleMedium)
     listOf("start", "end")
         .filter { !single || it == "start" }
         .forEach { part ->
@@ -110,7 +111,7 @@ internal fun WriteDates(
                             invalid = false
                         }
                     },
-                    label = { Text(if (single) "Date" else writeLabel(part)) },
+                    label = { Text(if (single) stringResource(R.string.bw_date) else writeLabel(part)) },
                     supportingText = { Text(stringResource(R.string.write_2211f8f0e6)) },
                     readOnly = locked || ongoing,
                     isError = invalid,
@@ -141,7 +142,7 @@ internal fun WriteDates(
         }
     dates["raw"]?.let {
         Text(
-            "Original date: ${dates.writeText("raw")}. Review this date so it sorts consistently.",
+            stringResource(R.string.bw_original_date, dates.writeText("raw")),
             color = MaterialTheme.colorScheme.tertiary,
         )
     }
@@ -153,11 +154,15 @@ internal fun WriteDates(
             freeText = !freeText
         },
     ) {
-        Text(if (freeText) "Use structured dates" else "Use free text")
+        Text(
+            stringResource(
+                if (freeText) R.string.bw_use_structured_dates else R.string.bw_use_free_text
+            )
+        )
     }
     if (freeText)
         WriteText(
-            "Date text as printed",
+            stringResource(R.string.bw_date_as_printed),
             raw,
             locked,
             {
@@ -175,7 +180,7 @@ internal fun WriteDates(
             end < start &&
             !start.startsWith(end)
     )
-        Text("The end is before the start.", color = MaterialTheme.colorScheme.tertiary)
+        Text(stringResource(R.string.bw_end_before_start), color = MaterialTheme.colorScheme.tertiary)
     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     calendar?.let { part ->
         val picker = rememberDatePickerState()

@@ -36,6 +36,7 @@ internal fun WriteRichText(
     var failure by remember(path) { mutableStateOf<String?>(null) }
     var command by remember(path) { mutableIntStateOf(0) }
     var improve by remember { mutableStateOf(false) }
+    val saveFailed = stringResource(R.string.bw_rich_save_failed)
     // Local emissions don't replace the editor (or selection). Undo/conflict replacement does.
     LaunchedEffect(path, html) {
         if (imported == null || html != produced) {
@@ -62,7 +63,7 @@ internal fun WriteRichText(
                         .onFailure {
                             failure =
                                 it.message
-                                    ?: "Formatting could not be saved. Your editor content is kept."
+                                    ?: saveFailed
                         }
                 }
             }
@@ -73,11 +74,9 @@ internal fun WriteRichText(
         is RichTextImport.ReadOnly ->
             OutlinedCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Read-only formatting", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.bw_rich_read_only), style = MaterialTheme.typography.titleSmall)
                     Text(field.reasons.joinToString("\n"))
-                    Text(
-                        "Original content is preserved. View it in the page preview; edit this field on the web."
-                    )
+                    Text(stringResource(R.string.bw_rich_preserved))
                 }
             }
         is RichTextImport.Editable -> {
@@ -98,35 +97,35 @@ internal fun WriteRichText(
                         command++
                     }
                     listOf(
-                            "Bold" to
+                            stringResource(R.string.bw_rich_bold) to
                                 {
                                     field.state.toggleSpanStyle(
                                         SpanStyle(fontWeight = FontWeight.Bold)
                                     )
                                 },
-                            "Italic" to
+                            stringResource(R.string.bw_rich_italic) to
                                 {
                                     field.state.toggleSpanStyle(
                                         SpanStyle(fontStyle = FontStyle.Italic)
                                     )
                                 },
-                            "Underline" to
+                            stringResource(R.string.bw_rich_underline) to
                                 {
                                     field.state.toggleSpanStyle(
                                         SpanStyle(textDecoration = TextDecoration.Underline)
                                     )
                                 },
-                            "Strike" to
+                            stringResource(R.string.bw_rich_strike) to
                                 {
                                     field.state.toggleSpanStyle(
                                         SpanStyle(textDecoration = TextDecoration.LineThrough)
                                     )
                                 },
-                            "Code" to { field.state.toggleCodeSpan() },
-                            "Bullets" to { field.state.toggleUnorderedList() },
-                            "Numbers" to { field.state.toggleOrderedList() },
-                            "Indent list" to { field.state.increaseListLevel() },
-                            "Outdent list" to { field.state.decreaseListLevel() },
+                            stringResource(R.string.bw_rich_code) to { field.state.toggleCodeSpan() },
+                            stringResource(R.string.bw_rich_bullets) to { field.state.toggleUnorderedList() },
+                            stringResource(R.string.bw_rich_numbers) to { field.state.toggleOrderedList() },
+                            stringResource(R.string.bw_rich_indent) to { field.state.increaseListLevel() },
+                            stringResource(R.string.bw_rich_outdent) to { field.state.decreaseListLevel() },
                         )
                         .forEach { (title, action) ->
                             TextButton(enabled = !locked, onClick = { act(action) }) { Text(title) }
@@ -147,8 +146,13 @@ internal fun WriteRichText(
                                     DropdownMenuItem(
                                         text = {
                                             Text(
-                                                if (heading == HeadingStyle.Normal) "Paragraph"
-                                                else "Heading ${heading.level}"
+                                                if (heading == HeadingStyle.Normal)
+                                                    stringResource(R.string.bw_rich_paragraph)
+                                                else
+                                                    stringResource(
+                                                        R.string.bw_rich_heading,
+                                                        heading.level,
+                                                    )
                                             )
                                         },
                                         onClick = {
@@ -165,10 +169,10 @@ internal fun WriteRichText(
                                 },
                             )
                             listOf(
-                                    "Left" to TextAlign.Left,
-                                    "Center" to TextAlign.Center,
-                                    "Right" to TextAlign.Right,
-                                    "Justify" to TextAlign.Justify,
+                                    stringResource(R.string.bw_rich_left) to TextAlign.Left,
+                                    stringResource(R.string.bw_rich_center) to TextAlign.Center,
+                                    stringResource(R.string.bw_rich_right) to TextAlign.Right,
+                                    stringResource(R.string.bw_rich_justify) to TextAlign.Justify,
                                 )
                                 .forEach { (title, align) ->
                                     DropdownMenuItem(
@@ -185,12 +189,12 @@ internal fun WriteRichText(
                                 }
                             // These literal colors are document-format values from the web palette.
                             listOf(
-                                    "Red" to 0xffdc2626,
-                                    "Orange" to 0xffea580c,
-                                    "Green" to 0xff16a34a,
-                                    "Blue" to 0xff2563eb,
-                                    "Purple" to 0xff9333ea,
-                                    "Grey" to 0xff6b7280,
+                                    stringResource(R.string.bw_rich_red) to 0xffdc2626,
+                                    stringResource(R.string.bw_rich_orange) to 0xffea580c,
+                                    stringResource(R.string.bw_rich_green) to 0xff16a34a,
+                                    stringResource(R.string.bw_rich_blue) to 0xff2563eb,
+                                    stringResource(R.string.bw_rich_purple) to 0xff9333ea,
+                                    stringResource(R.string.bw_rich_grey) to 0xff6b7280,
                                 )
                                 .forEach { (title, color) ->
                                     DropdownMenuItem(
@@ -237,9 +241,9 @@ internal fun WriteRichText(
                             title = { Text(stringResource(R.string.write_538b47ced8)) },
                             text = {
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    WriteText("Text", text, false, { text = it })
+                                    WriteText(stringResource(R.string.bw_rich_link_text), text, false, { text = it })
                                     WriteText(
-                                        "Address",
+                                        stringResource(R.string.bw_rich_link_address),
                                         address,
                                         false,
                                         { address = it },

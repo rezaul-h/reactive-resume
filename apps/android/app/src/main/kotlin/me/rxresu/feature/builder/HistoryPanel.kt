@@ -196,7 +196,11 @@ fun HistoryPanel(model: BuilderModel, locked: Boolean, openPage: (() -> Unit)?) 
             versions?.forEach { version ->
                 TimelineItem(
                     versionTitle(version),
-                    "${versionTime(version.createdAt)} · ${versionDetail(version.kind)}",
+                    stringResource(
+                        R.string.bw_history_time_detail,
+                        versionTime(version.createdAt),
+                        versionDetail(version.kind),
+                    ),
                     selected = selected?.id == version.id,
                     named = version.kind == "named",
                     onSelect = {

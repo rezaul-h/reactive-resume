@@ -77,18 +77,22 @@ internal fun WriteDetail(
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton(onClick = { if (entryId != null) entryId = null else close() }) {
-                Text(if (entryId != null) "Back to section" else "Done")
+                Text(
+                    stringResource(
+                        if (entryId != null) R.string.bw_back_to_section else R.string.bw_done
+                    )
+                )
             }
         }
         when (id) {
             "basics" -> {
-                Text("Basics", style = MaterialTheme.typography.headlineSmall)
+                Text(stringResource(R.string.write_5fcebeefad), style = MaterialTheme.typography.headlineSmall)
                 val basics = data.jsonObject["basics"] as? JsonObject ?: return@Column
                 listOf("name", "headline", "email", "phone", "location").forEach { field ->
                     DraftText(model, listOf("basics", field), basics.writeText(field), locked)
                 }
                 WebsiteFields(model, data, listOf("basics", "website"), locked, false)
-                Text("Custom fields", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.write_label_customfields), style = MaterialTheme.typography.titleMedium)
                 val path = listOf("basics", "customFields")
                 (basics["customFields"] as? JsonArray)?.forEach { raw ->
                     val field = raw.jsonObject
@@ -175,8 +179,10 @@ internal fun WriteDetail(
                     )
                     TextButton(onClick = { settings = !settings }) {
                         Text(
-                            if (settings) "Close section settings"
-                            else "Section settings · rename and layout"
+                            stringResource(
+                                if (settings) R.string.bw_close_settings
+                                else R.string.bw_open_settings
+                            )
                         )
                     }
                     if (settings) {
@@ -185,7 +191,7 @@ internal fun WriteDetail(
                             sectionPath + "title",
                             section.writeText("title"),
                             locked,
-                            "Section name",
+                            stringResource(R.string.bw_section_name),
                         )
                         IconField(
                             section.writeText("icon"),
@@ -193,7 +199,7 @@ internal fun WriteDetail(
                         ) {
                             set(sectionPath + "icon", JsonPrimitive(it))
                         }
-                        WriteSwitch("Show section", !section.flag("hidden"), !locked) {
+                        WriteSwitch(stringResource(R.string.bw_show_section), !section.flag("hidden"), !locked) {
                             set(sectionPath + "hidden", JsonPrimitive(!it))
                         }
                         listOf("showHeading", "keepTogether", "startOnNewPage").forEach { key ->
@@ -206,7 +212,7 @@ internal fun WriteDetail(
                             }
                         }
                         WriteChoice(
-                            "Columns",
+                            stringResource(R.string.bw_columns),
                             section.writeText("columns").ifBlank {
                                 "1"
                             },
@@ -217,7 +223,7 @@ internal fun WriteDetail(
                         }
                         if (type == "skills") {
                             WriteChoice(
-                                "Keyword layout",
+                                stringResource(R.string.bw_keyword_layout),
                                 section.writeText("keywordLayout").ifBlank { "inline" },
                                 listOf("inline", "list"),
                                 !locked,
@@ -226,7 +232,7 @@ internal fun WriteDetail(
                             }
                             if (id == "skills")
                                 WriteChoice(
-                                    "Skill layout",
+                                    stringResource(R.string.bw_skill_layout),
                                     section.writeText("layout").ifBlank { "default" },
                                     listOf("default", "inline"),
                                     !locked,
@@ -249,7 +255,7 @@ internal fun WriteDetail(
                             sectionPath + "content",
                             section.writeText("content"),
                             locked,
-                            "Summary",
+                            stringResource(R.string.write_label_summary),
                         )
                     } else {
                         val entries = (section["items"] as? JsonArray).orEmpty()
@@ -272,12 +278,11 @@ internal fun WriteDetail(
                                 ReorderableItem {
                                     val value = raw.jsonObject
                                     val itemId = value.writeText("id")
+                                    val draftEntry = stringResource(R.string.bw_draft_entry)
                                     val title =
                                         value
                                             .writeText(WriteData.primary[type] ?: "content")
-                                            .ifBlank {
-                                                "Draft entry"
-                                            }
+                                            .ifBlank { draftEntry }
                                     var menu by remember(itemId) { mutableStateOf(false) }
                                     OutlinedCard(
                                         onClick = { entryId = itemId },
@@ -287,10 +292,12 @@ internal fun WriteDetail(
                                             headlineContent = { Text(title.take(100)) },
                                             supportingContent = {
                                                 Text(
-                                                    if (value.flag("hidden")) "Hidden"
-                                                    else if (title == "Draft entry")
-                                                        "Add a name before this prints"
-                                                    else "Tap to edit"
+                                                    stringResource(
+                                                        if (value.flag("hidden")) R.string.bw_hidden
+                                                        else if (title == draftEntry)
+                                                            R.string.bw_needs_name
+                                                        else R.string.bw_tap_to_edit
+                                                    )
                                                 )
                                             },
                                             leadingContent = {
@@ -308,11 +315,13 @@ internal fun WriteDetail(
                                             },
                                             trailingContent = {
                                                 Box {
+                                                    val entryOptions =
+                                                        stringResource(R.string.bw_entry_options)
                                                     TextButton(onClick = { menu = true }) {
                                                         Text(
                                                             "⋮",
                                                             Modifier.clearAndSetSemantics {
-                                                                contentDescription = "Entry options"
+                                                                contentDescription = entryOptions
                                                             },
                                                         )
                                                     }
@@ -333,8 +342,11 @@ internal fun WriteDetail(
                                                         DropdownMenuItem(
                                                             text = {
                                                                 Text(
-                                                                    if (value.flag("hidden")) "Show"
-                                                                    else "Hide"
+                                                                    stringResource(
+                                                                        if (value.flag("hidden"))
+                                                                            R.string.bw_show
+                                                                        else R.string.bw_hide
+                                                                    )
                                                                 )
                                                             },
                                                             enabled = !locked,
@@ -399,10 +411,13 @@ internal fun WriteDetail(
                                                                 menu = false
                                                             },
                                                         )
-                                                        listOf(-1 to "Move up", 1 to "Move down")
+                                                        listOf(
+                                                                -1 to R.string.write_b4f57cd0cd,
+                                                                1 to R.string.write_260ff8ae71,
+                                                            )
                                                             .forEach { (delta, label) ->
                                                                 DropdownMenuItem(
-                                                                    text = { Text(label) },
+                                                                    text = { Text(stringResource(label)) },
                                                                     enabled =
                                                                         !locked &&
                                                                             index + delta in
@@ -551,7 +566,7 @@ internal fun EntryFields(
         model.store.update((path + key).joinToString(".")) { WriteData.set(it, path + key, value) }
     }
     if (type != "role")
-        WriteSwitch("Show entry", !item.flag("hidden"), !locked) {
+        WriteSwitch(stringResource(R.string.bw_show_entry), !item.flag("hidden"), !locked) {
             set("hidden", JsonPrimitive(!it))
         }
     WriteData.fields[type].orEmpty().forEach { key ->
@@ -564,7 +579,7 @@ internal fun EntryFields(
                 WriteRichText(model, path + key, item.writeText(key), locked, writeLabel(key))
             "website" -> WebsiteFields(model, data, path + key, locked)
             "level" -> {
-                Text("Level: ${item.writeText(key).ifBlank { "0" }} (0 hides the rating)")
+                Text(stringResource(R.string.bw_level, item.writeText(key).ifBlank { "0" }))
                 Slider(
                     value = (item[key] as? JsonPrimitive)?.floatOrNull ?: 0f,
                     onValueChange = { set(key, JsonPrimitive(it.toInt())) },
@@ -579,7 +594,7 @@ internal fun EntryFields(
                     set(key, it)
                 }
             "roles" -> {
-                Text("Roles at this company", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.bw_roles_heading), style = MaterialTheme.typography.titleMedium)
                 val rolesPath = path + key
                 val roles = (item[key] as? JsonArray).orEmpty()
                 roles.forEachIndexed { index, role ->
@@ -590,7 +605,7 @@ internal fun EntryFields(
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 Text(
-                                    "Role ${index + 1}",
+                                    stringResource(R.string.bw_role_number, index + 1),
                                     style = MaterialTheme.typography.titleMedium,
                                 )
                                 EntryFields(
@@ -602,7 +617,7 @@ internal fun EntryFields(
                                     locked,
                                 )
                                 FlowRow {
-                                    listOf(-1 to "Up", 1 to "Down").forEach { (delta, label) ->
+                                    listOf(-1 to R.string.bw_up, 1 to R.string.bw_down).forEach { (delta, label) ->
                                         TextButton(
                                             enabled = !locked && index + delta in roles.indices,
                                             onClick = {
@@ -617,7 +632,7 @@ internal fun EntryFields(
                                                 }
                                             },
                                         ) {
-                                            Text(label)
+                                            Text(stringResource(label))
                                         }
                                     }
                                     TextButton(
@@ -729,7 +744,7 @@ internal fun WriteText(
             when (field) {
                 "email" ->
                     if (!Regex("^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$").matches(value.trim()))
-                        "Add an @ and domain ending, like name@example.com"
+                        stringResource(R.string.bw_email_error)
                     else null
                 "url",
                 "link" ->
@@ -745,7 +760,7 @@ internal fun WriteText(
                             .getOrDefault(false)
                     )
                         null
-                    else "Enter a web address, like example.com"
+                    else stringResource(R.string.bw_url_error)
                 else -> null
             }
     OutlinedTextField(
@@ -781,6 +796,8 @@ internal fun WriteSwitch(
     enabled: Boolean,
     change: (Boolean) -> Unit,
 ) {
+    val on = stringResource(R.string.bw_on)
+    val off = stringResource(R.string.bw_off)
     ListItem(
         headlineContent = { Text(label) },
         trailingContent = {
@@ -791,7 +808,7 @@ internal fun WriteSwitch(
                 modifier =
                     Modifier.clearAndSetSemantics {
                         contentDescription = label
-                        this.stateDescription = if (checked) "On" else "Off"
+                        this.stateDescription = if (checked) on else off
                         role = Role.Switch
                         onClick {
                             if (enabled) change(!checked)
@@ -853,17 +870,17 @@ private fun WebsiteFields(
         path + "url",
         value.writeText("url"),
         locked,
-        "Link",
+        stringResource(R.string.write_d0517071aa),
     )
     DraftText(
         model,
         path + "label",
         value.writeText("label"),
         locked,
-        "Link label",
+        stringResource(R.string.bw_link_label),
     )
     if (inline)
-        WriteSwitch("Show link in title", value.flag("inlineLink"), !locked) { selected ->
+        WriteSwitch(stringResource(R.string.bw_show_link_in_title), value.flag("inlineLink"), !locked) { selected ->
             model.store.update(path.joinToString(".")) {
                 WriteData.set(it, path + "inlineLink", JsonPrimitive(selected))
             }
@@ -873,7 +890,7 @@ private fun WebsiteFields(
 @Composable
 private fun KeywordFields(values: JsonArray, locked: Boolean, change: (JsonArray) -> Unit) {
     var input by remember { mutableStateOf("") }
-    Text("Keywords", style = MaterialTheme.typography.titleSmall)
+    Text(stringResource(R.string.bw_keywords), style = MaterialTheme.typography.titleSmall)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         values.forEachIndexed { index, value ->
             InputChip(
@@ -884,7 +901,7 @@ private fun KeywordFields(values: JsonArray, locked: Boolean, change: (JsonArray
             )
         }
     }
-    WriteText("New keyword", input, locked, { input = it })
+    WriteText(stringResource(R.string.bw_new_keyword), input, locked, { input = it })
     TextButton(
         enabled = !locked && input.isNotBlank(),
         onClick = {
@@ -899,7 +916,7 @@ private fun KeywordFields(values: JsonArray, locked: Boolean, change: (JsonArray
 @Composable
 internal fun IconField(value: String, locked: Boolean, change: (String) -> Unit) {
     var show by remember { mutableStateOf(false) }
-    WriteText("Icon name (Phosphor)", value, locked, change)
+    WriteText(stringResource(R.string.bw_icon_name), value, locked, change)
     TextButton(enabled = !locked, onClick = { show = !show }) {
         Text(stringResource(R.string.write_b0047cec1d))
     }
@@ -933,7 +950,7 @@ internal fun IconField(value: String, locked: Boolean, change: (String) -> Unit)
                             change(icon)
                             show = false
                         },
-                        label = { Text(icon.ifBlank { "Default" }) },
+                        label = { Text(icon.ifBlank { stringResource(R.string.write_label_default) }) },
                     )
                 }
         }

@@ -28,6 +28,13 @@ internal fun WritePicture(model: BuilderModel, data: JsonElement, locked: Boolea
     var busy by remember { mutableStateOf(false) }
     var failure by remember { mutableStateOf<String?>(null) }
     var remove by remember { mutableStateOf(false) }
+    val tooLarge = stringResource(R.string.bw_picture_too_large)
+    val openFailed = stringResource(R.string.bw_picture_open_failed)
+    val unknownType = stringResource(R.string.bw_picture_unknown_type)
+    val uploadFailed = stringResource(R.string.bw_picture_upload_failed)
+    val removeFailed = stringResource(R.string.bw_picture_remove_failed)
+    val loadFailed = stringResource(R.string.bw_picture_load_failed)
+    val cropFailed = stringResource(R.string.bw_picture_crop_failed)
     fun set(key: String, value: JsonElement) {
         model.store.update("picture.$key") { WriteData.set(it, listOf("picture", key), value) }
     }
@@ -45,15 +52,15 @@ internal fun WritePicture(model: BuilderModel, data: JsonElement, locked: Boolea
                                     val count = stream.read(buffer)
                                     if (count < 0) break
                                     require(sink.size() + count <= 10 * 1024 * 1024) {
-                                        "Choose an image up to 10 MiB."
+                                        tooLarge
                                     }
                                     sink.write(buffer, 0, count)
                                 }
                                 sink.toByteArray()
-                            } ?: error("Could not open image")
+                            } ?: error(openFailed)
                         bytes to
                             (context.contentResolver.getType(uri)
-                                ?: if (generated) "image/png" else error("Unknown image type"))
+                                ?: if (generated) "image/png" else error(unknownType))
                     }
                 val url = model.writeServices.upload(bytes, mime)
                 set("url", JsonPrimitive(url))
@@ -62,7 +69,7 @@ internal fun WritePicture(model: BuilderModel, data: JsonElement, locked: Boolea
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                failure = error.message ?: "Could not upload picture. Try again."
+                failure = error.message ?: uploadFailed
             } finally {
                 busy = false
                 if (generated)
@@ -82,7 +89,7 @@ internal fun WritePicture(model: BuilderModel, data: JsonElement, locked: Boolea
                 if (picture.writeText("fit") == "contain") upload(uri) else crop = uri
             }
         }
-    Text("Picture", style = MaterialTheme.typography.headlineSmall)
+    Text(stringResource(R.string.write_61852524b8), style = MaterialTheme.typography.headlineSmall)
     val url = picture.writeText("url")
     val image by
         produceState<ByteArray?>(null, url) {
@@ -100,18 +107,18 @@ internal fun WritePicture(model: BuilderModel, data: JsonElement, locked: Boolea
     if (image != null)
         AsyncImage(
             image,
-            "Current resume picture",
+            stringResource(R.string.bw_picture_current),
             Modifier.fillMaxWidth().heightIn(min = 96.dp, max = 200.dp),
         )
     FilledTonalButton(enabled = !locked && !busy, onClick = { picker.launch("image/*") }) {
         Text(stringResource(R.string.write_0a024e54cb))
     }
-    DraftText(model, listOf("picture", "url"), url, locked || busy, "Picture address")
-    WriteSwitch("Show picture", !picture.flag("hidden"), !locked && !busy) {
+    DraftText(model, listOf("picture", "url"), url, locked || busy, stringResource(R.string.bw_picture_address))
+    WriteSwitch(stringResource(R.string.bw_picture_show), !picture.flag("hidden"), !locked && !busy) {
         set("hidden", JsonPrimitive(!it))
     }
     WriteChoice(
-        "Fit",
+        stringResource(R.string.bw_picture_fit),
         picture.writeText("fit"),
         listOf("cover", "contain"),
         !locked && !busy,
@@ -119,16 +126,17 @@ internal fun WritePicture(model: BuilderModel, data: JsonElement, locked: Boolea
         set("fit", JsonPrimitive(it))
     }
     listOf(
-            Triple("size", 32f..512f, "Size (pt)"),
-            Triple("rotation", 0f..360f, "Rotation (degrees)"),
-            Triple("aspectRatio", 0.5f..2.5f, "Aspect ratio"),
-            Triple("borderRadius", 0f..100f, "Border radius (pt)"),
-            Triple("borderWidth", 0f..40f, "Border width (pt)"),
-            Triple("shadowWidth", 0f..40f, "Shadow width (pt)"),
+            Triple("size", 32f..512f, R.string.bw_picture_size),
+            Triple("rotation", 0f..360f, R.string.bw_picture_rotation),
+            Triple("aspectRatio", 0.5f..2.5f, R.string.bw_picture_aspect_ratio),
+            Triple("borderRadius", 0f..100f, R.string.bw_picture_border_radius),
+            Triple("borderWidth", 0f..40f, R.string.bw_picture_border_width),
+            Triple("shadowWidth", 0f..40f, R.string.bw_picture_shadow_width),
         )
-        .forEach { (key, range, label) ->
+        .forEach { (key, range, labelId) ->
+            val label = stringResource(labelId)
             val value = picture[key]?.jsonPrimitive?.floatOrNull ?: range.start
-            Text("$label: ${"%.1f".format(value)}")
+            Text(stringResource(R.string.bw_picture_value, label, value))
             Slider(
                 value.coerceIn(range),
                 { set(key, JsonPrimitive(it)) },
@@ -157,7 +165,7 @@ internal fun WritePicture(model: BuilderModel, data: JsonElement, locked: Boolea
             listOf("picture", key),
             picture.writeText(key),
             locked || busy,
-            writeLabel(key) + " (RGBA)",
+            stringResource(R.string.bw_picture_rgba, writeLabel(key)),
         )
     }
     TextButton(enabled = !locked && !busy && url.isNotBlank(), onClick = { remove = true }) {
@@ -181,7 +189,7 @@ internal fun WritePicture(model: BuilderModel, data: JsonElement, locked: Boolea
                             } catch (error: CancellationException) {
                                 throw error
                             } catch (error: Exception) {
-                                failure = "Could not remove uploaded photo. Try again."
+                                failure = removeFailed
                             } finally {
                                 busy = false
                             }
@@ -208,7 +216,7 @@ internal fun WritePicture(model: BuilderModel, data: JsonElement, locked: Boolea
                 Modifier.padding(16.dp).navigationBarsPadding(),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("Crop picture", style = MaterialTheme.typography.headlineSmall)
+                Text(stringResource(R.string.bw_picture_crop), style = MaterialTheme.typography.headlineSmall)
                 Text(stringResource(R.string.write_8ae95d8612))
                 AndroidView(
                     factory = { ctx ->
@@ -223,15 +231,14 @@ internal fun WritePicture(model: BuilderModel, data: JsonElement, locked: Boolea
                             setMultiTouchEnabled(true)
                             setOnSetImageUriCompleteListener { _, _, error ->
                                 loaded = error == null
-                                if (error != null) failure = "Could not load picture."
+                                if (error != null) failure = loadFailed
                             }
                             setOnCropImageCompleteListener { _, result ->
                                 if (result.isSuccessful && result.uriContent != null)
                                     upload(result.uriContent!!, true)
                                 else {
                                     busy = false
-                                    failure =
-                                        "Could not crop picture. Try again or upload original."
+                                    failure = cropFailed
                                 }
                             }
                             setImageUriAsync(source)
