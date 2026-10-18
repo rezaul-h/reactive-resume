@@ -40,6 +40,29 @@ class AgentRepository(private val auth: AuthRepository, val owner: Session) {
         if (auth.session.value?.sessionId != owner.sessionId) throw ApiError.AccountChanged()
     }
 
+    fun composer(cache: DocumentCache, scope: kotlinx.coroutines.CoroutineScope, threadId: String) =
+        cache.composer(owner, threadId) {
+            AgentComposerStore(
+                scope,
+                read = {
+                    cache.use(owner) { db ->
+                        requireOwner()
+                        db.agentComposers().get(threadId)?.value?.let {
+                            Json.decodeFromString<AgentComposerDraft>(it)
+                        }
+                    }
+                },
+                write = { draft ->
+                    cache.use(owner) { db ->
+                        // Inside cache gate: late writes cannot recreate a signed-out cache.
+                        requireOwner()
+                        if (draft == AgentComposerDraft()) db.agentComposers().delete(threadId)
+                        else db.agentComposers().put(AgentComposerRow(threadId, Json.encodeToString(draft)))
+                    }
+                },
+            )
+        }
+
     /** Off-main JSON call bound to this sign-in. */
     suspend fun call(method: String, path: String, body: JsonElement? = null): JsonElement? =
         withContext(Dispatchers.IO) {

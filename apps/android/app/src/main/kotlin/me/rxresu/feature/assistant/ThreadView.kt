@@ -37,6 +37,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.*
 import me.rxresu.R
+import me.rxresu.app
+import me.rxresu.core.agent.ChatAttachment
 import me.rxresu.core.agent.isTool
 import me.rxresu.core.agent.toolName
 
@@ -690,8 +692,20 @@ private fun Composer(
     disclosure: String,
     disabled: Boolean,
 ) {
-    var text by remember { mutableStateOf("") }
-    var attachments by remember { mutableStateOf<List<ChatAttachment>>(emptyList()) }
+    val app = LocalContext.current.app
+    val persistenceScope = remember(app) {
+        kotlinx.coroutines.CoroutineScope(app.scope.coroutineContext + Dispatchers.Main.immediate)
+    }
+    val composer = remember(model) {
+        model.connectComposer(app.documentCache, persistenceScope)
+        requireNotNull(model.composer)
+    }
+    val draft by composer.state.collectAsState()
+    val ready by composer.ready.collectAsState()
+    val persistenceError by composer.error.collectAsState()
+    val text = draft.text
+    val attachments = draft.attachments
+    LaunchedEffect(model, ready) { if (ready) model.load(resume = false) }
     var uploading by remember { mutableStateOf(false) }
     var attachError by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
@@ -745,13 +759,12 @@ private fun Composer(
                             continue
                         }
                         val created = model.repo.attach(model.threadId, name, type, bytes)
-                        attachments =
-                            attachments +
-                                ChatAttachment(
-                                    created.string("id").orEmpty(),
-                                    created.string("filename") ?: name,
-                                    created.string("mediaType") ?: type,
-                                )
+                        val attachment = ChatAttachment(
+                            created.string("id").orEmpty(),
+                            created.string("filename") ?: name,
+                            created.string("mediaType") ?: type,
+                        )
+                        composer.update { it.copy(attachments = it.attachments + attachment) }.join()
                     }
                 } catch (e: kotlinx.coroutines.CancellationException) {
                     throw e
@@ -763,10 +776,8 @@ private fun Composer(
             }
         }
     fun submit() {
-        if (text.isBlank() || model.streaming || disabled || uploading) return
+        if (text.isBlank() || model.streaming || disabled || uploading || !ready) return
         model.send(text.trim(), attachments)
-        text = ""
-        attachments = emptyList()
     }
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
         Column(
@@ -808,8 +819,13 @@ private fun Composer(
                         InputChip(
                             selected = false,
                             onClick = {
-                                attachments = attachments - attachment
-                                scope.launch { runCatching { model.repo.detach(attachment.id) } }
+                                scope.launch {
+                                    try {
+                                        model.repo.detach(attachment.id)
+                                        composer.update { it.copy(attachments = it.attachments - attachment) }
+                                    } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                                    catch (e: Exception) { attachError = aiErrorText(context, e) }
+                                }
                             },
                             label = {
                                 Text(
@@ -836,7 +852,7 @@ private fun Composer(
                         )
                     }
                 }
-            attachError?.let {
+            (attachError ?: persistenceError?.let { aiErrorText(context, it) })?.let {
                 Text(
                     it,
                     color = MaterialTheme.colorScheme.error,
@@ -849,9 +865,9 @@ private fun Composer(
             ) {
                 OutlinedTextField(
                     text,
-                    { text = it },
+                    { value -> composer.update { it.copy(text = value) } },
                     Modifier.weight(1f),
-                    enabled = !disabled,
+                    enabled = !disabled && ready,
                     placeholder = { Text(stringResource(R.string.assistant_placeholder)) },
                     minLines = 1,
                     maxLines = 6,
@@ -859,7 +875,7 @@ private fun Composer(
                 )
                 IconButton(
                     onClick = { picker.launch(arrayOf("*/*")) },
-                    enabled = !disabled && !uploading,
+                    enabled = !disabled && !uploading && ready,
                 ) {
                     if (uploading)
                         CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
@@ -879,7 +895,7 @@ private fun Composer(
                 else
                     FilledIconButton(
                         onClick = ::submit,
-                        enabled = text.isNotBlank() && !disabled && !uploading,
+                        enabled = text.isNotBlank() && !disabled && !uploading && ready,
                     ) {
                         Icon(
                             painterResource(R.drawable.ic_send),

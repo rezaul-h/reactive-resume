@@ -79,12 +79,13 @@ interface DraftsDao {
             Document::class,
             DocumentSnapshot::class,
             DraftRow::class,
+            me.rxresu.core.agent.AgentComposerRow::class,
             me.rxresu.core.applications.ApplicationSnapshot::class,
             me.rxresu.core.applications.ApplicationNoteDraft::class,
         ],
-    version = 3,
+    version = 4,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4)],
 )
 @TypeConverters(DocumentConverters::class)
 abstract class DocumentsDatabase : RoomDatabase() {
@@ -93,6 +94,8 @@ abstract class DocumentsDatabase : RoomDatabase() {
     abstract fun applications(): me.rxresu.core.applications.ApplicationsDao
 
     abstract fun drafts(): DraftsDao
+
+    abstract fun agentComposers(): me.rxresu.core.agent.AgentComposersDao
 }
 
 /** Databases live under noBackupFilesDir; neither cloud backup nor device transfer copies cache. */
@@ -100,6 +103,17 @@ class DocumentCache(context: Context) {
     private val context = context.applicationContext
     private val gate = Mutex()
     private val databases = mutableMapOf<String, DocumentsDatabase>()
+    private val composers = mutableMapOf<Pair<String, String>, me.rxresu.core.agent.AgentComposerStore>()
+
+    /** One live composer per sign-in/thread: reopening cannot race an older visit's queued writes. */
+    internal fun composer(
+        owner: Session,
+        threadId: String,
+        create: () -> me.rxresu.core.agent.AgentComposerStore,
+    ): me.rxresu.core.agent.AgentComposerStore = synchronized(composers) {
+        composers.keys.removeAll { it.first != owner.sessionId }
+        composers.getOrPut(owner.sessionId to threadId, create)
+    }
 
     private fun file(session: Session) =
         java.io.File(context.noBackupFilesDir, "documents.${session.storageKey}.db")
@@ -123,6 +137,7 @@ class DocumentCache(context: Context) {
     suspend fun delete(session: Session) =
         withContext(Dispatchers.IO) {
             gate.withLock {
+                synchronized(composers) { composers.keys.removeAll { it.first == session.sessionId } }
                 databases.remove(session.storageKey)?.close()
                 android.database.sqlite.SQLiteDatabase.deleteDatabase(file(session))
                 Unit

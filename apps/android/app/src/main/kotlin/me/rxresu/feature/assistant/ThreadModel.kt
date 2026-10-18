@@ -11,9 +11,6 @@ import kotlinx.serialization.json.*
 import me.rxresu.core.ApiError
 import me.rxresu.core.agent.*
 
-/** One file attached to the next message, already uploaded to the thread. */
-data class ChatAttachment(val id: String, val filename: String, val mediaType: String)
-
 /** A failure the reply reported (stream `error` chunk or event), with the provider's text. */
 class ReplyError(message: String, val code: String? = null) : Exception(message)
 
@@ -63,6 +60,23 @@ class ThreadModel(
     /** Local edit decisions, ahead of the server's copy. */
     val editStatuses = mutableStateMapOf<String, String>()
 
+    var composer: AgentComposerStore? = null
+        private set
+
+    fun connectComposer(cache: me.rxresu.core.DocumentCache, persistenceScope: CoroutineScope) {
+        if (composer == null) composer = repo.composer(cache, persistenceScope, threadId)
+    }
+
+    private fun reconcile(fetched: JsonObject, baseline: List<ChatAttachment>) {
+        composer?.update {
+            it.acknowledged(
+                fetched.messageList(),
+                (fetched["attachments"] as? JsonArray)?.mapNotNull { it as? JsonObject }.orEmpty(),
+                baseline,
+            )
+        }
+    }
+
     private var job: Job? = null
     private var continuations = 0
 
@@ -75,8 +89,10 @@ class ThreadModel(
     fun load(resume: Boolean = true) {
         scope.launch {
             try {
+                val baseline = composer?.state?.value?.attachments.orEmpty()
                 val fetched = repo.thread(threadId)
                 detail = fetched
+                reconcile(fetched, baseline)
                 messages = fetched.messageList()
                 loadError = null
                 if (status == Status.Loading) status = Status.Ready
@@ -120,8 +136,20 @@ class ThreadModel(
                 ),
             )
         }
-        messages = messages + message
-        run(repo.send(threadId, message, attachments.map { it.id }, context), base = null)
+        val baselineText = composer?.state?.value?.text ?: text
+        status = Status.Submitted
+        scope.launch {
+            try {
+                composer?.prepareSend(requireNotNull(message.string("id")), baselineText)
+                messages = messages + message
+                run(repo.send(threadId, message, attachments.map { it.id }, context), base = null)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                error = e
+                status = Status.Ready
+            }
+        }
     }
 
     /** The user's answer to `ask_user_question`; the reply continues once every call has output. */
@@ -243,8 +271,10 @@ class ThreadModel(
     private fun refresh(continueAfter: Boolean = false) {
         scope.launch {
             try {
+                val baseline = composer?.state?.value?.attachments.orEmpty()
                 val fetched = repo.thread(threadId)
                 detail = fetched
+                reconcile(fetched, baseline)
                 val server = fetched.messageList()
                 // Keep a local answer the server hasn't seen yet.
                 if (server.isNotEmpty()) messages = server
