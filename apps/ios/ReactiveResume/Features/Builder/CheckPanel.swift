@@ -431,6 +431,7 @@ private struct JobMatchView: View {
 				"/applications/\(id.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? id)"
 			)
 		else { return }
+		guard !Task.isCancelled, draft.document?["applicationId"]?.string == id else { return }
 		let title = [found["role"]?.string, found["company"]?.string].compactMap { $0 }.filter {
 			!$0.isEmpty
 		}.joined(separator: " · ")

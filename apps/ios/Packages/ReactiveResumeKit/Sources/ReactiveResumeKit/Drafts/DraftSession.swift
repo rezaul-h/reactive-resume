@@ -72,6 +72,8 @@ public final class DraftSession {
 	private var key: String { DraftCache.key(kind, id) }
 
 	/// The undo-step content (resume `data`, letter fields).
+	public private(set) var lastSavedCopyID: String?
+
 	public var content: JSONValue? { document.map(kind.content(of:)) }
 
 	/// The editing session saves are grouped under in History.
@@ -360,6 +362,7 @@ public final class DraftSession {
 				let copy = try await kind.saveCopy(
 					of: active.document, existing: active.copyID, api: api)
 				active.copyID = copy
+				lastSavedCopyID = copy
 				record = active
 				await persist()
 			}

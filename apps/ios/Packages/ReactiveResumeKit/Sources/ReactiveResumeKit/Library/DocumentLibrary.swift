@@ -466,9 +466,13 @@ public final class DocumentLibrary {
 		let resume = try await client.getResume(path: .init(id: id)).ok.body.json
 		let json = try JSONValue(data: JSONEncoder.api.encode(resume.data))
 		guard case .object(let sections) = json["sections"] else { return 0 }
-		return sections.values.filter { section in
-			!(section["items"]?.array ?? []).isEmpty || !(section["content"]?.string ?? "").isEmpty
-		}.count
+		let summary = (json["summary"]?["content"]?.string ?? "").replacingOccurrences(
+			of: "<[^>]*>", with: "", options: .regularExpression
+		).trimmingCharacters(in: .whitespacesAndNewlines)
+		return (summary.isEmpty ? 0 : 1)
+			+ sections.values.filter { section in
+				!(section["items"]?.array ?? []).isEmpty || !(section["content"]?.string ?? "").isEmpty
+			}.count
 			+ (json["customSections"]?.array ?? []).filter { !($0["items"]?.array ?? []).isEmpty }.count
 	}
 

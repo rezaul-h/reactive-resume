@@ -318,6 +318,7 @@ private struct BuilderContent: View {
 
 /// "This resume changed elsewhere": keep mine, take theirs, or save a copy.
 private struct ConflictSheet: View {
+	@Environment(SessionModel.self) private var session
 	let draft: DraftSession
 	@State private var working = false
 	@State private var failed = false
@@ -413,7 +414,14 @@ private struct ConflictSheet: View {
 		working = true
 		failed = false
 		Task {
-			do { try await draft.resolve(resolution) } catch { failed = true }
+			do {
+				try await draft.resolve(resolution)
+				if resolution == .saveCopy, let id = draft.lastSavedCopyID {
+					session.library?.markNew(
+						kind: draft.kind == .resume ? .resume : .letter, id: id)
+					await session.library?.refresh()
+				}
+			} catch { failed = true }
 			working = false
 		}
 	}
