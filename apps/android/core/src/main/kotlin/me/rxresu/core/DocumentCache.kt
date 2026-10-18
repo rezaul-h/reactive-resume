@@ -74,14 +74,23 @@ interface DraftsDao {
 }
 
 @Database(
-    entities = [Document::class, DocumentSnapshot::class, DraftRow::class],
-    version = 2,
+    entities =
+        [
+            Document::class,
+            DocumentSnapshot::class,
+            DraftRow::class,
+            me.rxresu.core.applications.ApplicationSnapshot::class,
+            me.rxresu.core.applications.ApplicationNoteDraft::class,
+        ],
+    version = 3,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2)],
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
 @TypeConverters(DocumentConverters::class)
 abstract class DocumentsDatabase : RoomDatabase() {
     abstract fun documents(): DocumentsDao
+
+    abstract fun applications(): me.rxresu.core.applications.ApplicationsDao
 
     abstract fun drafts(): DraftsDao
 }

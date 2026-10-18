@@ -224,7 +224,6 @@ private fun Shell(
         }
     }
     val placeholder: (String) -> Unit = { stack.add(Placeholder(it)) }
-    val applicationsLabel = stringResource(R.string.applications)
     val careerLabel = stringResource(R.string.career)
     val search = stringResource(R.string.search)
     val newDocument = stringResource(R.string.new_document)
@@ -297,6 +296,12 @@ private fun Shell(
                                         newRequest = newRequest,
                                         dismissRequest = dismissRequest,
                                         consumeNewRequest = { newRequest = 0 },
+                                    )
+                                } else if (entry.tab == 1) {
+                                    ApplicationsScreen(
+                                        model.auth,
+                                        model.documentCache,
+                                        openDocument,
                                     )
                                 } else {
                                     val scroll =
@@ -378,11 +383,11 @@ private fun Shell(
                                                                         },
                                                                     )
                                                                 else
-                                                                    ApplicationsScreen {
-                                                                        placeholder(
-                                                                            applicationsLabel
-                                                                        )
-                                                                    }
+                                                                    ApplicationsScreen(
+                                                                        model.auth,
+                                                                        model.documentCache,
+                                                                        openDocument,
+                                                                    )
                                                             }
                                                         },
                                                         detailPane = {
