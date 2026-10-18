@@ -50,6 +50,18 @@ internal class ApplicationReminders(private val context: Context, private val ac
         rows.forEach { schedule(it) }
     }
 
+    /** Sign-out: cancels this account's reminders and removes the ones already delivered. */
+    suspend fun forget() =
+        withContext(Dispatchers.IO) {
+            val keys = preferences.all.keys.filter { it.startsWith("$account:") }
+            keys.forEach { work.cancelAllWorkByTag(it) }
+            preferences.edit().apply { keys.forEach(::remove) }.commit()
+            val manager = context.getSystemService(NotificationManager::class.java)
+            manager.activeNotifications
+                .filter { it.tag == account }
+                .forEach { manager.cancel(it.tag, it.id) }
+        }
+
     private suspend fun schedule(application: Application) =
         withContext(Dispatchers.IO) {
             val tag = key(application.id)
@@ -134,6 +146,8 @@ class ApplicationReminderWorker(context: Context, params: WorkerParameters) :
                     android.app.PendingIntent.FLAG_IMMUTABLE,
             )
         manager.notify(
+            // Tagged with the account, so sign-out can remove it from the shade.
+            session.storageKey,
             (session.storageKey + id + inputData.getString("entry")).hashCode(),
             NotificationCompat.Builder(app, "applications")
                 .setSmallIcon(R.drawable.ic_work)

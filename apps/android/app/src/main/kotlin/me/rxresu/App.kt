@@ -32,6 +32,10 @@ class App : Application(), SingletonImageLoader.Factory {
             onForget = {
                 documentCache.delete(it)
                 blockedAuthors.forget(it)
+                kotlinx.coroutines.withContext(Dispatchers.IO) {
+                    File(cacheDir, "thumbnails/${it.storageKey}").deleteRecursively()
+                }
+                me.rxresu.feature.applications.ApplicationReminders(this, it.storageKey).forget()
             },
         )
     }
