@@ -266,6 +266,16 @@ private struct PDFKitView: UIViewRepresentable {
 			controller.update()
 			return
 		}
+		// Swapping the document moves the first responder, which re-enters SwiftUI's focus update while this view
+		// update is still running: AttributeGraph then loops on a cycle and the main thread hangs. Swap afterwards.
+		DispatchQueue.main.async { [controller, reduceMotion] in
+			Self.replace(view, with: document, controller: controller, reduceMotion: reduceMotion)
+		}
+	}
+
+	@MainActor private static func replace(
+		_ view: PDFView, with document: PDFDocument, controller: PDFController, reduceMotion: Bool
+	) {
 		let zoomed = abs(view.scaleFactor - view.scaleFactorForSizeToFit) > 0.01
 		let scale = view.scaleFactor
 		let destination = view.currentDestination
