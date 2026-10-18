@@ -69,6 +69,92 @@ class BuilderModel(
      */
     val previewVisible = MutableStateFlow(true)
 
+    /** History: a version shown on the page, read-only, instead of the draft. */
+    val versionPreview = MutableStateFlow<JsonObject?>(null)
+
+    /** The signed-in account's API, for Share, History and Check (blocking: call through [api]). */
+    val raw
+        get() = drafts.raw
+
+    suspend fun <T> api(block: RawApi.() -> T): T =
+        withContext(Dispatchers.IO) { drafts.raw.block() }
+
+    /** A native-core method's JSON result. */
+    suspend fun core(method: String, input: JsonObject): JsonElement =
+        Json.parseToJsonElement(app.engine.call(method, input.toString()).json ?: "null")
+
+    /** Saves what's pending; false when changes stay on this device (offline, conflict, locked). */
+    suspend fun savePending(): Boolean {
+        store.flush()
+        return !store.pending
+    }
+
+    private val path = if (kind == "resume") "/resumes/$id" else "/cover-letters/$id"
+    val versionsPath =
+        if (kind == "resume") "/resumes/$id/versions" else "/cover-letters/$id/versions"
+
+    /** Public link, address and visitor downloads: saved at once, outside the draft. */
+    suspend fun updateResume(fields: JsonObject) {
+        if (!savePending()) throw UnsavedChanges()
+        store.adopt(api { send("PUT", path, fields.toString()) })
+    }
+
+    /** Reads the document's settings again after a change the reply doesn't carry (password). */
+    suspend fun refreshSettings() {
+        store.adopt(api { send("GET", path) })
+    }
+
+    /**
+     * A letter's template or design link: the server restyles the letter, so its copy is adopted.
+     */
+    suspend fun updateLetterDesign(fields: JsonObject) {
+        if (!savePending()) throw UnsavedChanges()
+        val revision = store.state.value.document?.get("revision") ?: return
+        store.replace(
+            api {
+                send("PUT", path, JsonObject(fields + ("expectedRevision" to revision)).toString())
+            }
+        )
+    }
+
+    /** Restores a version; the server keeps the current state as "Before restore" first. */
+    suspend fun restoreVersion(versionId: String) {
+        if (!savePending()) throw UnsavedChanges()
+        val restored = api { send("POST", "$versionsPath/$versionId/restore") }
+        store.replace(JsonObject((store.state.value.document ?: JsonObject(emptyMap())) + restored))
+        versionPreview.value = null
+    }
+
+    /** A version as the page shows it: the document with the version's content. */
+    suspend fun loadVersion(versionId: String): JsonObject {
+        val version = api { send("GET", "$versionsPath/$versionId") }
+        val document = store.state.value.document ?: JsonObject(emptyMap())
+        val data = version["data"] ?: JsonObject(emptyMap())
+        return if (kind == "resume") JsonObject(document + ("data" to data))
+        else JsonObject(document + data.jsonObject)
+    }
+
+    /** The current draft as a PDF (Check's parser view reads its text). */
+    suspend fun renderPdf(): ByteArray {
+        val document = store.state.value.document ?: error("Not loaded")
+        return app.renderer
+            .render(if (kind == "resume") "pdf" else "letter", renderInput(document), images)
+            .pdf
+    }
+
+    class UnsavedChanges : Exception("Changes aren't saved yet")
+
+    /** The account's username, for public links; fetched once. */
+    private var username: String? = null
+
+    suspend fun username(): String =
+        username
+            ?: api { send("GET", "/auth/profile") }
+                .at("username")
+                .string
+                .orEmpty()
+                .also { username = it }
+
     private val network =
         object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: Network) {
@@ -103,10 +189,11 @@ class BuilderModel(
     @OptIn(ExperimentalCoroutinesApi::class)
     private suspend fun previewLoop() {
         var first = true
-        combine(store.state.mapNotNull { it.document }.map { renderInput(it) }, previewVisible) {
-                input,
+        combine(store.state.mapNotNull { it.document }, versionPreview, previewVisible) {
+                document,
+                version,
                 visible ->
-                input.takeIf { visible }
+                renderInput(version ?: document).takeIf { visible }
             }
             .filterNotNull()
             .distinctUntilChanged()

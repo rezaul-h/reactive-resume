@@ -19,7 +19,6 @@
     <string name="builder_locked_resume">This resume is locked and can\'t be edited. Unlock it in Documents.</string>
     <string name="builder_locked_letter">This letter is locked and can\'t be edited. Unlock it in Documents.</string>
     <string name="builder_load_failed">This document couldn\'t be loaded. Check your connection and try again.</string>
-    <string name="builder_coming_next">Coming next. This panel arrives in a later update.</string>
     <string name="builder_basics">Basics</string>
     <string name="builder_name">Name</string>
     <string name="builder_headline">Headline</string>

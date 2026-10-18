@@ -377,6 +377,47 @@ class DraftStore(
         }
     }
 
+    /**
+     * Adopts the server's copy, as after a restore: content, history and the on-device copy reset.
+     */
+    suspend fun replace(server: JsonObject) {
+        val active = record ?: return
+        record = DraftRecord(active.id, server, server, active.sessionId)
+        dirty = false
+        persistNow()
+        resetHistory()
+        publish(server)
+        mutableState.update {
+            it.copy(status = SaveStatus.Saved, restored = false, conflict = null)
+        }
+    }
+
+    /**
+     * Takes the server's settings (public link, slug, password, letter template…) changed outside
+     * the draft, keeping local content. The baseline moves on only when the server's content is
+     * still the baseline's, so another device's edits still surface as a conflict.
+     */
+    suspend fun adopt(update: JsonObject) {
+        val active = record ?: return
+        // Some replies leave fields out (a resume update has no applicationId); keep those.
+        val server = JsonObject(active.document + update)
+        record =
+            active.copy(
+                baseline =
+                    if (remote.matches(server, active.baseline)) server
+                    else
+                        remote.withData(server, remote.data(active.baseline)).let {
+                            // Keep the old version marker: the content the server holds is unseen.
+                            JsonObject(
+                                it + active.baseline.filterKeys { key -> key in VERSION_KEYS }
+                            )
+                        },
+                document = remote.merge(server, active.document),
+            )
+        persistNow()
+        publish(record!!.document)
+    }
+
     /** True while this document still has changes the server hasn't confirmed. */
     val pending
         get() = dirty
@@ -386,6 +427,7 @@ class DraftStore(
 
     companion object {
         const val MAX_HISTORY = 200
+        private val VERSION_KEYS = setOf("updatedAt", "revision")
 
         fun isLocked(error: Throwable) =
             error is ApiError.Server &&

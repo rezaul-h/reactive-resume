@@ -77,5 +77,31 @@ dependencies {
     implementation(libs.coil.network)
     implementation(libs.serialization)
     implementation(libs.work)
+    implementation(libs.reorderable)
+    implementation(libs.zxing)
     debugImplementation(libs.compose.tooling)
+}
+
+/** The web's font list (packages/fonts), packaged as an asset for Design's font pickers. */
+abstract class CopyFontList : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val source: RegularFileProperty
+
+    @get:OutputDirectory abstract val assets: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        source.get().asFile.copyTo(assets.file("webfontlist.json").get().asFile, overwrite = true)
+    }
+}
+
+val copyFontList =
+    tasks.register<CopyFontList>("copyFontList") {
+        source.set(
+            rootProject.layout.projectDirectory.file("../../packages/fonts/src/webfontlist.json")
+        )
+        assets.set(layout.buildDirectory.dir("fontList"))
+    }
+
+androidComponents.onVariants { variant ->
+    variant.sources.assets?.addGeneratedSourceDirectory(copyFontList, CopyFontList::assets)
 }

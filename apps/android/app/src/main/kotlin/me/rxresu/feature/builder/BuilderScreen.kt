@@ -29,6 +29,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
@@ -45,8 +47,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
-import androidx.core.text.HtmlCompat
-import androidx.core.text.htmlEncode
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -93,6 +93,19 @@ fun BuilderScreen(
     val twoPane = directive.maxHorizontalPartitions > 1
     var panel by rememberSaveable { mutableStateOf(if (twoPane) Panel.Write else Panel.Page) }
     if (twoPane && panel == Panel.Page) panel = Panel.Write
+    // Letters have no checks or public link on the web; their Share is Export + History.
+    val panels =
+        Panel.entries.filter {
+            !(twoPane && it == Panel.Page) &&
+                !(model.kind == "letter" && (it == Panel.Check || it == Panel.Share))
+        }
+    var focusField by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(panel) { if (panel != Panel.Write) focusField = null }
+    val versionPreview by model.versionPreview.collectAsStateWithLifecycle()
+    // The page shows a version only while History (or, on phones, the page it opened) is open.
+    LaunchedEffect(panel) {
+        if (panel != Panel.History && panel != Panel.Page) model.versionPreview.value = null
+    }
     val snackbar = remember { SnackbarHostState() }
     val restoredText = stringResource(R.string.builder_restored)
     val kindLabel =
@@ -107,105 +120,124 @@ fun BuilderScreen(
     // Going to the background saves at once, as the web does before unload.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { model.flushInBackground() }
 
-    Scaffold(
-        snackbarHost = { SnackbarHost(snackbar) },
-        topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        Text(
-                            name,
-                            Modifier.documentBounds(
-                                "title:${model.kind}:${model.id}",
-                                shared,
-                                animated,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+    CompositionLocalProvider(LocalBuilderSnackbar provides snackbar) {
+        Scaffold(
+            snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = 88.dp)) },
+            topBar = {
+                TopAppBar(
+                    title = {
+                        Column {
+                            Text(
+                                name,
+                                Modifier.documentBounds(
+                                    "title:${model.kind}:${model.id}",
+                                    shared,
+                                    animated,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            SaveStatusLine(state.status, model.store::retry)
+                        }
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                painterResource(R.drawable.ic_back),
+                                stringResource(R.string.doc_back_b52b3),
+                            )
+                        }
+                    },
+                    actions = {
+                        IconButton(
+                            onClick = model.store::undo,
+                            enabled = state.canUndo && !state.locked,
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_undo),
+                                stringResource(R.string.builder_undo),
+                            )
+                        }
+                        IconButton(
+                            onClick = model.store::redo,
+                            enabled = state.canRedo && !state.locked,
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_redo),
+                                stringResource(R.string.builder_redo),
+                            )
+                        }
+                    },
+                )
+            },
+        ) { padding ->
+            Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
+                Column(Modifier.fillMaxSize()) {
+                    if (state.status == SaveStatus.Offline || !online)
+                        Banner(R.drawable.ic_cloud_off, R.string.builder_offline_banner)
+                    if (state.locked)
+                        Banner(
+                            R.drawable.ic_lock,
+                            if (model.kind == "resume") R.string.builder_locked_resume
+                            else R.string.builder_locked_letter,
                         )
-                        SaveStatusLine(state.status, model.store::retry)
-                    }
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            painterResource(R.drawable.ic_back),
-                            stringResource(R.string.doc_back_b52b3),
+                    if (state.loadError && state.document == null)
+                        Banner(R.drawable.ic_error, R.string.builder_load_failed, error = true)
+                    val page: @Composable () -> Unit = {
+                        PreviewPane(
+                            model,
+                            preview,
+                            doc,
+                            shared,
+                            animated,
+                            model::retryPreview,
+                            versionPreview != null,
                         )
                     }
-                },
-                actions = {
-                    IconButton(
-                        onClick = model.store::undo,
-                        enabled = state.canUndo && !state.locked,
-                    ) {
-                        Icon(
-                            painterResource(R.drawable.ic_undo),
-                            stringResource(R.string.builder_undo),
+                    val main: @Composable () -> Unit = {
+                        PanelContent(
+                            panel,
+                            model,
+                            state.document,
+                            state.locked,
+                            page,
+                            focusField,
+                            openWrite = { field ->
+                                focusField = field
+                                panel = Panel.Write
+                            },
+                            openPage = if (twoPane) null else ({ panel = Panel.Page }),
                         )
                     }
-                    IconButton(
-                        onClick = model.store::redo,
-                        enabled = state.canRedo && !state.locked,
-                    ) {
-                        Icon(
-                            painterResource(R.drawable.ic_redo),
-                            stringResource(R.string.builder_redo),
+                    if (twoPane)
+                        SupportingPaneScaffold(
+                            directive = directive,
+                            value =
+                                calculateThreePaneScaffoldValue(
+                                    directive.maxHorizontalPartitions,
+                                    SupportingPaneScaffoldDefaults.adaptStrategies(),
+                                    currentDestination =
+                                        ThreePaneScaffoldDestinationItem<Nothing>(
+                                            SupportingPaneScaffoldRole.Main,
+                                            null,
+                                        ),
+                                ),
+                            mainPane = { AnimatedPane { main() } },
+                            supportingPane = { AnimatedPane { page() } },
+                            modifier = Modifier.weight(1f),
                         )
-                    }
-                },
-            )
-        },
-    ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
-            Column(Modifier.fillMaxSize()) {
-                if (state.status == SaveStatus.Offline || !online)
-                    Banner(R.drawable.ic_cloud_off, R.string.builder_offline_banner)
-                if (state.locked)
-                    Banner(
-                        R.drawable.ic_lock,
-                        if (model.kind == "resume") R.string.builder_locked_resume
-                        else R.string.builder_locked_letter,
-                    )
-                if (state.loadError && state.document == null)
-                    Banner(R.drawable.ic_error, R.string.builder_load_failed, error = true)
-                val page: @Composable () -> Unit = {
-                    PreviewPane(model, preview, doc, shared, animated, model::retryPreview)
+                    else Box(Modifier.weight(1f)) { main() }
                 }
-                val main: @Composable () -> Unit = {
-                    PanelContent(panel, model, state.document, state.locked, page)
-                }
-                if (twoPane)
-                    SupportingPaneScaffold(
-                        directive = directive,
-                        value =
-                            calculateThreePaneScaffoldValue(
-                                directive.maxHorizontalPartitions,
-                                SupportingPaneScaffoldDefaults.adaptStrategies(),
-                                currentDestination =
-                                    ThreePaneScaffoldDestinationItem<Nothing>(
-                                        SupportingPaneScaffoldRole.Main,
-                                        null,
-                                    ),
-                            ),
-                        mainPane = { AnimatedPane { main() } },
-                        supportingPane = { AnimatedPane { page() } },
-                        modifier = Modifier.weight(1f),
-                    )
-                else Box(Modifier.weight(1f)) { main() }
-            }
-            HorizontalFloatingToolbar(
-                expanded = true,
-                colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors(),
-                modifier =
-                    Modifier.align(Alignment.BottomCenter)
-                        .navigationBarsPadding()
-                        .imePadding()
-                        .offset(y = -FloatingToolbarDefaults.ScreenOffset),
-            ) {
-                Panel.entries
-                    .filter { !(twoPane && it == Panel.Page) }
-                    .forEach { entry ->
+                HorizontalFloatingToolbar(
+                    expanded = true,
+                    colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors(),
+                    modifier =
+                        Modifier.align(Alignment.BottomCenter)
+                            .navigationBarsPadding()
+                            .imePadding()
+                            .offset(y = -FloatingToolbarDefaults.ScreenOffset),
+                ) {
+                    panels.forEach { entry ->
                         val label = stringResource(entry.label)
                         FilledIconToggleButton(
                             checked = panel == entry,
@@ -222,6 +254,7 @@ fun BuilderScreen(
                             Icon(painterResource(entry.icon), null)
                         }
                     }
+                }
             }
         }
     }
@@ -330,53 +363,30 @@ private fun PanelContent(
     document: JsonObject?,
     locked: Boolean,
     page: @Composable () -> Unit,
+    focusField: String?,
+    openWrite: (String?) -> Unit,
+    openPage: (() -> Unit)?,
 ) {
+    if (document == null && panel != Panel.Page && panel != Panel.Export) {
+        Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicatorBox() }
+        return
+    }
     when (panel) {
         Panel.Page -> page()
         Panel.Write ->
-            if (document == null)
-                Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicatorBox() }
-            else if (model.kind == "resume") BasicsEditor(model, document, locked)
-            else LetterEditor(model, document, locked)
+            if (model.kind == "resume") BasicsEditor(model, document!!, locked, focusField)
+            else LetterEditor(model, document!!, locked)
+        Panel.Design -> DesignPanel(model, document!!, locked)
+        Panel.Check -> CheckPanel(model, document!!, locked, openWrite)
+        Panel.Share -> SharePanel(model, document!!, locked)
+        Panel.History -> HistoryPanel(model, locked, openPage)
         Panel.Export -> ExportPanel(model, document != null)
-        else -> ComingNext(panel)
     }
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun LoadingIndicatorBox() = LoadingIndicator()
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun ComingNext(panel: Panel) {
-    Column(
-        Modifier.fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(24.dp)
-            .padding(bottom = 96.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Surface(
-            shape = MaterialShapes.Cookie9Sided.toShape(),
-            color = MaterialTheme.colorScheme.secondaryContainer,
-            modifier = Modifier.size(80.dp),
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(painterResource(panel.icon), null, Modifier.size(36.dp))
-            }
-        }
-        Spacer(Modifier.height(24.dp))
-        Text(stringResource(panel.label), style = MaterialTheme.typography.titleLarge)
-        Spacer(Modifier.height(8.dp))
-        Text(
-            stringResource(R.string.builder_coming_next),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}
 
 private val BASICS =
     listOf(
@@ -394,7 +404,17 @@ private fun JsonElement.withBasics(field: String, value: JsonElement): JsonEleme
 }
 
 @Composable
-private fun BasicsEditor(model: BuilderModel, document: JsonObject, locked: Boolean) {
+private fun BasicsEditor(
+    model: BuilderModel,
+    document: JsonObject,
+    locked: Boolean,
+    focusField: String?,
+) {
+    val focus = remember {
+        BASICS.map { it.first }.plus("website").associateWith { FocusRequester() }
+    }
+    // Check's "Add your name" and similar open Write on the field to fix.
+    LaunchedEffect(focusField) { focusField?.let { focus[it]?.requestFocus() } }
     val basics = document["data"]?.jsonObject?.get("basics")?.jsonObject
     fun text(field: String) = (basics?.get(field) as? JsonPrimitive)?.contentOrNull.orEmpty()
     val website = basics?.get("website")?.jsonObject
@@ -419,7 +439,7 @@ private fun BasicsEditor(model: BuilderModel, document: JsonObject, locked: Bool
                 readOnly = locked,
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = keyboard),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().focusRequester(focus.getValue(field)),
             )
         }
         OutlinedTextField(
@@ -436,59 +456,29 @@ private fun BasicsEditor(model: BuilderModel, document: JsonObject, locked: Bool
             readOnly = locked,
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().focusRequester(focus.getValue("website")),
         )
     }
 }
 
-/** Letter HTML as plain paragraphs, and back. Formatting returns with the rich text editor. */
-private fun plainText(html: String) =
-    HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY).toString().trim()
-
-private fun html(text: String) =
-    text
-        .split(Regex("\n{2,}"))
-        .filter { it.isNotBlank() }
-        .joinToString("") { paragraph ->
-            "<p>" + paragraph.trim().htmlEncode().replace("\n", "<br>") + "</p>"
-        }
-
 @Composable
 private fun LetterEditor(model: BuilderModel, document: JsonObject, locked: Boolean) {
-    val content = (document["content"] as? JsonPrimitive)?.contentOrNull.orEmpty()
-    var text by remember { mutableStateOf(plainText(content)) }
-    var produced by remember { mutableStateOf(content) }
-    // Undo, conflicts and server updates replace the content; the editor's own typing doesn't.
-    if (content != produced) {
-        produced = content
-        text = plainText(content)
-    }
-    Column(
-        Modifier.fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .imePadding()
-            .padding(16.dp)
-            .padding(bottom = 96.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
+    PanelColumn {
         Text(
             stringResource(R.string.builder_letter_body),
             style = MaterialTheme.typography.titleLarge,
         )
-        OutlinedTextField(
-            value = text,
-            onValueChange = { value ->
-                text = value
-                produced = html(value)
+        PlainTextEditor(
+            html = (document["content"] as? JsonPrimitive)?.contentOrNull.orEmpty(),
+            label = stringResource(R.string.builder_letter_body),
+            enabled = !locked,
+            onHtml = { html ->
                 model.store.update("content") {
-                    JsonObject(it.jsonObject + ("content" to JsonPrimitive(html(value))))
+                    JsonObject(it.jsonObject + ("content" to JsonPrimitive(html)))
                 }
             },
-            label = { Text(stringResource(R.string.builder_letter_body)) },
-            supportingText = { Text(stringResource(R.string.builder_letter_hint)) },
-            readOnly = locked,
+            supporting = stringResource(R.string.builder_letter_hint),
             minLines = 10,
-            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
@@ -502,10 +492,38 @@ private fun PreviewPane(
     shared: SharedTransitionScope,
     animated: AnimatedVisibilityScope,
     retry: () -> Unit,
+    version: Boolean,
 ) {
     var scale by rememberSaveable { mutableFloatStateOf(1f) }
     val horizontal = rememberScrollState()
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer)) {
+        if (version)
+            Surface(
+                color = MaterialTheme.colorScheme.inverseSurface,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    Modifier.padding(start = 16.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(painterResource(R.drawable.ic_history), null)
+                    Spacer(Modifier.width(12.dp))
+                    Text(
+                        stringResource(R.string.history_viewing_short),
+                        Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    TextButton(
+                        onClick = { model.versionPreview.value = null },
+                        colors =
+                            ButtonDefaults.textButtonColors(
+                                contentColor = MaterialTheme.colorScheme.inversePrimary
+                            ),
+                    ) {
+                        Text(stringResource(R.string.history_back_to_now))
+                    }
+                }
+            }
         preview.error?.let { message ->
             Surface(
                 color = MaterialTheme.colorScheme.errorContainer,

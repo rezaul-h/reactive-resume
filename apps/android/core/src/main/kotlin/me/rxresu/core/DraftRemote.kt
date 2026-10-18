@@ -35,7 +35,7 @@ abstract class DraftRemote(val kind: String, val delayMs: Long) {
     /** The authored content: what undo/redo restores and what a save sends. */
     abstract fun data(document: JsonObject): JsonElement
 
-    fun withData(document: JsonObject, data: JsonElement): JsonObject =
+    open fun withData(document: JsonObject, data: JsonElement): JsonObject =
         JsonObject(document + fields(data))
 
     protected abstract fun fields(data: JsonElement): Map<String, JsonElement>
@@ -62,17 +62,35 @@ private suspend fun <T> io(block: () -> T): T = withContext(Dispatchers.IO) { bl
  * the generated request models.
  */
 class RawApi(private val http: OkHttpClient, private val base: String) {
-    fun send(method: String, path: String, body: String? = null): JsonObject {
+    fun send(method: String, path: String, body: String? = null): JsonObject =
+        request(method, path, body) as? JsonObject ?: throw ApiError.InvalidResponse()
+
+    /**
+     * Any JSON reply (object, array, value), or null for an empty body. Blocking: call off-main.
+     */
+    fun request(method: String, path: String, body: String? = null): JsonElement? {
         val request =
             Request.Builder()
                 .url(base + path)
                 .header("Accept", "application/json")
-                .method(method, body?.toRequestBody("application/json".toMediaType()))
+                .method(
+                    method,
+                    (body ?: if (method in BODY_METHODS) "{}" else null)?.toRequestBody(
+                        "application/json".toMediaType()
+                    ),
+                )
                 .build()
         return http.newCall(request).execute().use { response ->
-            runCatching { Json.parseToJsonElement(response.body.string()).jsonObject }
-                .getOrElse { throw ApiError.InvalidResponse() }
+            val text = response.body.string()
+            if (text.isBlank()) null
+            else
+                runCatching { Json.parseToJsonElement(text) }
+                    .getOrElse { throw ApiError.InvalidResponse() }
         }
+    }
+
+    private companion object {
+        val BODY_METHODS = setOf("POST", "PUT", "PATCH")
     }
 }
 
@@ -159,7 +177,22 @@ class LetterRemote(private val api: CoverLettersApi, private val raw: RawApi) :
                 letterDate = changed("letterDate"),
                 sessionId = sessionId,
             )
-        raw.send("PUT", "/cover-letters/${document.text("id")}", json.encodeToString(request))
+        // The letter's own design (Design → Type, Color, Page) travels as raw JSON, like reads.
+        val metadata = document.at("style", "metadata")
+        val body =
+            if (metadata == null || metadata == baseline.at("style", "metadata"))
+                json.encodeToJsonElement(request)
+            else
+                JsonObject(
+                    json.encodeToJsonElement(request).jsonObject +
+                        ("metadata" to
+                            JsonObject(
+                                listOf("typography", "design", "page").associateWith {
+                                    metadata.at(it) ?: JsonNull
+                                }
+                            ))
+                )
+        raw.send("PUT", "/cover-letters/${document.text("id")}", body.toString())
     }
 
     override suspend fun copy(
@@ -191,9 +224,18 @@ class LetterRemote(private val api: CoverLettersApi, private val raw: RawApi) :
     override fun version(document: JsonObject) = document.getValue("revision").jsonPrimitive.long
 
     override fun data(document: JsonObject): JsonElement =
-        JsonObject(EDITABLE.associateWith { document[it] ?: JsonNull })
+        JsonObject(
+            EDITABLE.associateWith { document[it] ?: JsonNull } +
+                ("metadata" to (document.at("style", "metadata") ?: JsonNull))
+        )
 
-    override fun fields(data: JsonElement) = data.jsonObject
+    override fun fields(data: JsonElement) = data.jsonObject - "metadata"
+
+    override fun withData(document: JsonObject, data: JsonElement): JsonObject {
+        val fields = JsonObject(document + fields(data))
+        val metadata = data.jsonObject["metadata"]?.takeIf { it !is JsonNull } ?: return fields
+        return fields.with(listOf("style", "metadata"), metadata).jsonObject
+    }
 
     override fun isConflict(error: Throwable) =
         error is ApiError.Server && error.code == "CONFLICT" && error.status == 409

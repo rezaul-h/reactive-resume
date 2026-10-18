@@ -10,7 +10,7 @@ import me.rxresu.core.generated.api.ResumesApi
 class Drafts(auth: AuthRepository, val owner: Session, private val cache: DocumentCache) {
     val http = apiHttpClient(auth, owner)
     private val base = owner.origin + "/api/openapi"
-    private val raw = RawApi(http, base)
+    val raw = RawApi(http, base)
     val resumes = ResumeRemote(ResumesApi(base, http), raw)
     val letters = LetterRemote(CoverLettersApi(base, http), raw)
 
