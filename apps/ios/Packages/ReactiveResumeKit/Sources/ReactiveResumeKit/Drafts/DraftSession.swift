@@ -74,6 +74,9 @@ public final class DraftSession {
 	/// The undo-step content (resume `data`, letter fields).
 	public var content: JSONValue? { document.map(kind.content(of:)) }
 
+	/// The editing session saves are grouped under in History.
+	var sessionID: String? { record?.sessionID }
+
 	// MARK: Open
 
 	/// Restores this device's unsaved draft (if any), then reconciles with the server copy.

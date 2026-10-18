@@ -8,50 +8,7 @@ struct BasicsForm: View {
 	var body: some View { ResumeWritePanel(draft: draft, focusRequest: focusRequest) }
 }
 
-/// Write for letters, first slice: the body as plain text (paragraphs and line breaks). A body with any other
-/// formatting stays read-only until the rich-text editor lands, so editing here never strips it.
-struct LetterBodyEditor: View {
-	let draft: DraftSession
-
-	var body: some View {
-		let html = draft.content?["content"]?.string ?? ""
-		Form {
-			if draft.isLocked { LockedNotice(kind: .letter) }
-			Section("Body") {
-				if LetterText.isPlain(html) {
-					TextField("Body", text: bodyText, axis: .vertical)
-						.lineLimit(12...)
-				} else {
-					FormattedTextNotice(text: LetterText.text(fromHTML: html))
-				}
-			}
-		}
-		.disabled(draft.isLocked)
-	}
-
-	private var bodyText: Binding<String> {
-		Binding {
-			LetterText.text(fromHTML: draft.content?["content"]?.string ?? "")
-		} set: { value in
-			draft.update(coalesceKey: "content") { $0["content"] = .string(LetterText.html(fromText: value)) }
-		}
-	}
-}
-
-private struct LockedNotice: View {
-	let kind: DocumentAPI.Kind
-
-	var body: some View {
-		Section {
-			Label(
-				kind == .resume ? "This resume is locked and cannot be updated." : "This letter is locked and cannot be updated.",
-				systemImage: "lock.fill"
-			)
-		}
-	}
-}
-
-/// Letter bodies are HTML from the web editor; this panel edits them as paragraphs of text.
+/// Plain paragraphs ↔ HTML for resume notes (Design → Notes); formatted notes stay read-only there.
 enum LetterText {
 	/// Only bare paragraphs and line breaks: what the plain-text editor writes back unchanged. Anything else (bold,
 	/// lists, links, attributes) would be lost by an edit here.

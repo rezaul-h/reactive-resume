@@ -6,10 +6,10 @@ public enum RenderSource: Sendable, Hashable {
 	case letter(JSONValue)
 
 	/// Parameters for `pdf.*` / `letter.*`.
-	var payload: JSONValue {
+	func payload() async -> JSONValue {
 		switch self {
 		case let .resume(data): .object(["data": data])
-		case let .letter(letter): .object(["letter": letter, "words": Self.words(for: letter)])
+		case let .letter(letter): .object(["letter": letter, "words": await LetterWords.payload(for: letter)])
 		}
 	}
 
@@ -18,24 +18,6 @@ public enum RenderSource: Sendable, Hashable {
 		case .resume: ("pdf.assets", "pdf.render")
 		case .letter: ("letter.assets", "letter.render")
 		}
-	}
-
-	/// The web's English letter words (`apps/web/src/features/letters/compose.ts`), with the date in the letter's
-	/// locale. ponytail: English words for every letter language; translate when the app ships other languages.
-	static func words(for letter: JSONValue) -> JSONValue {
-		var words: [String: JSONValue] = [
-			"greeting": .string("Dear {name},"),
-			"teamGreeting": .string("Dear hiring team,"),
-			"hiringTeam": .string("Hiring team"),
-			"signOff": .string("Kind regards,"),
-		]
-		if let date = letter["letterDate"]?.string, let parsed = try? Date("\(date)T12:00:00Z", strategy: .iso8601) {
-			let locale = letter[path: ["style", "metadata", "page", "locale"]]?.string ?? "en-US"
-			var style = Date.FormatStyle(date: .long, time: .omitted, locale: Locale(identifier: locale))
-			style.timeZone = .gmt
-			words["date"] = .string(parsed.formatted(style))
-		}
-		return .object(words)
 	}
 }
 
@@ -59,7 +41,7 @@ public struct DocumentRenderer: Sendable {
 	}
 
 	public func render(_ source: RenderSource) async throws -> RenderedPDF {
-		let payload = try source.payload.data()
+		let payload = try await source.payload().data()
 		struct Listed: Decodable { let fonts: [String]; let images: [String] }
 		let listed = try JSONDecoder().decode(Listed.self, from: try await engine.call(source.methods.assets, json: payload).json)
 		let blobs = await load(listed.fonts, listed.images)
@@ -110,6 +92,6 @@ public struct DocumentRenderer: Sendable {
 
 	/// A letter as resume data (`letter.compose`), for the DOCX/ODT/Markdown exports.
 	public func composeLetter(_ letter: JSONValue) async throws -> JSONValue {
-		try JSONValue(data: try await engine.call("letter.compose", json: try RenderSource.letter(letter).payload.data()).json)
+		try JSONValue(data: try await engine.call("letter.compose", json: try await RenderSource.letter(letter).payload().data()).json)
 	}
 }

@@ -146,7 +146,11 @@ private struct BuilderContent: View {
 	@ViewBuilder private func panelView(_ panel: BuilderPanel) -> some View {
 		switch panel {
 		case .write:
-			if draft.kind == .resume { BasicsForm(draft: draft, focusRequest: writeFocus) } else { LetterBodyEditor(draft: draft) }
+			if draft.kind == .resume {
+				BasicsForm(draft: draft, focusRequest: writeFocus)
+			} else {
+				LetterWritePanel(draft: draft, api: drafts.api, renderer: drafts.renderer, library: library) { self.panel = .design }
+			}
 		case .export:
 			ExportPanel(draft: draft, renderer: drafts.renderer)
 		case .design:

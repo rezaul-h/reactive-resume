@@ -6,6 +6,7 @@ import SwiftUI
 struct WriteRichText: View {
 	let field: WriteBinding
 	var title = "Description"
+	var improves = true
 	@Environment(\.fontResolutionContext) private var fontContext
 	@State private var loaded: RichTextField?
 	@State private var lastSaved: String?
@@ -28,7 +29,7 @@ struct WriteRichText: View {
 				}
 			} else { ProgressView("Loading text…") }
 			if let error { Label(error, systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(.red) }
-			WriteImproveButton()
+			if improves { WriteImproveButton() }
 		} header: { Text(LocalizedStringKey(title)) }
 		.task(id: html) {
 			guard html != lastSaved else { return }

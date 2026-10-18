@@ -21,7 +21,7 @@ struct DesignPanel: View {
 	var body: some View {
 		Form {
 			if draft.isLocked { LockedDesignNotice() }
-			if isLetter { LetterMatchSection(draft: draft) }
+			if isLetter { LetterMatchSection(draft: draft, api: renderer.api) }
 			if !letterLinked {
 				TemplateSection(source: source, origin: origin) { sheet = .templates }
 				TypeSection(source: source) { sheet = .typography }
@@ -56,17 +56,25 @@ private struct LockedDesignNotice: View {
 
 private struct LetterMatchSection: View {
 	let draft: DraftSession
+	let api: DocumentAPI
+	@Environment(Router.self) private var router
+	@State private var working = false
+	@State private var failed = false
 
 	private var linked: Bool { draft.content?["designLinked"]?.bool == true }
+	private var resumeID: String? { draft.content?["sourceResumeId"]?.string }
 
 	var body: some View {
 		Section {
-			if draft.content?["sourceResumeId"]?.string?.isEmpty == false {
-				Toggle("Match the Resume", isOn: Binding {
-					linked
-				} set: { value in
-					draft.update(newStep: true) { $0["designLinked"] = .bool(value) }
-				})
+			if let resumeID {
+				// A server change, as on the web: the letter takes (or keeps a copy of) the resume's design at once.
+				Toggle("Match the Resume", isOn: Binding { linked } set: { setLinked($0) })
+					.disabled(working)
+				if linked {
+					Button("Change the Resume's Design", systemImage: "paintpalette") {
+						router.push(.document(kind: .resume, id: resumeID, name: ""))
+					}
+				}
 			} else {
 				Text("Choose a resume in Write to match its design. Until then, the letter has its own.")
 					.foregroundStyle(.secondary)
@@ -74,11 +82,22 @@ private struct LetterMatchSection: View {
 		} header: {
 			Text("Matching the Resume")
 		} footer: {
-			if linked {
-				Text("Template, type and colors follow the resume, so the pair always matches. Change them in the resume's Design.")
+			if failed {
+				Label("Couldn't change the design. Try again.", systemImage: "exclamationmark.triangle")
+			} else if linked {
+				Text("Template, type and colors follow the resume, so the pair always matches.")
 			} else {
 				Text("The letter keeps a design of its own.")
 			}
+		}
+	}
+
+	private func setLinked(_ value: Bool) {
+		working = true
+		failed = false
+		Task {
+			do { try await draft.updateLetter(["designLinked": .bool(value)], api: api) } catch { failed = true }
+			working = false
 		}
 	}
 }
