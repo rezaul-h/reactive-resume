@@ -137,8 +137,8 @@ class AuthRepository(
     suspend fun restore() = gate.run {
         val active = storage.get("active") ?: return@run
         // A refresh interrupted by process death may already have consumed its token.
+        // Its local documents and drafts stay for the next sign-in to the same account.
         if (storage.get("spent.$active") != null) {
-            storage.get(active)?.let { json.decodeFromString<Session>(it) }?.let { onForget(it) }
             storage.put(active, null)
             storage.put("active", null)
             return@run
@@ -276,21 +276,25 @@ class AuthRepository(
         mutableSession.value = value
     }
 
-    private suspend fun forget(current: Session, keepDrafts: Boolean = false) {
+    /**
+     * Drops the tokens only. Local documents and unsynced drafts stay (scoped to the account), so an
+     * expired or rejected session loses no edits; only an explicit sign-out deletes them.
+     */
+    private suspend fun forget(current: Session) {
         mutableSession.value = null
         storage.put("spent.${current.storageKey}", "signed-out")
         storage.put("active", null)
         storage.put(current.storageKey, null)
         storage.put("spent.${current.storageKey}", null)
-        if (!keepDrafts) onForget(current)
     }
 
     suspend fun signOut(keepDrafts: Boolean = false) = gate.run {
         storage.put("pending", null)
         val current = mutableSession.value ?: return@run
         // Forget locally even when offline or revocation fails.
-        forget(current, keepDrafts)
+        forget(current)
         if (keepDrafts) return@run
+        onForget(current)
         runCatching {
             val d = server(current.origin).discovery
             val refresh = current.tokens.refresh ?: return@runCatching

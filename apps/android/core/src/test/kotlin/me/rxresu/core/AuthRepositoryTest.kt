@@ -32,7 +32,8 @@ class AuthRepositoryTest {
         """{"issuer":"$origin/api/auth","authorization_endpoint":"$origin/authorize","token_endpoint":"$origin/token","registration_endpoint":"$origin/register","userinfo_endpoint":"$origin/userinfo","revocation_endpoint":"$origin/revoke","scopes_supported":["offline_access"]}"""
 
     private fun fixture(
-        block: suspend (MockWebServer, AuthRepository, MemoryStorage, String) -> Unit
+        onForget: suspend (Session) -> Unit = {},
+        block: suspend (MockWebServer, AuthRepository, MemoryStorage, String) -> Unit,
     ) = runBlocking {
         val cert = HeldCertificate.Builder().addSubjectAlternativeName("localhost").build()
         val serverCert = HandshakeCertificates.Builder().heldCertificate(cert).build()
@@ -52,7 +53,7 @@ class AuthRepositoryTest {
                     .build()
             block(
                 web,
-                AuthRepository(storage, http),
+                AuthRepository(storage, http, onForget),
                 storage,
                 web.url("/").toString().removeSuffix("/"),
             )
@@ -234,4 +235,22 @@ class AuthRepositoryTest {
             assertEquals(old, auth.session.value)
             assertNull(store.get("spent.${old.storageKey}"))
         }
+
+    @Test
+    fun failedRefreshExpiresSessionButKeepsLocalDrafts() {
+        val forgotten = mutableListOf<Session>()
+        fixture(onForget = { forgotten += it }) { web, auth, store, origin ->
+            val old = Session(origin, Account("user", "Test"), Tokens("old", "refresh", 0))
+            store.put(old.storageKey, Json.encodeToString(old))
+            store.put("active", old.storageKey)
+            store.put("client.$origin", "client")
+            auth.restore()
+            web.enqueue(response(metadata(origin)))
+            web.enqueue(response("""{"allowGuestLogin":false}"""))
+            web.enqueue(response("""{"error":"server_error"}""").setResponseCode(500))
+            assertTrue(runCatching { auth.accessToken() }.isFailure)
+            assertNull(auth.session.value)
+            assertTrue(forgotten.isEmpty())
+        }
+    }
 }
