@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Public resume viewer, ATS checker, template gallery and global search (AND-W6). Copy follows the web. -->
 <resources>
-    <string name="retry">Try again</string>
 
     <!-- Public resume -->
     <string name="public_sign_in">Sign in to open shared resumes</string>
@@ -36,19 +35,7 @@
     <string name="public_password_failed">Couldn\'t check the password. Try again.</string>
 
     <!-- Report -->
-    <string name="report_disclosure">Only the text below and your reason are sent privately to the operator of %1$s for safety review. Remove personal information you don\'t want to share. Reports are deleted with your account.</string>
-    <string name="report_content">Content to report</string>
-    <string name="report_reason">Reason</string>
-    <string name="report_reason_hate">Hate or harassment</string>
-    <string name="report_reason_sexual">Sexual content</string>
-    <string name="report_reason_violence">Violence or abuse</string>
-    <string name="report_reason_dangerous">Dangerous or illegal advice</string>
-    <string name="report_reason_other">Other concern</string>
-    <string name="report_note">Additional details (optional)</string>
-    <string name="report_send">Send report</string>
-    <string name="report_sending">Sending…</string>
     <string name="report_sent">Report received by your server operator. Thank you.</string>
-    <string name="report_failed">Couldn\'t send the report. Your text is kept; try again.</string>
 
     <!-- ATS checker -->
     <string name="ats_checker">ATS Checker</string>
