@@ -30,6 +30,7 @@ private struct LibraryView: View {
 	@State private var selecting = false
 	@State private var selected: Set<String> = []
 	@State private var showingNew = false
+	@AppStorage("documents.listView") private var listView = false
 	@Namespace private var fallbackZoom
 
 	init(library: DocumentLibrary) {
@@ -50,11 +51,13 @@ private struct LibraryView: View {
 		content
 			.navigationTitle(selecting ? Text("\(selection.count) Selected") : Text("Documents"))
 			.navigationSubtitle(subtitle)
-			.searchable(text: $filter.query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Titles, tags and applications"))
+			.modifier(DocumentSearch(query: $filter.query))
 			.searchScopes($filter.kind, activation: .onSearchPresentation) {
-				Text("All").tag(DocumentSummary.Kind?.none)
-				Text("Resumes").tag(DocumentSummary.Kind?.some(.resume))
-				Text("Letters").tag(DocumentSummary.Kind?.some(.letter))
+				Text("All (\(library.documents.count))").tag(DocumentSummary.Kind?.none)
+				Text("Resumes (\(library.documents.filter { $0.kind == .resume }.count))").tag(
+					DocumentSummary.Kind?.some(.resume))
+				Text("Letters (\(library.documents.filter { $0.kind == .letter }.count))").tag(
+					DocumentSummary.Kind?.some(.letter))
 			}
 			.toolbar { toolbar }
 			.toolbar(selecting ? .hidden : .automatic, for: .tabBar)
@@ -74,7 +77,10 @@ private struct LibraryView: View {
 		if !library.hasLoaded {
 			if let error = library.error {
 				ContentUnavailableView {
-					Label("Couldn’t Load Documents", systemImage: error.isOffline ? "wifi.slash" : "exclamationmark.triangle")
+					Label(
+						"Couldn’t Load Documents",
+						systemImage: error.isOffline ? "wifi.slash" : "exclamationmark.triangle"
+					)
 				} description: {
 					Text(verbatim: error.message)
 				} actions: {
@@ -96,7 +102,8 @@ private struct LibraryView: View {
 		} else if shown.isEmpty {
 			ContentUnavailableView {
 				Label(
-					filter.query.isEmpty ? "Nothing Matches These Filters" : "No Results for “\(filter.query)”",
+					filter.query.isEmpty
+						? "Nothing Matches These Filters" : "No Results for “\(filter.query)”",
 					systemImage: "magnifyingglass"
 				)
 			} description: {
@@ -105,7 +112,11 @@ private struct LibraryView: View {
 				Button("Clear Search and Filters") { filter = DocumentFilter() }
 			}
 		} else {
-			grid
+			if listView {
+				List(shown) { card($0) }.refreshable { await library.refresh() }
+			} else {
+				grid
+			}
 		}
 	}
 
@@ -126,8 +137,11 @@ private struct LibraryView: View {
 		return Button {
 			if selecting { toggle(document) } else { open(document) }
 		} label: {
-			DocumentCard(document: document, origin: library.origin, selection: selecting ? isSelected : nil)
-				.matchedTransitionSource(id: document.id, in: zoom ?? fallbackZoom)
+			DocumentCard(
+				document: document, origin: library.origin, selection: selecting ? isSelected : nil,
+				isNew: library.newDocumentIDs.contains(document.id), compact: listView
+			)
+			.matchedTransitionSource(id: document.id, in: zoom ?? fallbackZoom)
 		}
 		.buttonStyle(.plain)
 		.contextMenu {
@@ -141,13 +155,20 @@ private struct LibraryView: View {
 			PaperThumbnail(document: document, origin: library.origin).frame(width: 300)
 		}
 		.accessibilityElement(children: .ignore)
-		.accessibilityLabel(Text(verbatim: document.accessibilitySummary))
+		.accessibilityLabel(
+			Text(
+				verbatim: document.accessibilitySummary
+					+ (library.newDocumentIDs.contains(document.id)
+						? ", " + String(localized: "New") : ""))
+		)
 		.accessibilityAddTraits(selecting && isSelected ? [.isButton, .isSelected] : .isButton)
 		.accessibilityActions {
 			Button("Rename") { actions.startRename(document) }
 			Button("Duplicate") { Task { await actions.duplicate(document) } }
 			Button("Tags") { actions.tagging = DocumentBatch(documents: [document]) }
-			Button(document.isLocked ? "Unlock" : "Lock Editing") { Task { await actions.setLocked([document], !document.isLocked) } }
+			Button(document.isLocked ? "Unlock" : "Lock Editing") {
+				Task { await actions.setLocked([document], !document.isLocked) }
+			}
 			Button("Move to Trash") { Task { await actions.trash([document]) } }
 		}
 		.task(id: document.updatedAt) { await library.loadTemplate(for: document) }
@@ -158,7 +179,10 @@ private struct LibraryView: View {
 			LazyVGrid(columns: columns, spacing: 24) {
 				ForEach(0..<6, id: \.self) { index in
 					DocumentCard(
-						document: DocumentSummary(kind: .resume, documentID: "\(index)", name: "Placeholder resume", createdAt: .now, updatedAt: .now),
+						document: DocumentSummary(
+							kind: .resume, documentID: "\(index)",
+							name: "Placeholder resume", createdAt: .now,
+							updatedAt: .now),
 						origin: library.origin
 					)
 				}
@@ -182,23 +206,33 @@ private struct LibraryView: View {
 			}
 			ToolbarItemGroup(placement: .bottomBar) {
 				Group {
-				Button("Tags", systemImage: "tag") { actions.tagging = DocumentBatch(documents: selection) }
-				Menu("Sharing", systemImage: "globe") {
-					Button("Make Public", systemImage: "globe") { Task { await actions.setPublic(selection, true) } }
-					Button("Make Private", systemImage: "eye.slash") { Task { await actions.setPublic(selection, false) } }
-				}
-				Menu("Lock", systemImage: "lock") {
-					Button("Lock Editing", systemImage: "lock") { Task { await actions.setLocked(selection, true) } }
-					Button("Unlock", systemImage: "lock.open") { Task { await actions.setLocked(selection, false) } }
-				}
-				Spacer()
-				Button("Move to Trash", systemImage: "trash", role: .destructive) {
-					let documents = selection
-					Task {
-						await actions.trash(documents)
-						stopSelecting()
+					Button("Tags", systemImage: "tag") {
+						actions.tagging = DocumentBatch(documents: selection)
 					}
-				}
+					Menu("Sharing", systemImage: "globe") {
+						Button("Make Public", systemImage: "globe") {
+							Task { await actions.setPublic(selection, true) }
+						}
+						Button("Make Private", systemImage: "eye.slash") {
+							Task { await actions.setPublic(selection, false) }
+						}
+					}
+					Menu("Lock", systemImage: "lock") {
+						Button("Lock Editing", systemImage: "lock") {
+							Task { await actions.setLocked(selection, true) }
+						}
+						Button("Unlock", systemImage: "lock.open") {
+							Task { await actions.setLocked(selection, false) }
+						}
+					}
+					Spacer()
+					Button("Move to Trash", systemImage: "trash", role: .destructive) {
+						let documents = selection
+						Task {
+							await actions.trash(documents)
+							stopSelecting()
+						}
+					}
 				}
 				.disabled(selection.isEmpty)
 			}
@@ -222,15 +256,24 @@ private struct LibraryView: View {
 
 	private var filterMenu: some View {
 		Menu {
+			Toggle("List View", systemImage: "list.bullet", isOn: $listView)
+			Button("ATS Checker", systemImage: "doc.text.magnifyingglass") {
+				router.documents.append(.atsChecker)
+			}
+			Button("Template Gallery", systemImage: "rectangle.grid.2x2") {
+				router.documents.append(.templates)
+			}
 			Picker("Sort By", systemImage: "arrow.up.arrow.down", selection: $filter.sort) {
 				Text("Last Edited").tag(DocumentFilter.Sort.edited)
 				Text("Name").tag(DocumentFilter.Sort.name)
 				Text("Created").tag(DocumentFilter.Sort.created)
 			}
 			Picker("Type", systemImage: "doc.on.doc", selection: $filter.kind) {
-				Text("All").tag(DocumentSummary.Kind?.none)
-				Text("Resumes").tag(DocumentSummary.Kind?.some(.resume))
-				Text("Letters").tag(DocumentSummary.Kind?.some(.letter))
+				Text("All (\(library.documents.count))").tag(DocumentSummary.Kind?.none)
+				Text("Resumes (\(library.documents.filter { $0.kind == .resume }.count))").tag(
+					DocumentSummary.Kind?.some(.resume))
+				Text("Letters (\(library.documents.filter { $0.kind == .letter }.count))").tag(
+					DocumentSummary.Kind?.some(.letter))
 			}
 			let tags = DocumentFilter.tags(in: library.documents)
 			if !tags.isEmpty || library.documents.contains(where: \.isPublic) {
@@ -239,11 +282,17 @@ private struct LibraryView: View {
 						Toggle("Public", systemImage: "globe", isOn: $filter.publicOnly)
 					}
 					ForEach(tags, id: \.self) { tag in
-						Toggle(isOn: Binding {
-							filter.tags.contains(tag)
-						} set: { on in
-							if on { filter.tags.insert(tag) } else { filter.tags.remove(tag) }
-						}) {
+						Toggle(
+							isOn: Binding {
+								filter.tags.contains(tag)
+							} set: { on in
+								if on {
+									filter.tags.insert(tag)
+								} else {
+									filter.tags.remove(tag)
+								}
+							}
+						) {
 							Text(verbatim: "#\(tag)")
 						}
 					}
@@ -253,8 +302,11 @@ private struct LibraryView: View {
 				Button("Clear Filters", systemImage: "xmark.circle") { filter = DocumentFilter() }
 			}
 		} label: {
-			Label("Sort and Filter", systemImage: filter.isFiltering || filter.sort != .edited
-				? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
+			Label(
+				"Sort and Filter",
+				systemImage: filter.isFiltering || filter.sort != .edited
+					? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle"
+			)
 		}
 	}
 
@@ -267,7 +319,11 @@ private struct LibraryView: View {
 	}
 
 	private func toggle(_ document: DocumentSummary) {
-		if selected.contains(document.id) { selected.remove(document.id) } else { selected.insert(document.id) }
+		if selected.contains(document.id) {
+			selected.remove(document.id)
+		} else {
+			selected.insert(document.id)
+		}
 	}
 
 	private func startSelecting(with document: DocumentSummary) {
@@ -278,5 +334,22 @@ private struct LibraryView: View {
 	private func stopSelecting() {
 		selecting = false
 		selected = []
+	}
+}
+
+private struct DocumentSearch: ViewModifier {
+	@Binding var query: String
+	@Environment(\.horizontalSizeClass) private var sizeClass
+	func body(content: Content) -> some View {
+		if sizeClass == .regular {
+			content.safeAreaInset(edge: .top) {
+				TextField("Titles, tags and applications", text: $query)
+					.textFieldStyle(.roundedBorder).padding(.horizontal).padding(.bottom, 8)
+			}
+		} else {
+			content.searchable(
+				text: $query, placement: .navigationBarDrawer(displayMode: .always),
+				prompt: Text("Titles, tags and applications"))
+		}
 	}
 }

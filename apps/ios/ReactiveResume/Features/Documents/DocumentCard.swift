@@ -19,7 +19,9 @@ struct PaperThumbnail: View {
 					Image(uiImage: rendered).resizable().scaledToFill().transition(.opacity)
 				} else if document.kind == .letter {
 					LetterLines()
-				} else if let template = document.template, let url = URL(string: "\(origin)/templates/jpg/\(template).jpg") {
+				} else if let template = document.template,
+					let url = URL(string: "\(origin)/templates/jpg/\(template).jpg")
+				{
 					AsyncImage(url: url, transaction: Transaction(animation: .smooth)) { phase in
 						if let image = phase.image {
 							image.resizable().scaledToFill().transition(.opacity)
@@ -29,7 +31,8 @@ struct PaperThumbnail: View {
 			}
 			.clipShape(.rect(cornerRadius: 12, style: .continuous))
 			.overlay {
-				RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color(.separator), lineWidth: 0.5)
+				RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(
+					Color(.separator), lineWidth: 0.5)
 			}
 			.accessibilityHidden(true)
 			.task(id: renderKey) { await loadRender() }
@@ -38,11 +41,14 @@ struct PaperThumbnail: View {
 	/// Re-renders after an edit on the server or a new draft on this device.
 	private var renderKey: String {
 		let draftKey = "\(document.kind == .resume ? "resume" : "letter"):\(document.documentID)"
-		return "\(document.id)@\(document.updatedAt.timeIntervalSince1970)@\(session.drafts?.pending.contains(draftKey) == true)"
+		return
+			"\(document.id)@\(document.updatedAt.timeIntervalSince1970)@\(session.drafts?.pending.contains(draftKey) == true)"
 	}
 
 	private func loadRender() async {
-		guard let drafts = session.drafts, let png = await drafts.thumbnail(for: document) else { return }
+		guard let drafts = session.drafts, let png = await drafts.thumbnail(for: document) else {
+			return
+		}
 		let image = await Self.decode(png)
 		withAnimation(.smooth) { rendered = image }
 	}
@@ -69,7 +75,8 @@ private struct LetterLines: View {
 	}
 
 	private func line(_ fraction: CGFloat, _ width: CGFloat, height: CGFloat = 0.025) -> some View {
-		Capsule().fill(.black.opacity(0.1)).frame(width: (width * 0.72) * fraction, height: width * height)
+		Capsule().fill(.black.opacity(0.1)).frame(
+			width: (width * 0.72) * fraction, height: width * height)
 	}
 }
 
@@ -78,44 +85,57 @@ struct DocumentCard: View {
 	let document: DocumentSummary
 	let origin: String
 	var selection: Bool?
+	var isNew = false
+	var compact = false
 
 	var body: some View {
-		VStack(alignment: .leading, spacing: 8) {
-			PaperThumbnail(document: document, origin: origin)
-				.overlay(alignment: .topTrailing) { badges.padding(8) }
-				.overlay(alignment: .bottomTrailing) {
-					if let selection {
-						Image(systemName: selection ? "checkmark.circle.fill" : "circle")
+		(compact
+			? AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+			: AnyLayout(VStackLayout(alignment: .leading, spacing: 8))) {
+				PaperThumbnail(document: document, origin: origin)
+					.frame(width: compact ? 64 : nil)
+					.overlay(alignment: .topTrailing) { badges.padding(8) }
+					.overlay(alignment: .bottomTrailing) {
+						if let selection {
+							Image(
+								systemName: selection
+									? "checkmark.circle.fill" : "circle"
+							)
 							.font(.title2)
 							.symbolRenderingMode(selection ? .palette : .hierarchical)
-							.foregroundStyle(selection ? AnyShapeStyle(.white) : AnyShapeStyle(.gray), selection ? AnyShapeStyle(.tint) : AnyShapeStyle(.white))
+							.foregroundStyle(
+								selection
+									? AnyShapeStyle(.white) : AnyShapeStyle(.gray),
+								selection ? AnyShapeStyle(.tint) : AnyShapeStyle(.white)
+							)
 							.background(Circle().fill(.white).padding(2))
 							.padding(8)
 							.contentTransition(.symbolEffect(.replace))
+						}
 					}
-				}
-			VStack(alignment: .leading, spacing: 2) {
-				Text(verbatim: document.name)
-					.font(.subheadline.weight(.semibold))
-					.lineLimit(2)
-				Text(document.meta)
-					.font(.caption)
-					.foregroundStyle(.secondary)
-				if let application = document.application {
-					Text(verbatim: "\(application.company) · \(application.role)")
+				VStack(alignment: .leading, spacing: 2) {
+					if isNew { Text("New").font(.caption.bold()).foregroundStyle(.tint) }
+					Text(verbatim: document.name)
+						.font(.subheadline.weight(.semibold))
+						.lineLimit(2)
+					Text(document.meta)
 						.font(.caption)
 						.foregroundStyle(.secondary)
-						.lineLimit(1)
-				}
-				if !document.tags.isEmpty {
-					Text(verbatim: document.tags.map { "#\($0)" }.joined(separator: " "))
-						.font(.caption)
-						.foregroundStyle(.tint)
-						.lineLimit(1)
+					if let application = document.application {
+						Text(verbatim: "\(application.company) · \(application.role)")
+							.font(.caption)
+							.foregroundStyle(.secondary)
+							.lineLimit(1)
+					}
+					if !document.tags.isEmpty {
+						Text(verbatim: document.tags.map { "#\($0)" }.joined(separator: " "))
+							.font(.caption)
+							.foregroundStyle(.tint)
+							.lineLimit(1)
+					}
 				}
 			}
-		}
-		.contentShape(.rect)
+			.contentShape(.rect)
 	}
 
 	@ViewBuilder private var badges: some View {
@@ -152,7 +172,8 @@ extension DocumentSummary {
 		if let days = daysLeftInTrash() {
 			return String(localized: "\(kindLabel) · \(days) days left")
 		}
-		return String(localized: "\(kindLabel) · Edited \(updatedAt.formatted(.relative(presentation: .named)))")
+		return String(
+			localized: "\(kindLabel) · Edited \(updatedAt.formatted(.relative(presentation: .named)))")
 	}
 
 	/// What VoiceOver reads for a card.

@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import Observation
 import OpenAPIRuntime
@@ -21,6 +22,8 @@ public struct BatchResult: Equatable, Sendable {
 @MainActor @Observable
 public final class DocumentLibrary {
 	public let origin: String
+	public private(set) var newDocumentIDs: [String] = []
+	@ObservationIgnored private let newDocumentsKey: String
 	/// Live documents (not in Trash).
 	public private(set) var documents: [DocumentSummary] = []
 	public private(set) var trashed: [DocumentSummary] = []
@@ -39,6 +42,10 @@ public final class DocumentLibrary {
 
 	public init(origin: String, scope: String, credential: APICredential) throws {
 		self.origin = origin
+		newDocumentsKey =
+			"me.rxresu.new-documents."
+			+ SHA256.hash(data: Data(scope.utf8)).map { String(format: "%02x", $0) }.joined()
+		newDocumentIDs = UserDefaults.standard.stringArray(forKey: newDocumentsKey) ?? []
 		client = try Client(origin: origin, credential: credential, accountScope: scope)
 		cache = try? LibraryCache.open(scope: scope)
 	}
@@ -46,6 +53,17 @@ public final class DocumentLibrary {
 	/// Deletes an account's cached documents (sign-out).
 	public nonisolated static func removeCache(scope: String) {
 		LibraryCache.remove(scope: scope)
+	}
+
+	public func markNew(kind: DocumentSummary.Kind, id: String) {
+		let key = "\(kind.rawValue):\(id)"
+		newDocumentIDs = Array(([key] + newDocumentIDs.filter { $0 != key }).prefix(50))
+		UserDefaults.standard.set(newDocumentIDs, forKey: newDocumentsKey)
+	}
+
+	public func markOpened(kind: DocumentSummary.Kind, id: String) {
+		newDocumentIDs.removeAll { $0 == "\(kind.rawValue):\(id)" }
+		UserDefaults.standard.set(newDocumentIDs, forKey: newDocumentsKey)
 	}
 
 	public var isOffline: Bool { error == .offline }
@@ -63,7 +81,9 @@ public final class DocumentLibrary {
 
 	/// A resume's public address, or nil while its link is off.
 	public func publicURL(for document: DocumentSummary) -> URL? {
-		guard document.kind == .resume, document.isPublic, let slug = document.slug, let username else { return nil }
+		guard document.kind == .resume, document.isPublic, let slug = document.slug, let username else {
+			return nil
+		}
 		return URL(string: "\(origin)/\(username)/\(slug)")
 	}
 
@@ -120,7 +140,9 @@ public final class DocumentLibrary {
 		if hasLoadedTrash { await refreshTrash() }
 	}
 
-	private func reference(_ document: DocumentSummary) -> Operations.RenameDocument.Input.Body.JsonPayload._TypePayload {
+	private func reference(_ document: DocumentSummary)
+		-> Operations.RenameDocument.Input.Body.JsonPayload._TypePayload
+	{
 		document.kind == .resume ? .resume : .letter
 	}
 
@@ -130,14 +152,20 @@ public final class DocumentLibrary {
 	/// ponytail: one `GET /resumes/{id}` per resume (full data); a list field would make it free.
 	public func loadTemplate(for document: DocumentSummary) async {
 		let read = "\(document.id)@\(document.updatedAt.timeIntervalSince1970)"
-		guard document.kind == .resume, document.template == nil, !templateReads.contains(read) else { return }
+		guard document.kind == .resume, document.template == nil, !templateReads.contains(read) else {
+			return
+		}
 		templateReads.insert(read)
-		guard let resume = try? await client.getResume(path: .init(id: document.documentID)).ok.body.json else { return }
+		guard
+			let resume = try? await client.getResume(path: .init(id: document.documentID)).ok.body.json
+		else { return }
 		let template = resume.data.metadata.template.rawValue
-		for index in documents.indices where documents[index].id == document.id && documents[index].updatedAt == document.updatedAt {
+		for index in documents.indices
+		where documents[index].id == document.id && documents[index].updatedAt == document.updatedAt {
 			documents[index].template = template
 		}
-		for index in trashed.indices where trashed[index].id == document.id && trashed[index].updatedAt == document.updatedAt {
+		for index in trashed.indices
+		where trashed[index].id == document.id && trashed[index].updatedAt == document.updatedAt {
 			trashed[index].template = template
 		}
 		try? await cache?.setTemplate(template, key: document.id, readAt: document.updatedAt)
@@ -150,13 +178,17 @@ public final class DocumentLibrary {
 		guard !name.isEmpty, name != document.name else { return }
 		let type = reference(document)
 		try await mutate {
-			_ = try await client.renameDocument(body: .json(.init(_type: type, id: document.documentID, name: String(name.prefix(100))))).ok
+			_ = try await client.renameDocument(
+				body: .json(.init(_type: type, id: document.documentID, name: String(name.prefix(100))))
+			).ok
 		}
 	}
 
 	/// Returns the copy's ID.
-	public func duplicate(_ document: DocumentSummary, copyName: String) async throws(APIError) -> String {
-		try await mutate {
+	public func duplicate(_ document: DocumentSummary, copyName: String) async throws(APIError)
+		-> String
+	{
+		let id = try await mutate {
 			switch document.kind {
 			case .resume:
 				try await client.duplicateResume(
@@ -164,20 +196,28 @@ public final class DocumentLibrary {
 					body: .json(.init(name: copyName, tags: document.tags))
 				).ok.body.json
 			case .letter:
-				try await client.duplicateCoverLetter(path: .init(id: document.documentID)).ok.body.json.id
+				try await client.duplicateCoverLetter(path: .init(id: document.documentID)).ok.body.json
+					.id
 			}
 		}
+		markNew(kind: document.kind, id: id)
+		return id
 	}
 
 	public func purge(_ document: DocumentSummary) async throws(APIError) {
-		let type = Operations.PurgeDocument.Input.Body.JsonPayload._TypePayload(rawValue: document.kind.rawValue)!
+		let type = Operations.PurgeDocument.Input.Body.JsonPayload._TypePayload(
+			rawValue: document.kind.rawValue)!
 		try await mutate {
-			_ = try await client.purgeDocument(body: .json(.init(_type: type, id: document.documentID))).ok
+			_ = try await client.purgeDocument(body: .json(.init(_type: type, id: document.documentID)))
+				.ok
 		}
 	}
 
-	public func linkApplication(_ document: DocumentSummary, applicationID: String?) async throws(APIError) {
-		let type = Operations.LinkDocumentApplication.Input.Body.JsonPayload._TypePayload(rawValue: document.kind.rawValue)!
+	public func linkApplication(_ document: DocumentSummary, applicationID: String?)
+		async throws(APIError)
+	{
+		let type = Operations.LinkDocumentApplication.Input.Body.JsonPayload._TypePayload(
+			rawValue: document.kind.rawValue)!
 		try await mutate {
 			_ = try await client.linkDocumentApplication(
 				body: .json(.init(_type: type, id: document.documentID, applicationId: applicationID))
@@ -206,13 +246,21 @@ public final class DocumentLibrary {
 			return changed
 		}
 		await refreshAll()
-		return (BatchResult(done: changed.count + documents.filter(alreadyDone).count, total: documents.count), changed)
+		return (
+			BatchResult(
+				done: changed.count + documents.filter(alreadyDone).count, total: documents.count),
+			changed
+		)
 	}
 
 	public func setLocked(_ documents: [DocumentSummary], _ isLocked: Bool) async -> BatchResult {
-		await batch(documents, alreadyDone: { $0.isLocked == isLocked }, applies: { _ in true }) { client, document in
-			let type = Operations.LockDocument.Input.Body.JsonPayload._TypePayload(rawValue: document.kind.rawValue)!
-			_ = try await client.lockDocument(body: .json(.init(_type: type, id: document.documentID, isLocked: isLocked))).ok
+		await batch(documents, alreadyDone: { $0.isLocked == isLocked }, applies: { _ in true }) {
+			client, document in
+			let type = Operations.LockDocument.Input.Body.JsonPayload._TypePayload(
+				rawValue: document.kind.rawValue)!
+			_ = try await client.lockDocument(
+				body: .json(.init(_type: type, id: document.documentID, isLocked: isLocked))
+			).ok
 		}.0
 	}
 
@@ -223,22 +271,28 @@ public final class DocumentLibrary {
 			alreadyDone: { $0.isPublic == isPublic },
 			applies: { $0.kind == .resume && !$0.isLocked }
 		) { client, document in
-			_ = try await client.patchResumeMetadata(path: .init(id: document.documentID), body: .json(.init(isPublic: isPublic))).ok
+			_ = try await client.patchResumeMetadata(
+				path: .init(id: document.documentID), body: .json(.init(isPublic: isPublic))
+			).ok
 		}.0
 	}
 
 	/// Moves unlocked documents to Trash; returns the ones moved, for Undo.
 	public func trash(_ documents: [DocumentSummary]) async -> (BatchResult, [DocumentSummary]) {
 		await batch(documents, applies: { !$0.isLocked }) { client, document in
-			let type = Operations.TrashDocument.Input.Body.JsonPayload._TypePayload(rawValue: document.kind.rawValue)!
-			_ = try await client.trashDocument(body: .json(.init(_type: type, id: document.documentID))).ok
+			let type = Operations.TrashDocument.Input.Body.JsonPayload._TypePayload(
+				rawValue: document.kind.rawValue)!
+			_ = try await client.trashDocument(body: .json(.init(_type: type, id: document.documentID)))
+				.ok
 		}
 	}
 
 	public func restore(_ documents: [DocumentSummary]) async -> BatchResult {
 		await batch(documents, applies: { _ in true }) { client, document in
-			let type = Operations.RestoreDocument.Input.Body.JsonPayload._TypePayload(rawValue: document.kind.rawValue)!
-			_ = try await client.restoreDocument(body: .json(.init(_type: type, id: document.documentID))).ok
+			let type = Operations.RestoreDocument.Input.Body.JsonPayload._TypePayload(
+				rawValue: document.kind.rawValue)!
+			_ = try await client.restoreDocument(body: .json(.init(_type: type, id: document.documentID)))
+				.ok
 		}.0
 	}
 
@@ -254,9 +308,14 @@ public final class DocumentLibrary {
 		let removed = Set(shared).subtracting(next)
 		let added = next.filter { !shared.contains($0) }
 		return await batch(documents, applies: { !$0.isLocked }) { client, document in
-			let tags = document.tags.filter { !removed.contains($0) } + added.filter { !document.tags.contains($0) }
-			let type = Operations.SetDocumentTags.Input.Body.JsonPayload._TypePayload(rawValue: document.kind.rawValue)!
-			_ = try await client.setDocumentTags(body: .json(.init(_type: type, id: document.documentID, tags: tags))).ok
+			let tags =
+				document.tags.filter { !removed.contains($0) }
+				+ added.filter { !document.tags.contains($0) }
+			let type = Operations.SetDocumentTags.Input.Body.JsonPayload._TypePayload(
+				rawValue: document.kind.rawValue)!
+			_ = try await client.setDocumentTags(
+				body: .json(.init(_type: type, id: document.documentID, tags: tags))
+			).ok
 		}.0
 	}
 
@@ -264,30 +323,48 @@ public final class DocumentLibrary {
 
 	/// A blank resume whose name follows its headline until renamed. Returns its ID.
 	public func createBlankResume(name: String) async throws(APIError) -> String {
-		try await mutate {
-			try await client.createResume(body: .json(.init(name: name, tags: [], autoName: true, withSampleData: false))).ok.body.json
+		let id = try await mutate {
+			try await client.createResume(
+				body: .json(.init(name: name, tags: [], autoName: true, withSampleData: false))
+			).ok.body.json
 		}
+		markNew(kind: .resume, id: id)
+		return id
 	}
 
 	public func createSampleResume(name: String) async throws(APIError) -> String {
-		try await mutate {
-			try await client.createResume(body: .json(.init(name: name, tags: [], withSampleData: true))).ok.body.json
+		let id = try await mutate {
+			try await client.createResume(body: .json(.init(name: name, tags: [], withSampleData: true)))
+				.ok.body.json
 		}
+		markNew(kind: .resume, id: id)
+		return id
 	}
 
 	/// A new letter takes its sender details and design from the resume edited most recently. Returns its ID.
 	public func createLetter(name: String) async throws(APIError) -> String {
-		let resumeID = documents.filter { $0.kind == .resume }.max { $0.updatedAt < $1.updatedAt }?.documentID
-		return try await mutate {
-			try await client.createCoverLetter(body: .json(.init(name: name, recipient: "", content: "", resumeId: resumeID))).ok.body.json.id
+		let resumeID = documents.filter { $0.kind == .resume }.max { $0.updatedAt < $1.updatedAt }?
+			.documentID
+		let id = try await mutate {
+			try await client.createCoverLetter(
+				body: .json(.init(name: name, recipient: "", content: "", resumeId: resumeID))
+			).ok.body.json.id
 		}
+		markNew(kind: .letter, id: id)
+		return id
 	}
 
 	/// Copies a resume, named from it and the job, and links the job. Returns the copy's ID.
-	public func copyForJob(resumeID: String, applicationID: String?, name: String?) async throws(APIError) -> String {
-		try await mutate {
-			try await client.copyResumeForJob(body: .json(.init(resumeId: resumeID, applicationId: applicationID, name: name))).ok.body.json
+	public func copyForJob(resumeID: String, applicationID: String?, name: String?)
+		async throws(APIError) -> String
+	{
+		let id = try await mutate {
+			try await client.copyResumeForJob(
+				body: .json(.init(resumeId: resumeID, applicationId: applicationID, name: name))
+			).ok.body.json
 		}
+		markNew(kind: .resume, id: id)
+		return id
 	}
 
 	/// Open applications, for Copy for a job and Link to application.
@@ -314,9 +391,16 @@ public final class DocumentLibrary {
 	/// Imports a file the way the web does: JSON, LinkedIn exports and (without AI) PDFs through the server's file
 	/// import; PDFs and Word files through the AI parse endpoints when a tested provider exists; letters through the
 	/// letter import.
-	public func importFile(data: Data, filename: String) async throws(ImportFailure) -> Imported {
+	public enum ImportStage: Int, Sendable { case preparing, reading, saving, complete }
+
+	public func importFile(data: Data, filename: String, progress: (ImportStage) -> Void = { _ in })
+		async throws(ImportFailure) -> Imported
+	{
+		progress(.preparing)
 		let kind: ImportKind
-		do { kind = try ImportKind.detect(data: data, filename: filename) } catch { throw .problem(error) }
+		do { kind = try ImportKind.detect(data: data, filename: filename) } catch {
+			throw .problem(error)
+		}
 		var useAI = false
 		if kind == .pdf || kind == .docx {
 			do {
@@ -328,46 +412,94 @@ public final class DocumentLibrary {
 			if kind == .docx, !useAI { throw .problem(.wordNeedsAI) }
 		}
 		do {
-			return try await mutate { () async throws -> Imported in
+			progress(.reading)
+			let imported = try await mutate { () async throws -> Imported in
 				switch kind {
 				case .coverLetter:
 					let document = try JSONDecoder.api.decode(
-						Operations.ImportCoverLetter.Input.Body.JsonPayload.DocumentPayload.self,
+						Operations.ImportCoverLetter.Input.Body.JsonPayload.DocumentPayload
+							.self,
 						from: ImportKind.unwrapped(data)
 					)
-					return .letter(id: try await client.importCoverLetter(body: .json(.init(document: document))).ok.body.json.id)
+					return .letter(
+						id: try await client.importCoverLetter(
+							body: .json(.init(document: document))
+						).ok.body
+							.json.id)
 				case .pdf, .docx:
-					if useAI { return .resume(id: try await importWithAI(kind: kind, data: data, filename: filename)) }
-					return .resume(id: try await importOnServer(data: data, filename: filename, format: .pdf))
+					if useAI {
+						return .resume(
+							id: try await importWithAI(
+								kind: kind, data: data, filename: filename,
+								progress: progress))
+					}
+					return .resume(
+						id: try await importOnServer(
+							data: data, filename: filename, format: .pdf))
 				case .linkedIn:
-					return .resume(id: try await importOnServer(data: data, filename: filename, format: .linkedin))
+					return .resume(
+						id: try await importOnServer(
+							data: data, filename: filename, format: .linkedin))
 				case .reactiveResume, .reactiveResumeV4, .jsonResume:
-					let format: FileFormat = kind == .reactiveResume ? .reactiveResume : kind == .reactiveResumeV4 ? .reactiveResumeV4 : .jsonResume
-					return .resume(id: try await importOnServer(data: ImportKind.unwrapped(data), filename: filename, format: format))
+					let format: FileFormat =
+						kind == .reactiveResume
+						? .reactiveResume
+						: kind == .reactiveResumeV4 ? .reactiveResumeV4 : .jsonResume
+					return .resume(
+						id: try await importOnServer(
+							data: ImportKind.unwrapped(data), filename: filename,
+							format: format))
 				}
 			}
+			switch imported {
+			case .resume(let id): markNew(kind: .resume, id: id)
+			case .letter(let id): markNew(kind: .letter, id: id)
+			}
+			progress(.complete)
+			return imported
 		} catch {
 			throw .api(APIError(error))
 		}
 	}
 
-	private func hasTestedAIProvider() async throws -> Bool {
-		try await client.listAiProviders().ok.body.json.contains { $0.enabled && $0.testStatus == "success" }
+	public func importedSectionCount(id: String) async throws -> Int {
+		let resume = try await client.getResume(path: .init(id: id)).ok.body.json
+		let json = try JSONValue(data: JSONEncoder.api.encode(resume.data))
+		guard case .object(let sections) = json["sections"] else { return 0 }
+		return sections.values.filter { section in
+			!(section["items"]?.array ?? []).isEmpty || !(section["content"]?.string ?? "").isEmpty
+		}.count
+			+ (json["customSections"]?.array ?? []).filter { !($0["items"]?.array ?? []).isEmpty }.count
 	}
 
-	private func importWithAI(kind: ImportKind, data: Data, filename: String) async throws -> String {
+	private func hasTestedAIProvider() async throws -> Bool {
+		try await client.listAiProviders().ok.body.json.contains {
+			$0.enabled && $0.testStatus == "success"
+		}
+	}
+
+	private func importWithAI(
+		kind: ImportKind, data: Data, filename: String, progress: (ImportStage) -> Void
+	) async throws -> String {
 		let base64 = data.base64EncodedString()
 		let parsed: Data
 		if kind == .pdf {
-			let result = try await client.parseResumePdf(body: .json(.init(file: .init(name: filename, data: base64)))).ok.body.json
+			let result = try await client.parseResumePdf(
+				body: .json(.init(file: .init(name: filename, data: base64)))
+			).ok.body.json
 			parsed = try JSONEncoder.api.encode(result)
 		} else {
-			let result = try await client.parseResumeDocx(body: .json(.init(
-				file: .init(name: filename, data: base64),
-				mediaType: .applicationVnd_openxmlformatsOfficedocument_wordprocessingml_document
-			))).ok.body.json
+			let result = try await client.parseResumeDocx(
+				body: .json(
+					.init(
+						file: .init(name: filename, data: base64),
+						mediaType:
+							.applicationVnd_openxmlformatsOfficedocument_wordprocessingml_document
+					))
+			).ok.body.json
 			parsed = try JSONEncoder.api.encode(result)
 		}
+		progress(.saving)
 		let resume = try JSONDecoder.api.decode(Components.Schemas.ResumeData.self, from: parsed)
 		return try await client.importResume(body: .json(.init(data: resume))).ok.body.json
 	}
