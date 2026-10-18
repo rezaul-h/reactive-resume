@@ -291,18 +291,16 @@ struct CustomStylesSheet: View {
 		NavigationStack {
 			Form {
 				Section {
-					TextEditor(text: Binding { text } set: { next in
+					StylesheetEditor(text: Binding { text } set: { next in
 						guard next != text else { return }
 						let version = stored["languageVersion"] ?? .number(1)
 						source.write("stylesheet") {
 							$0["stylesheet"] = .object(["mode": .string("semantic"), "source": .object(["languageVersion": version, "text": .string(next)])])
 						}
-					})
-					.font(.body.monospaced())
-					.autocorrectionDisabled()
-					.textInputAutocapitalization(.never)
-					.frame(minHeight: 240)
-					.accessibilityLabel(Text("Semantic CSS stylesheet"))
+					}, data: source.draft.content ?? .object([:])) { snapshot in
+						let result = try await renderer.core("stylesheet.compile", .object(["languageVersion": stored["languageVersion"] ?? .number(1), "text": .string(snapshot)]))
+						return result["fatal"]?.bool != true && !(result["diagnostics"]?.array ?? []).contains { $0["severity"]?.string == "error" }
+					}
 				} footer: {
 					Text("PDF styles support a subset of CSS. Rotation, dashed and dotted borders, and some layout properties are ignored.")
 				}
@@ -333,7 +331,10 @@ struct CustomStylesSheet: View {
 		try? await Task.sleep(for: .milliseconds(180))
 		guard !Task.isCancelled else { return }
 		let input: JSONValue = .object(["languageVersion": stored["languageVersion"] ?? .number(1), "text": .string(text)])
-		guard let result = try? await renderer.core("stylesheet.compile", input), !Task.isCancelled else { return }
+		let result: JSONValue
+		do { result = try await renderer.core("stylesheet.compile", input) }
+		catch { if !Task.isCancelled { errors = [String(localized: "Could not validate stylesheet. Try again.")] }; return }
+		guard !Task.isCancelled else { return }
 		let fatalCodes: Set<String> = ["RESOURCE_LIMIT", "UNSUPPORTED_VERSION"]
 		let diagnostics = result["diagnostics"]?.array ?? []
 		errors = diagnostics.filter { fatalCodes.contains($0["code"]?.string ?? "") }.compactMap { $0["message"]?.string }

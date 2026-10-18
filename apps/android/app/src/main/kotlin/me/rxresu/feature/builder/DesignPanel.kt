@@ -1670,6 +1670,7 @@ private class Diagnostic(val message: String, val line: Int?)
 @Composable
 private fun StylesGroup(model: BuilderModel, metadata: JsonElement, enabled: Boolean) {
     val context = LocalContext.current
+    val validationFailed = stringResource(R.string.rich2_css_validation_failed)
     val source = metadata.at("stylesheet", "source")
     val version = source.at("languageVersion").number?.toInt() ?: 1
     // Stylesheets saved with a leading `@version 1;` don't show it; the first edit drops it.
@@ -1702,36 +1703,29 @@ private fun StylesGroup(model: BuilderModel, metadata: JsonElement, enabled: Boo
                             )
                         }
                 }
-                .getOrDefault(emptyList())
+                .getOrElse { failure ->
+                    if (failure is CancellationException) throw failure
+                    listOf(Diagnostic(validationFailed, null))
+                }
     }
     PanelTitle(stringResource(R.string.design_styles_title))
-    OutlinedTextField(
-        value = text,
-        onValueChange = { next ->
+    StylesheetEditor(
+        text = text,
+        data = model.store.state.value.document.at("data") ?: JsonNull,
+        enabled = enabled,
+        hasErrors = diagnostics.isNotEmpty(),
+        onChange = { next ->
             model.store.update("design.stylesheet") {
-                it.with(
-                    listOf("metadata", "stylesheet"),
-                    buildJsonObject {
-                        put("mode", "semantic")
-                        putJsonObject("source") {
-                            put("languageVersion", version)
-                            put("text", next)
-                        }
-                    },
-                )
+                it.with(listOf("metadata", "stylesheet"), buildJsonObject {
+                    put("mode", "semantic")
+                    putJsonObject("source") { put("languageVersion", version); put("text", next) }
+                })
             }
         },
-        label = { Text(stringResource(R.string.design_styles_label)) },
-        readOnly = !enabled,
-        minLines = 10,
-        isError = diagnostics.isNotEmpty(),
-        textStyle = LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace),
-        keyboardOptions =
-            KeyboardOptions(
-                autoCorrectEnabled = false,
-                capitalization = KeyboardCapitalization.None,
-            ),
-        modifier = Modifier.fillMaxWidth(),
+        validate = { snapshot ->
+            val result = model.core("stylesheet.compile", buildJsonObject { put("languageVersion", version); put("text", snapshot) })
+            result.at("fatal").bool != true && (result.at("diagnostics") as? JsonArray).orEmpty().none { it.at("severity").string == "error" }
+        },
     )
     if (diagnostics.isNotEmpty())
         Surface(
