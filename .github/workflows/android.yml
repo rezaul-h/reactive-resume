@@ -2,10 +2,22 @@ name: Android
 
 on:
   pull_request:
-    paths: ["apps/android/**", ".github/workflows/android.yml"]
+    paths:
+      [
+        "apps/android/**",
+        "apps/server/openapi/app.json",
+        "apps/server/openapi/kotlin.json",
+        ".github/workflows/android.yml",
+      ]
   push:
     branches: ["main", "native/rebuild"]
-    paths: ["apps/android/**", ".github/workflows/android.yml"]
+    paths:
+      [
+        "apps/android/**",
+        "apps/server/openapi/app.json",
+        "apps/server/openapi/kotlin.json",
+        ".github/workflows/android.yml",
+      ]
 
 permissions:
   contents: read

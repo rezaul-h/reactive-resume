@@ -1,0 +1,129 @@
+{
+	"formatVersion": 1,
+	"database": {
+		"version": 1,
+		"identityHash": "6f6f217363d09e94c90483172026f285",
+		"entities": [
+			{
+				"tableName": "documents",
+				"createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`key` TEXT NOT NULL, `id` TEXT NOT NULL, `type` TEXT NOT NULL, `name` TEXT NOT NULL, `tags` TEXT NOT NULL, `isLocked` INTEGER NOT NULL, `isPublic` INTEGER NOT NULL, `slug` TEXT, `trashedAt` INTEGER, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, `applicationId` TEXT, `company` TEXT, `role` TEXT, `template` TEXT, PRIMARY KEY(`key`))",
+				"fields": [
+					{
+						"fieldPath": "key",
+						"columnName": "key",
+						"affinity": "TEXT",
+						"notNull": true
+					},
+					{
+						"fieldPath": "id",
+						"columnName": "id",
+						"affinity": "TEXT",
+						"notNull": true
+					},
+					{
+						"fieldPath": "type",
+						"columnName": "type",
+						"affinity": "TEXT",
+						"notNull": true
+					},
+					{
+						"fieldPath": "name",
+						"columnName": "name",
+						"affinity": "TEXT",
+						"notNull": true
+					},
+					{
+						"fieldPath": "tags",
+						"columnName": "tags",
+						"affinity": "TEXT",
+						"notNull": true
+					},
+					{
+						"fieldPath": "isLocked",
+						"columnName": "isLocked",
+						"affinity": "INTEGER",
+						"notNull": true
+					},
+					{
+						"fieldPath": "isPublic",
+						"columnName": "isPublic",
+						"affinity": "INTEGER",
+						"notNull": true
+					},
+					{
+						"fieldPath": "slug",
+						"columnName": "slug",
+						"affinity": "TEXT"
+					},
+					{
+						"fieldPath": "trashedAt",
+						"columnName": "trashedAt",
+						"affinity": "INTEGER"
+					},
+					{
+						"fieldPath": "createdAt",
+						"columnName": "createdAt",
+						"affinity": "INTEGER",
+						"notNull": true
+					},
+					{
+						"fieldPath": "updatedAt",
+						"columnName": "updatedAt",
+						"affinity": "INTEGER",
+						"notNull": true
+					},
+					{
+						"fieldPath": "applicationId",
+						"columnName": "applicationId",
+						"affinity": "TEXT"
+					},
+					{
+						"fieldPath": "company",
+						"columnName": "company",
+						"affinity": "TEXT"
+					},
+					{
+						"fieldPath": "role",
+						"columnName": "role",
+						"affinity": "TEXT"
+					},
+					{
+						"fieldPath": "template",
+						"columnName": "template",
+						"affinity": "TEXT"
+					}
+				],
+				"primaryKey": {
+					"autoGenerate": false,
+					"columnNames": ["key"]
+				}
+			},
+			{
+				"tableName": "snapshots",
+				"createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `refreshedAt` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+				"fields": [
+					{
+						"fieldPath": "id",
+						"columnName": "id",
+						"affinity": "INTEGER",
+						"notNull": true
+					},
+					{
+						"fieldPath": "refreshedAt",
+						"columnName": "refreshedAt",
+						"affinity": "INTEGER",
+						"notNull": true
+					}
+				],
+				"primaryKey": {
+					"autoGenerate": false,
+					"columnNames": ["id"]
+				}
+			}
+		],
+		"setupQueries": [
+			"CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+			"INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6f6f217363d09e94c90483172026f285')"
+		]
+	}
+}

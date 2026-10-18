@@ -21,7 +21,8 @@ data class AuthUi(
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
-    val auth = AuthRepository(SecureStorage(application))
+    val documentCache = DocumentCache(application)
+    val auth = AuthRepository(SecureStorage(application), onForget = documentCache::delete)
     private val mutableUi = MutableStateFlow(AuthUi())
     val ui = mutableUi.asStateFlow()
     val browser = MutableStateFlow<String?>(null)

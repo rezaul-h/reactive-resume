@@ -133,7 +133,10 @@ class AuthRepositoryTest {
         store.put("active", old.storageKey)
         store.put("client.$origin", "client")
         auth.restore()
-        web.enqueue(response("{}").setResponseCode(401))
+        web.enqueue(
+            response("""{"defined":false,"code":"UNAUTHORIZED","status":401,"message":"Sign in"}""")
+                .setResponseCode(401)
+        )
         web.enqueue(response(metadata(origin)))
         web.enqueue(response("""{"allowGuestLogin":false}"""))
         web.enqueue(
@@ -141,14 +144,63 @@ class AuthRepositoryTest {
                 """{"access_token":"new","refresh_token":"rotated","token_type":"Bearer","expires_in":3600}"""
             )
         )
-        web.enqueue(response("{}").setResponseCode(401))
+        web.enqueue(
+            response("""{"defined":false,"code":"UNAUTHORIZED","status":401,"message":"Sign in"}""")
+                .setResponseCode(401)
+        )
         try {
             auth.authenticatedGet("/api/openapi/example")
             fail("Expected rejection")
-        } catch (_: java.io.IOException) {}
+        } catch (_: ApiError.SessionExpired) {}
         assertNull(auth.session.value)
         assertNull(store.get("active"))
         assertEquals(5, web.requestCount)
+    }
+
+    @Test
+    fun authentication401RefreshesAndRetriesThroughOkHttp() = fixture { web, auth, store, origin ->
+        val old = Session(origin, Account("user", "Test"), Tokens("old", "refresh", Long.MAX_VALUE))
+        store.put(old.storageKey, Json.encodeToString(old))
+        store.put("active", old.storageKey)
+        store.put("client.$origin", "client")
+        auth.restore()
+        web.enqueue(response("""{"code":"UNAUTHORIZED","status":401}""").setResponseCode(401))
+        web.enqueue(response(metadata(origin)))
+        web.enqueue(response("""{"allowGuestLogin":false}"""))
+        web.enqueue(
+            response(
+                """{"access_token":"new","refresh_token":"rotated","token_type":"Bearer","expires_in":3600}"""
+            )
+        )
+        web.enqueue(response("""{"ok":true}"""))
+        assertEquals("""{"ok":true}""", auth.authenticatedGet("/api/openapi/example"))
+        assertEquals("Bearer old", web.takeRequest().getHeader("Authorization"))
+        repeat(3) { web.takeRequest() }
+        assertEquals("Bearer new", web.takeRequest().getHeader("Authorization"))
+        assertEquals("new", auth.session.value?.tokens?.access)
+        assertEquals(5, web.requestCount)
+    }
+
+    @Test
+    fun documentPassword401DoesNotRefreshOrDiscardSession() = fixture { web, auth, store, origin ->
+        val old = Session(origin, Account("user", "Test"), Tokens("old", "refresh", Long.MAX_VALUE))
+        store.put(old.storageKey, Json.encodeToString(old))
+        store.put("active", old.storageKey)
+        auth.restore()
+        web.enqueue(
+            response(
+                    """{"defined":true,"code":"NEED_PASSWORD","status":401,"message":"Password required"}"""
+                )
+                .setResponseCode(401)
+        )
+        try {
+            auth.authenticatedGet("/api/openapi/example")
+            fail("Expected password error")
+        } catch (error: ApiError.Server) {
+            assertEquals("NEED_PASSWORD", error.code)
+        }
+        assertEquals(old, auth.session.value)
+        assertEquals(1, web.requestCount)
     }
 
     @Test

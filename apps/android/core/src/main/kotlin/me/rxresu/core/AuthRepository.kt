@@ -26,7 +26,13 @@ data class Account(
     val picture: String? = null,
 )
 
-@Serializable data class Tokens(val access: String, val refresh: String?, val expiresAt: Long)
+@Serializable
+data class Tokens(
+    val access: String,
+    val refresh: String?,
+    val expiresAt: Long,
+    val apiKey: Boolean = false,
+)
 
 @Serializable
 data class Session(
@@ -48,6 +54,7 @@ data class Server(val discovery: Discovery, val allowGuest: Boolean)
 class AuthRepository(
     private val storage: AuthStorage,
     private val http: OkHttpClient = defaultHttpClient(),
+    private val onForget: suspend (Session) -> Unit = {},
 ) {
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -130,6 +137,7 @@ class AuthRepository(
         val active = storage.get("active") ?: return@run
         // A refresh interrupted by process death may already have consumed its token.
         if (storage.get("spent.$active") != null) {
+            storage.get(active)?.let { json.decodeFromString<Session>(it) }?.let { onForget(it) }
             storage.put(active, null)
             storage.put("active", null)
             return@run
@@ -260,7 +268,7 @@ class AuthRepository(
         persist(Session(pending.discovery.origin, account, tokens))
     }
 
-    private suspend fun persist(value: Session) {
+    internal suspend fun persist(value: Session) {
         storage.put(value.storageKey, json.encodeToString(value))
         storage.put("active", value.storageKey)
         storage.put("spent.${value.storageKey}", null)
@@ -273,6 +281,7 @@ class AuthRepository(
         storage.put("active", null)
         storage.put(current.storageKey, null)
         storage.put("spent.${current.storageKey}", null)
+        onForget(current)
     }
 
     suspend fun signOut() = gate.run {
@@ -366,45 +375,21 @@ class AuthRepository(
         }
     }
 
-    /** Only same-origin API calls. Exactly one refresh/retry; never redirect a bearer token. */
+    suspend fun recover(used: Session): String? = refresh(used)
+
+    suspend fun reject(used: Session) = gate.run {
+        mutableSession.value
+            ?.takeIf { it.sessionId == used.sessionId && it.tokens.access == used.tokens.access }
+            ?.let { forget(it) }
+    }
+
     suspend fun authenticatedGet(path: String): String =
         withContext(Dispatchers.IO) {
             require(path.startsWith("/api/") && !path.contains('\\'))
-            val initial = mutableSession.value ?: error("Sign in required.")
-            val access = accessToken() ?: error("Sign in required.")
-            val used =
-                mutableSession.value
-                    ?.takeIf { it.sessionId == initial.sessionId }
-                    ?.let {
-                        // Bind recovery to the token actually sent, even if another caller has
-                        // rotated it.
-                        it.copy(tokens = it.tokens.copy(access = access))
-                    } ?: error("Account changed.")
-            fun call(token: String) =
-                http
-                    .newCall(
-                        Request.Builder()
-                            .url(initial.origin + path)
-                            .header("Authorization", "Bearer $token")
-                            .build()
-                    )
-                    .execute()
-            call(access).use { first ->
-                if (first.code != 401) {
-                    if (!first.isSuccessful) throw IOException("HTTP ${first.code}")
-                    return@withContext first.body.string()
-                }
-            }
-            val retry = refresh(used) ?: error("Sign in required.")
-            call(retry).use { second ->
-                if (second.code == 401)
-                    gate.run {
-                        mutableSession.value
-                            ?.takeIf { it.sessionId == used.sessionId && it.tokens.access == retry }
-                            ?.let { forget(it) }
-                    }
-                if (!second.isSuccessful) throw IOException("HTTP ${second.code}")
-                second.body.string()
-            }
+            val current = session.value ?: throw ApiError.SessionExpired()
+            apiHttpClient(this@AuthRepository, current, http)
+                .newCall(Request.Builder().url(current.origin + path).build())
+                .execute()
+                .use { it.body.string() }
         }
 }

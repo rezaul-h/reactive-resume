@@ -28,6 +28,11 @@ class MainActivity : ComponentActivity() {
         intent.dataString?.let { model.openLink(it) }
     }
 
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_ESCAPE && model.shortcut(6)) return true
+        return super.onKeyUp(keyCode, event)
+    }
+
     override fun onKeyShortcut(keyCode: Int, event: KeyEvent): Boolean {
         if (event.action == KeyEvent.ACTION_DOWN && event.isCtrlPressed) {
             val action =
@@ -37,6 +42,7 @@ class MainActivity : ComponentActivity() {
                     KeyEvent.KEYCODE_3 -> 2
                     KeyEvent.KEYCODE_4 -> 3
                     KeyEvent.KEYCODE_F -> 4
+                    KeyEvent.KEYCODE_N -> 5
                     else -> null
                 }
             if (action != null && model.shortcut(action)) return true

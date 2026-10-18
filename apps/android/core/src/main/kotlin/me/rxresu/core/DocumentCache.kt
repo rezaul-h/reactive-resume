@@ -1,0 +1,91 @@
+package me.rxresu.core
+
+import android.content.Context
+import androidx.room.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+
+@Entity(tableName = "documents")
+data class Document(
+    @PrimaryKey val key: String,
+    val id: String,
+    val type: String,
+    val name: String,
+    val tags: List<String>,
+    val isLocked: Boolean,
+    val isPublic: Boolean,
+    val slug: String?,
+    val trashedAt: Long?,
+    val createdAt: Long,
+    val updatedAt: Long,
+    val applicationId: String?,
+    val company: String?,
+    val role: String?,
+    val template: String?,
+)
+
+@Entity(tableName = "snapshots")
+data class DocumentSnapshot(@PrimaryKey val id: Int = 1, val refreshedAt: Long)
+
+class DocumentConverters {
+    @TypeConverter fun readTags(value: String): List<String> = Json.decodeFromString(value)
+
+    @TypeConverter fun writeTags(value: List<String>): String = Json.encodeToString(value)
+}
+
+@Dao
+interface DocumentsDao {
+    @Query("SELECT * FROM documents ORDER BY updatedAt DESC") suspend fun all(): List<Document>
+
+    @Query("SELECT * FROM snapshots WHERE id = 1") suspend fun snapshot(): DocumentSnapshot?
+
+    @Query("DELETE FROM documents") suspend fun clear()
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insert(documents: List<Document>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun stamp(snapshot: DocumentSnapshot)
+}
+
+@Database(entities = [Document::class, DocumentSnapshot::class], version = 1, exportSchema = true)
+@TypeConverters(DocumentConverters::class)
+abstract class DocumentsDatabase : RoomDatabase() {
+    abstract fun documents(): DocumentsDao
+}
+
+/** Databases live under noBackupFilesDir; neither cloud backup nor device transfer copies cache. */
+class DocumentCache(context: Context) {
+    private val context = context.applicationContext
+    private val gate = Mutex()
+    private val databases = mutableMapOf<String, DocumentsDatabase>()
+
+    private fun file(session: Session) =
+        java.io.File(context.noBackupFilesDir, "documents.${session.storageKey}.db")
+
+    suspend fun <T> use(session: Session, block: suspend (DocumentsDatabase) -> T): T =
+        withContext(Dispatchers.IO) {
+            gate.withLock {
+                val db =
+                    databases.getOrPut(session.storageKey) {
+                        Room.databaseBuilder(
+                                context,
+                                DocumentsDatabase::class.java,
+                                file(session).absolutePath,
+                            )
+                            .build()
+                    }
+                block(db)
+            }
+        }
+
+    suspend fun delete(session: Session) =
+        withContext(Dispatchers.IO) {
+            gate.withLock {
+                databases.remove(session.storageKey)?.close()
+                android.database.sqlite.SQLiteDatabase.deleteDatabase(file(session))
+                Unit
+            }
+        }
+}
