@@ -17,15 +17,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 /** One sign-in owns both transport and last-fetch snapshots. No secrets or exports are cached. */
 class SettingsRepository(private val auth: AuthRepository, val owner: Session) {
     private val json = NativeApi.json
-    private val http =
-        apiHttpClient(auth, owner)
-            .newBuilder()
-            .addInterceptor { chain ->
-                chain.proceed(
-                    chain.request().newBuilder().header("X-Client", "android/1.1.0 (10)").build()
-                )
-            }
-            .build()
+    private val http = apiHttpClient(auth, owner)
     private val base = owner.origin + "/api/openapi"
     private val account = AuthenticationApi(base, http)
     private val ai = AIProvidersApi(base, http)

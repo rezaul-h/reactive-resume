@@ -84,7 +84,7 @@ final class SessionModel {
 	}
 
 	/// Signs out and deletes the account's cached documents.
-	func signOut() async {
+	func signOut(keepDrafts: Bool = false) async {
 		let scope = libraryScope
 		await applications?.deactivate()
 		#if DEBUG
@@ -96,10 +96,10 @@ final class SessionModel {
 				libraryScope = nil
 			}
 		#endif
-		await auth.signOut()
+		await auth.signOut(localOnly: keepDrafts)
 		if let scope {
 			DocumentLibrary.removeCache(scope: scope)
-			DraftStore.removeCache(scope: scope)
+			if !keepDrafts { DraftStore.removeCache(scope: scope) }
 			await ApplicationsStore.cancelReminders(scope: scope)
 			await Task.detached { ApplicationsCache.remove(scope: scope) }.value
 		}

@@ -68,7 +68,7 @@ data class Rendered(val pdf: ByteArray, val lostCharacters: List<String>?, val m
  */
 class DocumentRenderer(val engine: NativeCoreEngine, private val cache: AssetCache) {
     private val plain =
-        OkHttpClient.Builder().callTimeout(30, TimeUnit.SECONDS).followRedirects(true).build()
+        AuthRepository.defaultHttpClient().newBuilder().callTimeout(30, TimeUnit.SECONDS).followRedirects(true).build()
     // Google serves the same files from fonts.gstatic.cn where fonts.gstatic.com is blocked or
     // slow.
     private val gstatic = listOf("fonts.gstatic.com", "fonts.gstatic.cn")

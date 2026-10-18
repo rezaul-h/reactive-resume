@@ -54,4 +54,9 @@
     <string name="close">Close</string>
     <string name="select_document">Select a document</string>
     <string name="select_application">Select an application</string>
+    <string name="compatibility_title">Update Reactive Resume</string>
+    <string name="compatibility_explanation">Update the app to continue using this server.</string>
+    <string name="compatibility_update">Update</string>
+    <string name="compatibility_change_server">Change server</string>
+    <string name="compatibility_old_server">This server runs an older Reactive Resume. Some features may not work.</string>
 </resources>

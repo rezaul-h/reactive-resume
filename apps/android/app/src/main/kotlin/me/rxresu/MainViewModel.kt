@@ -100,6 +100,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         mutableUi.value = ui.value.copy(waiting = false)
     }
 
+    fun gateChangeServer() = run {
+        previewAccount.value = null
+        auth.signOut(keepDrafts = true)
+        mutableUi.value = ui.value.copy(server = null, waiting = false)
+    }
+
     fun signOut() = run {
         previewAccount.value = null
         auth.signOut()

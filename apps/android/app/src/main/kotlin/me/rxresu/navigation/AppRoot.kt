@@ -61,7 +61,7 @@ import me.rxresu.feature.settings.SettingsScreen
 @Serializable private data class Placeholder(val title: String) : NavKey
 
 @Composable
-fun AppRoot(model: MainViewModel) {
+internal fun AppContent(model: MainViewModel) {
     val ui by model.ui.collectAsStateWithLifecycle()
     val session by model.auth.session.collectAsStateWithLifecycle()
     val preview by model.previewAccount.collectAsStateWithLifecycle()

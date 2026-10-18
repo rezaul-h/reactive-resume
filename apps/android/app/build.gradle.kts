@@ -61,6 +61,7 @@ kotlin { jvmToolchain(17) }
 
 dependencies {
     implementation(project(":core"))
+    implementation(libs.play.update)
     implementation(libs.image.cropper)
     implementation(libs.reorderable)
     implementation(platform(libs.compose.bom))

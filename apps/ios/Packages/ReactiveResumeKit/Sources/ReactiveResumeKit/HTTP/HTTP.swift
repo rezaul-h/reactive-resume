@@ -25,8 +25,11 @@ public enum HTTP {
 	public static let timeout: TimeInterval = 15
 
 	public static let urlSession: HTTPTransport = { request in
+		var request = request
+		request.setValue(AppCompatibility.header, forHTTPHeaderField: "X-Client")
 		let (data, response) = try await URLSession.shared.data(for: request)
 		guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
+		if let url = request.url { await AppCompatibility.observe(status: http.statusCode, data: data, url: url) }
 		return HTTPResponse(status: http.statusCode, data: data)
 	}
 

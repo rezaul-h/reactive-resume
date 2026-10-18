@@ -5,15 +5,24 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import androidx.work.*
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import java.io.File
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import me.rxresu.core.*
 
 /** Process-wide services: one auth store, one documents cache and one native core. */
-class App : Application() {
+class App : Application(), SingletonImageLoader.Factory {
+    override fun newImageLoader(context: Context): ImageLoader =
+        ImageLoader.Builder(context)
+            .components { add(OkHttpNetworkFetcherFactory(callFactory = { AuthRepository.defaultHttpClient() })) }
+            .build()
+
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val documentCache by lazy { DocumentCache(this) }
     val auth by lazy { AuthRepository(SecureStorage(this), onForget = documentCache::delete) }
@@ -29,6 +38,9 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        AppCompatibility.version = BuildConfig.VERSION_NAME
+        AppCompatibility.build = BuildConfig.VERSION_CODE
+        scope.launch { AppCompatibility.initialize(this@App, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE) }
         engine.start(scope)
     }
 

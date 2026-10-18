@@ -473,7 +473,7 @@ public actor AuthSession {
 	// MARK: Sign-out
 
 	/// Forgets the account's tokens, then revokes its refresh token (best effort). The server and its client are kept.
-	public func signOut() async {
+	public func signOut(localOnly: Bool = false) async {
 		attempt += 1
 		guard let server = state.server else { return }
 		let refreshToken = tokens?.refreshToken
@@ -481,7 +481,7 @@ public actor AuthSession {
 		generation += 1
 		retireTokens(server)
 		setState(.signedOut(server: server))
-		await revoke(origin: server, refreshToken: refreshToken)
+		if !localOnly { await revoke(origin: server, refreshToken: refreshToken) }
 	}
 
 	private func revoke(origin: String, refreshToken: String?) async {

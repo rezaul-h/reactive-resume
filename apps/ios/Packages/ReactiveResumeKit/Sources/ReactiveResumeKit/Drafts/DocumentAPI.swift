@@ -60,9 +60,9 @@ public struct DocumentAPI: Sendable {
 	public func download(_ url: URL) async throws(APIError) -> Data {
 		guard let base = URL(string: origin), url.host() == base.host(), url.port == base.port, url.scheme == base.scheme else {
 			do {
-				let (data, response) = try await URLSession.shared.data(from: url)
-				guard (response as? HTTPURLResponse)?.statusCode ?? 0 < 400 else { throw APIError.network }
-				return data
+				let response = try await HTTP.urlSession(HTTP.get(url))
+				guard response.isSuccess else { throw APIError.network }
+				return response.data
 			} catch {
 				throw APIError(error)
 			}

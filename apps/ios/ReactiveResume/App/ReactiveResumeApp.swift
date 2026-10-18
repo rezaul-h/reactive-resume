@@ -17,7 +17,7 @@ struct ReactiveResumeApp: App {
 
 	var body: some Scene {
 		WindowGroup {
-			RootView()
+			CompatibilityRoot { RootView() }
 				.environment(session)
 				.environment(router)
 				.tint(.accent)

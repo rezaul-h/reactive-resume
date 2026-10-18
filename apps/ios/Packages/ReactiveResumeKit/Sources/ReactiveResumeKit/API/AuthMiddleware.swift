@@ -36,6 +36,7 @@ struct AuthMiddleware: ClientMiddleware {
 		next: @Sendable (HTTPTypes.HTTPRequest, HTTPBody?, URL) async throws -> (HTTPTypes.HTTPResponse, HTTPBody?)
 	) async throws -> (HTTPTypes.HTTPResponse, HTTPBody?) {
 		var localized = request
+		localized.headerFields[HTTPField.Name("X-Client")!] = AppCompatibility.header
 		if let language = Locale.preferredLanguages.first {
 			localized.headerFields[.acceptLanguage] = language
 		}
@@ -49,6 +50,7 @@ struct AuthMiddleware: ClientMiddleware {
 			}
 			var data = Data()
 			if let responseBody { data = try await Data(collecting: responseBody, upTo: Self.maxBodyBytes) }
+			await AppCompatibility.observe(status: response.status.code, data: data, url: baseURL)
 			return Attempt(response: response, body: nil, errorBody: data)
 		}
 

@@ -63,9 +63,9 @@ func downloadFont(_ source: String) async throws -> Data {
 	var lastError: any Error = URLError(.unknown)
 	for candidate in candidates {
 		do {
-			let (data, response) = try await URLSession.shared.data(from: candidate)
-			if let status = (response as? HTTPURLResponse)?.statusCode, status >= 400 { throw URLError(.badServerResponse) }
-			return data
+			let response = try await HTTP.urlSession(HTTP.get(candidate))
+			guard response.isSuccess else { throw URLError(.badServerResponse) }
+			return response.data
 		} catch {
 			lastError = error
 		}

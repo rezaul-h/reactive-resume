@@ -61,6 +61,7 @@ class AuthRepository(
     companion object {
         fun defaultHttpClient(): OkHttpClient =
             OkHttpClient.Builder()
+                .addNetworkInterceptor(AppCompatibility.interceptor)
                 .callTimeout(15, TimeUnit.SECONDS)
                 .followRedirects(false)
                 .followSslRedirects(false)
@@ -275,20 +276,21 @@ class AuthRepository(
         mutableSession.value = value
     }
 
-    private suspend fun forget(current: Session) {
+    private suspend fun forget(current: Session, keepDrafts: Boolean = false) {
         mutableSession.value = null
         storage.put("spent.${current.storageKey}", "signed-out")
         storage.put("active", null)
         storage.put(current.storageKey, null)
         storage.put("spent.${current.storageKey}", null)
-        onForget(current)
+        if (!keepDrafts) onForget(current)
     }
 
-    suspend fun signOut() = gate.run {
+    suspend fun signOut(keepDrafts: Boolean = false) = gate.run {
         storage.put("pending", null)
         val current = mutableSession.value ?: return@run
         // Forget locally even when offline or revocation fails.
-        forget(current)
+        forget(current, keepDrafts)
+        if (keepDrafts) return@run
         runCatching {
             val d = server(current.origin).discovery
             val refresh = current.tokens.refresh ?: return@runCatching
