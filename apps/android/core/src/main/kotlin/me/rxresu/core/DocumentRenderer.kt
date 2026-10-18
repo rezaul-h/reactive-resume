@@ -60,7 +60,13 @@ class AssetCache(private val dir: File, private val maxBytes: Long = 256L shl 20
         }
 }
 
-data class Rendered(val pdf: ByteArray, val lostCharacters: List<String>?, val millis: Long)
+/** [pageMap]: where the header, sections and entries landed, in PDF points (web `PageMap`). */
+data class Rendered(
+    val pdf: ByteArray,
+    val lostCharacters: List<String>?,
+    val millis: Long,
+    val pageMap: JsonObject? = null,
+)
 
 /**
  * Renders resumes and letters with the native core in two steps: list the assets the core lacks,
@@ -126,7 +132,12 @@ class DocumentRenderer(val engine: NativeCoreEngine, private val cache: AssetCac
         val lost = (meta?.get("lostCharacters") as? JsonArray)?.map { it.jsonPrimitive.content }
         val millis = (System.nanoTime() - begin) / 1_000_000
         Log.i(NativeCoreEngine.PERF, "render $kind ${millis} ms ($assetCount assets)")
-        return Rendered(result.blobs["pdf"] ?: throw CoreError("No PDF returned."), lost, millis)
+        return Rendered(
+            result.blobs["pdf"] ?: throw CoreError("No PDF returned."),
+            lost,
+            millis,
+            meta?.get("pageMap") as? JsonObject,
+        )
     }
 
     suspend fun export(method: String, data: JsonElement): CoreResult =

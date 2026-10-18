@@ -15,6 +15,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -27,7 +28,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
@@ -112,6 +119,8 @@ fun BuilderScreen(
     // The page shows a version only while History (or, on phones, the page it opened) is open.
     LaunchedEffect(panel) {
         if (panel != Panel.History && panel != Panel.Page) model.versionPreview.value = null
+        // Show-on-page outlines belong to Check (and the page it opened on phones).
+        if (panel != Panel.Check && panel != Panel.Page) model.pin.value = null
     }
     val snackbar = remember { SnackbarHostState() }
     var assistantOpen by rememberSaveable { mutableStateOf(assistant != null || ask != null) }
@@ -413,7 +422,7 @@ private fun PanelContent(
                         DesignPanel(model, document!!, locked, openResumeDesign)
                     }
                 }
-        Panel.Check -> CheckPanel(model, document!!, locked, openWrite)
+        Panel.Check -> CheckPanel(model, document!!, locked, openWrite, openPage)
         Panel.Share -> SharePanel(model, document!!, locked)
         Panel.History -> HistoryPanel(model, locked, openPage)
         Panel.Export -> ExportPanel(model, document != null)
@@ -437,6 +446,12 @@ private fun PreviewPane(
 ) {
     var scale by rememberSaveable { mutableFloatStateOf(1f) }
     val horizontal = rememberScrollState()
+    val listState = rememberLazyListState()
+    // Check → Show on page: outline the finding's section or entry and scroll to its page.
+    val pin by model.pin.collectAsStateWithLifecycle()
+    val pinned = remember(pin, preview.pageMap) { pinRects(preview.pageMap, pin) }
+    LaunchedEffect(pinned) { pinned.firstOrNull()?.let { listState.animateScrollToItem(it.first) } }
+    val pinColor = MaterialTheme.colorScheme.primary
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer)) {
         if (version)
             Surface(
@@ -517,6 +532,7 @@ private fun PreviewPane(
             Box(Modifier.fillMaxSize().horizontalScroll(horizontal, enabled = scale > 1f)) {
                 LazyColumn(
                     Modifier.width(width).fillMaxHeight(),
+                    state = listState,
                     contentPadding =
                         PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 112.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -564,7 +580,30 @@ private fun PreviewPane(
                                                 .fillMaxWidth()
                                                 .aspectRatio(bitmap.width.toFloat() / bitmap.height)
                                                 .shadow(2.dp, RoundedCornerShape(4.dp))
-                                                .clip(RoundedCornerShape(4.dp)),
+                                                .clip(RoundedCornerShape(4.dp))
+                                                .drawWithContent {
+                                                    drawContent()
+                                                    pinned
+                                                        .filter { it.first == index }
+                                                        .forEach { (_, box) ->
+                                                            val pad = 3.dp.toPx()
+                                                            drawRoundRect(
+                                                                pinColor,
+                                                                topLeft =
+                                                                    Offset(
+                                                                        box.left * size.width - pad,
+                                                                        box.top * size.height - pad,
+                                                                    ),
+                                                                size =
+                                                                    Size(
+                                                                        box.width * size.width + 2 * pad,
+                                                                        box.height * size.height + 2 * pad,
+                                                                    ),
+                                                                cornerRadius = CornerRadius(pad),
+                                                                style = Stroke(2.dp.toPx()),
+                                                            )
+                                                        }
+                                                },
                                     )
                             }
                         }
@@ -819,4 +858,37 @@ private fun ConflictSheet(
                 TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) }
             },
         )
+}
+
+/**
+ * The page-map boxes (page index, box as fractions of the page) for a Check finding: its entry,
+ * else its section, else the header.
+ */
+private fun pinRects(map: JsonObject?, target: me.rxresu.core.IssueTarget?): List<Pair<Int, Rect>> {
+    if (map == null || target == null) return emptyList()
+    val pages = (map["pages"] as? JsonArray)?.map { it as? JsonObject }.orEmpty()
+    val nodes = (map["nodes"] as? JsonArray)?.mapNotNull { it as? JsonObject }.orEmpty()
+    fun JsonObject.text(key: String) = (this[key] as? JsonPrimitive)?.contentOrNull
+    fun JsonObject.num(key: String) = (this[key] as? JsonPrimitive)?.doubleOrNull?.toFloat()
+    fun matches(kind: String) =
+        nodes.filter {
+            it.text("kind") == kind &&
+                (kind == "header" || it.text("sectionId") == target.sectionId) &&
+                (kind != "item" || it.text("itemId") == target.itemId)
+        }
+    val found =
+        when {
+            target.header -> matches("header")
+            target.itemId != null -> matches("item").ifEmpty { matches("section") }
+            else -> matches("section")
+        }
+    return found.mapNotNull { node ->
+        val page = node.num("page")?.toInt() ?: return@mapNotNull null
+        val size = pages.getOrNull(page) ?: return@mapNotNull null
+        val w = size.num("width")?.takeIf { it > 0 } ?: return@mapNotNull null
+        val h = size.num("height")?.takeIf { it > 0 } ?: return@mapNotNull null
+        val x = node.num("x") ?: return@mapNotNull null
+        val y = node.num("y") ?: return@mapNotNull null
+        page to Rect(x / w, y / h, (x + (node.num("width") ?: 0f)) / w, (y + (node.num("height") ?: 0f)) / h)
+    }
 }

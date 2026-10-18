@@ -69,6 +69,7 @@ fun CheckPanel(
     document: JsonObject,
     locked: Boolean,
     openWrite: (String?) -> Unit,
+    openPage: (() -> Unit)? = null,
 ) {
     val data = document["data"] ?: return
     val lint = rememberLint(model, data)
@@ -99,7 +100,7 @@ fun CheckPanel(
             when (tab) {
                 CheckTab.Issues -> {
                     ScoreSummary(report)
-                    IssuesList(model, data, report, issues, locked, openWrite)
+                    IssuesList(model, data, report, issues, locked, openWrite, openPage)
                 }
                 CheckTab.Match -> JobMatch(model, document, data, locked)
                 CheckTab.Parser -> ParserView(model, issues)
@@ -184,6 +185,7 @@ private fun IssuesList(
     issues: List<AtsIssue>,
     locked: Boolean,
     openWrite: (String?) -> Unit,
+    openPage: (() -> Unit)?,
 ) {
     val undo = rememberUndo()
     val scope = rememberCoroutineScope()
@@ -210,10 +212,20 @@ private fun IssuesList(
                     }
                     issue.basicsField != null || issue.target?.header == true ->
                         openWrite(issue.basicsField)
-                    // Sections aren't editable in Write on Android yet.
-                    else -> scope.launch { snackbar.showSnackbar(notYet) }
+                    // Sections and entries open in Write on the entry to edit.
+                    else ->
+                        issue.target?.let { writePath(data, it) }?.let(model::focusWriteField)
+                            ?: scope.launch { snackbar.showSnackbar(notYet) }
                 }
             },
+            // Outlines the section or entry on the page (phones switch to the page).
+            onShow =
+                issue.target?.let { target ->
+                    {
+                        model.pin.value = target
+                        openPage?.invoke()
+                    }
+                },
             onIgnore = {
                 model.store.update(newStep = true) {
                     it.editCheck("ignored") { keys ->
@@ -470,6 +482,7 @@ private fun IssueCard(
     text: IssueText,
     locked: Boolean,
     onFix: () -> Unit,
+    onShow: (() -> Unit)?,
     onIgnore: () -> Unit,
 ) {
     OutlinedCard(Modifier.fillMaxWidth()) {
@@ -519,6 +532,9 @@ private fun IssueCard(
                         Spacer(Modifier.width(8.dp))
                         Text(text.fix)
                     }
+                onShow?.let {
+                    TextButton(onClick = it) { Text(stringResource(R.string.check_show_on_page)) }
+                }
                 TextButton(onClick = onIgnore, enabled = !locked) {
                     Text(
                         stringResource(
@@ -981,4 +997,26 @@ private fun ParsedText(result: JsonElement, issues: List<AtsIssue>) {
             }
         }
     }
+}
+
+/** Write's focus path for a finding's section or entry (`sections.experience.items.2`, …). */
+private fun writePath(data: JsonElement, target: IssueTarget): String? {
+    val section = target.sectionId ?: return null
+    val path =
+        when {
+            section == "summary" -> return "summary"
+            data.at("sections", section) != null -> listOf("sections", section)
+            else ->
+                (data.at("customSections") as? JsonArray)
+                    ?.indexOfFirst { it.at("id").string == section }
+                    ?.takeIf { it >= 0 }
+                    ?.let { listOf("customSections", "$it") } ?: return null
+        }
+    val item =
+        target.itemId?.let { id ->
+            (data.at(path + "items") as? JsonArray)
+                ?.indexOfFirst { it.at("id").string == id }
+                ?.takeIf { it >= 0 }
+        }
+    return (path + listOfNotNull(item?.let { "items" }, item?.toString())).joinToString(".")
 }

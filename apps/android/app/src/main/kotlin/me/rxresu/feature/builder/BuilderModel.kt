@@ -29,6 +29,7 @@ data class PreviewState(
     /** Why the latest render failed; the previous pages stay on screen. */
     val error: String? = null,
     val lostCharacters: List<String>? = null,
+    val pageMap: JsonObject? = null,
 )
 
 enum class ExportFormat(val extension: String, val mime: String) {
@@ -205,6 +206,9 @@ class BuilderModel(
      */
     val previewVisible = MutableStateFlow(true)
 
+    /** Check → Show on page: the section or entry outlined on the page. */
+    val pin = MutableStateFlow<me.rxresu.core.IssueTarget?>(null)
+
     /** History: a version shown on the page, read-only, instead of the draft. */
     val versionPreview = MutableStateFlow<JsonObject?>(null)
 
@@ -368,7 +372,7 @@ class BuilderModel(
                     val pages = rasterize(rendered.pdf)
                     record(rendered.millis)
                     mutablePreview.update {
-                        PreviewState(pages, false, null, rendered.lostCharacters)
+                        PreviewState(pages, false, null, rendered.lostCharacters, rendered.pageMap)
                     }
                 } catch (error: CancellationException) {
                     throw error
@@ -461,7 +465,13 @@ class BuilderModel(
                         images,
                     )
                 mutablePreview.value =
-                    PreviewState(rasterize(rendered.pdf), false, null, rendered.lostCharacters)
+                    PreviewState(
+                        rasterize(rendered.pdf),
+                        false,
+                        null,
+                        rendered.lostCharacters,
+                        rendered.pageMap,
+                    )
             }
                 .onFailure { error ->
                     if (error is CancellationException) throw error
