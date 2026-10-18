@@ -27,7 +27,15 @@ import {
 import { getResumeExportData } from "@reactive-resume/resume/export-sections";
 import letterWordCatalog from "@reactive-resume/resume/letter-words";
 import { buildMarkdown } from "@reactive-resume/resume/markdown";
-import { applyProposal, applyTo, getProposalState, getStateIn, splitBlocks } from "@reactive-resume/resume/proposals";
+import {
+	applyProposal,
+	applyTo,
+	collectPassages,
+	getProposalState,
+	getStateIn,
+	replaceBlockText,
+	splitBlocks,
+} from "@reactive-resume/resume/proposals";
 import { sortSectionItemsByPeriod } from "@reactive-resume/resume/section-sort";
 import { compileStylesheet, isFatalStylesheetDiagnostic } from "@reactive-resume/resume/stylesheet";
 import { parseResumeData } from "@reactive-resume/schema/resume/data";
@@ -192,6 +200,15 @@ const file = async (blob: Blob) => ({ json: null, blobs: { file: new Uint8Array(
 // Section titles as the server's exports resolve them (`packages/api/src/features/documents/exports.ts`).
 const titles = (data: ResumeData) => (sectionId: string) => getResumeSectionTitle(data, sectionId);
 
+/** An entry as people know it, for passage locations: its company, school or name. */
+function entryTitle(entry: Record<string, unknown>) {
+	for (const key of ["company", "school", "organization", "name", "title", "network", "language"]) {
+		const value = entry[key];
+		if (typeof value === "string" && value.trim()) return value.trim();
+	}
+	return "";
+}
+
 const methods: Record<string, Method> = {
 	"pdf.assets": (input: RenderInput) => assets(input),
 	"pdf.render": (input: RenderInput, blobs) => render(input, blobs),
@@ -248,6 +265,71 @@ const methods: Record<string, Method> = {
 		return json({ applied, data });
 	},
 	"proposals.splitBlocks": ({ html }: { html: string }) => json(splitBlocks(html)),
+	// Writing review: the passages it may rewrite, and its suggestions as proposals (rewrites) or notes.
+	"proposals.passages": ({
+		data,
+		summary,
+		bullet,
+		paragraph,
+	}: {
+		data: ResumeData;
+		summary: string;
+		bullet: string;
+		paragraph: string;
+	}) =>
+		json(
+			collectPassages(data, {
+				summary,
+				sectionTitle: (sectionId) => getResumeSectionTitle(data, sectionId),
+				entryTitle: (_type, entry) => entryTitle(entry),
+				bullet: (n) => bullet.replace("{n}", String(n)),
+				paragraph: (n) => paragraph.replace("{n}", String(n)),
+			}),
+		),
+	"proposals.fromReview": ({
+		passages,
+		suggestions,
+	}: {
+		passages: Array<{ id: string; target: Proposal["target"]; location: string; html: string; text: string }>;
+		suggestions: Array<{
+			section?: string | null;
+			passageId?: string | null;
+			issue: string;
+			rewrite?: string | null;
+			impact: string;
+		}>;
+	}) => {
+		const byId = new Map(passages.map((passage) => [passage.id, passage]));
+		const proposals: Proposal[] = [];
+		const notes: Array<{ location: string; impact: string; quote: string; note: string }> = [];
+		for (const suggestion of suggestions) {
+			const passage = suggestion.passageId ? byId.get(suggestion.passageId) : undefined;
+			const rewrite = suggestion.rewrite?.trim();
+			if (passage && rewrite && rewrite !== passage.text) {
+				proposals.push({
+					id: `w${proposals.length + 1}`,
+					target: passage.target,
+					location: passage.location,
+					before: passage.html,
+					after: replaceBlockText(passage.html, rewrite),
+					why: suggestion.issue,
+					status: "pending",
+					source: "check",
+				});
+				continue;
+			}
+			notes.push({
+				location: passage?.location ?? suggestion.section ?? "",
+				impact: suggestion.impact,
+				quote: passage?.text ?? "",
+				note: suggestion.issue,
+			});
+		}
+		return json({ proposals, notes });
+	},
+	// Improve: the line's block with its text replaced, markup kept.
+	"proposals.replaceBlockText": ({ block, text }: { block: string; text: string }) =>
+		json(replaceBlockText(block, text)),
 	// Letters: the body is one rich-text value.
 	"proposals.stateIn": ({ value, proposals }: { value: string; proposals: Proposal[] }) =>
 		json(proposals.map((proposal) => getStateIn(value, proposal))),
