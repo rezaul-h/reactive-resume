@@ -1,54 +1,11 @@
 import ReactiveResumeKit
 import SwiftUI
 
-/// Write for resumes, first slice: the Basics section, editing the draft (save, undo, preview) end to end.
+/// Resume Write panel owns outline and stock native detail presentation.
 struct BasicsForm: View {
 	let draft: DraftSession
-	@Environment(\.dynamicTypeSize) private var typeSize
-
-	var body: some View {
-		Form {
-			if draft.isLocked { LockedNotice(kind: .resume) }
-			Section("Basics") {
-				row("Full Name", "name").textContentType(.name)
-				row("Headline", "headline")
-				row("Email", "email")
-					.textContentType(.emailAddress)
-					.keyboardType(.emailAddress)
-					.textInputAutocapitalization(.never)
-				row("Phone", "phone")
-					.textContentType(.telephoneNumber)
-					.keyboardType(.phonePad)
-				row("Location", "location").textContentType(.fullStreetAddress)
-				row("Website", "website", "url")
-					.textContentType(.URL)
-					.keyboardType(.URL)
-					.textInputAutocapitalization(.never)
-			}
-		}
-		.disabled(draft.isLocked)
-	}
-
-	/// A labelled field; the label stacks above the value at accessibility text sizes.
-	private func row(_ label: LocalizedStringKey, _ path: String...) -> some View {
-		LabeledContent(label) {
-			// Wraps instead of truncating; leading once the label stacks above it at accessibility sizes.
-			TextField(label, text: field(path), axis: .vertical)
-				.multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
-		}
-	}
-
-	/// A text field bound to `data.basics.<path>`; each field is its own undo burst.
-	private func field(_ path: [String]) -> Binding<String> {
-		let path = ["basics"] + path
-		return Binding {
-			draft.content?[path: path]?.string ?? ""
-		} set: { value in
-			// One-line values: Return in a wrapping field must not add a line break.
-			let line = value.replacingOccurrences(of: "\n", with: " ")
-			draft.update(coalesceKey: path.joined(separator: ".")) { $0[path: path] = .string(line) }
-		}
-	}
+	var focusRequest: WriteFocus.Request?
+	var body: some View { ResumeWritePanel(draft: draft, focusRequest: focusRequest) }
 }
 
 /// Write for letters, first slice: the body as plain text (paragraphs and line breaks).

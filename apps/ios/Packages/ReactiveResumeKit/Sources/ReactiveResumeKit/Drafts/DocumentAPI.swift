@@ -8,8 +8,8 @@ import OpenAPIURLSession
 /// generated client: requests go through `AuthMiddleware`.
 public struct DocumentAPI: Sendable {
 	public let origin: String
-	private let credential: APICredential
-	private let transport: URLSessionTransport
+	let credential: APICredential
+	let transport: URLSessionTransport
 
 	public init(origin: String, credential: APICredential, session: URLSession = .shared) {
 		self.origin = origin

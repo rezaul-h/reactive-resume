@@ -59,6 +59,7 @@ private struct BuilderContent: View {
 	@State private var draft: DraftSession
 	@State private var preview: PreviewModel
 	@State private var panel: BuilderPanel = .write
+	@State private var writeFocus: WriteFocus.Request?
 	@Environment(\.horizontalSizeClass) private var sizeClass
 	@Environment(\.undoManager) private var undoManager
 	@Environment(\.scenePhase) private var scenePhase
@@ -82,6 +83,13 @@ private struct BuilderContent: View {
 			.toolbar(.hidden, for: .tabBar)
 			.task { await open() }
 			.onChange(of: draft.changes) { requestRender() }
+			.onReceive(NotificationCenter.default.publisher(for: WriteFocus.notification)) { notification in
+				if notification.userInfo?["documentID"] as? String == draft.id,
+					let path = notification.userInfo?["path"] as? String {
+					writeFocus = WriteFocus.Request(path: path)
+					panel = .write
+				}
+			}
 			.onChange(of: draft.historyEvent) { _, event in mirror(event) }
 			.onChange(of: scenePhase) { _, phase in
 				if phase == .active { Task { await draft.refresh() } }
@@ -128,7 +136,7 @@ private struct BuilderContent: View {
 	@ViewBuilder private func panelView(_ panel: BuilderPanel) -> some View {
 		switch panel {
 		case .write:
-			if draft.kind == .resume { BasicsForm(draft: draft) } else { LetterBodyEditor(draft: draft) }
+			if draft.kind == .resume { BasicsForm(draft: draft, focusRequest: writeFocus) } else { LetterBodyEditor(draft: draft) }
 		case .export:
 			ExportPanel(draft: draft, renderer: drafts.renderer)
 		case .page, .design, .check, .share, .history:
