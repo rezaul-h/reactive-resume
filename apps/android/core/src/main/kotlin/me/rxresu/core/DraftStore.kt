@@ -43,7 +43,10 @@ data class DraftState(
     val loadError: Boolean = false,
 )
 
-/** What is kept on this device until the server has it. */
+/**
+ * This device's copy of an opened document: the server's last known copy ([baseline]) and the local
+ * one. Kept after the server confirms it too, so the document still opens offline.
+ */
 data class DraftRecord(
     val id: String,
     val baseline: JsonObject,
@@ -56,7 +59,6 @@ data class DraftRecord(
 class DraftPersistence(
     val read: suspend (key: String) -> DraftRecord?,
     val write: suspend (key: String, record: DraftRecord) -> Unit,
-    val remove: suspend (key: String) -> Unit,
 )
 
 /** Undo coalescing as the web's draft.ts: same field within 1 s, unkeyed edits within 500 ms. */
@@ -132,8 +134,7 @@ class DraftStore(
         val storageKey = key
         diskGate.withLock {
             try {
-                if (dirty) persistence.write(storageKey, current)
-                else persistence.remove(storageKey)
+                persistence.write(storageKey, current)
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
                 // Never claim a change is safe on this device when the disk refused it.
@@ -183,11 +184,13 @@ class DraftStore(
             }
         val current = record
         when {
-            current == null -> {
-                record = DraftRecord(id, server, server, newSessionId())
+            // No local changes: the server's copy replaces this device's.
+            current == null || !dirty -> {
+                record = DraftRecord(id, server, server, current?.sessionId ?: newSessionId())
                 dirty = false
                 publish(server)
                 mutableState.update { it.copy(status = SaveStatus.Saved) }
+                persistNow()
             }
             // The last write may have landed without its response reaching us.
             remote.matches(server, current.document) -> {

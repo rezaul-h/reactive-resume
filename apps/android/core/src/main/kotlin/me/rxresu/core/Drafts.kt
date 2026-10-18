@@ -36,7 +36,6 @@ class Drafts(auth: AuthRepository, val owner: Session, private val cache: Docume
                         )
                 }
             },
-            remove = { key -> cache.use(owner) { it.drafts().delete(key) } },
         )
 
     private fun DraftRow.record() = runCatching {
@@ -50,6 +49,10 @@ class Drafts(auth: AuthRepository, val owner: Session, private val cache: Docume
     }
         .getOrNull()
 
+    /** True when [row] has changes the server hasn't confirmed; clean rows only keep it offline. */
+    private fun pending(row: DraftRow, record: DraftRecord) =
+        record.copyId != null || !remote(row.kind).matches(record.document, record.baseline)
+
     /**
      * Sends every queued draft except the open one ([skip], which its store saves itself).
      * Conflicts, locked documents and rejected writes stay queued until the document is opened.
@@ -60,14 +63,14 @@ class Drafts(auth: AuthRepository, val owner: Session, private val cache: Docume
         for (row in cache.use(owner) { it.drafts().all() }) {
             if (row.key == skip) continue
             val record = row.record() ?: continue
+            if (!pending(row, record)) continue
             val remote = remote(row.kind)
-            if (remote.matches(record.document, record.baseline)) {
-                persistence.remove(row.key)
-                continue
-            }
             try {
-                remote.save(record.document, record.baseline, record.sessionId)
-                persistence.remove(row.key)
+                // A pending "Keep both" copy is dropped once the content matches, as opening it does.
+                val saved =
+                    if (remote.matches(record.document, record.baseline)) record.baseline
+                    else remote.save(record.document, record.baseline, record.sessionId)
+                persistence.write(row.key, DraftRecord(record.id, saved, saved, record.sessionId))
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
                 if (error is ApiError.Offline) reachable = false
@@ -76,5 +79,6 @@ class Drafts(auth: AuthRepository, val owner: Session, private val cache: Docume
         return reachable
     }
 
-    suspend fun pendingCount(): Int = cache.use(owner) { it.drafts().all().size }
+    suspend fun pendingCount(): Int =
+        cache.use(owner) { it.drafts().all() }.count { row -> row.record()?.let { pending(row, it) } == true }
 }

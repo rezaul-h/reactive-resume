@@ -49,7 +49,10 @@ interface DocumentsDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun stamp(snapshot: DocumentSnapshot)
 }
 
-/** Unsaved edits, kept on this device until the server confirms them. `key` is `kind:id`. */
+/**
+ * Each opened document's on-device copy: unsaved edits until the server confirms them, then the
+ * confirmed copy, so it opens offline. `key` is `kind:id`; sign-out deletes the database.
+ */
 @Entity(tableName = "drafts")
 data class DraftRow(
     @PrimaryKey val key: String,
@@ -69,8 +72,6 @@ interface DraftsDao {
     @Query("SELECT * FROM drafts") suspend fun all(): List<DraftRow>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun put(row: DraftRow)
-
-    @Query("DELETE FROM drafts WHERE `key` = :key") suspend fun delete(key: String)
 }
 
 @Database(

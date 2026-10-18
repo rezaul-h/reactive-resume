@@ -72,15 +72,10 @@ class DraftStoreTest {
                 yield()
                 disk[it]
             },
-            { key, record ->
-                yield()
-                disk[key] = record
-            },
-            {
-                yield()
-                disk.remove(it)
-            },
-        )
+        ) { key, record ->
+            yield()
+            disk[key] = record
+        }
 
     private fun TestScope.store(remote: FakeRemote, online: Boolean = true) =
         DraftStore(
@@ -121,7 +116,37 @@ class DraftStoreTest {
                 .content,
         )
         assertEquals(SaveStatus.Saved, store.state.value.status)
-        assertTrue(disk.isEmpty())
+        assertEquals(remote.server, disk.getValue("resume:r1").baseline)
+    }
+
+    @Test
+    fun anOpenedDocumentOpensOfflineAfterARestart() = runTest {
+        val remote = FakeRemote(resume("A"))
+        store(remote).open("r1")
+
+        // Restart offline: a new store reads only this device's copy.
+        val offline = store(remote, online = false)
+        offline.open("r1")
+        assertEquals(resume("A"), offline.state.value.document)
+        assertFalse(offline.state.value.loadError)
+        assertFalse(offline.state.value.restored)
+        offline.update("name", edit = rename("Offline"))
+        advanceTimeBy(600)
+        runCurrent()
+        assertTrue(offline.pending)
+
+        // Back online, the edit is still queued and is sent.
+        val online = store(remote)
+        online.open("r1")
+        runCurrent()
+        assertEquals("Offline", remote.server["data"]!!.jsonObject["basics"]!!.jsonObject["name"]!!.jsonPrimitive.content)
+
+        // A clean copy that went stale elsewhere is replaced, not raised as a conflict.
+        remote.server = resume("Elsewhere", "2026-10-18T14:00:00Z")
+        val later = store(remote)
+        later.open("r1")
+        assertNull(later.state.value.conflict)
+        assertEquals(remote.server, later.state.value.document)
     }
 
     @Test
