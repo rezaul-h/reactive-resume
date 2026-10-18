@@ -19,6 +19,7 @@ struct ApplicationAIView: View {
   @State private var question = ""
   @State private var answer = ""
   @State private var countCharacters = false
+  @State private var answerExpected: JSONValue?
   @State private var answerID: String?
   @State private var answerFacts: [JSONValue] = []
   @State private var message = ""
@@ -338,6 +339,7 @@ struct ApplicationAIView: View {
             Text(row["answer"]?.string ?? "")
             Text(answerCount(row["answer"]?.string ?? "")).font(.caption).foregroundStyle(.secondary)
             Button("Edit Answer") {
+              answerExpected = workspace["answers"] ?? .array([])
               answerID = row["id"]?.string
               question = row["question"]?.string ?? ""
               answer = row["answer"]?.string ?? ""
@@ -360,7 +362,7 @@ struct ApplicationAIView: View {
         }
         Button(answerID == nil ? "Save Answer" : "Update Answer") {
           Task {
-            var rows = workspace["answers"]?.array ?? []
+            var rows = answerExpected?.array ?? workspace["answers"]?.array ?? []
             let row = JSONValue.object([
               "id": .string(answerID ?? UUID().uuidString), "question": .string(question),
               "answer": .string(answer), "factIds": .array(answerFacts),
@@ -374,7 +376,8 @@ struct ApplicationAIView: View {
             } else {
               rows.append(row)
             }
-            if await save(["answers": .array(rows)]) {
+            if await saveAnswers(rows, expected: answerExpected ?? workspace["answers"] ?? .array([])) {
+              answerExpected = nil
               question = ""
               answer = ""
               answerID = nil
@@ -389,6 +392,7 @@ struct ApplicationAIView: View {
         }
         if answerID != nil {
           Button("Cancel Editing Answer") {
+            answerExpected = nil
             answerID = nil
             question = ""
             answer = ""
@@ -426,11 +430,23 @@ struct ApplicationAIView: View {
                 }
               }))
         }
+        if answerID != nil || !question.isEmpty || !answer.isEmpty {
+          Text("Save or cancel your answer draft before recording a snapshot or submission.")
+            .font(.caption).foregroundStyle(.secondary)
+        }
         Button("Save Answers Snapshot") {
           Task { await perform { _ = try await session.aiAPI?.json("POST", root + "/answers") } }
-        }
+        }.disabled(answerID != nil || !question.isEmpty || !answer.isEmpty)
         Button("Mark Submitted") { submit = true }
+          .disabled(answerID != nil || !question.isEmpty || !answer.isEmpty)
       }
+    }
+  }
+  private func saveAnswers(_ rows: [JSONValue], expected: JSONValue) async -> Bool {
+    await perform {
+      _ = try await session.aiAPI?.json("PATCH", root, body: .object([
+        "answers": .array(rows), "expected": .object(["answers": expected]),
+      ]))
     }
   }
   private func answerCount(_ text: String) -> String {
