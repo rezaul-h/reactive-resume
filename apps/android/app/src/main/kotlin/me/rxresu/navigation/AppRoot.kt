@@ -65,7 +65,18 @@ private data class Public(val origin: String, val username: String, val slug: St
 
 @Serializable private data object Templates : NavKey
 
-@Serializable private data class Builder(val id: String, val type: String) : NavKey
+/**
+ * A builder. [panel] opens it on a panel (Design, Check…); [assistant] opens the assistant on a thread
+ * id (or "new"); [ask] starts a new assistant conversation with that question.
+ */
+@Serializable
+private data class Builder(
+    val id: String,
+    val type: String,
+    val panel: String? = null,
+    val assistant: String? = null,
+    val ask: String? = null,
+) : NavKey
 
 @Serializable private data class Placeholder(val title: String) : NavKey
 
@@ -225,7 +236,13 @@ private fun Shell(
     val thumbnails =
         remember(owner?.sessionId) { owner?.let { Thumbnails(app, it, documentResources) } }
     var newRequest by remember { mutableIntStateOf(0) }
-    var openApplication by remember { mutableStateOf<String?>(null) }
+    var openApplication by remember {
+        mutableStateOf<me.rxresu.feature.applications.ApplicationRequest?>(null)
+    }
+    val requestApplication: (me.rxresu.feature.applications.ApplicationRequest) -> Unit = {
+        openApplication = it
+        selected = 1
+    }
     var settingsPage by remember { mutableStateOf<String?>(null) }
     val openAiProviders: () -> Unit = {
         selected = 3
@@ -261,6 +278,25 @@ private fun Shell(
                 if (currentStack.last() != Search) currentStack.add(Search)
             }
         }
+    }
+    // `/agent/{id}` links open the conversation's document with the assistant showing (web redirect).
+    val agentLink by model.agentLink.collectAsStateWithLifecycle()
+    LaunchedEffect(agentLink, owner?.sessionId) {
+        val id = agentLink ?: return@LaunchedEffect
+        val current = owner ?: return@LaunchedEffect
+        model.agentLink.value = null
+        val thread =
+            runCatching {
+                    me.rxresu.core.agent.AgentRepository(model.auth, current).thread(id)["thread"]
+                        as? kotlinx.serialization.json.JsonObject
+                }
+                .getOrNull()
+        val letter = thread?.at("coverLetterId").string
+        val resume = thread?.at("workingResumeId").string
+        selected = 0
+        while (documents.size > 1) documents.removeAt(documents.lastIndex)
+        if (letter != null) documents.add(Builder(letter, "letter", assistant = id))
+        else if (resume != null) documents.add(Builder(resume, "resume", assistant = id))
     }
     val window = currentWindowAdaptiveInfoV2()
     val iconOnlyNavigation =
@@ -437,7 +473,7 @@ private fun Shell(
                                                             }
                                                         },
                                                     )
-                                                2 -> CareerScreen(model.auth)
+                                                2 -> CareerScreen(model.auth, requestApplication)
                                                 3 ->
                                                     SettingsScreen(
                                                         account,
@@ -498,6 +534,10 @@ private fun Shell(
                                         shared,
                                         LocalNavAnimatedContentScope.current,
                                         onBack = { stack.removeAt(stack.lastIndex) },
+                                        initialPanel = entry.panel,
+                                        assistant = entry.assistant,
+                                        ask = entry.ask,
+                                        openResumeDesign = { stack.add(Builder(it, "resume", panel = "Design")) },
                                     )
                                 }
                             }
@@ -523,13 +563,30 @@ private fun Shell(
                                         when (target) {
                                             is SearchTarget.Document ->
                                                 openDocument(target.document)
-                                            is SearchTarget.Application -> {
-                                                openApplication = target.id
-                                                selected = 1
-                                            }
-                                            // Career owns threads (AND-W5); until it takes a thread
-                                            // id, open Career.
-                                            is SearchTarget.Thread -> selected = 2
+                                            is SearchTarget.Application ->
+                                                requestApplication(
+                                                    me.rxresu.feature.applications
+                                                        .ApplicationRequest(target.id)
+                                                )
+                                            // A conversation opens on its document, assistant showing.
+                                            is SearchTarget.Thread ->
+                                                stack.add(
+                                                    Builder(
+                                                        target.documentId,
+                                                        target.type,
+                                                        assistant = target.id,
+                                                    )
+                                                )
+                                            // Asks about the document edited last (web palette).
+                                            is SearchTarget.Ask ->
+                                                libraryState.documents
+                                                    .filter { it.trashedAt == null }
+                                                    .maxByOrNull { it.updatedAt }
+                                                    ?.let {
+                                                        stack.add(
+                                                            Builder(it.id, it.type, ask = target.question)
+                                                        )
+                                                    }
                                             is SearchTarget.Action ->
                                                 when (val id = target.id) {
                                                     "documents" -> selected = 0
@@ -546,6 +603,11 @@ private fun Shell(
                                                     "ats" -> stack.add(AtsChecker)
                                                     "templates" -> stack.add(Templates)
                                                     "applications" -> selected = 1
+                                                    "new-application" ->
+                                                        requestApplication(
+                                                            me.rxresu.feature.applications
+                                                                .ApplicationRequest(null)
+                                                        )
                                                     "career" -> selected = 2
                                                     else -> {
                                                         settingsPage =

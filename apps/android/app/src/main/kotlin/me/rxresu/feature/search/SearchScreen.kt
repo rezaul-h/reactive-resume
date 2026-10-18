@@ -27,7 +27,11 @@ sealed interface SearchTarget {
 
     data class Application(val id: String) : SearchTarget
 
-    data class Thread(val id: String) : SearchTarget
+    /** An assistant conversation; it opens on its document ([type] "resume" or "letter"). */
+    data class Thread(val id: String, val documentId: String, val type: String) : SearchTarget
+
+    /** "Ask the assistant …": the last-edited document's assistant, with the question sent. */
+    data class Ask(val question: String) : SearchTarget
 
     /** Web command palette "Go to…" rows. */
     data class Action(val id: String) : SearchTarget
@@ -80,6 +84,12 @@ private val ACTIONS =
             R.string.applications,
             R.drawable.ic_work,
             R.string.search_kw_applications,
+        ),
+        PaletteAction(
+            "new-application",
+            R.string.search_new_application,
+            R.drawable.ic_add,
+            R.string.search_kw_new_application,
         ),
         PaletteAction("career", R.string.career, R.drawable.ic_explore, R.string.search_kw_career),
         PaletteAction(
@@ -189,7 +199,12 @@ fun SearchScreen(
                     Hit(1, R.drawable.ic_work, app.status, SearchTarget.Application(app.id)),
                 )
             } +
-            threads.map { thread ->
+            threads.mapNotNull { thread ->
+                // Like the web palette: document conversations, opened on their document.
+                val letter = thread.at("coverLetterId").string
+                val resume = thread.at("workingResumeId").string
+                if (thread.at("scope").string != "document" || (letter ?: resume) == null)
+                    return@mapNotNull null
                 Searchable(
                     thread.at("title").string.orEmpty(),
                     listOfNotNull(
@@ -203,14 +218,28 @@ fun SearchScreen(
                     Hit(
                         2,
                         R.drawable.ic_explore,
-                        thread.at("resumeName").string.orEmpty(),
-                        SearchTarget.Thread(thread.at("id").string.orEmpty()),
+                        (thread.at("coverLetterName").string ?: thread.at("resumeName").string)
+                            .orEmpty(),
+                        SearchTarget.Thread(
+                            thread.at("id").string.orEmpty(),
+                            letter ?: resume.orEmpty(),
+                            if (letter != null) "letter" else "resume",
+                        ),
                     ),
                 )
             } +
             actionItems
     // An empty query shows the actions only, like the palette's first page.
-    val results = if (text.isBlank()) actionItems else rank(text, items).take(60)
+    val ask =
+        Searchable(
+            resources.getString(R.string.search_ask, text.trim()),
+            emptyList(),
+            value = Hit(4, R.drawable.ic_auto_awesome, "", SearchTarget.Ask(text.trim())),
+        )
+    // The web palette's last row asks the assistant about the typed words.
+    val results =
+        if (text.isBlank()) actionItems
+        else rank(text, items).take(60) + listOfNotNull(ask.takeIf { documents.any { it.trashedAt == null } })
 
     Scaffold(
         topBar = {
@@ -256,6 +285,7 @@ fun SearchScreen(
                                         0 -> R.string.documents
                                         1 -> R.string.applications
                                         2 -> R.string.search_conversations
+                                        4 -> R.string.search_ask_group
                                         else -> R.string.search_go_to
                                     }
                                 )

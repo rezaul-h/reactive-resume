@@ -120,7 +120,12 @@ class BuilderAssistantDocument(
  */
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
-fun BuilderAssistantSheet(model: BuilderModel, onClose: () -> Unit) {
+fun BuilderAssistantSheet(
+    model: BuilderModel,
+    initialThread: String? = null,
+    ask: String? = null,
+    onClose: () -> Unit,
+) {
     val app = LocalContext.current.applicationContext as App
     val session by app.auth.session.collectAsStateWithLifecycle()
     val owner = session ?: return
@@ -134,7 +139,9 @@ fun BuilderAssistantSheet(model: BuilderModel, onClose: () -> Unit) {
     var provider by remember { mutableStateOf<JsonObject?>(null) }
     var providerChecked by remember { mutableStateOf(false) }
     var threads by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
-    var threadId by rememberSaveable { mutableStateOf<String?>(null) }
+    var threadId by rememberSaveable { mutableStateOf(initialThread) }
+    // A question from search (web palette "Ask the assistant") starts one new conversation.
+    var asked by rememberSaveable { mutableStateOf(ask == null) }
     var pendingPrompt by remember { mutableStateOf<String?>(null) }
     var showList by remember { mutableStateOf(false) }
     var startError by remember { mutableStateOf<String?>(null) }
@@ -217,6 +224,13 @@ fun BuilderAssistantSheet(model: BuilderModel, onClose: () -> Unit) {
             } catch (e: Exception) {
                 startError = aiErrorText(context, e)
             }
+        }
+    }
+
+    LaunchedEffect(provider, asked) {
+        if (!asked && provider != null && ask != null && !state.locked) {
+            asked = true
+            start(ask)
         }
     }
 

@@ -111,6 +111,10 @@
     <string name="search_kw_ats">Check a PDF,ATS</string>
     <string name="search_kw_templates">Design,Template</string>
     <string name="search_kw_applications">Jobs</string>
+    <string name="search_new_application">New Application</string>
+    <string name="search_kw_new_application">Add application,Job</string>
+    <string name="search_ask">Ask the assistant “%1$s”</string>
+    <string name="search_ask_group">Ask</string>
     <string name="search_kw_career">Assistant,Threads,Coach</string>
     <string name="search_kw_settings">Account</string>
     <string name="search_kw_profile">Name,Email,Username</string>

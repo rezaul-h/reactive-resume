@@ -27,6 +27,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val ui = mutableUi.asStateFlow()
     val browser = MutableStateFlow<String?>(null)
     val publicLink = MutableStateFlow<PublicResume?>(null)
+
+    /** `/agent/{threadId}` links (web assistant conversations); the shell opens their document. */
+    val agentLink = MutableStateFlow<String?>(null)
     val previewAccount = MutableStateFlow<Account?>(null)
 
     private val shortcutEvents = Channel<Int>(Channel.BUFFERED)
@@ -119,9 +122,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 mutableUi.value = ui.value.copy(waiting = false)
             }
         else
-            publicResume(url, listOfNotNull(auth.session.value?.origin, ui.value.origin))?.let {
-                publicLink.value = it
-            }
+            agentThread(url)?.let { agentLink.value = it }
+                ?: publicResume(url, listOfNotNull(auth.session.value?.origin, ui.value.origin))?.let {
+                    publicLink.value = it
+                }
     }
 
     private val builders = mutableMapOf<String, me.rxresu.feature.builder.BuilderModel>()
@@ -158,3 +162,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         previewAccount.value = account
     }
 }
+
+/** The thread id of an `https://rxresu.me/agent/{id}` link, or null. */
+internal fun agentThread(url: String): String? =
+    runCatching {
+            val uri = java.net.URI(url)
+            val segments = uri.path.trim('/').split('/')
+            if (uri.scheme == "https" && uri.rawAuthority == "rxresu.me" && segments.size == 2 && segments[0] == "agent")
+                segments[1].takeIf { it.isNotBlank() && it != "new" }
+            else null
+        }
+        .getOrNull()

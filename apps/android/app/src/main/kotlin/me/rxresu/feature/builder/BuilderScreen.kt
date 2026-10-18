@@ -80,6 +80,10 @@ fun BuilderScreen(
     shared: SharedTransitionScope,
     animated: AnimatedVisibilityScope,
     onBack: () -> Unit,
+    initialPanel: String? = null,
+    assistant: String? = null,
+    ask: String? = null,
+    openResumeDesign: (String) -> Unit = {},
 ) {
     val state by model.store.state.collectAsStateWithLifecycle()
     val preview by model.preview.collectAsStateWithLifecycle()
@@ -89,7 +93,12 @@ fun BuilderScreen(
     val window = currentWindowAdaptiveInfoV2()
     val directive = calculatePaneScaffoldDirective(window)
     val twoPane = directive.maxHorizontalPartitions > 1
-    var panel by rememberSaveable { mutableStateOf(if (twoPane) Panel.Write else Panel.Page) }
+    var panel by rememberSaveable {
+        mutableStateOf(
+            Panel.entries.firstOrNull { it.name == initialPanel }
+                ?: if (twoPane) Panel.Write else Panel.Page
+        )
+    }
     if (twoPane && panel == Panel.Page) panel = Panel.Write
     // Letters have no checks or public link on the web; their Share is Export + History.
     val panels =
@@ -105,7 +114,7 @@ fun BuilderScreen(
         if (panel != Panel.History && panel != Panel.Page) model.versionPreview.value = null
     }
     val snackbar = remember { SnackbarHostState() }
-    var assistantOpen by rememberSaveable { mutableStateOf(false) }
+    var assistantOpen by rememberSaveable { mutableStateOf(assistant != null || ask != null) }
     val restoredText = stringResource(R.string.builder_restored)
     val kindLabel =
         stringResource(
@@ -114,7 +123,10 @@ fun BuilderScreen(
         )
     val name =
         (state.document?.get("name") as? JsonPrimitive)?.contentOrNull ?: doc?.name ?: kindLabel
-    LaunchedEffect(twoPane, panel) { model.previewVisible.value = twoPane || panel == Panel.Page }
+    // Phone Design shows the page above its controls, like the web's half-height sheet over the page.
+    LaunchedEffect(twoPane, panel) {
+        model.previewVisible.value = twoPane || panel == Panel.Page || panel == Panel.Design
+    }
     LaunchedEffect(state.restored) { if (state.restored) snackbar.showSnackbar(restoredText) }
     // Going to the background saves at once, as the web does before unload.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { model.flushInBackground() }
@@ -211,6 +223,7 @@ fun BuilderScreen(
                                 model.focusWriteField(field?.let { "basics.$it" } ?: "basics")
                             },
                             openPage = if (twoPane) null else ({ panel = Panel.Page }),
+                            openResumeDesign = openResumeDesign,
                         )
                     }
                     if (twoPane)
@@ -265,7 +278,13 @@ fun BuilderScreen(
 
     if (assistantOpen)
         CompositionLocalProvider(LocalBuilderSnackbar provides snackbar) {
-            me.rxresu.feature.assistant.BuilderAssistantSheet(model) { assistantOpen = false }
+            me.rxresu.feature.assistant.BuilderAssistantSheet(
+                model,
+                initialThread = assistant?.takeIf { it != "new" },
+                ask = ask,
+            ) {
+                assistantOpen = false
+            }
         }
     state.conflict?.let { remote ->
         ConflictSheet(
@@ -373,6 +392,7 @@ private fun PanelContent(
     page: @Composable () -> Unit,
     openWrite: (String?) -> Unit,
     openPage: (() -> Unit)?,
+    openResumeDesign: (String) -> Unit,
 ) {
     if (document == null && panel != Panel.Page && panel != Panel.Export) {
         Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicatorBox() }
@@ -383,7 +403,16 @@ private fun PanelContent(
         Panel.Write ->
             if (model.kind == "resume") WritePanel(model, document!!, locked)
             else LetterWritePanel(model, document!!, locked)
-        Panel.Design -> DesignPanel(model, document!!, locked)
+        Panel.Design ->
+            if (openPage == null) DesignPanel(model, document!!, locked, openResumeDesign)
+            else
+                Column(Modifier.fillMaxSize()) {
+                    Box(Modifier.weight(0.4f).fillMaxWidth()) { page() }
+                    HorizontalDivider()
+                    Box(Modifier.weight(0.6f).fillMaxWidth()) {
+                        DesignPanel(model, document!!, locked, openResumeDesign)
+                    }
+                }
         Panel.Check -> CheckPanel(model, document!!, locked, openWrite)
         Panel.Share -> SharePanel(model, document!!, locked)
         Panel.History -> HistoryPanel(model, locked, openPage)
