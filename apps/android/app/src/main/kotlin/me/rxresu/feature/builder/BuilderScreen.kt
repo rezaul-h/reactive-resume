@@ -643,6 +643,8 @@ private fun ExportPanel(model: BuilderModel, ready: Boolean) {
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf<ExportFormat?>(null) }
     var failed by remember { mutableStateOf(false) }
+    var includeLetter by remember(model.id) { mutableStateOf(false) }
+    var pairBusy by remember(model.id) { mutableStateOf(false) }
     var pendingSave by remember { mutableStateOf<ExportFile?>(null) }
     val document by model.store.state.collectAsStateWithLifecycle()
     val defaultName = document.document?.let {
@@ -751,8 +753,11 @@ private fun ExportPanel(model: BuilderModel, ready: Boolean) {
             singleLine = true,
             modifier = Modifier.fillMaxWidth().padding(16.dp),
         )
-        if (model.kind == "letter") LetterPairExport(model, ready && busy == null)
-        formats.forEach { (format, label) ->
+        LetterPairExport(
+            model, ready && busy == null && pendingSave == null,
+            onIncludeChange = { includeLetter = it }, onBusyChange = { pairBusy = it },
+        )
+        formats.filterNot { includeLetter && it.first == ExportFormat.Pdf }.forEach { (format, label) ->
             ListItem(
                 headlineContent = { Text(stringResource(label)) },
                 supportingContent = { Text(".${format.extension}") },
@@ -762,13 +767,13 @@ private fun ExportPanel(model: BuilderModel, ready: Boolean) {
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             OutlinedButton(
                                 onClick = { run(format, share = false) },
-                                enabled = ready && busy == null,
+                                enabled = ready && busy == null && !pairBusy && pendingSave == null,
                             ) {
                                 Text(stringResource(R.string.builder_save_file))
                             }
                             Button(
                                 onClick = { run(format, share = true) },
-                                enabled = ready && busy == null,
+                                enabled = ready && busy == null && !pairBusy && pendingSave == null,
                             ) {
                                 Text(stringResource(R.string.builder_share_file))
                             }

@@ -500,6 +500,25 @@ class BuilderModel(
         )
     }
 
+    suspend fun companionLetterId(): String? {
+        val resume = store.state.value.document ?: return null
+        if (resume["applicationId"].string.isNullOrBlank()) return null
+        val applications = api { send("GET", "/applications") }.jsonArray.map { it.jsonObject }
+        return me.rxresu.core.applications.selectedCompanionLetter(resume, applications)
+    }
+
+    suspend fun exportResumePair(expectedLetterId: String): List<ExportFile> {
+        awaitWriteEdits()
+        val resume = store.state.value.document ?: error("Not loaded")
+        val letterId = companionLetterId() ?: error("No selected cover letter for this application")
+        check(letterId == expectedLetterId) { "The selected cover letter changed. Review it before exporting." }
+        val letter = api { send("GET", "/cover-letters/$letterId") }
+        return listOf(
+            exportDocument(resume, "resume", ExportFormat.Pdf),
+            exportDocument(letter, "letter", ExportFormat.Pdf),
+        )
+    }
+
     private suspend fun exportDocument(
         document: JsonObject,
         documentKind: String,

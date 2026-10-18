@@ -6,6 +6,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.FileProvider
@@ -38,13 +40,43 @@ internal fun documentFileName(document: JsonObject, kind: String, format: Export
 /** Native multi-file share, or one directory picker that saves the two matching PDFs. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-internal fun LetterPairExport(model: BuilderModel, enabled: Boolean) {
+internal fun LetterPairExport(
+    model: BuilderModel,
+    enabled: Boolean,
+    onIncludeChange: (Boolean) -> Unit,
+    onBusyChange: (Boolean) -> Unit,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val draft by model.store.state.collectAsState()
     var busy by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
+    var includeLetter by remember(model.id) { mutableStateOf(false) }
+    var companionId by remember(model.id) { mutableStateOf<String?>(null) }
+    var loadingCompanion by remember(model.id) { mutableStateOf(false) }
+    var companionFailed by remember(model.id) { mutableStateOf(false) }
+    var reloadCompanion by remember(model.id) { mutableIntStateOf(0) }
+    LaunchedEffect(model.id, draft.document?.get("applicationId"), reloadCompanion) {
+        if (model.kind == "resume") {
+            includeLetter = false
+            companionId = null
+            loadingCompanion = true
+            companionFailed = false
+            try {
+                companionId = model.companionLetterId()
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                companionFailed = true
+            } finally {
+                loadingCompanion = false
+            }
+        }
+    }
     var pending by remember { mutableStateOf<List<ExportFile>?>(null) }
+    LaunchedEffect(includeLetter) { onIncludeChange(includeLetter) }
+    LaunchedEffect(busy, pending) { onBusyChange(busy || pending != null) }
+    DisposableEffect(Unit) { onDispose { onIncludeChange(false); onBusyChange(false) } }
     val save =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
             val files = pending
@@ -86,7 +118,7 @@ internal fun LetterPairExport(model: BuilderModel, enabled: Boolean) {
         failed = false
         scope.launch {
             try {
-                val files = model.exportLetterPair()
+                val files = if (model.kind == "resume") model.exportResumePair(companionId ?: error("No selected cover letter")) else model.exportLetterPair()
                 if (share) {
                     val uris =
                         withContext(Dispatchers.IO) {
@@ -125,7 +157,25 @@ internal fun LetterPairExport(model: BuilderModel, enabled: Boolean) {
             }
         }
     }
-    if (draft.document?.get("sourceResumeId").string != null) {
+    if (model.kind == "resume") {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Checkbox(
+                checked = includeLetter,
+                onCheckedChange = { includeLetter = it },
+                enabled = enabled && !busy && pending == null && companionId != null,
+            )
+            Text("Include the selected cover letter")
+        }
+        if (loadingCompanion) Text("Checking linked application…", Modifier.padding(horizontal = 16.dp))
+        else if (companionFailed) {
+            Text("Could not load the selected cover letter.", color = MaterialTheme.colorScheme.error)
+            TextButton(onClick = { reloadCompanion++ }) { Text("Retry") }
+        } else if (companionId == null) {
+            Text("Link this resume to an application and select its cover letter first.", Modifier.padding(horizontal = 16.dp))
+        }
+    }
+    if ((model.kind == "letter" && draft.document?.get("sourceResumeId").string != null) ||
+        (model.kind == "resume" && includeLetter && companionId != null)) {
         ListItem(
             headlineContent = { Text(stringResource(R.string.letter_pair)) },
             supportingContent = { Text(stringResource(R.string.letter_pair_hint)) },
