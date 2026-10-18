@@ -41,11 +41,7 @@ struct PublicReflowView: View {
       .padding().frame(maxWidth: 760, alignment: .leading).frame(maxWidth: .infinity)
     }
     .textSelection(.enabled)
-    .environment(
-      \.openURL,
-      OpenURLAction { url in
-        ResumeReflow.safeURL(url.absoluteString) == nil ? .discarded : .systemAction
-      })
+    .environment(\.openURL, .safeLinks)
   }
   @ViewBuilder private func contact(_ value: String?, prefix: String) -> some View {
     if let value, !value.isEmpty, let url = ResumeReflow.safeURL(prefix + value) {
