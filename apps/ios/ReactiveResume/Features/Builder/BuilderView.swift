@@ -75,6 +75,8 @@ private struct BuilderContent: View {
 	@State private var panel: BuilderPanel = .write
 	@State private var writingReview = WritingReviewState()
 	@State private var pageFocus: PageFocus.Request?
+	/// A conflict found while an editor sheet is open can't present over it; the toolbar offers it again.
+	@State private var showingConflict = false
 	@State private var writeFocus: WriteFocus.Request?
 	@Environment(\.horizontalSizeClass) private var sizeClass
 	@Environment(\.undoManager) private var undoManager
@@ -134,7 +136,8 @@ private struct BuilderContent: View {
 					await library?.refresh()
 				}
 			}
-			.sheet(isPresented: Binding(get: { draft.conflict != nil }, set: { _ in })) {
+			.onChange(of: draft.conflict != nil, initial: true) { _, open in showingConflict = open }
+			.sheet(isPresented: Binding(get: { showingConflict && draft.conflict != nil }, set: { showingConflict = $0 })) {
 				ConflictSheet(draft: draft)
 			}
 			.sensoryFeedback(.success, trigger: draft.status == .saved)
@@ -228,6 +231,12 @@ private struct BuilderContent: View {
 
 	@ToolbarContentBuilder private var toolbar: some ToolbarContent {
 		ToolbarItemGroup(placement: .topBarTrailing) {
+			if draft.conflict != nil {
+				Button("Resolve Conflict", systemImage: "exclamationmark.icloud") {
+					showingConflict = false
+					Task { showingConflict = true }
+				}
+			}
 			if draft.status == .error, draft.conflict == nil, draft.hasUnsavedChanges {
 				Button("Retry Saving", systemImage: "arrow.clockwise.icloud") { draft.retry() }
 			}
