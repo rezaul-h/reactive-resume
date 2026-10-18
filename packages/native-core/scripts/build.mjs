@@ -61,6 +61,8 @@ const result = await build({
 	minify: true,
 	legalComments: "none",
 	metafile: true,
+	// Metafile paths are relative to this package whatever the caller's directory (scripts/notices.mjs reads them).
+	absWorkingDir: root,
 	logLevel: "warning",
 	// css-tree's ESM entry loads its data through node:module; its prebuilt bundle inlines it.
 	alias: { "css-tree": createRequire(`${root}../resume/package.json`).resolve("css-tree/dist/csstree.esm") },

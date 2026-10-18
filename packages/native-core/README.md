@@ -20,7 +20,7 @@ pnpm --filter @reactive-resume/native-core build:ios      # core.js + xcframewor
   - `dist/android/{arm64-v8a,armeabi-v7a,x86_64}/libnative_core.so`: API 29, 16 KB page aligned, stripped. Load with `System.loadLibrary("native_core")`.
 - Generic simulator builds need no `ARCHS` or `EXCLUDED_ARCHS` overrides. `build-ios.sh` delegates to `build.sh ios`, keeping both entry points on the same slice-building path.
 - Toolchain: `rust/rust-toolchain.toml` pins Rust and the targets. Android needs the NDK (28.2) and `cargo-ndk`; the header needs `cbindgen` 0.29.4. The mobile targets generate QuickJS bindings with `bindgen` (libclang from Xcode).
-- `node packages/native-core/scripts/notices.mjs` regenerates `THIRD_PARTY_NOTICES.md` after Cargo changes.
+- `node packages/native-core/scripts/notices.mjs` regenerates `THIRD_PARTY_NOTICES.md` after Cargo or npm dependency changes. It lists the Rust crates (`cargo metadata`) and every npm package with bytes in `core.js` (the esbuild metafile `dist/meta.json`, so build `core.js` first), with full licence texts. Both apps bundle the file for their Licences screens (iOS as a resource, Android as a `:core` asset); CI fails when it is stale.
 
 ## C ABI (`native_core.h`)
 
@@ -73,6 +73,7 @@ class NativeCore {
 ## Threading
 
 - One core instance per worker thread, created once at app start, off the main thread (start takes tens of milliseconds). Never call it on the main thread.
+- The apps keep two instances, each on its own thread: one for previews, exports and quick methods, and one for PDF checks (`ats.checkPdf`, `ats.extractPdf`, `ats.parse`), started on first use and freed after a minute idle. A check can't be interrupted, so on one shared instance it would hold up every preview render behind it.
 - Calls on one instance must never overlap. A serial queue (iOS) or single-thread dispatcher (Android) is enough: the core updates QuickJS's stack bounds on each call, so the thread may change between calls.
 - Give that thread a large stack (8 MB or more; iOS secondary threads default to 512 KB). Template rendering and Forme layout recurse deeply.
 - Fonts read by `pdf.render` stay in the core's memory for its life, so later renders need no font blobs. Free and recreate the core to release them.
@@ -118,7 +119,7 @@ Every method takes a JSON object and returns JSON. Each is a thin wrapper over t
 | `ats.extractPdf`                  | blob `pdf`; `{ name?, operatorBudgetMs? }`                        | pdf.js `RawExtraction` (input for `ats.parse`; the parser view passes `operatorBudgetMs: 0`), or `{ error }`                       |
 | `stylesheet.compile`              | `{ languageVersion, text }`                                       | compile result plus `fatal`                                                                                                        |
 
-`ats.checkPdf` and `ats.extractPdf` run pdf.js (`pdfjs-dist` legacy build, the web's version) with its main-thread fake worker, loaded on first use. Limits are the web's: 25 MB and 30 pages (the report says when it stopped). A file that can't be checked returns `{ error }` instead of throwing: `too-large`, `unreadable` (not a PDF), `password`, or `invalid` (pdf.js could not parse it). A thrown error means the engine itself failed. The call can't be interrupted; an app that cancels discards the result.
+`ats.checkPdf` and `ats.extractPdf` run pdf.js (`pdfjs-dist` legacy build, the web's version) with its main-thread fake worker, loaded on first use. Limits are the web's: 25 MB and 30 pages (the report says when it stopped). A file that can't be checked returns `{ error }` instead of throwing: `too-large`, `unreadable` (not a PDF), `password`, or `invalid` (pdf.js could not parse it). A thrown error means the engine itself failed. The call can't be interrupted; an app that cancels discards the result. The apps run these on a separate core instance (see [Threading](#threading)).
 
 `letter.*` accepts optional `words`: `{ greeting: "Dear {name},", teamGreeting, hiringTeam, signOff, date? }`, in the letter's language; `date` is the letter date as it prints, formatted by the app in the document locale. Omitted word fields use the generated Lingui catalog from `packages/resume/src/letter-words.json` (regenerate with `pnpm pdf:translations`).
 
@@ -134,7 +135,7 @@ Rendering in two steps, with no callbacks into Swift or Kotlin: call `pdf.assets
 
 ## Runtime notes
 
-QuickJS-ng lacks some web APIs the packages use. `src/polyfills.ts` adds `setTimeout` (virtual time: the host runs due timers whenever no promise job is pending), `TextEncoder`/`TextDecoder`, `structuredClone` (JSON round trip), `Blob`, `URL` (parsed by the Rust `url` crate, WHATWG-conformant; read-only, no `searchParams`) and `Intl.DateTimeFormat` for month names (`src/intl.ts`). `structuredClone` follows the structured clone algorithm for plain data, typed arrays (a transferred buffer is handed over), Map, Set, Date, RegExp and errors. For pdf.js only, `src/pdfjs-env.ts` adds `ReadableStream` (`web-streams-polyfill`), a minimal `AbortController`/`AbortSignal`, an empty `Response` class and a silent `console`; pdf.js gets no canvas, `DOMMatrix` or `Path2D` because the text and operator path doesn't draw. There is no `Intl` beyond that: `localeCompare` compares code points, and `toLocaleUpperCase` ignores the locale.
+QuickJS-ng lacks some web APIs the packages use. `src/polyfills.ts` adds `setTimeout` (virtual time: the host runs due timers whenever no promise job is pending), `TextEncoder`/`TextDecoder`, `structuredClone`, `Blob`, `URL` (parsed by the Rust `url` crate, WHATWG-conformant; read-only, no `searchParams`) and `Intl.DateTimeFormat` for month names (`src/intl.ts`). `structuredClone` follows the structured clone algorithm for plain data, typed arrays (a transferred buffer is handed over), Map, Set, Date, RegExp and errors. For pdf.js only, `src/pdfjs-env.ts` adds `ReadableStream` (`web-streams-polyfill`), a minimal `AbortController`/`AbortSignal`, an empty `Response` class and a silent `console`; pdf.js gets no canvas, `DOMMatrix` or `Path2D` because the text and operator path doesn't draw. There is no `Intl` beyond that: `localeCompare` compares code points, and `toLocaleUpperCase` ignores the locale.
 
 ## Parity
 
