@@ -55,7 +55,8 @@ ReactiveResume/             App target (UI only)
   Features/Documents        Documents library: grid (first pages rendered on the device), search/filters, selection, card menus, Trash, New sheet
   Features/Builder          Write, Page, Design and Check; resume/letter editors, local preview/export, sharing and history
   Features/Applications     Tracker, forms, calendar/insights, CSV/ICS, document attachments and local reminders
-  Features/Career           Career placeholder; native workflow still pending
+  Features/Career           Today, Coach, Knowledge, Offers, schedules and voice practice
+  Features/Assistant        Threads, streamed replies, attachments and reviewed document proposals
   Features/Settings         Profile/preferences, provider and web-access settings, account export and API keys;
                             security actions open browser settings
   Features/Public           Public resume text/PDF viewer, report/block actions
@@ -118,4 +119,4 @@ Condensed from the coordinator's iOS design note. When it and the HIG disagree, 
 - [User guide](../../docs/guides/native-apps.mdx) and [self-hosted servers](../../docs/self-hosting/native-apps.mdx).
 - [Release handoff](../../docs/contributing/mobile-release-handoff.md): submission gates and store build procedure.
 
-The rebuild is not ready for store submission. Career and assistant workflows are pending in this checkout; Android's AI consent/report screens must not be assumed present here. Microphone recording and camera capture are not implemented. Local application reminders do not use remote push. Device checks/screenshots remain paused by the coordinator; build success alone does not prove device behavior.
+The rebuild is not ready for store submission. Career, assistant, AI consent/reporting and voice recording, transcript review and playback are implemented in source. Microphone access requires permission; camera capture is not implemented. Local application reminders do not use remote push. Device checks/screenshots remain paused by the coordinator; build success alone does not prove device behavior.

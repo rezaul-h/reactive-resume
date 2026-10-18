@@ -84,7 +84,7 @@ core/src/main/kotlin/me/rxresu/core/
 
 ## Current scope
 
-Native documents, resume/letter builders, previews/exports, applications, Career, assistant, settings and public viewing are implemented in this checkout. Voice recording is not implemented; the manifest has no microphone or camera permission. Profile pictures use the system picker. Reminders are local notifications, not remote push. The rebuild is not ready for store submission; devices and screenshots remain paused by the coordinator.
+Native documents, resume/letter builders, previews/exports, applications, Career, assistant, settings and public viewing are implemented in this checkout. Voice recording, transcript review and playback are implemented in source; recording requests microphone permission. Camera capture is not implemented. Profile pictures use the system picker. Reminders are local notifications, not remote push. The rebuild is not ready for store submission; devices and screenshots remain paused by the coordinator.
 
 Auth JVM tests exercise RFC PKCE vectors, callback rejection, DCR invalidation/re-registration, concurrent refresh rotation and interrupted-refresh recovery. MockWebServer/TLS are test-only dependencies for the real HTTP auth boundary.
 
