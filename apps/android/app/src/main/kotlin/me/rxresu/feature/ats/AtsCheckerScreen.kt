@@ -539,18 +539,13 @@ private fun Result(done: Check.Done, reset: () -> Unit) {
                 }
             }
         item {
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                listOf(R.string.ats_lens_report, R.string.ats_lens_page, R.string.ats_lens_text)
-                    .forEachIndexed { index, label ->
-                        SegmentedButton(
-                            selected = lens == index,
-                            onClick = { lens = index },
-                            shape = SegmentedButtonDefaults.itemShape(index, 3),
-                        ) {
-                            Text(stringResource(label), maxLines = 1)
-                        }
-                    }
-            }
+            me.rxresu.feature.builder.ChoiceGroup(
+                options =
+                    listOf(R.string.ats_lens_report, R.string.ats_lens_page, R.string.ats_lens_text)
+                        .mapIndexed { index, label -> index to stringResource(label) },
+                selected = lens,
+                onSelect = { lens = it },
+            )
         }
         when (lens) {
             0 -> {

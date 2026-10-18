@@ -40,7 +40,7 @@ struct ATSCheckerView: View {
             ForEach(["Report", "Original", "As Read"], id: \.self) {
               Text(LocalizedStringKey($0)).tag($0)
             }
-          }.pickerStyle(.segmented).padding()
+          }.accessiblePickerStyle().padding()
           if lens == "Original", let pdf {
             PublicPDFView(data: pdf)
           } else if lens == "As Read" {

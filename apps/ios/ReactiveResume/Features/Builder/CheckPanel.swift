@@ -40,7 +40,7 @@ struct CheckPanel: View {
 					Text("Parser").tag(Tab.parser)
 					Text("Writing").tag(Tab.writing)
 				}
-				.pickerStyle(.segmented)
+				.accessiblePickerStyle()
 			}
 			Section {
 				Button("Also Check the Exported PDF", systemImage: "doc.text.magnifyingglass") {
