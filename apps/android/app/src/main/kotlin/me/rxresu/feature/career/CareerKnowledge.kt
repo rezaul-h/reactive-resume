@@ -21,6 +21,7 @@ import java.text.ParsePosition
 import java.util.UUID
 import kotlinx.serialization.json.*
 import me.rxresu.R
+import me.rxresu.ui.accessibilityLabel
 
 private val categories =
     listOf(
@@ -40,17 +41,11 @@ internal fun KnowledgePage(
     var section by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize()) {
         val sections = listOf(R.string.cr_facts, R.string.cr_stories, R.string.cr_preferences)
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(16.dp)) {
-            sections.forEachIndexed { index, label ->
-                SegmentedButton(
-                    selected = section == index,
-                    onClick = { section = index },
-                    shape = SegmentedButtonDefaults.itemShape(index, sections.size),
-                ) {
-                    Text(stringResource(label), maxLines = 1)
-                }
-            }
-        }
+        me.rxresu.feature.builder.ChoiceGroup(
+            options = sections.mapIndexed { index, label -> index to stringResource(label) },
+            selected = section, onSelect = { section = it },
+            modifier = Modifier.padding(16.dp),
+        )
         when (section) {
             0 -> FactsPage(career)
             1 -> StoriesPage(career, openApplication, openStory)
@@ -99,28 +94,19 @@ private fun FactsPage(career: CareerScope) {
                                 "auto" to R.string.cr_memory_auto,
                                 "off" to R.string.cr_memory_off,
                             )
-                        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                            modes.forEachIndexed { index, (value, label) ->
-                                SegmentedButton(
-                                    selected = mode == value,
-                                    onClick = {
-                                        career.run(R.string.cr_change_failed) {
-                                            career.repo.call(
-                                                "PUT",
-                                                "/career/profile",
-                                                JsonObject(
-                                                    current + ("memoryMode" to JsonPrimitive(value))
-                                                ),
-                                            )
-                                            profile.reload()
-                                        }
-                                    },
-                                    shape = SegmentedButtonDefaults.itemShape(index, modes.size),
-                                ) {
-                                    Text(stringResource(label), maxLines = 1)
+                        me.rxresu.feature.builder.ChoiceGroup(
+                            options = modes.map { (value, label) -> value to stringResource(label) },
+                            selected = mode,
+                            onSelect = { value ->
+                                career.run(R.string.cr_change_failed) {
+                                    career.repo.call(
+                                        "PUT", "/career/profile",
+                                        JsonObject(current + ("memoryMode" to JsonPrimitive(value))),
+                                    )
+                                    profile.reload()
                                 }
-                            }
-                        }
+                            },
+                        )
                         Text(
                             stringResource(
                                 when (mode) {
@@ -336,6 +322,7 @@ private fun FactRow(
         trailingContent = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Switch(
+                    modifier = Modifier.accessibilityLabel(fact.str("text")),
                     checked = on,
                     onCheckedChange = { next ->
                         career.run(R.string.cr_change_failed) {
@@ -624,6 +611,7 @@ internal fun StoryEditor(career: CareerScope, story: JsonObject?, close: () -> U
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Checkbox(
+                                modifier = Modifier.accessibilityLabel(fact.str("text")),
                                 checked = id in factIds,
                                 onCheckedChange = { if (it) factIds += id else factIds -= id },
                             )
@@ -719,11 +707,11 @@ private fun PreferencesPage(career: CareerScope) {
                 minLines = 3,
             )
             Text(stringResource(R.string.cr_min_base), style = MaterialTheme.typography.labelLarge)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     amount,
                     { amount = it },
-                    Modifier.weight(1f),
+                    Modifier.fillMaxWidth(),
                     label = { Text(stringResource(R.string.cr_amount)) },
                     isError = parsed?.isNaN() == true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -732,7 +720,7 @@ private fun PreferencesPage(career: CareerScope) {
                 OutlinedTextField(
                     currency,
                     { currency = it.uppercase().take(3) },
-                    Modifier.width(96.dp),
+                    Modifier.fillMaxWidth(),
                     label = { Text(stringResource(R.string.cr_currency)) },
                     singleLine = true,
                 )
@@ -743,17 +731,10 @@ private fun PreferencesPage(career: CareerScope) {
                     "month" to R.string.cr_per_month,
                     "year" to R.string.cr_per_year,
                 )
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                periods.forEachIndexed { index, (value, label) ->
-                    SegmentedButton(
-                        selected = period == value,
-                        onClick = { period = value },
-                        shape = SegmentedButtonDefaults.itemShape(index, periods.size),
-                    ) {
-                        Text(stringResource(label))
-                    }
-                }
-            }
+            me.rxresu.feature.builder.ChoiceGroup(
+                options = periods.map { (value, label) -> value to stringResource(label) },
+                selected = period, onSelect = { period = it },
+            )
             Text(
                 stringResource(R.string.cr_office_days),
                 style = MaterialTheme.typography.labelLarge,

@@ -415,7 +415,7 @@ private fun RememberCard(career: CareerScope, part: JsonObject) {
                         style = MaterialTheme.typography.titleSmall,
                     )
                     Text("“$text”")
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(
                             enabled = !busy,
                             onClick = {

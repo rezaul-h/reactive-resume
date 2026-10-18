@@ -608,21 +608,57 @@ internal fun ApplicationCard(
 ) {
     val haptic = LocalHapticFeedback.current
     val state by model.state.collectAsStateWithLifecycle()
-    val selectLabel = stringResource(R.string.app_select_application)
-    val selectNamed =
-        stringResource(R.string.app_select_named, application.company, application.role)
+    val openLabel = stringResource(R.string.app_open)
+    val selectActionLabel = stringResource(if (selected) R.string.app_deselect else R.string.app_select)
+    fun move(stage: String, reason: String?) {
+        model.run {
+            model.repository.update(
+                application.id,
+                buildJsonObject {
+                    put("status", stage)
+                    reason?.let { put("closedReason", it) }
+                },
+            )
+        }
+    }
+    val stageActions =
+        Stages.pipeline.map { stage ->
+            val label = stringResource(R.string.app_label_value, stringResource(R.string.app_stage), keyLabel(stage))
+            CustomAccessibilityAction(label) {
+                if (state.busy) false
+                else {
+                    move(stage, null)
+                    true
+                }
+            }
+        } + Stages.reasons.map { reason ->
+            val label = stringResource(
+                R.string.app_label_value, stringResource(R.string.app_close_application), keyLabel(reason),
+            )
+            CustomAccessibilityAction(label) {
+                if (state.busy) false
+                else {
+                    move("closed", reason)
+                    true
+                }
+            }
+        }
     OutlinedCard(
         modifier =
             modifier
                 .fillMaxWidth()
                 .semantics(mergeDescendants = true) {
-                    customActions =
-                        listOf(
-                            CustomAccessibilityAction(selectLabel) {
-                                select()
-                                true
-                            }
-                        )
+                    if (selecting) this.selected = selected
+                    customActions = listOf(
+                        CustomAccessibilityAction(openLabel) {
+                            open()
+                            true
+                        },
+                        CustomAccessibilityAction(selectActionLabel) {
+                            select()
+                            true
+                        },
+                    ) + stageActions
                 }
                 .combinedClickable(
                     onClick = { if (selecting) select() else open() },
@@ -638,9 +674,7 @@ internal fun ApplicationCard(
                     checked = selected,
                     onCheckedChange = { select() },
                     modifier =
-                        Modifier.semantics {
-                            contentDescription = selectNamed
-                        },
+                        Modifier.clearAndSetSemantics {},
                 )
             Text(application.company, style = MaterialTheme.typography.titleMedium)
             Text(application.role, style = MaterialTheme.typography.bodyLarge)
@@ -661,17 +695,7 @@ internal fun ApplicationCard(
                         stringResource(if (selected) R.string.app_deselect else R.string.app_select)
                     )
                 }
-                StageActions(application.status, !state.busy) { stage, reason ->
-                    model.run {
-                        model.repository.update(
-                            application.id,
-                            buildJsonObject {
-                                put("status", stage)
-                                reason?.let { put("closedReason", it) }
-                            },
-                        )
-                    }
-                }
+                StageActions(application.status, !state.busy, ::move)
             }
         }
     }

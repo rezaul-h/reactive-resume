@@ -23,6 +23,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.*
 import me.rxresu.R
 import me.rxresu.core.*
+import me.rxresu.ui.accessibilityLabel
 import sh.calvin.reorderable.*
 
 @Composable
@@ -581,6 +582,7 @@ internal fun EntryFields(
             "level" -> {
                 Text(stringResource(R.string.bw_level, item.writeText(key).ifBlank { "0" }))
                 Slider(
+                    modifier = Modifier.accessibilityLabel(writeLabel(key)),
                     value = (item[key] as? JsonPrimitive)?.floatOrNull ?: 0f,
                     onValueChange = { set(key, JsonPrimitive(it.toInt())) },
                     valueRange = 0f..5f,

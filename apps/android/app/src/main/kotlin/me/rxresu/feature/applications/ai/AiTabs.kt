@@ -24,6 +24,7 @@ import me.rxresu.core.applications.instant
 import me.rxresu.core.applications.text
 import me.rxresu.core.safety.ReportSource
 import me.rxresu.feature.safety.ReportAiButton
+import me.rxresu.ui.accessibilityLabel
 
 private fun JsonObject.bool(key: String): Boolean? = (this[key] as? JsonPrimitive)?.booleanOrNull
 
@@ -154,7 +155,7 @@ internal fun FitTab(workspace: AiWorkspace) {
             Section(stringResource(R.string.ai_fit_checks)) {
                 checks.forEach { entry ->
                     val met = entry.bool("met")
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Icon(
                             painterResource(
                                 if (met == true) R.drawable.ic_check_circle
@@ -298,7 +299,7 @@ private fun RequirementCard(
                         },
                         minLines = 2,
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilledTonalButton(
                             enabled = text.isNotBlank() && !saving,
                             onClick = {
@@ -441,6 +442,7 @@ internal fun ApplyTab(workspace: AiWorkspace, application: Application) {
             items.forEachIndexed { index, label ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(
+                        modifier = Modifier.accessibilityLabel(stringResource(label)),
                         checked = index in ticked,
                         onCheckedChange = { on ->
                             val next = if (on) (ticked + index).distinct() else ticked - index
@@ -567,7 +569,7 @@ private fun AnswerCard(
                             draft.text("text"),
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(
                                 onClick = {
                                     val ids = draft.texts("factIds").take(10)
@@ -711,6 +713,7 @@ internal fun PrepareTab(
                     Checkbox(
                         index.toString() in ticked,
                         { workspace.tick(key, index.toString(), it) },
+                        modifier = Modifier.accessibilityLabel(row.text("title").ifBlank { row.text("task") }),
                     )
                     Column(Modifier.weight(1f).padding(top = 12.dp)) {
                         Text(
@@ -905,17 +908,11 @@ internal fun DebriefTab(workspace: AiWorkspace, application: Application) {
                 "mixed" to R.string.ai_debrief_mixed,
                 "not" to R.string.ai_debrief_not,
             )
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            options.forEachIndexed { index, (value, label) ->
-                SegmentedButton(
-                    selected = landed == value,
-                    onClick = { landed = value },
-                    shape = SegmentedButtonDefaults.itemShape(index, options.size),
-                ) {
-                    Text(stringResource(label))
-                }
-            }
-        }
+        me.rxresu.feature.builder.ChoiceGroup(
+            options = options.map { (value, label) -> value to stringResource(label) },
+            selected = landed,
+            onSelect = { landed = it },
+        )
         AiNotice(workspace)
         GenerateButton(
             workspace,
@@ -1008,6 +1005,7 @@ internal fun DebriefTab(workspace: AiWorkspace, application: Application) {
                             Checkbox(
                                 index.toString() in ticked,
                                 { workspace.tick(key, index.toString(), it) },
+                                modifier = Modifier.accessibilityLabel(row.text("task")),
                             )
                             Text(
                                 "${row.text("day").replaceFirstChar { it.uppercase() }} · ${stringResource(R.string.ai_minutes, row.text("minutes").toIntOrNull() ?: 0)} · ${row.text("task")}"
@@ -1094,6 +1092,7 @@ private fun ReplyChanges(workspace: AiWorkspace, application: Application, item:
             val (title, detail) = describe(change, application)
             Row(verticalAlignment = Alignment.Top) {
                 Checkbox(
+                    modifier = Modifier.accessibilityLabel(title),
                     checked = if (applied != null) index in appliedIndexes else index in chosen,
                     onCheckedChange = { on -> chosen = if (on) chosen + index else chosen - index },
                     enabled = applied == null,

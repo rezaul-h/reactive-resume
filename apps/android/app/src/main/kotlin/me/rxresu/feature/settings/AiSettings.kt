@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import me.rxresu.R
 import me.rxresu.core.generated.model.*
 import me.rxresu.core.settings.SettingsRepository
+import me.rxresu.ui.accessibilityLabel
 
 @Composable
 internal fun ProvidersSettings(
@@ -105,6 +106,7 @@ internal fun ProvidersSettings(
                         },
                         trailingContent = {
                             Switch(
+                                modifier = Modifier.accessibilityLabel(stringResource(R.string.set_use_provider)),
                                 checked = provider.enabled,
                                 onCheckedChange = { value ->
                                     run { repo!!.enableProvider(provider.id, value) }

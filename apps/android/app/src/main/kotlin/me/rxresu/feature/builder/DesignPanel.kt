@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -220,8 +221,9 @@ internal fun TemplateGrid(
     onPick: (String) -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
+    val largeText = LocalDensity.current.fontScale >= 1.5f
     BoxWithConstraints {
-        val columns = (maxWidth / 150.dp).toInt().coerceIn(2, 4)
+        val columns = if (largeText) 1 else (maxWidth / 150.dp).toInt().coerceIn(1, 4)
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             ids.chunked(columns).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -879,14 +881,14 @@ private fun ColorGroup(metadata: JsonElement, writer: DesignWriter, enabled: Boo
                         if (selected) MaterialTheme.colorScheme.onSurface else Color.Transparent,
                         CircleShape,
                     )
-                    .padding(5.dp)
-                    .clip(CircleShape)
-                    .background(Color(argb(accent)))
                     .selectable(selected, enabled, Role.RadioButton) {
                         typed = null
                         setAccent(accent)
                     }
-                    .semantics { contentDescription = name },
+                    .semantics { contentDescription = name }
+                    .padding(5.dp)
+                    .clip(CircleShape)
+                    .background(Color(argb(accent))),
                 contentAlignment = Alignment.Center,
             ) {
                 if (selected) Icon(painterResource(R.drawable.ic_check), null, tint = Color.White)

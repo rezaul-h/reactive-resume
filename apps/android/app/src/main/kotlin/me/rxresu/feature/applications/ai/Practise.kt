@@ -61,6 +61,7 @@ import me.rxresu.core.voice.acceptAudioType
 import me.rxresu.core.voice.writeNumbersAsDigits
 import me.rxresu.feature.assistant.aiErrorText
 import me.rxresu.feature.safety.ReportAiButton
+import me.rxresu.ui.accessibilityLabel
 
 // Practise (web `workspace/practise.tsx` + `recorder.ts`): one question at a time, a typed or
 // spoken answer, and feedback. Spoken answers are recorded here and transcribed by an AI
@@ -360,7 +361,7 @@ private fun PractiseSession(workspace: AiWorkspace, application: Application, st
                         )
                 )
                 Text(question, style = MaterialTheme.typography.titleMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HearIt(question, voice, api)
                     if (questions.size > 1)
                         TextButton(onClick = { index = (index + 1) % questions.size }) {
@@ -370,28 +371,18 @@ private fun PractiseSession(workspace: AiWorkspace, application: Application, st
             }
         }
 
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(R.string.ai_practise_answer),
-                style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier.weight(1f),
-            )
-            SingleChoiceSegmentedButtonRow {
-                listOf(
-                        "typed" to R.string.ai_voice_type,
-                        "spoken" to R.string.ai_voice_speak,
-                    )
-                    .forEachIndexed { i, (value, label) ->
-                        SegmentedButton(
-                            selected = mode == value,
-                            onClick = { chooseMode(value) },
-                            shape = SegmentedButtonDefaults.itemShape(i, 2),
-                        ) {
-                            Text(stringResource(label))
-                        }
-                    }
-            }
-        }
+        Text(
+            stringResource(R.string.ai_practise_answer),
+            style = MaterialTheme.typography.titleSmall,
+        )
+        me.rxresu.feature.builder.ChoiceGroup(
+            options = listOf(
+                "typed" to stringResource(R.string.ai_voice_type),
+                "spoken" to stringResource(R.string.ai_voice_speak),
+            ),
+            selected = mode,
+            onSelect = ::chooseMode,
+        )
 
         val answerField: @Composable () -> Unit = {
             OutlinedTextField(
@@ -416,7 +407,7 @@ private fun PractiseSession(workspace: AiWorkspace, application: Application, st
                         .joinToString(" · ")
                 )
                 answerField()
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { answer = writeNumbersAsDigits(answer) }) {
                         Text(stringResource(R.string.ai_voice_digits))
                     }
@@ -555,7 +546,7 @@ private fun PractiseSession(workspace: AiWorkspace, application: Application, st
                         style = MaterialTheme.typography.labelLarge,
                     )
                     Text(data.text("opening"), fontStyle = FontStyle.Italic)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         TextButton(
                             onClick = {
                                 chooseMode("typed")
@@ -989,7 +980,11 @@ private fun VoicePanel(voice: VoiceSettings, audio: AudioClip?, disabled: Boolea
         }
         if (voice.transcribe.providerId != DEVICE)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(voice.keep, { voice.update(mapOf("keep" to it)) })
+                Checkbox(
+                    voice.keep,
+                    { voice.update(mapOf("keep" to it)) },
+                    modifier = Modifier.accessibilityLabel(stringResource(R.string.ai_voice_keep)),
+                )
                 Text(stringResource(R.string.ai_voice_keep), Modifier.weight(1f))
                 if (voice.keep && audio != null)
                     TextButton(onClick = { save.launch(audio.filename) }) {
@@ -1014,7 +1009,7 @@ private fun VoiceSelect(
     val device = stringResource(R.string.ai_voice_device)
     Column {
         Text(label, style = MaterialTheme.typography.labelLarge)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box {
                 OutlinedButton(onClick = { providers = true }, enabled = !disabled) {
                     Text(choice.label)

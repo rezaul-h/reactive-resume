@@ -9,7 +9,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
-import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -23,10 +22,12 @@ import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
 import java.util.Locale
+import kotlinx.coroutines.launch
 import kotlinx.serialization.json.*
 import me.rxresu.R
 import me.rxresu.core.safety.ReportSource
 import me.rxresu.feature.safety.ReportAiButton
+import me.rxresu.ui.accessibilityLabel
 
 internal data class Interview(
     val id: String,
@@ -377,6 +378,7 @@ internal fun TodayPage(
                                 },
                                 trailingContent = {
                                     Switch(
+                                        modifier = Modifier.accessibilityLabel(stringResource(kindTitle(row.str("kind")))),
                                         checked = enabled,
                                         onCheckedChange = { on ->
                                             career.run(R.string.cr_change_failed) {
@@ -585,17 +587,10 @@ internal fun ScheduleSheet(career: CareerScope, existing: JsonObject?, onClose: 
                     "prepare" to R.string.cr_prepare,
                     "follow-up" to R.string.cr_remind_me,
                 )
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                kinds.forEachIndexed { index, (value, label) ->
-                    SegmentedButton(
-                        selected = kind == value,
-                        onClick = { kind = value },
-                        shape = SegmentedButtonDefaults.itemShape(index, kinds.size),
-                    ) {
-                        Text(stringResource(label), maxLines = 1)
-                    }
-                }
-            }
+            me.rxresu.feature.builder.ChoiceGroup(
+                options = kinds.map { (value, label) -> value to stringResource(label) },
+                selected = kind, onSelect = { kind = it },
+            )
             val upcoming = interviews(applications.data.orEmpty())
             when (kind) {
                 "discovery" -> {
@@ -616,17 +611,10 @@ internal fun ScheduleSheet(career: CareerScope, existing: JsonObject?, onClose: 
                             3 to R.string.cr_every_3_days,
                             7 to R.string.cr_every_week,
                         )
-                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                        options.forEachIndexed { index, (value, label) ->
-                            SegmentedButton(
-                                selected = every == value,
-                                onClick = { every = value },
-                                shape = SegmentedButtonDefaults.itemShape(index, options.size),
-                            ) {
-                                Text(stringResource(label), maxLines = 1)
-                            }
-                        }
-                    }
+                    me.rxresu.feature.builder.ChoiceGroup(
+                options = options.map { (value, label) -> value to stringResource(label) },
+                selected = every, onSelect = { every = it },
+            )
                 }
                 "prepare" -> {
                     Text(
@@ -640,6 +628,7 @@ internal fun ScheduleSheet(career: CareerScope, existing: JsonObject?, onClose: 
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             RadioButton(
+                                modifier = Modifier.accessibilityLabel("${interview.company} · ${dateTime(interview.at.toString())}"),
                                 selected = interviewId == interview.id,
                                 onClick = { interviewId = interview.id },
                             )
@@ -656,17 +645,10 @@ internal fun ScheduleSheet(career: CareerScope, existing: JsonObject?, onClose: 
                             "2h" to R.string.cr_lead_2h,
                             "morning" to R.string.cr_lead_morning,
                         )
-                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                        leads.forEachIndexed { index, (value, label) ->
-                            SegmentedButton(
-                                selected = lead == value,
-                                onClick = { lead = value },
-                                shape = SegmentedButtonDefaults.itemShape(index, leads.size),
-                            ) {
-                                Text(stringResource(label), maxLines = 1)
-                            }
-                        }
-                    }
+                    me.rxresu.feature.builder.ChoiceGroup(
+                options = leads.map { (value, label) -> value to stringResource(label) },
+                selected = lead, onSelect = { lead = it },
+            )
                 }
                 else -> {
                     Text(
@@ -681,6 +663,7 @@ internal fun ScheduleSheet(career: CareerScope, existing: JsonObject?, onClose: 
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             RadioButton(
+                                modifier = Modifier.accessibilityLabel("${app.str("company")} · ${app.str("role")}"),
                                 selected = applicationId == app.str("id"),
                                 onClick = { applicationId = app.str("id") },
                             )
@@ -696,7 +679,7 @@ internal fun ScheduleSheet(career: CareerScope, existing: JsonObject?, onClose: 
                     ) + " · " + zone.id,
                     style = MaterialTheme.typography.labelLarge,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { pickDate = true }) {
                         Text(date(day.atStartOfDay(zone).toInstant().toString()))
                     }
@@ -706,12 +689,12 @@ internal fun ScheduleSheet(career: CareerScope, existing: JsonObject?, onClose: 
             ListItem(
                 headlineContent = { Text(stringResource(R.string.cr_turn_on)) },
                 supportingContent = { Text(stringResource(R.string.cr_turn_on_hint)) },
-                trailingContent = { Switch(checked = enabled, onCheckedChange = { enabled = it }) },
+                trailingContent = { Switch(checked = enabled, onCheckedChange = { enabled = it }, modifier = Modifier.accessibilityLabel(stringResource(R.string.cr_turn_on))) },
             )
             ListItem(
                 headlineContent = { Text(stringResource(R.string.cr_also_email)) },
                 supportingContent = { Text(stringResource(R.string.cr_also_email_hint)) },
-                trailingContent = { Switch(checked = email, onCheckedChange = { email = it }) },
+                trailingContent = { Switch(checked = email, onCheckedChange = { email = it }, modifier = Modifier.accessibilityLabel(stringResource(R.string.cr_also_email))) },
             )
             error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             Row(

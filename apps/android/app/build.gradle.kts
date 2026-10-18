@@ -20,6 +20,10 @@ android {
         require(versionCode!! >= 10) { "RR_BUILD_NUMBER must be at least 10" }
         versionName = "1.1.0"
     }
+    lint {
+        enable += setOf("ContentDescription", "ClickableViewAccessibility")
+        abortOnError = true
+    }
     buildFeatures {
         compose = true
         buildConfig = true

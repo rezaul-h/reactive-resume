@@ -22,6 +22,7 @@ import me.rxresu.core.WriteData
 import me.rxresu.core.agent.AgentRepository
 import me.rxresu.feature.builder.BuilderModel
 import me.rxresu.feature.builder.LocalBuilderSnackbar
+import me.rxresu.ui.accessibilityLabel
 
 @Composable
 private fun rememberAgentRepository(): AgentRepository? {
@@ -145,7 +146,11 @@ fun ImproveSheet(
             if (answer == null && !busy && blocks.size > 1)
                 blocks.forEachIndexed { index, item ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        RadioButton(selected = chosen == index, onClick = { chosen = index })
+                        RadioButton(
+                            selected = chosen == index,
+                            onClick = { chosen = index },
+                            modifier = Modifier.accessibilityLabel(item.string("text").orEmpty()),
+                        )
                         Text(
                             item.string("text").orEmpty(),
                             maxLines = 2,
@@ -184,7 +189,7 @@ fun ImproveSheet(
                             stringResource(R.string.improve_changed),
                             color = MaterialTheme.colorScheme.error,
                         )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (!changed)
                             Button(onClick = { replace(answer.string("text").orEmpty()) }) {
                                 Text(stringResource(R.string.improve_replace))
@@ -413,7 +418,7 @@ fun WritingTab(
                 }
             error != null -> {
                 Text(error.orEmpty(), color = MaterialTheme.colorScheme.error)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = ::run) { Text(stringResource(R.string.retry)) }
                     OutlinedButton(onClick = LocalOpenAiProviders.current) {
                         Text(stringResource(R.string.provider_setup_action))

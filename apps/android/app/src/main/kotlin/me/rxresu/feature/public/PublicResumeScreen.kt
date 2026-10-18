@@ -389,21 +389,11 @@ private fun Viewer(
         },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            SingleChoiceSegmentedButtonRow(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)
-            ) {
-                listOf(R.string.public_view_text, R.string.public_view_pages).forEachIndexed {
-                    index,
-                    label ->
-                    SegmentedButton(
-                        selected = pagesView == (index == 1),
-                        onClick = { pagesView = index == 1 },
-                        shape = SegmentedButtonDefaults.itemShape(index, 2),
-                    ) {
-                        Text(stringResource(label))
-                    }
-                }
-            }
+            me.rxresu.feature.builder.ChoiceGroup(
+                options = listOf(false to stringResource(R.string.public_view_text), true to stringResource(R.string.public_view_pages)),
+                selected = pagesView, onSelect = { pagesView = it },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
             if (pagesView) Pages(api, username, slug, data, fallbackName)
             else ReflowText(data, ready)
         }

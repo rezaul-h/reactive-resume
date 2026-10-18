@@ -1,10 +1,11 @@
 package me.rxresu.feature.documents
 
+import android.animation.ValueAnimator
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.provider.Settings
 import android.icu.text.RelativeDateTimeFormatter
+import android.provider.Settings
 import android.text.format.DateUtils
 import androidx.compose.animation.*
 import androidx.compose.foundation.*
@@ -30,6 +31,7 @@ import androidx.compose.ui.platform.*
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
@@ -69,7 +71,7 @@ internal fun Modifier.documentBounds(
             1f,
         ) != 0f
     val spring = MaterialTheme.motionScheme.defaultSpatialSpec<androidx.compose.ui.geometry.Rect>()
-    return if (shared == null || animated == null || !enabled) this
+    return if (shared == null || animated == null || !enabled || !ValueAnimator.areAnimatorsEnabled()) this
     else
         with(shared) {
             this@documentBounds.sharedBounds(
@@ -801,12 +803,10 @@ private fun DocumentGrid(
                         )
                         .semantics(mergeDescendants = true) {
                             if (selecting) this.selected = doc.key in selected
-                            customActions = actions.map { (cmd, label, enabled) ->
+                            customActions = actions.filter { it.enabled && !busy }.map { (cmd, label, _) ->
                                 CustomAccessibilityAction(label) {
-                                    if (enabled && !busy) {
-                                        onAction(doc, cmd)
-                                        true
-                                    } else false
+                                    onAction(doc, cmd)
+                                    true
                                 }
                             }
                         },
@@ -830,11 +830,7 @@ private fun DocumentGrid(
                             Checkbox(
                                 doc.key in selected,
                                 onCheckedChange = { onLongClick(doc) },
-                                modifier =
-                                    Modifier.semantics {
-                                        contentDescription =
-                                            resources.getString(R.string.doc_select_name, doc.name)
-                                    },
+                                modifier = Modifier.clearAndSetSemantics {},
                             )
                         Text(
                             doc.name,
@@ -844,7 +840,7 @@ private fun DocumentGrid(
                         )
                         var menu by remember { mutableStateOf(false) }
                         Box {
-                            IconButton(onClick = { menu = true }) {
+                            IconButton(onClick = { menu = true }, modifier = Modifier.clearAndSetSemantics {}) {
                                 Icon(
                                     painterResource(R.drawable.ic_more),
                                     resources.getString(R.string.doc_options_for, doc.name),
@@ -889,7 +885,10 @@ private fun DocumentGrid(
                             stringResource(R.string.doc_public_dc5eb),
                             style = MaterialTheme.typography.labelMedium,
                         )
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    FlowRow(
+                        modifier = Modifier.semantics { text = AnnotatedString(doc.tags.joinToString(", ")) },
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
                         doc.tags.forEach { tag ->
                             // Tags read as labels, not buttons: tonal fill, no border, never greyed out.
                             SuggestionChip(
@@ -901,6 +900,7 @@ private fun DocumentGrid(
                                         labelColor = MaterialTheme.colorScheme.onSecondaryContainer,
                                     ),
                                 border = null,
+                                modifier = Modifier.clearAndSetSemantics {},
                             )
                         }
                     }

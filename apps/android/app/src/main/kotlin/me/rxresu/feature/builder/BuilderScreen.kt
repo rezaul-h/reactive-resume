@@ -43,8 +43,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -445,6 +447,23 @@ private fun PreviewPane(
     version: Boolean,
 ) {
     var scale by rememberSaveable { mutableFloatStateOf(1f) }
+    val zoomIn = stringResource(R.string.a11y_zoom_in)
+    val zoomOut = stringResource(R.string.a11y_zoom_out)
+    val fitPage = stringResource(R.string.a11y_fit_page)
+    val zoomActions = listOf(
+        CustomAccessibilityAction(zoomIn) {
+            scale = (scale * 1.25f).coerceAtMost(4f)
+            true
+        },
+        CustomAccessibilityAction(zoomOut) {
+            scale = (scale / 1.25f).coerceAtLeast(1f)
+            true
+        },
+        CustomAccessibilityAction(fitPage) {
+            scale = 1f
+            true
+        },
+    )
     val horizontal = rememberScrollState()
     val listState = rememberLazyListState()
     // Check → Show on page: outline the finding's section or entry and scroll to its page.
@@ -577,6 +596,7 @@ private fun PreviewPane(
                                         contentScale = ContentScale.FillWidth,
                                         modifier =
                                             pageModifier
+                                                .semantics { customActions = zoomActions }
                                                 .fillMaxWidth()
                                                 .aspectRatio(bitmap.width.toFloat() / bitmap.height)
                                                 .shadow(2.dp, RoundedCornerShape(4.dp))

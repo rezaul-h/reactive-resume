@@ -135,7 +135,7 @@ internal fun OffersPage(career: CareerScope, planQuestions: (List<String>) -> Un
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (questions.isNotEmpty())
                         OutlinedButton(
                             onClick = {

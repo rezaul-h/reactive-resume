@@ -18,6 +18,7 @@ import kotlinx.coroutines.*
 import kotlinx.serialization.json.*
 import me.rxresu.R
 import me.rxresu.core.*
+import me.rxresu.ui.accessibilityLabel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -141,6 +142,7 @@ internal fun WritePicture(model: BuilderModel, data: JsonElement, locked: Boolea
                 value.coerceIn(range),
                 { set(key, JsonPrimitive(it)) },
                 valueRange = range,
+                modifier = Modifier.accessibilityLabel(label),
                 enabled = !locked && !busy,
             )
             // Widths have no schema maximum; typed values retain the complete range.

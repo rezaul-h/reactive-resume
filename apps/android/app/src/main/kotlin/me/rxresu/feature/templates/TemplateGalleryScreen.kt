@@ -3,7 +3,7 @@ package me.rxresu.feature.templates
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -149,16 +149,16 @@ private fun Preview(
                     // The first page's JPG stands in until the PDF arrives (or if it can't).
                     AsyncImage(
                         model = "${api.origin}/templates/jpg/$id.jpg",
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.builder_page_number, 1),
                         contentScale = ContentScale.FillWidth,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
             else
-                items(current.bitmaps) { page ->
+                itemsIndexed(current.bitmaps) { index, page ->
                     Image(
                         page,
-                        null,
+                        stringResource(R.string.builder_page_number, index + 1),
                         contentScale = ContentScale.FillWidth,
                         modifier = Modifier.fillMaxWidth(),
                     )
