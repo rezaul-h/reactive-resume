@@ -132,9 +132,8 @@ class DiscoverApi(private val auth: AuthRepository, val owner: Session?, val ori
     /** A public static asset (`/templates/pdf/<id>.pdf`): no credentials, so a plain client. */
     suspend fun asset(path: String, target: File): File = io {
         try {
-            OkHttpClient.Builder()
-                .followRedirects(false)
-                .build()
+            // The shared client carries X-Client like every other server request.
+            AuthRepository.defaultHttpClient()
                 .newCall(Request.Builder().url(origin + path).build())
                 .execute()
                 .use { response ->
