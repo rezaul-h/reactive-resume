@@ -7,13 +7,14 @@ struct CareerKnowledgeView: View {
   @State private var stories: [JSONValue] = []
   @State private var profile: JSONValue = .object([:])
   @State private var editor: KnowledgeInput?
-  @State private var deletion: KnowledgeInput?
+  @State private var deferred = CareerDeferredActions()
   @State private var error: String?
   @State private var loaded = false
   var body: some View {
     List {
+      CareerUndoRows(actions: deferred)
       if !loaded { ProgressView() }
-      if let error {
+      if let error = error ?? deferred.failure.map(AIErrorText.describe) {
         Text(error).foregroundStyle(.red)
         Button("Try Again") { Task { await load() } }
       }
@@ -23,7 +24,11 @@ struct CareerKnowledgeView: View {
             .foregroundStyle(
               .secondary)
         }
-        ForEach(Array(facts.enumerated()), id: \.offset) { _, fact in
+        ForEach(
+          Array(
+            facts.filter { deferred.pending["facts/" + ($0["id"]?.string ?? "")] == nil }
+              .enumerated()), id: \.offset
+        ) { _, fact in
           VStack(alignment: .leading) {
             Button {
               editor = .init(kind: "fact", value: fact)
@@ -32,6 +37,19 @@ struct CareerKnowledgeView: View {
             }
             Text(fact["category"]?.string ?? "").font(.caption).foregroundStyle(
               .secondary)
+            DisclosureGroup("Source and Revisions") {
+              Text(fact["source"]?["kind"]?.string ?? "Unknown Source")
+              Text(fact["source"]?["quote"]?.string ?? "")
+              Text(
+                fact["applicationId"]?.string == nil
+                  ? "Shared Across Applications" : "Application-specific Fact")
+              Text(fact["createdAt"]?.string ?? "").font(.caption)
+              ForEach(Array((fact["revisions"]?.array ?? []).enumerated()), id: \.offset) {
+                _, revision in
+                Text(revision["text"]?.string ?? "")
+                Text(revision["at"]?.string ?? "").font(.caption)
+              }
+            }
             HStack {
               Button(
                 fact["status"]?.string == "excluded"
@@ -56,26 +74,34 @@ struct CareerKnowledgeView: View {
             }
           }.contextMenu {
             Button("Forget", role: .destructive) {
-              deletion = .init(kind: "fact", value: fact)
+              remove("facts", value: fact)
             }
           }
         }
         Button("Add Fact", systemImage: "plus") { editor = .init(kind: "fact", value: nil) }
       }
       Section("Stories") {
-        ForEach(Array(stories.enumerated()), id: \.offset) { _, story in
+        ForEach(
+          Array(
+            stories.filter { deferred.pending["stories/" + ($0["id"]?.string ?? "")] == nil }
+              .enumerated()), id: \.offset
+        ) { _, story in
           Button {
             editor = .init(kind: "story", value: story)
           } label: {
             VStack(alignment: .leading) {
-              Text(story["title"]?.string ?? "Story")
-              Text(story["situation"]?.string ?? "").font(.caption).lineLimit(
+              Text(story["data"]?["title"]?.string ?? "Story")
+              if CareerParity.evidenceChanged(story, facts: facts) {
+                Label("Supporting Facts Changed", systemImage: "exclamationmark.triangle")
+                  .foregroundStyle(.orange)
+              }
+              Text(story["data"]?["situation"]?.string ?? "").font(.caption).lineLimit(
                 2)
             }
           }
           .contextMenu {
             Button("Delete", role: .destructive) {
-              deletion = .init(kind: "story", value: story)
+              remove("stories", value: story)
             }
           }
           NavigationLink("Practise Story Aloud") { CareerSpokenPracticeEntry(story: story) }
@@ -89,26 +115,24 @@ struct CareerKnowledgeView: View {
     }
     .task { await load() }.refreshable { await load() }
     .sheet(item: $editor) { input in KnowledgeEditor(input: input) { await load() } }
-    .confirmationDialog(
-      "Remove this career knowledge?",
-      isPresented: Binding(get: { deletion != nil }, set: { if !$0 { deletion = nil } })
-    ) {
-      Button("Delete", role: .destructive) {
-        if let input = deletion {
-          deletion = nil
-          Task {
-            do {
-              _ = try await session.aiAPI?.json(
-                "DELETE",
-                "/career/"
-                  + (input.kind == "fact" ? "facts/" : "stories/")
-                  + DocumentAPI.component(
-                    input.value?["id"]?.string ?? ""))
-              await load()
-            } catch { self.error = AIErrorText.describe(error) }
-          }
-        }
+    .onChange(of: session.accountScope) { _, _ in deferred.cancelPending() }
+  }
+  private func remove(_ collection: String, value: JSONValue) {
+    guard let api = session.aiAPI, let id = value["id"]?.string, !id.isEmpty else { return }
+    let scope = session.accountScope
+    let cache = session.careerCache
+    let key = collection + "/" + id
+    deferred.schedule(id: key, label: collection == "facts" ? "Fact Forgotten" : "Story Deleted") {
+      guard session.accountScope == scope else { return }
+      _ = try await api.json("DELETE", "/career/" + collection + "/" + DocumentAPI.component(id))
+      if collection == "facts" {
+        facts.removeAll { $0["id"]?.string == id }
+      } else {
+        stories.removeAll { $0["id"]?.string == id }
       }
+      guard session.accountScope == scope else { return }
+      try? await cache?.remove("knowledge")
+      await load()
     }
   }
   private func load() async {
@@ -122,7 +146,7 @@ struct CareerKnowledgeView: View {
     }
     defer { loaded = true }
     do {
-      async let f = api.json("GET", "/career/facts")
+      async let f = api.json("GET", "/career/facts?all=true")
       async let s = api.json("GET", "/career/stories")
       async let p = api.json("GET", "/career/profile")
       (facts, stories, profile) = try await (f.array ?? [], s.array ?? [], p)
@@ -154,6 +178,8 @@ struct KnowledgeEditor: View {
   @Environment(SessionModel.self) private var session
   @Environment(\.dismiss) private var dismiss
   @State private var data: JSONValue = .object([:])
+  @State private var supportingFacts: [JSONValue] = []
+  @State private var factsLoaded = false
   @State private var tags = ""
   @State private var roles = ""
   @State private var locations = ""
@@ -209,6 +235,41 @@ struct KnowledgeEditor: View {
           }.disabled(input.value != nil)
         }
         if input.kind == "story" { TextField("Tags (comma separated)", text: $tags) }
+        if input.kind == "story" {
+          Section("Supporting Shared Facts") {
+            if let story = input.value, CareerParity.evidenceChanged(story, facts: supportingFacts)
+            {
+              Label("Supporting Facts Changed", systemImage: "exclamationmark.triangle")
+                .foregroundStyle(.orange)
+            }
+            if !factsLoaded { Text("Facts could not be loaded. Reopen to try again.") }
+            ForEach(
+              Array(supportingFacts.filter { $0["applicationId"]?.string == nil }.enumerated()),
+              id: \.offset
+            ) { _, fact in
+              let id = fact["id"]?.string ?? ""
+              Toggle(
+                fact["text"]?.string ?? "Fact",
+                isOn: Binding(
+                  get: {
+                    CareerParity.eligibleFact(fact)
+                      && (data["factIds"]?.array ?? []).contains(.string(id))
+                  },
+                  set: { checked in
+                    var ids = data["factIds"]?.array ?? []
+                    ids.removeAll { $0 == .string(id) }
+                    if checked { ids.append(.string(id)) }
+                    data["factIds"] = .array(ids)
+                  }
+                )
+              ).disabled(!CareerParity.eligibleFact(fact))
+              if !CareerParity.eligibleFact(fact) {
+                Text("Not used in coaching, so it cannot back a story.").font(.caption)
+                  .foregroundStyle(.secondary)
+              }
+            }
+          }
+        }
         if input.kind == "profile" {
           TextField("Target Roles (comma separated)", text: $roles)
           TextField("Locations (comma separated)", text: $locations)
@@ -246,7 +307,8 @@ struct KnowledgeEditor: View {
             dismiss()
           }
         }
-        Button("Save") { Task { await save() } }.disabled(restoredConflict)
+        Button("Save") { Task { await save() } }.disabled(
+          restoredConflict || (input.kind == "story" && !factsLoaded))
       }.disabled(busy || !initialized)
         .onChange(of: formSnapshot) { _, value in
           guard initialized else { return }
@@ -273,7 +335,18 @@ struct KnowledgeEditor: View {
           guard !initialized else { return }
           draftCache = session.careerCache
           if let token = await draftCache?.beginDraft(draftKey) { draftToken = token }
-          data = input.value ?? .object([:])
+          data =
+            input.kind == "story"
+            ? input.value?["data"] ?? .object([:]) : input.value ?? .object([:])
+          if input.kind == "story" {
+            data["id"] = input.value?["id"]
+            data["applicationId"] = input.value?["applicationId"]
+            do {
+              supportingFacts =
+                try await session.aiAPI?.json("GET", "/career/facts?all=true").array ?? []
+              factsLoaded = true
+            } catch { self.error = AIErrorText.describe(error) }
+          }
           category = data["category"]?.string ?? "accomplishment"
           tags = strings("tags")
           roles = strings("targetRoles")
@@ -340,7 +413,10 @@ struct KnowledgeEditor: View {
       }
     } else if input.kind == "story" {
       body["tags"] = list(tags)
-      body["factIds"] = data["factIds"] ?? .array([])
+      let usable = Set(
+        supportingFacts.filter(CareerParity.eligibleFact).compactMap { $0["id"]?.string })
+      body["factIds"] = .array(
+        (data["factIds"]?.array ?? []).filter { usable.contains($0.string ?? "") })
       body["applicationId"] = data["applicationId"] ?? .null
       if let id = data["id"] { body["id"] = id }
     } else {

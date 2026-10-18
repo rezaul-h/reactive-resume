@@ -247,6 +247,8 @@ private struct AgentPartView: View {
           answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || model.busy
             || model.active)
       }
+    } else if CareerToolCard.handles(part) {
+      CareerToolCard(part: part, api: model.api).id(part["toolCallId"]?.string ?? "")
     } else if type.hasPrefix("tool-") || type == "dynamic-tool" {
       DisclosureGroup(type.replacingOccurrences(of: "tool-", with: "").capitalized) {
         if let output = part["output"], proposals.isEmpty { AIResultView(value: output) }
