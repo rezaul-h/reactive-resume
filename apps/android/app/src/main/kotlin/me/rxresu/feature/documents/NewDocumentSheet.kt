@@ -25,6 +25,8 @@ fun NewDocumentSheet(
     onClose: () -> Unit,
     onOpen: (CreatedDocument) -> Unit,
     onCopy: () -> Unit,
+    onTemplates: (() -> Unit)? = null,
+    onAtsChecker: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val resources = androidx.compose.ui.platform.LocalResources.current
@@ -260,6 +262,17 @@ fun NewDocumentSheet(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(stringResource(R.string.doc_copy_a_resume_for_a_job_47a50))
+                }
+                // The web's template gallery and ATS checker, outside search too.
+                onTemplates?.let { open ->
+                    TextButton(onClick = { onClose(); open() }, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.templates_title))
+                    }
+                }
+                onAtsChecker?.let { open ->
+                    TextButton(onClick = { onClose(); open() }, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.ats_checker))
+                    }
                 }
             }
             if (busy) LoadingIndicator()

@@ -353,6 +353,8 @@ private fun Shell(
                                         newRequest = newRequest,
                                         dismissRequest = dismissRequest,
                                         consumeNewRequest = { newRequest = 0 },
+                                        onTemplates = { stack.add(Templates) },
+                                        onAtsChecker = { stack.add(AtsChecker) },
                                     )
                                 } else if (entry.tab == 1) {
                                     ApplicationsScreen(
@@ -628,9 +630,10 @@ private fun Shell(
                                             DiscoverApi(model.auth, current)
                                         },
                                         back = { stack.removeAt(stack.lastIndex) },
+                                        // "Fix these in the editor" opens the builder on Check.
                                         openDocument = {
                                             stack.removeAt(stack.lastIndex)
-                                            openDocument(it)
+                                            stack.add(Builder(it.id, it.type, panel = "Check"))
                                         },
                                         startBlank = {
                                             stack.removeAt(stack.lastIndex)

@@ -99,6 +99,8 @@ fun DocumentsScreen(
     newRequest: Int = 0,
     dismissRequest: Int = 0,
     consumeNewRequest: () -> Unit = {},
+    onTemplates: (() -> Unit)? = null,
+    onAtsChecker: (() -> Unit)? = null,
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
@@ -622,6 +624,8 @@ fun DocumentsScreen(
                     editing = all.filter { it.type == "resume" }
                     sheet = "copy"
                 },
+                onTemplates = onTemplates,
+                onAtsChecker = onAtsChecker,
             )
         "filters" ->
             ModalBottomSheet(
