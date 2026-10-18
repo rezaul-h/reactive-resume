@@ -117,7 +117,8 @@ final class SessionModel {
 			await SearchThreadIndex.shared.remove(scope: scope)
 			if !keepDrafts { DraftStore.removeCache(scope: scope) }
 			await ApplicationsStore.cancelReminders(scope: scope)
-			await Task.detached { ApplicationsCache.remove(scope: scope) }.value
+			// Holds application note drafts too, so the gate's keep-drafts sign-out leaves it.
+			if !keepDrafts { await Task.detached { ApplicationsCache.remove(scope: scope) }.value }
 		}
 	}
 }
