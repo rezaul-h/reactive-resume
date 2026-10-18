@@ -233,6 +233,7 @@
     <string name="cr_notice_review_draft">Review draft</string>
     <string name="cr_notice_open_briefing">Open briefing</string>
     <string name="cr_notice_open">Open</string>
-    <string name="cr_story_practise">Practise</string>
-    <string name="cr_story_practise_needs_interview">Add an interview first</string>
+    <string name="cr_story_practise">Practise aloud</string>
+    <string name="cr_story_choose_application">Choose application</string>
+    <string name="cr_story_practise_needs_application">Add an application before practising an answer.</string>
 </resources>

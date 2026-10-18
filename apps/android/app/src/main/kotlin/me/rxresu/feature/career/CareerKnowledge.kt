@@ -399,10 +399,46 @@ private fun StoriesPage(
 ) {
     val stories =
         rememberLoaded(career.revision) { career.repo.call("GET", "/career/stories").objects() }
-    // "Practise" rehearses a story aloud in the next upcoming interview's workspace (web).
+    // "Practise aloud" picks the application to rehearse in (iOS); a story tied to one application
+    // offers only that one. Practise then opens spoken, asking about the story.
     val applications =
         rememberLoaded(career.revision) { career.repo.call("GET", "/applications").objects() }
-    val next = applications.data?.let { interviews(it).firstOrNull() }
+    var practising by remember { mutableStateOf<JsonObject?>(null) }
+    practising?.let { story ->
+        val scoped = story.str("applicationId")
+        val choices =
+            applications.data.orEmpty().filter { scoped.isEmpty() || it.str("id") == scoped }
+        AlertDialog(
+            onDismissRequest = { practising = null },
+            title = { Text(stringResource(R.string.cr_story_choose_application)) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    if (choices.isEmpty())
+                        Text(stringResource(R.string.cr_story_practise_needs_application))
+                    choices.forEach { app ->
+                        ListItem(
+                            headlineContent = { Text(app.str("company")) },
+                            supportingContent = { Text(app.str("role")) },
+                            modifier =
+                                Modifier.clickable {
+                                    practising = null
+                                    openApplication(
+                                        me.rxresu.feature.applications.ApplicationRequest(
+                                            app.str("id"),
+                                            "practise",
+                                            story.str("id"),
+                                        )
+                                    )
+                                },
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { practising = null }) { Text(stringResource(R.string.cancel)) }
+            },
+        )
+    }
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
@@ -427,30 +463,11 @@ private fun StoriesPage(
                 supportingContent = {
                     Column {
                         Text(data.str("situation"), maxLines = 2)
-                        TextButton(
-                            onClick = {
-                                next?.let {
-                                    openApplication(
-                                        me.rxresu.feature.applications.ApplicationRequest(
-                                            it.applicationId,
-                                            "practise",
-                                            story.str("id"),
-                                        )
-                                    )
-                                }
-                            },
-                            enabled = next != null,
-                        ) {
+                        TextButton(onClick = { practising = story }) {
                             Icon(painterResource(R.drawable.ic_mic), null)
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(R.string.cr_story_practise))
                         }
-                        if (applications.data != null && next == null)
-                            Text(
-                                stringResource(R.string.cr_story_practise_needs_interview),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
                     }
                 },
                 modifier = Modifier.clickable { open(story) },
