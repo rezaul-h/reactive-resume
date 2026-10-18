@@ -35,6 +35,15 @@ internal fun meetsMinimum(offer: JsonObject, minBase: JsonObject?): Boolean? {
     return if (sameTerms(offer, minBase)) base >= minimum else null
 }
 
+/** Preferred location containment, matching web offer-compare.ts. */
+internal fun matchingPlace(location: String, places: List<String>): String? {
+    val where = location.lowercase(java.util.Locale.getDefault())
+    return places.firstOrNull {
+        val wanted = it.lowercase(java.util.Locale.getDefault())
+        where.contains(wanted) || wanted.contains(where)
+    }
+}
+
 /** The newest offer, and the newest one from a different application. */
 internal fun defaultPair(offers: List<JsonObject>): List<String> {
     val first = offers.firstOrNull() ?: return emptyList()
@@ -300,6 +309,15 @@ private fun OfferCard(
                         ?.let { stringResource(R.string.cr_more_office, max) }
                 },
             )
+            val places = profile?.strings("locations").orEmpty()
+            val location = terms.str("location")
+            if (places.isNotEmpty() && location.isNotBlank()) {
+                Text(
+                    if (matchingPlace(location, places) != null) "Preferred location: $location"
+                    else "$location, not one of your preferred locations",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
             row(R.string.cr_leave, terms.str("leave"))
             row(
                 R.string.cr_learning,
