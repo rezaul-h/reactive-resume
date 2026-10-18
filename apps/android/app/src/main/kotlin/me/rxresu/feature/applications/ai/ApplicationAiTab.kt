@@ -33,6 +33,8 @@ fun ApplicationAiTab(
     owner: Session,
     openTab: (String) -> Unit,
     addInterview: () -> Unit,
+    story: String? = null,
+    clearStory: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -94,7 +96,7 @@ fun ApplicationAiTab(
                     "fit" -> FitTab(workspace)
                     "apply" -> ApplyTab(workspace, application)
                     "prepare" -> PrepareTab(workspace, application, openTab, addInterview)
-                    "practise" -> PractiseTab(workspace, application)
+                    "practise" -> PractiseTab(workspace, application, story, clearStory)
                     "debrief" -> DebriefTab(workspace, application)
                     "messages" -> MessagesTab(workspace, application)
                     "saved" -> SavedTab(workspace, application, openTab)

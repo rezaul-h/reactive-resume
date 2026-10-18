@@ -183,4 +183,8 @@
     <string name="ai_saved_open">Open in %1$s</string>
     <string name="ai_saved_delete">Delete</string>
     <string name="ai_saved_delete_title">Delete from Saved?</string>
+    <string name="ai_practise_story_question">Tell me about “%1$s”. What was your part, what did you do, and what changed?</string>
+    <string name="ai_practise_story">Practising your story: %1$s</string>
+    <string name="ai_practise_story_missing">This story is unavailable or uses facts that are switched off.</string>
+    <string name="ai_practise_another">Practise another question</string>
 </resources>

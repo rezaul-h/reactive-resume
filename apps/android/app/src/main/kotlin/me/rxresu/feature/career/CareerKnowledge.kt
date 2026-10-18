@@ -32,7 +32,11 @@ private val categories =
 
 /** Knowledge: facts, stories and preferences. */
 @Composable
-internal fun KnowledgePage(career: CareerScope, openStory: (JsonObject?) -> Unit) {
+internal fun KnowledgePage(
+    career: CareerScope,
+    openApplication: (me.rxresu.feature.applications.ApplicationRequest) -> Unit,
+    openStory: (JsonObject?) -> Unit,
+) {
     var section by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize()) {
         val sections = listOf(R.string.cr_facts, R.string.cr_stories, R.string.cr_preferences)
@@ -49,7 +53,7 @@ internal fun KnowledgePage(career: CareerScope, openStory: (JsonObject?) -> Unit
         }
         when (section) {
             0 -> FactsPage(career)
-            1 -> StoriesPage(career, openStory)
+            1 -> StoriesPage(career, openApplication, openStory)
             else -> PreferencesPage(career)
         }
     }
@@ -388,9 +392,17 @@ private fun FactRow(
 }
 
 @Composable
-private fun StoriesPage(career: CareerScope, open: (JsonObject?) -> Unit) {
+private fun StoriesPage(
+    career: CareerScope,
+    openApplication: (me.rxresu.feature.applications.ApplicationRequest) -> Unit,
+    open: (JsonObject?) -> Unit,
+) {
     val stories =
         rememberLoaded(career.revision) { career.repo.call("GET", "/career/stories").objects() }
+    // "Practise" rehearses a story aloud in the next upcoming interview's workspace (web).
+    val applications =
+        rememberLoaded(career.revision) { career.repo.call("GET", "/applications").objects() }
+    val next = applications.data?.let { interviews(it).firstOrNull() }
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
@@ -412,7 +424,35 @@ private fun StoriesPage(career: CareerScope, open: (JsonObject?) -> Unit) {
             val data = story.obj("data") ?: JsonObject(emptyMap())
             ListItem(
                 headlineContent = { Text(data.str("title")) },
-                supportingContent = { Text(data.str("situation"), maxLines = 2) },
+                supportingContent = {
+                    Column {
+                        Text(data.str("situation"), maxLines = 2)
+                        TextButton(
+                            onClick = {
+                                next?.let {
+                                    openApplication(
+                                        me.rxresu.feature.applications.ApplicationRequest(
+                                            it.applicationId,
+                                            "practise",
+                                            story.str("id"),
+                                        )
+                                    )
+                                }
+                            },
+                            enabled = next != null,
+                        ) {
+                            Icon(painterResource(R.drawable.ic_mic), null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.cr_story_practise))
+                        }
+                        if (applications.data != null && next == null)
+                            Text(
+                                stringResource(R.string.cr_story_practise_needs_interview),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                    }
+                },
                 modifier = Modifier.clickable { open(story) },
             )
         }

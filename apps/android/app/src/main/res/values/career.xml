@@ -229,4 +229,10 @@
     <string name="cr_written">Written offer</string>
     <string name="cr_you_said">You said: “%1$s” Ask before deciding.</string>
     <string name="cr_your_ai">Your AI</string>
+    <string name="cr_notice_review">Review</string>
+    <string name="cr_notice_review_draft">Review draft</string>
+    <string name="cr_notice_open_briefing">Open briefing</string>
+    <string name="cr_notice_open">Open</string>
+    <string name="cr_story_practise">Practise</string>
+    <string name="cr_story_practise_needs_interview">Add an interview first</string>
 </resources>

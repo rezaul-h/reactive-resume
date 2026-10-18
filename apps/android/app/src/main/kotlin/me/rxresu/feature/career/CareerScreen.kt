@@ -196,7 +196,10 @@ internal fun date(value: String): String =
  * from; Back returns to it.
  */
 @Composable
-fun CareerScreen(auth: AuthRepository) {
+fun CareerScreen(
+    auth: AuthRepository,
+    openApplication: (me.rxresu.feature.applications.ApplicationRequest) -> Unit = {},
+) {
     val session by auth.session.collectAsStateWithLifecycle()
     val owner = session ?: return
     val snackbar = remember { SnackbarHostState() }
@@ -245,12 +248,15 @@ fun CareerScreen(auth: AuthRepository) {
                     Box(Modifier.weight(1f)) {
                         when (place) {
                             0 ->
-                                TodayPage(career) {
+                                TodayPage(career, openApplication) {
                                     schedule = it
                                     scheduleOpen = true
                                 }
                             1 -> CoachList(career) { detail = CareerDetail.Thread(it) }
-                            2 -> KnowledgePage(career) { detail = CareerDetail.Story(it) }
+                            2 ->
+                                KnowledgePage(career, openApplication) {
+                                    detail = CareerDetail.Story(it)
+                                }
                             else ->
                                 OffersPage(career) { ids ->
                                     detail = CareerDetail.Thread(null, ids)

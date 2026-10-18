@@ -3,11 +3,13 @@ package me.rxresu.feature.career
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -26,7 +28,7 @@ import me.rxresu.R
 import me.rxresu.core.safety.ReportSource
 import me.rxresu.feature.safety.ReportAiButton
 
-private data class Interview(
+internal data class Interview(
     val id: String,
     val at: Instant,
     val kind: String,
@@ -36,7 +38,7 @@ private data class Interview(
 )
 
 /** Upcoming interviews from every open application's activity. */
-private fun interviews(
+internal fun interviews(
     applications: List<JsonObject>,
     now: Instant = Instant.now(),
 ): List<Interview> =
@@ -66,7 +68,11 @@ private suspend fun me.rxresu.core.agent.AgentRepository.list(path: String) =
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
-internal fun TodayPage(career: CareerScope, openSchedule: (JsonObject?) -> Unit) {
+internal fun TodayPage(
+    career: CareerScope,
+    openApplication: (me.rxresu.feature.applications.ApplicationRequest) -> Unit,
+    openSchedule: (JsonObject?) -> Unit,
+) {
     val repo = career.repo
     val notices = rememberLoaded(career.revision) { repo.list("/career/notifications") }
     val roles = rememberLoaded(career.revision) { repo.list("/career/opportunities") }
@@ -81,6 +87,21 @@ internal fun TodayPage(career: CareerScope, openSchedule: (JsonObject?) -> Unit)
     val hiddenMessage = stringResource(R.string.cr_role_hidden)
     val readMessage = stringResource(R.string.cr_marked_read)
     val savedTo = stringResource(R.string.cr_saved_to_applications)
+    val list = rememberLazyListState()
+    val listScope = rememberCoroutineScope()
+    // A notice's action, like the web: new roles scroll to the list; in-app links open their place.
+    fun act(row: JsonObject) {
+        if (row.obj("notice")?.str("type") == "opportunities") {
+            listScope.launch { list.animateScrollToItem(2) }
+            return
+        }
+        when (val route = noticeRoute(row.str("url"))) {
+            is NoticeRoute.Application -> openApplication(route.request)
+            is NoticeRoute.Schedule ->
+                schedules.data?.firstOrNull { it.str("id") == route.id }?.let(openSchedule)
+            null -> {}
+        }
+    }
     PullToRefreshBox(
         isRefreshing = notices.loading && notices.data != null,
         onRefresh = { career.revision++ },
@@ -88,6 +109,7 @@ internal fun TodayPage(career: CareerScope, openSchedule: (JsonObject?) -> Unit)
     ) {
         LazyColumn(
             Modifier.fillMaxSize(),
+            state = list,
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -109,7 +131,7 @@ internal fun TodayPage(career: CareerScope, openSchedule: (JsonObject?) -> Unit)
                             )
                         }
                         unread.forEach { row ->
-                            Notice(career, row, unread = true) {
+                            Notice(career, row, unread = true, act = { act(row) }) {
                                 val id = row.str("id")
                                 read += id
                                 career.withUndo(readMessage, undo = { read -= id }) {
@@ -121,7 +143,10 @@ internal fun TodayPage(career: CareerScope, openSchedule: (JsonObject?) -> Unit)
                             TextButton(onClick = { showRead = !showRead }) {
                                 Text(stringResource(R.string.cr_show_read, earlier.size))
                             }
-                        if (showRead) earlier.forEach { Notice(career, it, unread = false) {} }
+                        if (showRead)
+                            earlier.forEach { row ->
+                                Notice(career, row, unread = false, act = { act(row) }) {}
+                            }
                     }
                 }
             }
@@ -381,8 +406,15 @@ internal fun TodayPage(career: CareerScope, openSchedule: (JsonObject?) -> Unit)
 }
 
 @Composable
-private fun Notice(career: CareerScope, row: JsonObject, unread: Boolean, markRead: () -> Unit) {
+private fun Notice(
+    career: CareerScope,
+    row: JsonObject,
+    unread: Boolean,
+    act: () -> Unit,
+    markRead: () -> Unit,
+) {
     val type = row.obj("notice")?.str("type").orEmpty()
+    val actionable = type == "opportunities" || noticeRoute(row.str("url")) != null
     val label =
         stringResource(
             when (type) {
@@ -418,6 +450,19 @@ private fun Notice(career: CareerScope, row: JsonObject, unread: Boolean, markRe
                         listOf(row.str("title"), row.str("body")).joinToString("\n\n"),
                     )
                 Spacer(Modifier.weight(1f))
+                if (actionable)
+                    FilledTonalButton(onClick = act) {
+                        Text(
+                            stringResource(
+                                when (type) {
+                                    "opportunities" -> R.string.cr_notice_review
+                                    "followup" -> R.string.cr_notice_review_draft
+                                    "briefing" -> R.string.cr_notice_open_briefing
+                                    else -> R.string.cr_notice_open
+                                }
+                            )
+                        )
+                    }
                 if (unread)
                     TextButton(onClick = markRead) { Text(stringResource(R.string.cr_mark_read)) }
             }
@@ -819,5 +864,35 @@ internal fun ScheduleSheet(career: CareerScope, existing: JsonObject?, onClose: 
             },
             text = { TimeInput(picker) },
         )
+    }
+}
+
+private sealed interface NoticeRoute {
+    data class Application(val request: me.rxresu.feature.applications.ApplicationRequest) :
+        NoticeRoute
+
+    data class Schedule(val id: String) : NoticeRoute
+}
+
+/**
+ * Where a notice's in-app link leads (`/dashboard/applications/{id}[/{tab}]`,
+ * `/dashboard/career?schedule={id}`). Only in-app paths act, like the web.
+ */
+private fun noticeRoute(url: String): NoticeRoute? {
+    if (!url.startsWith("/") || url.startsWith("//")) return null
+    val uri = runCatching { java.net.URI(url) }.getOrNull() ?: return null
+    val parts = uri.path.orEmpty().trim('/').split('/').map { java.net.URLDecoder.decode(it, "UTF-8") }
+    return when {
+        parts.size in 3..4 && parts[0] == "dashboard" && parts[1] == "applications" ->
+            NoticeRoute.Application(
+                me.rxresu.feature.applications.ApplicationRequest(parts[2], parts.getOrNull(3))
+            )
+        parts == listOf("dashboard", "career") ->
+            uri.query
+                ?.split('&')
+                ?.firstOrNull { it.startsWith("schedule=") }
+                ?.removePrefix("schedule=")
+                ?.let { NoticeRoute.Schedule(java.net.URLDecoder.decode(it, "UTF-8")) }
+        else -> null
     }
 }

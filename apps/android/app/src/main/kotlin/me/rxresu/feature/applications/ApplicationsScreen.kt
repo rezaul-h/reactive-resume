@@ -43,7 +43,7 @@ fun ApplicationsScreen(
     auth: AuthRepository,
     cache: DocumentCache,
     openDocument: (CreatedDocument) -> Unit,
-    openRequest: String? = null,
+    openRequest: ApplicationRequest? = null,
     consumeOpenRequest: () -> Unit = {},
 ) {
     val session by auth.session.collectAsStateWithLifecycle()
@@ -73,19 +73,33 @@ fun ApplicationsScreen(
                 model.message(null)
             }
         }
+        // A tab (and story to practise) asked for from search or Career, applied on next open.
+        var landing by remember { mutableStateOf<ApplicationRequest?>(null) }
+        var createRequest by remember { mutableIntStateOf(0) }
         val open: (Application) -> Unit = { application ->
             selectedId = application.id
             if (!expanded) stack.add(ApplicationPage(application.id))
         }
-        // Global search opens an application by id once the cached rows are in.
+        // Search and Career open an application once the cached rows are in, or the New form.
         LaunchedEffect(openRequest, state.rows) {
+            val request = openRequest ?: return@LaunchedEffect
+            if (request.id == null) {
+                consumeOpenRequest()
+                while (stack.size > 1) stack.removeAt(stack.lastIndex)
+                createRequest++
+                return@LaunchedEffect
+            }
             state.rows
-                .find { it.id == openRequest }
+                .find { it.id == request.id }
                 ?.let {
                     consumeOpenRequest()
+                    landing = request
                     while (stack.size > 1) stack.removeAt(stack.lastIndex)
                     open(it)
                 }
+        }
+        val landingFor: (Application) -> ApplicationRequest? = { app ->
+            landing?.takeIf { it.id == app.id }
         }
         Scaffold(
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -113,7 +127,9 @@ fun ApplicationsScreen(
                                                     ),
                                             ),
                                         listPane = {
-                                            AnimatedPane { ApplicationsList(model, open, expanded) }
+                                            AnimatedPane {
+                                                ApplicationsList(model, open, expanded, createRequest)
+                                            }
                                         },
                                         detailPane = {
                                             AnimatedPane {
@@ -122,11 +138,13 @@ fun ApplicationsScreen(
                                                     selected,
                                                     { selectedId = null },
                                                     openDocument,
+                                                    landingFor(selected),
+                                                    { landing = null },
                                                 )
                                             }
                                         },
                                     )
-                                } else ApplicationsList(model, open, expanded)
+                                } else ApplicationsList(model, open, expanded, createRequest)
                             }
                             entry<ApplicationPage> { entry ->
                                 state.rows
@@ -137,6 +155,8 @@ fun ApplicationsScreen(
                                             it,
                                             { stack.removeAt(stack.lastIndex) },
                                             openDocument,
+                                            landingFor(it),
+                                            { landing = null },
                                         )
                                     }
                                     ?: Column(Modifier.padding(24.dp)) {
@@ -159,6 +179,7 @@ private fun ApplicationsList(
     model: ApplicationsModel,
     open: (Application) -> Unit,
     expanded: Boolean,
+    createRequest: Int = 0,
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -172,6 +193,7 @@ private fun ApplicationsList(
     var boardStage by rememberSaveable { mutableStateOf("saved") }
     var filters by remember { mutableStateOf(false) }
     var creating by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(createRequest) { if (createRequest > 0) creating = true }
     var importing by remember { mutableStateOf(false) }
     var exporting by remember { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf(emptyList<String>()) }

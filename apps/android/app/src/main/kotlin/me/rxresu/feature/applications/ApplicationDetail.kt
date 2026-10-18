@@ -31,11 +31,24 @@ internal fun ApplicationDetail(
     application: Application,
     back: () -> Unit,
     openDocument: (CreatedDocument) -> Unit,
+    landing: ApplicationRequest? = null,
+    consumeLanding: () -> Unit = {},
 ) {
     val state by model.state.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var tab by rememberSaveable(application.id) { mutableIntStateOf(0) }
+    var story by rememberSaveable(application.id) { mutableStateOf<String?>(null) }
+    LaunchedEffect(landing) {
+        val request = landing ?: return@LaunchedEffect
+        request.tab?.let { name ->
+            me.rxresu.feature.applications.ai.AI_TABS.indexOf(name).takeIf { it >= 0 }?.let {
+                tab = 5 + it
+            }
+        }
+        story = request.story
+        consumeLanding()
+    }
     var editing by rememberSaveable(application.id) { mutableStateOf(false) }
     var timelineEditor by remember { mutableStateOf(false) }
     var interviewEditor by remember { mutableStateOf(false) }
@@ -551,6 +564,8 @@ internal fun ApplicationDetail(
                                 me.rxresu.feature.applications.ai.AI_TABS[tab - 5],
                                 application,
                                 model.repository.owner,
+                                story = story,
+                                clearStory = { story = null },
                                 openTab = { name ->
                                     tab =
                                         5 + me.rxresu.feature.applications.ai.AI_TABS.indexOf(name)

@@ -85,8 +85,42 @@ private sealed interface Step {
 
 private fun clock(seconds: Int) = "%d:%02d".format(seconds / 60, seconds % 60)
 
+/**
+ * The answer being worked on, per application, interview and story: kept while the app runs (web
+ * `useSessionDraft`), so leaving the tab or the application doesn't lose it.
+ */
+private class PractiseDraft(
+    var index: Int = 0,
+    var mode: String? = null,
+    var answer: String = "",
+    var spoken: Spoken? = null,
+)
+
+private val practiseDrafts = mutableMapOf<String, PractiseDraft>()
+
 @Composable
-internal fun PractiseTab(workspace: AiWorkspace, application: Application) {
+internal fun PractiseTab(
+    workspace: AiWorkspace,
+    application: Application,
+    story: String? = null,
+    clearStory: () -> Unit = {},
+) {
+    // Practise a story from Knowledge: one question about it (web `?story=`).
+    val selectedStory = story?.let { id -> workspace.stories.firstOrNull { it.text("id") == id } }
+    if (story != null && selectedStory == null) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.ai_practise_story_missing))
+            FilledTonalButton(onClick = clearStory) {
+                Text(stringResource(R.string.ai_practise_another))
+            }
+        }
+        return
+    }
+    key(story) { PractiseSession(workspace, application, selectedStory) }
+}
+
+@Composable
+private fun PractiseSession(workspace: AiWorkspace, application: Application, story: JsonObject?) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val api = remember(workspace.repo) { VoiceApi(workspace.repo) }
@@ -104,16 +138,39 @@ internal fun PractiseTab(workspace: AiWorkspace, application: Application) {
             stringResource(R.string.ai_practise_default_2),
             stringResource(R.string.ai_practise_default_3, application.company),
         )
+    val storyTitle = story?.data()?.text("title")
+    val storyQuestion = storyTitle?.let { stringResource(R.string.ai_practise_story_question, it) }
     val questions =
-        (briefing?.texts("practiceQuestions").orEmpty().map { it to "simulated" } +
-                recalled.map { it to "recalled" })
-            .ifEmpty { defaults.map { it to "simulated" } }
-    var index by remember { mutableIntStateOf(0) }
+        if (storyQuestion != null) listOf(storyQuestion to "simulated")
+        else
+            (briefing?.texts("practiceQuestions").orEmpty().map { it to "simulated" } +
+                    recalled.map { it to "recalled" })
+                .ifEmpty { defaults.map { it to "simulated" } }
+    val interviewId = upcoming(application)?.text("id")
+    val draft =
+        practiseDrafts.getOrPut(
+            "${application.id}:${interviewId ?: "none"}:${story?.text("id") ?: "general"}"
+        ) {
+            PractiseDraft()
+        }
+    var index by remember { mutableIntStateOf(draft.index) }
     val (question, origin) = questions[index.coerceIn(0, questions.lastIndex)]
-    var mode by remember { mutableStateOf(if (workspace.speakNext) "spoken" else "typed") }
+    var mode by remember {
+        mutableStateOf(
+            if (workspace.speakNext || story != null) "spoken" else draft.mode ?: "typed"
+        )
+    }
     LaunchedEffect(Unit) { workspace.speakNext = false }
-    var answer by remember(question) { mutableStateOf("") }
-    var spoken by remember(question) { mutableStateOf<Spoken?>(null) }
+    var answer by remember(question) { mutableStateOf(if (draft.index == index) draft.answer else "") }
+    var spoken by remember(question) {
+        mutableStateOf(if (draft.index == index) draft.spoken else null)
+    }
+    SideEffect {
+        draft.index = index
+        draft.mode = mode
+        draft.answer = answer
+        draft.spoken = spoken
+    }
     var feedback by remember(question) { mutableStateOf<Pair<String, JsonObject>?>(null) }
     var step by remember { mutableStateOf<Step>(Step.Idle) }
     var audio by remember { mutableStateOf<AudioClip?>(null) }
@@ -291,6 +348,7 @@ internal fun PractiseTab(workspace: AiWorkspace, application: Application) {
     DisposableEffect(Unit) { onDispose { recorder?.cancel() } }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        storyTitle?.let { Muted(stringResource(R.string.ai_practise_story, it)) }
         ElevatedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Muted(
@@ -462,10 +520,8 @@ internal fun PractiseTab(workspace: AiWorkspace, application: Application) {
             workspace.run(
                 buildJsonObject {
                     put("task", "practice")
-                    put(
-                        "interviewId",
-                        upcoming(application)?.text("id")?.let(::JsonPrimitive) ?: JsonNull,
-                    )
+                    put("interviewId", interviewId?.let(::JsonPrimitive) ?: JsonNull)
+                    story?.text("id")?.let { put("storyId", it) }
                     put("question", question.take(500))
                     put("origin", origin)
                     put("mode", if (spoken != null) "spoken" else "typed")

@@ -5,6 +5,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import me.rxresu.core.ApiError
 import me.rxresu.core.applications.*
 
+/**
+ * Opens Applications from elsewhere (search, Career): an application on a tab ("practise", …),
+ * optionally rehearsing a Knowledge story; or, with no id, the New application form.
+ */
+data class ApplicationRequest(val id: String?, val tab: String? = null, val story: String? = null)
+
 internal data class ApplicationsState(
     val rows: List<Application> = emptyList(),
     val loading: Boolean = true,
