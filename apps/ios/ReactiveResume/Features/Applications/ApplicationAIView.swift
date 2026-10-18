@@ -136,7 +136,12 @@ struct ApplicationAIView: View {
       if let result {
         Section("Latest Result") {
           AIResultView(value: result)
-          if let item = result["item"] { workActions(item) }
+          if let item = result["item"] {
+            workActions(item)
+            if let reply = item["data"]?["reply"]?.string {
+              ApplicationReplyEditor(reply: reply).id(item["id"]?.string ?? "latest")
+            }
+          }
           if tab == "Apply", let generated = result["answer"]?["text"]?.string {
             Button("Use Suggested Answer") {
               answer = generated
@@ -196,12 +201,15 @@ struct ApplicationAIView: View {
     let title =
       item["title"]?.string ?? data["title"]?.string ?? data["kind"]?.string?.capitalized
       ?? "Saved Work"
-    let share = data["reply"]?.string ?? report(data)
     return DisclosureGroup(title) {
       AIResultView(value: data)
       workActions(item)
       if data["kind"]?.string == "reply", data["applied"] == .null { replyChanges(item) }
-      ShareLink(item: share) { Label("Copy or Share", systemImage: "square.and.arrow.up") }
+      if let reply = data["reply"]?.string {
+        ApplicationReplyEditor(reply: reply).id(item["id"]?.string ?? "")
+      } else {
+        ShareLink(item: report(data)) { Label("Copy or Share", systemImage: "square.and.arrow.up") }
+      }
       AIReportButton(source: "career", content: report(data))
       Button("Delete Saved Item", role: .destructive) { deletion = item }
     }
@@ -581,5 +589,19 @@ private struct ApplicationAIWorkActions: View {
       }
     default: EmptyView()
     }
+  }
+}
+
+/// Local review draft. Sharing never sends a reply or applies proposed application changes.
+private struct ApplicationReplyEditor: View {
+  let reply: String
+  @State private var draft: String?
+  var body: some View {
+    TextField("Review Proposed Reply", text: Binding(
+      get: { draft ?? reply }, set: { draft = $0 }), axis: .vertical).lineLimit(5...16)
+    Text("Edit before copying or sharing. Send it yourself after reviewing every detail.")
+      .font(.caption).foregroundStyle(.secondary)
+    ShareLink(item: draft ?? reply) { Label("Copy or Share Reviewed Reply", systemImage: "square.and.arrow.up") }
+      .disabled((draft ?? reply).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
   }
 }
