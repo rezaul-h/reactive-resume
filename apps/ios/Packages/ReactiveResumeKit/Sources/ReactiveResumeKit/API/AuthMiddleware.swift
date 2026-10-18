@@ -5,6 +5,8 @@ import OpenAPIURLSession
 
 /// How API requests prove who is calling.
 public enum APICredential: Sendable {
+	/// Public reading sends no account credential.
+	case anonymous
 	/// The OAuth session: bearer token, one shared refresh on 401, then `APIError.sessionExpired`.
 	case session(AuthSession)
 	#if DEBUG
@@ -56,6 +58,8 @@ struct AuthMiddleware: ClientMiddleware {
 
 		let attempt: Attempt
 		switch credential {
+		case .anonymous:
+			attempt = try await send(request)
 		case let .session(auth):
 			attempt = try await auth.authorized { token in
 				var authorized = request
@@ -72,6 +76,9 @@ struct AuthMiddleware: ClientMiddleware {
 		}
 
 		guard let errorBody = attempt.errorBody else { return (attempt.response, attempt.body) }
+		if case .anonymous = credential {
+			throw APIError.response(status: attempt.response.status.code, body: errorBody)
+		}
 		if AuthSession.rejectsToken(status: attempt.response.status.code, body: errorBody) { throw APIError.sessionExpired }
 		throw APIError.response(status: attempt.response.status.code, body: errorBody)
 	}

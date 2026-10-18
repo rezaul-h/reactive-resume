@@ -40,6 +40,7 @@ extension EnvironmentValues {
 /// A tab's `NavigationStack` with its typed path and every `Route` destination.
 private struct TabStack<Root: View>: View {
 	@Environment(\.zoomNamespace) private var zoom
+	@Environment(SessionModel.self) private var session
 	@Namespace private var fallbackZoom
 	@Binding var path: [Route]
 	@ViewBuilder var root: Root
@@ -48,7 +49,16 @@ private struct TabStack<Root: View>: View {
 		NavigationStack(path: $path) {
 			root.navigationDestination(for: Route.self) { route in
 				switch route {
-				case let .publicResume(username, slug): PublicResumeView(username: username, slug: slug)
+				case let .publicResume(origin, username, slug): PublicResumeView(username: username, slug: slug, origin: origin)
+				case .atsChecker: ATSCheckerView()
+				case .templates: StandaloneTemplateGallery()
+				case let .application(id): if let store = session.applications { ApplicationDetailView(store: store, id: id) }
+				case let .agentThread(id): SearchThreadDestination(id: id)
+				case .aiProviders: AIProvidersView(context: SettingsContext())
+				case .apiKeys: APIKeysView(context: SettingsContext())
+				case .accountData: AccountDataView(context: SettingsContext())
+				case .webAccess: WebAccessView(context: SettingsContext())
+				case .connectedApps: DeveloperSettingsView()
 				case let .document(kind, id, name):
 					BuilderView(kind: kind, id: id, name: name)
 						.navigationTransition(.zoom(sourceID: "\(kind.rawValue):\(id)", in: zoom ?? fallbackZoom))

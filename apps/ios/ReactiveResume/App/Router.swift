@@ -8,7 +8,11 @@ enum AppTab: Hashable {
 
 /// Screens pushed onto a tab's `NavigationStack`.
 enum Route: Hashable {
-	case publicResume(username: String, slug: String)
+	case publicResume(origin: String, username: String, slug: String)
+	case atsChecker, templates
+	case application(id: String)
+	case agentThread(id: String)
+	case aiProviders, apiKeys, accountData, webAccess, connectedApps
 	/// The builder for a resume or letter; `name` shows while it loads.
 	case document(kind: DocumentSummary.Kind, id: String, name: String)
 	case trash
@@ -26,16 +30,27 @@ final class Router {
 	var career: [Route] = []
 	var settings: [Route] = []
 	var search: [Route] = []
-	/// A link that arrived while signed out; opened once the shell appears.
-	var pending: DeepLink?
+	var publicPresentation: PublicLink?
+	var pendingPublicLink: PublicLink?
+	var searchPresented = false
+
+	struct PublicLink: Identifiable {
+		let id = UUID()
+		let origin: String
+		let username: String
+		let slug: String
+	}
 
 	func open(_ url: URL, server: String, signedIn: Bool) {
 		guard let link = DeepLink.parse(url, currentServer: server) else { return }
-		guard signedIn else {
-			if link != .authCallback { pending = link }
+		if case let .publicResume(username, slug) = link {
+			let origin = url.scheme == "https" ? (ServerConfig.origin(from: url.absoluteString) ?? server) : server
+			if signedIn {
+				tab = .documents
+				documents.append(.publicResume(origin: origin, username: username, slug: slug))
+			} else { publicPresentation = PublicLink(origin: origin, username: username, slug: slug) }
 			return
 		}
-		route(link)
 	}
 
 	/// Opens a document from `tab`'s stack (Documents, or Search).
@@ -45,19 +60,10 @@ final class Router {
 	}
 
 	func openPending() {
-		guard let link = pending else { return }
-		pending = nil
-		route(link)
-	}
-
-	private func route(_ link: DeepLink) {
-		switch link {
-		case .authCallback:
-			// `ASWebAuthenticationSession` already consumed it.
-			break
-		case let .publicResume(username, slug):
+		if let link = pendingPublicLink {
+			pendingPublicLink = nil
 			tab = .documents
-			documents.append(.publicResume(username: username, slug: slug))
+			documents.append(.publicResume(origin: link.origin, username: link.username, slug: link.slug))
 		}
 	}
 }

@@ -99,6 +99,7 @@ final class SessionModel {
 		await auth.signOut(localOnly: keepDrafts)
 		if let scope {
 			DocumentLibrary.removeCache(scope: scope)
+			await SearchThreadIndex.shared.remove(scope: scope)
 			if !keepDrafts { DraftStore.removeCache(scope: scope) }
 			await ApplicationsStore.cancelReminders(scope: scope)
 			await Task.detached { ApplicationsCache.remove(scope: scope) }.value

@@ -53,7 +53,8 @@ struct AppCommands: Commands {
 				Button("Career") { router.tab = .career }.keyboardShortcut("3")
 				Button("Settings") { router.tab = .settings }.keyboardShortcut("4")
 				Divider()
-				Button("Search") { router.tab = .search }.keyboardShortcut("f")
+				Button("Search") { router.tab = .search; router.searchPresented = true }.keyboardShortcut("f")
+				Button("Command Palette") { router.tab = .search; router.searchPresented = true }.keyboardShortcut("k")
 			}
 			.disabled(!signedIn)
 		}
@@ -65,6 +66,7 @@ struct RootView: View {
 	@Environment(Router.self) private var router
 
 	var body: some View {
+		@Bindable var router = router
 		Group {
 			switch session.state {
 			case .loading:
@@ -76,6 +78,12 @@ struct RootView: View {
 			}
 		}
 		.animation(.smooth, value: session.state.isSignedIn)
+		.sheet(item: $router.publicPresentation) { link in
+			NavigationStack {
+				PublicResumeView(username: link.username, slug: link.slug, origin: link.origin)
+					.toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { router.publicPresentation = nil } } }
+			}
+		}
 		.onOpenURL(perform: open)
 		.onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
 			if let url = activity.webpageURL { open(url) }
