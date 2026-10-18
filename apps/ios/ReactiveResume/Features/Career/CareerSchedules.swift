@@ -18,9 +18,38 @@ struct CareerScheduleSheet: View {
   @State private var repeatDays = 0
   @State private var enabled = true
   @State private var email = false
+  @State private var restoredConflict = false
+  @State private var initialized = false
+  @State private var draftCache: CareerCache?
+  @State private var draftToken = UUID()
+  @State private var persistenceError: String?
   @State private var busy = false
   @State private var deleting = false
   @State private var error: String?
+  private var draftKey: String { "form.schedule." + (existing?["id"]?.string ?? "new") }
+  private var formSnapshot: JSONValue {
+    .object([
+      "baseline": existing ?? .null,
+      "kind": .string(kind), "query": .string(query), "applicationId": .string(applicationID),
+      "interviewId": .string(interviewID), "aiProviderId": .string(providerID),
+      "lead": .string(lead),
+      "nextRunAt": .string(at.ISO8601Format()), "timezone": .string(zone),
+      "intervalDays": .number(Double(repeatDays)), "enabled": .bool(enabled), "email": .bool(email),
+    ])
+  }
+  private func restore(_ value: JSONValue) {
+    kind = value["kind"]?.string ?? kind
+    query = value["query"]?.string ?? ""
+    applicationID = value["applicationId"]?.string ?? ""
+    interviewID = value["interviewId"]?.string ?? ""
+    providerID = value["aiProviderId"]?.string ?? ""
+    lead = value["lead"]?.string ?? "24h"
+    at = ApplicationDates.parse(value["nextRunAt"]?.string ?? "") ?? at
+    zone = value["timezone"]?.string ?? zone
+    repeatDays = Int(value["intervalDays"]?.number ?? 0)
+    enabled = value["enabled"]?.bool ?? true
+    email = value["email"]?.bool ?? false
+  }
   private var applications: [ApplicationRecord] {
     session.applications?.applications.filter { $0.stage != .closed } ?? []
   }
@@ -45,7 +74,9 @@ struct CareerScheduleSheet: View {
         if kind == "prepare" {
           Picker("Interview", selection: $interviewID) {
             Text("Choose Interview").tag("")
-            ForEach(interviews) { Text($0.title + " · " + $0.at.formatted()).tag($0.id) }
+            ForEach(interviews) {
+              Text($0.title + " · " + $0.at.formatted()).tag($0.id)
+            }
           }
           Picker("Lead Time", selection: $lead) {
             Text("24 Hours Before").tag("24h")
@@ -60,7 +91,8 @@ struct CareerScheduleSheet: View {
         }
         if kind == "discovery" {
           Stepper(
-            repeatDays == 0 ? "Once" : "Every \(repeatDays) Days", value: $repeatDays, in: 0...30)
+            repeatDays == 0 ? "Once" : "Every \(repeatDays) Days",
+            value: $repeatDays, in: 0...30)
         }
         Picker("AI Provider", selection: $providerID) {
           Text("Server Default").tag("")
@@ -75,12 +107,39 @@ struct CareerScheduleSheet: View {
           "Schedules run on your server and can share data repeatedly while enabled. This does not enable push notifications or device reminders."
         ).font(.footnote).foregroundStyle(.secondary)
         if let error { Text(error).foregroundStyle(.red) }
-        Button("Save Schedule") { Task { await save() } }.disabled(
+        if restoredConflict {
+          Text(
+            "This item changed on the server since this draft was started. Review your local values before replacing it, or discard the draft and reopen."
+          ).foregroundStyle(.orange)
+          Button("Keep Local Draft") { restoredConflict = false }
+        }
+        if let persistenceError { Text(verbatim: persistenceError).foregroundStyle(.red) }
+        Text("Unsent changes stay on this device until saved or discarded.").font(.footnote)
+          .foregroundStyle(.secondary)
+        Button("Discard Draft", role: .destructive) {
+          Task {
+            try? await draftCache?.discardDraft(draftKey, token: draftToken)
+            dismiss()
+          }
+        }
+        Button("Save Schedule") { Task { await save() } }.disabled(restoredConflict).disabled(
           kind == "discovery"
             ? query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             : applicationID.isEmpty || kind == "prepare" && interviewID.isEmpty)
         if existing != nil { Button("Delete Schedule", role: .destructive) { deleting = true } }
-      }.disabled(busy)
+      }.disabled(busy || !initialized)
+        .onChange(of: formSnapshot) { _, value in
+          guard initialized else { return }
+          Task {
+            do {
+              try await draftCache?.writeDraft(
+                value, key: draftKey, token: draftToken)
+            } catch {
+              persistenceError = String(
+                localized: "Changes could not be saved on this device.")
+            }
+          }
+        }
         .navigationTitle("Schedule")
         .toolbar {
           ToolbarItem(placement: .cancellationAction) {
@@ -91,24 +150,22 @@ struct CareerScheduleSheet: View {
           Button("Delete", role: .destructive) { Task { await remove() } }
         }
         .task {
-          await session.applications?.start()
-          if let existing {
-            kind = existing["kind"]?.string ?? kind
-            query = existing["query"]?.string ?? ""
-            applicationID = existing["applicationId"]?.string ?? ""
-            interviewID = existing["interviewId"]?.string ?? ""
-            lead = existing["lead"]?.string ?? "24h"
-            providerID = existing["aiProviderId"]?.string ?? ""
-            enabled = existing["enabled"]?.bool ?? true
-            email = existing["email"]?.bool ?? false
-            repeatDays = Int(existing["intervalDays"]?.number ?? 0)
-            zone = existing["timezone"]?.string ?? zone
-            at = ApplicationDates.parse(existing["nextRunAt"]?.string ?? "") ?? at
+          guard !initialized else { return }
+          draftCache = session.careerCache
+          if let token = await draftCache?.beginDraft(draftKey) { draftToken = token }
+          if let existing { restore(existing) }
+          if let local = await draftCache?.read(draftKey) {
+            restoredConflict = local["baseline"] != (existing ?? .null)
+            restore(local)
           }
+          initialized = true
+          await session.applications?.start()
           do {
             providers =
-              try await session.aiAPI?.json("GET", "/ai-providers").array?.filter {
-                $0["enabled"]?.bool == true && $0["testStatus"]?.string == "success"
+              try await session.aiAPI?.json("GET", "/ai-providers").array?
+              .filter {
+                $0["enabled"]?.bool == true
+                  && $0["testStatus"]?.string == "success"
               } ?? []
           } catch { self.error = AIErrorText.describe(error) }
         }
@@ -131,6 +188,8 @@ struct CareerScheduleSheet: View {
     if let id = existing?["id"] { body["id"] = id }
     do {
       _ = try await session.aiAPI?.json("POST", "/career/schedules", body: body)
+      initialized = false
+      try? await draftCache?.discardDraft(draftKey, token: draftToken)
       await reload()
       dismiss()
     } catch { self.error = AIErrorText.describe(error) }
@@ -141,6 +200,8 @@ struct CareerScheduleSheet: View {
     do {
       _ = try await session.aiAPI?.json(
         "DELETE", "/career/schedules/" + DocumentAPI.component(existing?["id"]?.string ?? ""))
+      initialized = false
+      try? await draftCache?.discardDraft(draftKey, token: draftToken)
       await reload()
       dismiss()
     } catch { self.error = AIErrorText.describe(error) }

@@ -11,6 +11,7 @@ final class SessionModel {
 	/// The signed-in account's documents; nil while signed out.
 	private(set) var library: DocumentLibrary?
 	private(set) var applications: ApplicationsStore?
+	private(set) var careerCache: CareerCache?
 	/// The signed-in account's drafts, on-device rendering and thumbnails; nil while signed out.
 	private(set) var drafts: DraftStore?
 	/// The server the sign-in screen targets. Becomes current only when a sign-in succeeds.
@@ -24,12 +25,16 @@ final class SessionModel {
 		#if DEBUG
 			if ProcessInfo.processInfo.arguments.contains("-demo-account") {
 				state = .signedIn(Account(server: ServerConfig.defaultOrigin, userID: "demo"))
-				user = UserInfo(sub: "demo", name: "Alex Morgan", email: "alex.morgan@example.com", picture: nil)
+				user = UserInfo(
+					sub: "demo", name: "Alex Morgan", email: "alex.morgan@example.com", picture: nil
+				)
 				return
 			}
 			// Local testing: a server URL and API key, because the OAuth callback cannot reach a local http server.
 			let environment = ProcessInfo.processInfo.environment
-			if let server = environment["RR_DEBUG_SERVER"].flatMap(ServerConfig.origin(from:)), let key = environment["RR_DEBUG_API_KEY"] {
+			if let server = environment["RR_DEBUG_SERVER"].flatMap(ServerConfig.origin(from:)),
+				let key = environment["RR_DEBUG_API_KEY"]
+			{
 				// Scoped by a key prefix, so two test keys never share a cache.
 				let account = Account(server: server, userID: "api-key-\(key.prefix(8))")
 				state = .signedIn(account)
@@ -46,11 +51,13 @@ final class SessionModel {
 		for await next in auth.states {
 			state = next
 			if let server = next.server { targetServer = server }
-			if case let .signedIn(account) = next {
+			if case .signedIn(let account) = next {
 				openLibrary(account, credential: .session(auth))
 				await loadUser()
 			} else {
 				await applications?.deactivate()
+				try? await careerCache?.deactivate()
+				careerCache = nil
 				AIConsent.shared.connect(scope: nil)
 				user = nil
 				library = nil
@@ -65,8 +72,11 @@ final class SessionModel {
 		guard libraryScope != account.scope else { return }
 		libraryScope = account.scope
 		AIConsent.shared.connect(scope: account.scope)
-		library = try? DocumentLibrary(origin: account.server, scope: account.scope, credential: credential)
-		applications = try? ApplicationsStore(origin: account.server, scope: account.scope, credential: credential)
+		careerCache = CareerCache(scope: account.scope)
+		library = try? DocumentLibrary(
+			origin: account.server, scope: account.scope, credential: credential)
+		applications = try? ApplicationsStore(
+			origin: account.server, scope: account.scope, credential: credential)
 		drafts = DraftStore(origin: account.server, scope: account.scope, credential: credential)
 		Task { await library?.start() }
 	}
@@ -89,9 +99,11 @@ final class SessionModel {
 	func signOut(keepDrafts: Bool = false) async {
 		AIConsent.shared.connect(scope: nil)
 		let scope = libraryScope
+		try? await careerCache?.deactivate(remove: !keepDrafts)
+		careerCache = nil
 		await applications?.deactivate()
 		#if DEBUG
-			if case let .signedIn(account) = state, account.userID.hasPrefix("api-key-") {
+			if case .signedIn(let account) = state, account.userID.hasPrefix("api-key-") {
 				state = .signedOut(server: account.server)
 				library = nil
 				applications = nil

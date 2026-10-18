@@ -19,8 +19,9 @@ struct CareerKnowledgeView: View {
       }
       Section("Facts") {
         if facts.isEmpty {
-          Text("Save accomplishments, experience and skills for your coach.").foregroundStyle(
-            .secondary)
+          Text("Save accomplishments, experience and skills for your coach.")
+            .foregroundStyle(
+              .secondary)
         }
         ForEach(Array(facts.enumerated()), id: \.offset) { _, fact in
           VStack(alignment: .leading) {
@@ -29,23 +30,34 @@ struct CareerKnowledgeView: View {
             } label: {
               Text(fact["text"]?.string ?? "Fact")
             }
-            Text(fact["category"]?.string ?? "").font(.caption).foregroundStyle(.secondary)
+            Text(fact["category"]?.string ?? "").font(.caption).foregroundStyle(
+              .secondary)
             HStack {
-              Button(fact["status"]?.string == "excluded" ? "Include" : "Exclude") {
+              Button(
+                fact["status"]?.string == "excluded"
+                  ? "Include" : "Exclude"
+              ) {
                 patchFact(
                   fact,
                   body: .object([
-                    "status": .string(fact["status"]?.string == "excluded" ? "active" : "excluded")
+                    "status": .string(
+                      fact["status"]?.string
+                        == "excluded"
+                        ? "active" : "excluded")
                   ]))
               }
               if fact["applicationId"]?.string != nil {
                 Button("Share Across Applications") {
-                  patchFact(fact, body: .object(["share": .bool(true)]))
+                  patchFact(
+                    fact,
+                    body: .object(["share": .bool(true)]))
                 }
               }
             }
           }.contextMenu {
-            Button("Forget", role: .destructive) { deletion = .init(kind: "fact", value: fact) }
+            Button("Forget", role: .destructive) {
+              deletion = .init(kind: "fact", value: fact)
+            }
           }
         }
         Button("Add Fact", systemImage: "plus") { editor = .init(kind: "fact", value: nil) }
@@ -57,11 +69,14 @@ struct CareerKnowledgeView: View {
           } label: {
             VStack(alignment: .leading) {
               Text(story["title"]?.string ?? "Story")
-              Text(story["situation"]?.string ?? "").font(.caption).lineLimit(2)
+              Text(story["situation"]?.string ?? "").font(.caption).lineLimit(
+                2)
             }
           }
           .contextMenu {
-            Button("Delete", role: .destructive) { deletion = .init(kind: "story", value: story) }
+            Button("Delete", role: .destructive) {
+              deletion = .init(kind: "story", value: story)
+            }
           }
           NavigationLink("Practise Story Aloud") { CareerSpokenPracticeEntry(story: story) }
         }
@@ -85,8 +100,10 @@ struct CareerKnowledgeView: View {
             do {
               _ = try await session.aiAPI?.json(
                 "DELETE",
-                "/career/" + (input.kind == "fact" ? "facts/" : "stories/")
-                  + DocumentAPI.component(input.value?["id"]?.string ?? ""))
+                "/career/"
+                  + (input.kind == "fact" ? "facts/" : "stories/")
+                  + DocumentAPI.component(
+                    input.value?["id"]?.string ?? ""))
               await load()
             } catch { self.error = AIErrorText.describe(error) }
           }
@@ -96,12 +113,22 @@ struct CareerKnowledgeView: View {
   }
   private func load() async {
     guard let api = session.aiAPI else { return }
+    let cache = session.careerCache
+    if !loaded, let snapshot = await cache?.read("knowledge") {
+      facts = snapshot["facts"]?.array ?? []
+      stories = snapshot["stories"]?.array ?? []
+      profile = snapshot["profile"] ?? .null
+      loaded = true
+    }
     defer { loaded = true }
     do {
       async let f = api.json("GET", "/career/facts")
       async let s = api.json("GET", "/career/stories")
       async let p = api.json("GET", "/career/profile")
       (facts, stories, profile) = try await (f.array ?? [], s.array ?? [], p)
+      try? await cache?.write(
+        .object(["facts": .array(facts), "stories": .array(stories), "profile": profile]),
+        key: "knowledge")
       error = nil
     } catch { self.error = AIErrorText.describe(error) }
   }
@@ -109,7 +136,8 @@ struct CareerKnowledgeView: View {
     Task {
       do {
         _ = try await session.aiAPI?.json(
-          "PATCH", "/career/facts/" + DocumentAPI.component(fact["id"]?.string ?? ""), body: body)
+          "PATCH", "/career/facts/" + DocumentAPI.component(fact["id"]?.string ?? ""),
+          body: body)
         await load()
       } catch { self.error = AIErrorText.describe(error) }
     }
@@ -136,8 +164,26 @@ struct KnowledgeEditor: View {
   @State private var amount = ""
   @State private var office = ""
   @State private var notice = ""
+  @State private var restoredConflict = false
+  @State private var initialized = false
+  @State private var draftCache: CareerCache?
+  @State private var draftToken = UUID()
+  @State private var persistenceError: String?
   @State private var busy = false
   @State private var error: String?
+  private var draftKey: String {
+    "form.knowledge." + input.kind + "." + (input.value?["id"]?.string ?? "new")
+  }
+  private var formSnapshot: JSONValue {
+    .object([
+      "baseline": input.value ?? .null,
+      "data": data, "tags": .string(tags), "roles": .string(roles), "locations": .string(locations),
+      "category": .string(category), "memoryMode": .string(memoryMode),
+      "currency": .string(currency),
+      "period": .string(period), "amount": .string(amount), "office": .string(office),
+      "notice": .string(notice),
+    ])
+  }
   private var fields: [String] {
     input.kind == "fact"
       ? ["text"]
@@ -148,12 +194,17 @@ struct KnowledgeEditor: View {
     NavigationStack {
       Form {
         ForEach(fields, id: \.self) { key in
-          TextField(key.capitalized, text: binding(key), axis: .vertical).lineLimit(2...12)
+          TextField(
+            LocalizedStringKey(key.capitalized), text: binding(key), axis: .vertical
+          ).lineLimit(2...12)
         }
         if input.kind == "fact" {
           Picker("Category", selection: $category) {
-            ForEach(["accomplishment", "experience", "skill", "preference"], id: \.self) {
-              Text($0.capitalized)
+            ForEach(
+              ["accomplishment", "experience", "skill", "preference"],
+              id: \.self
+            ) {
+              Text(LocalizedStringKey($0.capitalized))
             }
           }.disabled(input.value != nil)
         }
@@ -161,13 +212,18 @@ struct KnowledgeEditor: View {
         if input.kind == "profile" {
           TextField("Target Roles (comma separated)", text: $roles)
           TextField("Locations (comma separated)", text: $locations)
-          TextField("Minimum Base Pay (optional)", text: $amount).keyboardType(.decimalPad)
+          TextField("Minimum Base Pay (optional)", text: $amount).keyboardType(
+            .decimalPad)
           TextField("Currency", text: $currency).textInputAutocapitalization(.characters)
           Picker("Pay Period", selection: $period) {
-            ForEach(["hour", "month", "year"], id: \.self) { Text($0.capitalized) }
+            ForEach(["hour", "month", "year"], id: \.self) {
+              Text(LocalizedStringKey($0.capitalized))
+            }
           }
-          TextField("Maximum Office Days (0–5, optional)", text: $office).keyboardType(.numberPad)
-          TextField("Notice Weeks (0–52, optional)", text: $notice).keyboardType(.numberPad)
+          TextField("Maximum Office Days (0–5, optional)", text: $office).keyboardType(
+            .numberPad)
+          TextField("Notice Weeks (0–52, optional)", text: $notice).keyboardType(
+            .numberPad)
           Picker("Career Memory", selection: $memoryMode) {
             Text("Ask Before Saving").tag("ask")
             Text("Save Automatically").tag("auto")
@@ -175,10 +231,38 @@ struct KnowledgeEditor: View {
           }
         }
         if let error { Text(error).foregroundStyle(.red) }
-        Button("Save") { Task { await save() } }
-      }.disabled(busy)
+        if restoredConflict {
+          Text(
+            "This item changed on the server since this draft was started. Review your local values before replacing it, or discard the draft and reopen."
+          ).foregroundStyle(.orange)
+          Button("Keep Local Draft") { restoredConflict = false }
+        }
+        if let persistenceError { Text(verbatim: persistenceError).foregroundStyle(.red) }
+        Text("Unsent changes stay on this device until saved or discarded.").font(.footnote)
+          .foregroundStyle(.secondary)
+        Button("Discard Draft", role: .destructive) {
+          Task {
+            try? await draftCache?.discardDraft(draftKey, token: draftToken)
+            dismiss()
+          }
+        }
+        Button("Save") { Task { await save() } }.disabled(restoredConflict)
+      }.disabled(busy || !initialized)
+        .onChange(of: formSnapshot) { _, value in
+          guard initialized else { return }
+          Task {
+            do {
+              try await draftCache?.writeDraft(
+                value, key: draftKey, token: draftToken)
+            } catch {
+              persistenceError = String(
+                localized: "Changes could not be saved on this device.")
+            }
+          }
+        }
         .navigationTitle(
-          input.kind == "profile" ? "Career Preferences" : input.kind == "story" ? "Story" : "Fact"
+          input.kind == "profile"
+            ? "Career Preferences" : input.kind == "story" ? "Story" : "Fact"
         )
         .toolbar {
           ToolbarItem(placement: .cancellationAction) {
@@ -186,6 +270,9 @@ struct KnowledgeEditor: View {
           }
         }
         .task {
+          guard !initialized else { return }
+          draftCache = session.careerCache
+          if let token = await draftCache?.beginDraft(draftKey) { draftToken = token }
           data = input.value ?? .object([:])
           category = data["category"]?.string ?? "accomplishment"
           tags = strings("tags")
@@ -197,6 +284,21 @@ struct KnowledgeEditor: View {
           amount = data["minBase"]?["amount"]?.number.map { String($0) } ?? ""
           office = data["maxOfficeDays"]?.number.map { String(Int($0)) } ?? ""
           notice = data["noticeWeeks"]?.number.map { String(Int($0)) } ?? ""
+          if let local = await draftCache?.read(draftKey) {
+            restoredConflict = local["baseline"] != (input.value ?? .null)
+            data = local["data"] ?? data
+            tags = local["tags"]?.string ?? tags
+            roles = local["roles"]?.string ?? roles
+            locations = local["locations"]?.string ?? locations
+            category = local["category"]?.string ?? category
+            memoryMode = local["memoryMode"]?.string ?? memoryMode
+            currency = local["currency"]?.string ?? currency
+            period = local["period"]?.string ?? period
+            amount = local["amount"]?.string ?? amount
+            office = local["office"]?.string ?? office
+            notice = local["notice"]?.string ?? notice
+          }
+          initialized = true
         }
     }.interactiveDismissDisabled(busy)
   }
@@ -254,6 +356,8 @@ struct KnowledgeEditor: View {
     }
     do {
       _ = try await api.json(method, path, body: body)
+      initialized = false
+      try? await draftCache?.discardDraft(draftKey, token: draftToken)
       await reload()
       dismiss()
     } catch { self.error = AIErrorText.describe(error) }

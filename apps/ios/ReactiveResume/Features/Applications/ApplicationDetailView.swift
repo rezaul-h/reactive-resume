@@ -5,6 +5,8 @@ import UniformTypeIdentifiers
 struct ApplicationDetailView: View {
   let store: ApplicationsStore
   let id: String
+  var initialTab = "Overview"
+  @State private var openedInitialTab = false
   @State private var tab = "Overview"
   @State private var edit = false
   @State private var editor: ApplicationEntryEditorInput?
@@ -24,8 +26,10 @@ struct ApplicationDetailView: View {
     Group {
       if let app = application {
         VStack(spacing: 0) {
-          Picker("Application Section", selection: $tab) { ForEach(tabs, id: \.self) { Text($0) } }
-            .pickerStyle(.menu).padding(.horizontal)
+          Picker("Application Section", selection: $tab) {
+            ForEach(tabs, id: \.self) { Text(LocalizedStringKey($0)) }
+          }
+          .pickerStyle(.menu).padding(.horizontal)
           if let message = localError ?? store.error?.message {
             Text(message).font(.footnote).foregroundStyle(.red).padding()
           }
@@ -48,8 +52,12 @@ struct ApplicationDetailView: View {
             Button("Edit", systemImage: "pencil") { edit = true }
           }
         }
-        .sheet(isPresented: $edit) { ApplicationEditor(store: store, application: app) { _ in } }
-        .sheet(item: $editor) { ApplicationEntryEditor(store: store, applicationID: id, input: $0) }
+        .sheet(isPresented: $edit) {
+          ApplicationEditor(store: store, application: app) { _ in }
+        }
+        .sheet(item: $editor) {
+          ApplicationEntryEditor(store: store, applicationID: id, input: $0)
+        }
         .sheet(item: $contactEditor) {
           ApplicationContactEditor(store: store, application: app, input: $0)
         }
@@ -60,6 +68,13 @@ struct ApplicationDetailView: View {
           description: Text("It may have been deleted. Refresh the tracker."))
       }
     }
+    .task {
+      if !openedInitialTab {
+        tab = tabs.contains(initialTab) ? initialTab : "Overview"
+        openedInitialTab = true
+      }
+      await store.start()
+    }
     .confirmationDialog(
       "Delete Timeline Entry?",
       isPresented: Binding(get: { deleteEntry != nil }, set: { if !$0 { deleteEntry = nil } }),
@@ -68,7 +83,9 @@ struct ApplicationDetailView: View {
       if let entry = deleteEntry {
         Button("Delete", role: .destructive) {
           Task {
-            await store.perform { _ = try await store.api.deleteEntry(id: id, entryID: entry.id) }
+            await store.perform {
+              _ = try await store.api.deleteEntry(id: id, entryID: entry.id)
+            }
             deleteEntry = nil
           }
         }
@@ -94,7 +111,8 @@ struct ApplicationDetailView: View {
                   id: id,
                   value: .object([
                     "status": .string(stage.rawValue),
-                    "closedReason": reason.map(JSONValue.string) ?? .null,
+                    "closedReason": reason.map(
+                      JSONValue.string) ?? .null,
                   ]))
               }
             }
@@ -103,7 +121,9 @@ struct ApplicationDetailView: View {
       }
       Section("Job Details") {
         ForEach(["location", "salary", "source"], id: \.self) { key in
-          if !app.text(key).isEmpty { LabeledContent(key.capitalized, value: app.text(key)) }
+          if !app.text(key).isEmpty {
+            LabeledContent(key.capitalized, value: app.text(key))
+          }
         }
         if let url = URL(string: app.text("sourceUrl")),
           ["https", "http"].contains(url.scheme ?? "")
@@ -122,7 +142,11 @@ struct ApplicationDetailView: View {
             get: { store.reminderIDs.contains(id) },
             set: { enabled in
               Task {
-                do { denied = !(try await store.setReminder(id: id, enabled: enabled)) } catch {
+                do {
+                  denied =
+                    !(try await store.setReminder(
+                      id: id, enabled: enabled))
+                } catch {
                   localError = APIError(error).message
                 }
               }
@@ -132,8 +156,10 @@ struct ApplicationDetailView: View {
           "On this device only, using the last synced interview and follow-up schedule. Open Applications to refresh changes. Up to 60 upcoming reminders."
         ).font(.footnote)
         if denied {
-          Text("Notifications are disabled. Enable them in iOS Settings, or export the calendar.")
-            .foregroundStyle(.secondary)
+          Text(
+            "Notifications are disabled. Enable them in iOS Settings, or export the calendar."
+          )
+          .foregroundStyle(.secondary)
           if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
             Link("Notification Settings", destination: url)
           }
@@ -153,8 +179,9 @@ struct ApplicationDetailView: View {
         $0.at > $1.at
       }
       if entries.isEmpty {
-        Text(interviewsOnly ? "No Interviews Scheduled" : "No Timeline Entries").foregroundStyle(
-          .secondary)
+        Text(interviewsOnly ? "No Interviews Scheduled" : "No Timeline Entries")
+          .foregroundStyle(
+            .secondary)
       }
       ForEach(entries) { entry in
         VStack(alignment: .leading, spacing: 4) {
@@ -162,7 +189,8 @@ struct ApplicationDetailView: View {
           Text(
             entry.at,
             format: entry.type == "interview"
-              ? .dateTime.month().day().hour().minute() : .dateTime.month().day().year()
+              ? .dateTime.month().day().hour().minute()
+              : .dateTime.month().day().year()
           ).foregroundStyle(.secondary)
           if entry.type == "interview" {
             Text(
@@ -172,7 +200,10 @@ struct ApplicationDetailView: View {
             if !entry.text("notes").isEmpty { Text(entry.text("notes")) }
           }
           HStack {
-            Button("Edit") { editor = ApplicationEntryEditorInput(kind: entry.type, entry: entry) }
+            Button("Edit") {
+              editor = ApplicationEntryEditorInput(
+                kind: entry.type, entry: entry)
+            }
             if entry.id != app.currentStageEntryID {
               Button("Delete", role: .destructive) { deleteEntry = entry }
             } else {
@@ -209,8 +240,10 @@ struct ApplicationDetailView: View {
     Form {
       Section {
         if noteLoaded && baseline != app.text("notes") {
-          Text("Server notes changed since this draft began. Review both before replacing.")
-            .foregroundStyle(.orange)
+          Text(
+            "Server notes changed since this draft began. Review both before replacing."
+          )
+          .foregroundStyle(.orange)
           Text(app.text("notes"))
           Button("Use Server Notes") {
             notes = app.text("notes")
@@ -223,7 +256,10 @@ struct ApplicationDetailView: View {
           Task {
             if await store.perform({
               _ = try await store.api.update(
-                id: id, value: .object(["notes": notes.isEmpty ? .null : .string(notes)]))
+                id: id,
+                value: .object([
+                  "notes": notes.isEmpty ? .null : .string(notes)
+                ]))
             }) {
               baseline = notes
               do { try await store.saveDraft(id: id, draft: nil) } catch {
@@ -245,8 +281,9 @@ struct ApplicationDetailView: View {
     }
     .task(id: notes) {
       guard noteLoaded else { return }
-      do { try await store.saveDraft(id: id, draft: .init(text: notes, baseline: baseline)) } catch
-      { localError = APIError(error).message }
+      do { try await store.saveDraft(id: id, draft: .init(text: notes, baseline: baseline)) } catch {
+        localError = APIError(error).message
+      }
     }
   }
 }
@@ -284,10 +321,14 @@ struct ApplicationEntryEditor: View {
       Form {
         DatePicker(
           input.kind == "interview" ? "Scheduled Start" : "Date", selection: $date,
-          displayedComponents: input.kind == "interview" ? [.date, .hourAndMinute] : [.date])
+          displayedComponents: input.kind == "interview"
+            ? [.date, .hourAndMinute] : [.date])
         if input.kind == "interview" {
           Picker("Kind", selection: binding("kind")) {
-            ForEach(["screening", "technical", "behavioral", "onsite", "other"], id: \.self) {
+            ForEach(
+              ["screening", "technical", "behavioral", "onsite", "other"],
+              id: \.self
+            ) {
               Text($0.capitalized).tag($0)
             }
           }
@@ -295,17 +336,25 @@ struct ApplicationEntryEditor: View {
             "\(Int(value["durationMinutes"]?.number ?? 60)) Minutes",
             value: Binding(
               get: { Int(value["durationMinutes"]?.number ?? 60) },
-              set: { value["durationMinutes"] = .number(Double($0)) }), in: 5...1440, step: 5)
+              set: { value["durationMinutes"] = .number(Double($0)) }),
+            in: 5...1440, step: 5)
           TextField("Location / Meeting Link", text: binding("location"))
           TextField("Notes", text: binding("notes"), axis: .vertical)
           Picker("Timezone", selection: binding("timezone")) {
-            ForEach(TimeZone.knownTimeZoneIdentifiers, id: \.self) { Text($0).tag($0) }
+            ForEach(TimeZone.knownTimeZoneIdentifiers, id: \.self) {
+              Text(LocalizedStringKey($0)).tag($0)
+            }
           }
           Text(
             "Start time uses this device’s timezone; selected timezone describes the interview context."
           ).font(.footnote)
           Picker("Audience", selection: binding("audience")) {
-            ForEach(["recruiter", "hiring-manager", "practitioner", "panel", "other"], id: \.self) {
+            ForEach(
+              [
+                "recruiter", "hiring-manager", "practitioner", "panel",
+                "other",
+              ], id: \.self
+            ) {
               Text($0.capitalized).tag($0)
             }
           }
@@ -313,9 +362,14 @@ struct ApplicationEntryEditor: View {
             ForEach(participants.indices, id: \.self) { index in
               TextField("Name", text: participant(index, "name"))
               TextField("Role", text: participant(index, "role"))
-              TextField("Public HTTPS Profile URL", text: participant(index, "profileUrl"))
-                .textInputAutocapitalization(.never).keyboardType(.URL)
-              Button("Remove Participant", role: .destructive) { participants.remove(at: index) }
+              TextField(
+                "Public HTTPS Profile URL",
+                text: participant(index, "profileUrl")
+              )
+              .textInputAutocapitalization(.never).keyboardType(.URL)
+              Button("Remove Participant", role: .destructive) {
+                participants.remove(at: index)
+              }
             }
             if participants.count < 20 {
               Button("Add Participant") { participants.append(.object([:])) }
@@ -327,7 +381,8 @@ struct ApplicationEntryEditor: View {
         if let error = error ?? store.error?.message { Text(error).foregroundStyle(.red) }
         if uncertain {
           Text(
-            "This entry may have been saved. Close and refresh the timeline before adding another.")
+            "This entry may have been saved. Close and refresh the timeline before adding another."
+          )
         }
       }.navigationTitle(
         input.entry == nil ? "Add \(input.kind.capitalized)" : "Edit \(input.kind.capitalized)"
@@ -338,8 +393,10 @@ struct ApplicationEntryEditor: View {
           Button("Save") { save() }.disabled(
             store.busy || uncertain
               || (input.kind == "note"
-                && (value["text"]?.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-                  .isEmpty)
+                && (value["text"]?.string ?? "").trimmingCharacters(
+                  in: .whitespacesAndNewlines
+                )
+                .isEmpty)
           )
         }
       }
@@ -377,7 +434,8 @@ struct ApplicationEntryEditor: View {
           _ = try await store.api.interview(
             id: applicationID, entryID: input.entry?.id, value: payload)
         } else if let entry = input.entry {
-          _ = try await store.api.timeline(id: applicationID, entryID: entry.id, value: payload)
+          _ = try await store.api.timeline(
+            id: applicationID, entryID: entry.id, value: payload)
         } else {
           _ = try await store.api.note(id: applicationID, value: payload)
         }
