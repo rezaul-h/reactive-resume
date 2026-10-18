@@ -1,0 +1,83 @@
+---
+title: "Native app development"
+description: "Build the shared engine, SwiftUI app and Android Compose app, and maintain their API contract."
+---
+
+The native apps live outside the pnpm workspace: `apps/ios` uses SwiftUI and Swift Package Manager; `apps/android` uses Kotlin and Jetpack Compose. `packages/native-core` embeds the shared TypeScript domain code in QuickJS with Forme and HarfBuzz. Server business logic stays on the server.
+
+## Prerequisites
+
+Install the repository's Node 24 and pnpm version, then run `pnpm install --frozen-lockfile` from the repository root. Follow [Development setup](/contributing/development) for server infrastructure.
+
+For native-core, use the Rust toolchain and targets pinned in `packages/native-core/rust/rust-toolchain.toml`, `cbindgen` 0.29.4 and libclang. iOS requires macOS, Xcode 26 or later with the iOS 26 SDK and Swift 6.2 or later. Android requires JDK 17, SDK platform 37, NDK 28.2 and `cargo-ndk`; set `ANDROID_HOME` or an ignored `apps/android/local.properties` with `sdk.dir`. Gradle can provision its Java toolchain.
+
+## Build the shared engine
+
+From the repository root:
+
+```sh
+# TypeScript bundle and iOS device/simulator xcframework
+pnpm --filter @reactive-resume/native-core build:ios
+
+# Android shared libraries (bundle first)
+pnpm --filter @reactive-resume/native-core build
+bash packages/native-core/rust/build.sh android
+
+# Host parity check: web versus embedded engine
+pnpm --filter @reactive-resume/native-core test:parity
+```
+
+Outputs under `packages/native-core/dist` are ignored. Do not commit binaries or `core.js`. iOS expects `dist/ios/NativeCore.xcframework`; Android Gradle builds and copies `dist/android/<abi>/libnative_core.so` automatically as variant inputs. The iOS xcframework includes device arm64 and simulator arm64/x86_64 slices.
+
+Keep PDF work, network, disk and engine calls off the UI thread. Calls on one engine instance must be serialized. Use the existing native bindings and asset caches rather than creating another renderer. See the [native-core README](https://github.com/reactive-resume/reactive-resume/blob/main/packages/native-core/README.md) for ABI and parity details.
+
+## iOS
+
+Open `apps/ios/ReactiveResume.xcodeproj`, select the ReactiveResume scheme, and trust the Swift OpenAPI build plugin when Xcode asks. The project uses synchronized folder groups and the local `Packages/ReactiveResumeKit` package; use SwiftPM only.
+
+```sh
+# From the repository root; build without booting a simulator
+xcodebuild -project apps/ios/ReactiveResume.xcodeproj -scheme ReactiveResume \
+  -destination 'generic/platform=iOS Simulator' -skipPackagePluginValidation \
+  CODE_SIGNING_ALLOWED=NO build
+
+# Host logic tests
+cd apps/ios/Packages/ReactiveResumeKit
+swift test
+```
+
+For interactive testing, select a simulator or signed device in Xcode and Run. Device use is currently paused for the rebuild until the coordinator lifts it; generic builds and host tests do not establish device behavior. Do not boot a simulator to produce documentation screenshots during the pause.
+
+Use stock SwiftUI controls, system Liquid Glass, semantic colors and text styles. Respect Dynamic Type, VoiceOver, Reduce Motion, Reduce Transparency and RTL. Screens belong in `ReactiveResume/Features`; non-UI behavior belongs in ReactiveResumeKit.
+
+## Android
+
+From `apps/android`:
+
+```sh
+./gradlew assembleDebug testDebugUnitTest lint
+```
+
+The build generates the API client and packages native-core. Open `apps/android` in Android Studio to run on a device once the device pause is lifted. For a connected development device, the debug APK is `app/build/outputs/apk/debug/app-debug.apk`.
+
+Use stock Material 3 Expressive components, Navigation 3 and adaptive layouts. Keep domain/transport/cache code in `:core`, screen state and Compose UI in `:app`. Respect TalkBack, large fonts, RTL, predictive back and the system animation scale. Store signing material outside Git; release builds read the documented `RR_*` signing variables in the app README.
+
+## Generated API clients
+
+`apps/server/openapi/app.json` is the committed app contract. Regenerate it with `pnpm docs:gen` after changing the public surface. Never edit generated Swift or Kotlin client source.
+
+- Swift's build plugin reads the symlinked `API/openapi.json`; `openapi-generator-config.yaml` selects operations. Add required operations there when extending the client.
+- Android's `:core:openApiGenerate` uses OpenAPI Generator 7.26.0 and the companion `apps/server/openapi/kotlin.json`. Generated sources stay under `core/build/generated/openapi`.
+- Bind clients, credentials, caches and drafts to the selected server and user. Reuse existing refresh, error and compatibility handling. Preserve arbitrary JSON fields in open-ended documents.
+
+The repository's [Native API reference](https://github.com/reactive-resume/reactive-resume/blob/main/docs/contributing/native-api.md) covers uploads, streams, scopes, conflicts and error envelopes.
+
+## Compatibility and feature parity
+
+The **Native API Compatibility** workflow compares `app.json` against `main` using `tufin/oasdiff:v1.11.7` and `breaking --fail-on ERR`. ERR-level changes fail the check. The `breaking-api` PR label explicitly bypasses it for an intentional break; explain the break and rollout. It is not a substitute for publishing compatible clients.
+
+Keep API changes additive where possible. Deploy compatible server changes before dependent app builds. Raise minimum app builds only after required versions are live in both stores. Native changes ship through store builds; there are no over-the-air updates.
+
+Every user-facing feature change must be tracked for web, iOS and Android. A platform may lag briefly, but document its actual gaps. Resume parsing, PDF rendering, ATS checks and other behavior that must match the web belong in native-core, not independent Swift/Kotlin implementations. Store-policy exceptions need the owner's explicit decision and a release-handoff note.
+
+Run the smallest relevant checks, including native-core parity when shared rendering changes. Report builds, host tests, emulator checks and physical-device evidence separately. See the [release handoff](https://github.com/reactive-resume/reactive-resume/blob/main/docs/contributing/mobile-release-handoff.md) before store work.

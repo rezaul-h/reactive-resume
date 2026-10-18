@@ -1,8 +1,8 @@
 # Native API
 
 Native clients use `<server>/api/openapi` with committed
-[`apps/server/openapi/app.json`](../../apps/server/openapi/app.json).
-`pnpm docs:gen` regenerates it and [Kotlin settings](../../apps/server/openapi/kotlin.json)
+[`apps/server/openapi/app.json`](https://github.com/reactive-resume/reactive-resume/blob/main/apps/server/openapi/app.json).
+`pnpm docs:gen` regenerates it and [Kotlin settings](https://github.com/reactive-resume/reactive-resume/blob/main/apps/server/openapi/kotlin.json)
 from the same contracts used by the running handler. `GET /api/openapi/spec.json?scope=app`
 returns the instance-specific app document. `/openapi.json` and `/api/openapi/spec.json`
 retain the full public OpenAPI 3.1 document ([snapshot](../spec.json)).
@@ -246,4 +246,4 @@ it is establishing the initial contract instead of inventing a baseline.
 Prefer additive contracts. **Raise the minimum build only after the new app build is
 live in both stores.** Deploy compatible backend additions first; publish both apps;
 verify store availability, then raise release constants or deployment overrides.
-See [mobile release handoff](mobile-release-handoff.md).
+See [mobile release handoff](https://github.com/reactive-resume/reactive-resume/blob/main/docs/contributing/mobile-release-handoff.md).

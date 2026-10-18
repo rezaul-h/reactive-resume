@@ -69,6 +69,7 @@
 						"pages": [
 							"getting-started",
 							"getting-started/quickstart",
+							"guides/native-apps",
 							"guides/video-guides",
 							"guides/whats-new-in-v6",
 							"guides/using-the-command-bar",
@@ -236,6 +237,7 @@
 						"group": "Server Configuration",
 						"pages": [
 							"self-hosting/environment-variables",
+							"self-hosting/native-apps",
 							"self-hosting/fonts",
 							"self-hosting/examples",
 							"self-hosting/job-search-and-ai",
@@ -250,6 +252,7 @@
 						"group": "Contributing",
 						"pages": [
 							"contributing/development",
+							"contributing/native-development",
 							"contributing/architecture",
 							"contributing/web-access",
 							"contributing/career-platform",

@@ -127,6 +127,8 @@ Narrow cross-cutting helpers go in `packages/utils` only after checking no domai
 
 ## Native mobile apps
 
+Native setup and contract workflow: [Native development](docs/contributing/native-development.mdx).
+
 - **Layout.** `apps/ios` is a SwiftUI app (iOS 26.0+, Swift 6 strict concurrency, SPM only, synchronized folder groups) with its logic in the local `Packages/ReactiveResumeKit` package. `apps/android` is a Gradle project with two modules, `:app` (Compose UI) and `:core` (API client, auth, storage, native-core binding). Neither is a pnpm workspace; their CI runs outside Turbo. `packages/native-core` holds the Rust crate (embedded JS engine, Forme, HarfBuzz subsetting, C ABI) and the TypeScript entry bundled into `core.js`.
 - **Look and feel.** Stock platform components only: Liquid Glass through stock SwiftUI on iOS, Material 3 Expressive through Compose on Android. No WebView screens, no custom chrome. Each app's `README.md` records its design language (components, navigation, motion, states).
 - **Feature parity is required.** The web app and the native apps must offer the same user-facing features; mobile may lag the web by a little. A change that adds, removes, or changes a feature in `apps/web` must be tracked for `apps/ios` and `apps/android`, and the reverse. Business logic stays on the server; domain functions that must match the web exactly (PDF rendering, ATS checks, Markdown export) run through `packages/native-core` rather than being reimplemented. An exception forced by store policy (for example, the hidden iOS Donate row) needs the owner's explicit decision and a note in `docs/contributing/mobile-release-handoff.md`.

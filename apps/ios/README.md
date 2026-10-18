@@ -1,12 +1,12 @@
 # Reactive Resume for iOS
 
-Native SwiftUI app for iPhone and iPad. iOS 26.0+, Swift 6 language mode with complete strict concurrency, Swift Package Manager only. Packages: Apple's swift-openapi-generator 1.14.1 (build plugin), swift-openapi-runtime 1.13.1, swift-openapi-urlsession 1.3.2 and swift-http-types.
+Native SwiftUI app for iPhone and iPad. iOS 26.0+, Swift 6 language mode with complete strict concurrency, Swift Package Manager only. Packages: Apple's swift-openapi-generator 1.14.1 (build plugin), swift-openapi-runtime 1.13.1, swift-openapi-urlsession 1.3.2, swift-http-types and SwiftSoup 2.14.3.
 
 ## Build, run, test
 
 Requires Xcode 26 or later (the iOS 26 SDK), and the native core built once (Rust + cbindgen 0.29.4, see
 `packages/native-core/README.md`). `NativeCore.xcframework` is gitignored; without it the package stops with the command
-to run. Its simulator slice is arm64 only, so simulator builds exclude x86_64.
+to run. Its simulator library includes arm64 and x86_64; no architecture exclusion is needed.
 
 ```sh
 # The native core (QuickJS + Forme): packages/native-core/dist/ios/NativeCore.xcframework
@@ -18,7 +18,7 @@ cd apps/ios/Packages/ReactiveResumeKit && swift test
 # App build for a simulator (no signing needed). The OpenAPI generator is a build plugin: on the command line pass
 # -skipPackagePluginValidation; in Xcode, trust and enable the plugin once when asked.
 xcodebuild -project apps/ios/ReactiveResume.xcodeproj -scheme ReactiveResume \
-  -destination 'platform=iOS Simulator,name=iPhone 17' -skipPackagePluginValidation build
+  -destination 'generic/platform=iOS Simulator' -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO build
 
 # What CI runs (.github/workflows/ios.yml): the scheme's test action runs the ReactiveResumeKit tests on the simulator
 xcodebuild build test -project apps/ios/ReactiveResume.xcodeproj -scheme ReactiveResume \
@@ -43,18 +43,23 @@ Local dev server: DEBUG builds accept `http://localhost` / `http://127.0.0.1` se
 
 ## Structure
 
+Paths below the Kit package refer to `Sources/ReactiveResumeKit/`.
+
 ```
 ReactiveResume.xcodeproj    Synchronized folder group: adding a file never edits project.pbxproj.
 ReactiveResume/             App target (UI only)
   App/                      Entry point, session model, router, tab shell, keyboard commands
   Features/Auth             Sign-in, server picker
   Features/Documents        Documents library: grid (first pages rendered on the device), search/filters, selection, card menus, Trash, New sheet
-  Features/Builder          Builder shell: panels, live page (PDFKit + glass controls), Basics / letter body, Export, conflict sheet
-  Features/Applications     Applications tab
-  Features/Career           Career tab
-  Features/Settings         Settings tab (web rows open the server's settings pages)
-  Features/Public           Public resume viewer (from /{username}/{slug} links)
-  Shared/                   Search tab (cached documents), browser session helpers, API error messages
+  Features/Builder          Write, Page, Design and Check; resume/letter editors, local preview/export, sharing and history
+  Features/Applications     Tracker, forms, calendar/insights, CSV/ICS, document attachments and local reminders
+  Features/Career           Career placeholder; native workflow still pending
+  Features/Settings         Profile/preferences, provider and web-access settings, account export and API keys;
+                            security actions open browser settings
+  Features/Public           Public resume text/PDF viewer, report/block actions
+  Features/Templates        Template gallery
+  Features/ATSChecker       Local PDF ATS checker
+  Shared/                   Cached document/thread search, browser helpers, API error messages, frame monitor
   Assets.xcassets           AppIcon (light + dark), AccentColor, AppLogo
   Localizable.xcstrings     String Catalog (English source); InfoPlist.xcstrings for the app name
 Packages/ReactiveResumeKit/ Non-UI logic, unit-tested with `swift test`
@@ -69,6 +74,13 @@ Packages/ReactiveResumeKit/ Non-UI logic, unit-tested with `swift test`
                             font/picture disk cache, renderer (assets then render), live-preview queue, thumbnails
   Drafts/                   Documents as JSON, per-account SwiftData drafts, save/undo/conflict rules (web draft.ts),
                             replay on reconnect, foreground and background refresh (`me.rxresu.drafts.replay`)
+  Applications/             Generated-client wrapper, records, account cache, tracker helpers and file exports
+  Letters/                  Cover-letter model helpers
+  Check/                    Native-core ATS checks and PDF text extraction
+  Design/, Write/           Template/design data and resume editing helpers
+  RichText/                 SwiftSoup normalization and native rich-text editor; unsupported markup is read-only
+  Public/                   Public API/reflow models and account-scoped local blocking/reporting
+  Search/                   Cached search ranking and thread index
 ```
 
 Identity: bundle ID `me.rxresu`, team `654ASRW868`, associated domains `applinks:rxresu.me` and `webcredentials:rxresu.me`, custom scheme `me.rxresu`.
@@ -97,3 +109,11 @@ Condensed from the coordinator's iOS design note. When it and the HIG disagree, 
 - **States.** Loading: `ProgressView` only for a first load without cache; skeletons with `.redacted`. Empty: `ContentUnavailableView` with symbol, title, description, primary button. Errors: `ContentUnavailableView` + Retry for full-screen failures, inline `Label` for field errors, no alerts for recoverable network errors. Offline: small `wifi.slash` label, cached content stays readable. `.searchable` with scopes, `.refreshable` on server lists.
 - **Lists and forms.** Documents: `LazyVGrid` of paper thumbnails (adaptive, min 150 pt) with context menus. Applications: `List` by stage on iPhone, board on iPad, swipe actions. Settings and editors: `Form`, `LabeledContent`, `Toggle`, menu `Picker`, compact `DatePicker`.
 - **Accessibility.** Dynamic Type to AX5 (no fixed text heights; switch rows to stacks at accessibility sizes). VoiceOver labels on every icon-only button. Leading/trailing only (RTL). iPad keyboard: ⌘1–⌘4 tabs, ⌘F search, ⌘, settings, ⌘N/⌘S/⌘E/⌘W as features land. Check light and dark.
+
+## Documentation and current gaps
+
+- [Native development](../../docs/contributing/native-development.mdx): prerequisites, generic builds, code generation and compatibility.
+- [User guide](../../docs/guides/native-apps.mdx) and [self-hosted servers](../../docs/self-hosting/native-apps.mdx).
+- [Release handoff](../../docs/contributing/mobile-release-handoff.md): submission gates and store build procedure.
+
+The rebuild is not ready for store submission. Career and assistant workflows are pending in this checkout; Android's AI consent/report screens must not be assumed present here. Microphone recording and camera capture are not implemented. Local application reminders do not use remote push. Device checks/screenshots remain paused by the coordinator; build success alone does not prove device behavior.

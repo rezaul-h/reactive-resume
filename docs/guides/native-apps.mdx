@@ -1,0 +1,77 @@
+---
+title: "Native iOS and Android apps"
+description: "Sign in to your server, edit offline, sync drafts, and manage permissions in the native apps."
+---
+
+Reactive Resume has separate SwiftUI and Android apps for phones and tablets. They connect to the same account and documents as the website.
+
+<Warning>
+  The native rebuild is not ready for store submission yet. Store availability is not confirmed. This guide describes
+  the current development builds; features can differ between platforms.
+</Warning>
+
+## Install and choose a server
+
+The iOS app requires iOS or iPadOS 26 or later. Android requires Android 10 or later. During development, use a build supplied through the project's testing channels or [build from source](/contributing/native-development). When public releases are available, install through the official App Store or Google Play listing. A home-screen installation of the website is a separate option; see [Editing on a phone or tablet](/guides/editing-on-mobile).
+
+On the sign-in screen, keep **rxresu.me** or open the server picker and enter your self-hosted server's HTTPS origin, such as `https://resume.example.com`. Accounts on different servers are separate. Choosing another server does not move your documents.
+
+Select **Continue in Browser** and sign in on the selected server. Approve the app's access when asked, then return to the app. The available sign-in methods depend on your server. **Continue as Guest** appears only when that server allows guest accounts.
+
+For self-hosted accounts, sign-in still returns through `https://rxresu.me/auth/native-callback`. This is the official apps' verified return address; authentication and token exchange use your selected server. See [Native app server requirements](/self-hosting/native-apps) if the browser cannot return to the app.
+
+{/* TODO: Add native iPhone/iPad and Android phone/tablet sign-in captures after the device pause is lifted. */}
+
+## Edit and export offline
+
+Open a document while connected before relying on it offline. Previously loaded documents and local drafts remain available on this device. The builder keeps edits locally while it tries to save them to your server.
+
+Preview and PDF export run on the device. Fonts and images needed by the document must already be cached for a fully offline render. If an asset is missing, reconnect, open the preview, and retry. An offline preview is not proof that your edits have reached the server.
+
+Creating/importing documents, changing sharing settings, server version history, account changes and AI requests need a connection. Cached lists can be stale. The apps do not queue every action for later.
+
+Before signing out, changing accounts, or removing the app, reconnect and confirm your documents have saved. Local drafts are not a replacement for a saved server copy; removing app data can lose unsynced work.
+
+## Sync and conflicts
+
+When connectivity returns, the app retries pending document saves. Reopening the app or returning to the foreground also checks the server. Background replay depends on operating-system scheduling; open the app if a save is still pending.
+
+If the server document changed elsewhere, saving pauses and presents a conflict. Review both versions before choosing:
+
+- **Keep mine** replaces the server document with your local changes, subject to a fresh conflict check.
+- **Use theirs** takes the server version and discards the pending local changes.
+- **Save a copy / Keep both** preserves your local version as another document and keeps the server version of the original.
+
+A locked document cannot be overwritten. Reconnect to resolve a conflict; the app keeps the pending draft if resolution fails.
+
+## Update required
+
+The selected server advertises its minimum supported app build. If your build is too old, **Update Required** blocks normal app access. Use its update action: iOS opens the App Store; Android attempts a Google Play update when supported and otherwise opens the listing. You can also choose another server.
+
+Offline or failed checks do not invent a new minimum, but a previously known update requirement can remain. If the store has no compatible update, contact the server operator. Do not remove the app to bypass the gate and risk unsynced drafts.
+
+## AI consent and reporting
+
+Android asks permission before operations that send content to an AI provider. The disclosure identifies your server, provider/destination and data involved. Decline to cancel the operation. Choose only the document, posting, application, memory or web context you intend to share. Enabling a recurring career schedule authorizes processing while it remains enabled; disable it to stop future runs.
+
+Use a reply's **Report** action, or **Settings → AI & developer → Report AI content**, to submit selected content and an explanation privately to your server operator. Reporting is separate from sending a prompt to an AI provider.
+
+The iOS rebuild currently has AI-provider settings and import flows, but its assistant and Career workflows are still pending. Do not assume Android's per-operation consent and AI-report screens are already available on iOS. Review the disclosure on each available operation before continuing.
+
+In the public resume viewer on either platform, **Report This Resume** sends the report to your selected server, and **Block Author** hides that author's shared resumes on this device. Sign-in to that server is required for these safety actions. Blocking does not remove a resume from the website or other devices.
+
+## Reminders and permissions
+
+Application follow-up and interview reminders use local notifications. Enable a reminder from the application and allow notifications when the system asks. Manage permission in device settings. There is no remote push service; delivery depends on the device's notification and battery settings and is not guaranteed at an exact time.
+
+Profile and resume pictures use the system image picker. The current rebuild does not request camera permission.
+
+### Voice practice
+
+Microphone recording for interview voice practice is not implemented in these builds. Neither app currently requests microphone access. Use the [web interview preparation guide](/guides/preparing-for-interview-day) for available practice features. Voice capture, consent, transcription destinations and audio retention must be documented against the native implementation before it ships.
+
+## Account security
+
+Open **Settings** for your profile, preferences and provider connections. Passwords, email changes, two-factor authentication, passkeys, linked sign-in accounts, API-key creation and account deletion open your selected server's web settings in a browser sheet/tab. You may need to sign in again there.
+
+Uninstalling the app does not delete your account. Use **Delete Account** in Settings and complete the web confirmation when you want to delete server data. See the [Privacy Policy](/legal/privacy-policy) for data handling.

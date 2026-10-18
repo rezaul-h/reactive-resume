@@ -1,0 +1,64 @@
+---
+title: "Native app server requirements"
+description: "Configure OAuth, verified links and minimum builds for the native iOS and Android apps."
+---
+
+The official apps can connect to a self-hosted Reactive Resume server over HTTPS. Start with a working [server installation](/self-hosting/docker), including migrations and a correct public `APP_URL`.
+
+## Server compatibility
+
+Use a server release containing the native app API and OAuth changes. The current source reports version **6.0.4**, but that version string alone does not establish support: not every deployment with that string necessarily includes the rebuild changes. No first publicly released compatible server version has been established yet.
+
+Check the deployed instance, rather than relying on its version label:
+
+- `GET /api/health` responds successfully.
+- `GET /api/openapi/flags` returns `serverVersion` and `minimumAppBuild` for both platforms.
+- `GET /api/openapi/spec.json?scope=app` exposes the app API document.
+- `/.well-known/oauth-authorization-server` advertises an issuer, authorization endpoint, token endpoint and dynamic registration endpoint on your selected origin, plus the `offline_access` scope.
+- `/.well-known/oauth-protected-resource` exposes resource discovery.
+
+Keep the API, OAuth, well-known routes and browser sign-in/consent pages reachable through your reverse proxy. Native requests use bearer tokens; browser sign-in must remain usable too. See [SSO](/self-hosting/sso) for your server's sign-in providers.
+
+## OAuth and the fixed return address
+
+The apps register public native clients dynamically, then use authorization code with PKCE S256 and the scopes `openid profile email offline_access api:read api:write api:delete`. `offline_access` permits refresh tokens beyond the browser session. The server's OAuth provider enables unauthenticated dynamic registration; do not replace it with a confidential-client flow or require an app-embedded client secret.
+
+The official apps always register this redirect for HTTPS servers:
+
+```text
+https://rxresu.me/auth/native-callback
+```
+
+It stays the same when the account lives on `https://resume.example.com`. Only the domains built into the signed app have Universal Link/App Link association. Setting association variables on a self-hosted domain does not add that domain to the official binary.
+
+The browser authorization response targets `rxresu.me`; the app checks the attempt's state and issuer, then exchanges the code directly with your chosen server using its PKCE verifier. The authorization code and response parameters may reach the hosted callback page if the operating system does not intercept the link. Self-hosted sign-in therefore has a dependency on the official callback host and its association/fallback behavior. It is not a wholly independent login path.
+
+Do not rewrite the redirect to your own origin. A separately branded build using your domain needs corresponding native entitlements/manifest, OAuth redirect and association configuration; environment variables alone are insufficient. Do not enable `FLAG_ALLOW_UNSAFE_OAUTH_REDIRECT_URI` on a public installation; the custom-scheme exception is for trusted local development.
+
+## Verified app links
+
+These comma-separated environment variables configure server responses:
+
+| Variable                     | Value                                                                                      | Endpoint                                  |
+| ---------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------- |
+| `MOBILE_IOS_APP_IDS`         | Apple application identifiers, `TEAMID.bundleid`; official identity `654ASRW868.me.rxresu` | `/.well-known/apple-app-site-association` |
+| `MOBILE_ANDROID_PACKAGES`    | Android package names; official package `me.rxresu`                                        | `/.well-known/assetlinks.json`            |
+| `MOBILE_ANDROID_CERT_SHA256` | Colon-separated SHA-256 signing-certificate fingerprints                                   | `/.well-known/assetlinks.json`            |
+
+The iOS endpoint returns 404 when its list is empty. Android returns 404 unless both packages and certificate fingerprints are configured. For Play distribution use the **Play app-signing certificate**, not an upload or debug certificate. Verify the actual served JSON over HTTPS without a login challenge.
+
+The official callback association must be served on `rxresu.me`. Serving these endpoints on another origin advertises only that origin's associations; it does not verify `rxresu.me` or change the official apps' supported hosts. See the repository's [mobile release handoff](https://github.com/reactive-resume/reactive-resume/blob/main/docs/contributing/mobile-release-handoff.md) for release configuration and remaining verification gates.
+
+## Minimum supported builds
+
+`MOBILE_IOS_MIN_BUILD` and `MOBILE_ANDROID_MIN_BUILD` accept positive integers. If unset, both currently default to **10**. These compare the integer build number, not the marketing version.
+
+The apps send `X-Client`, such as `ios/1.1.0 (10)` or `android/1.1.0 (10)`. A below-minimum API request receives HTTP **426** with `code: APP_UPDATE_REQUIRED`. Flags, specification discovery, health and authentication stay accessible so the app can explain the requirement and sign in. The header is a compatibility hint, not authentication.
+
+Deploy compatible backend additions first. Publish and verify the necessary app builds in both stores before raising the minimum. Raising it prematurely locks users out even when the store has no update available. Keep your minimum consistent with the builds your users can actually install.
+
+## Offline assets and optional services
+
+Document previews and PDF exports render on the device; no headless browser or separate PDF service is required. The first render can need fonts and remote images. Keep your server's font routes and required image hosts reachable, then cache assets before going offline.
+
+Local application reminders need no push service. AI, web-access and career features still need the same server/provider configuration as the website; see [Job search and AI](/self-hosting/job-search-and-ai). Account security actions open your server's browser settings.
