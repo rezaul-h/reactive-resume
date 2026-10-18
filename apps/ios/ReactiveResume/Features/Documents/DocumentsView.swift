@@ -22,6 +22,7 @@ struct DocumentsView: View {
 /// multi-select with bulk actions, and each card's context menu. Renders from the cache, then refreshes.
 private struct LibraryView: View {
 	let library: DocumentLibrary
+	@Environment(SessionModel.self) private var session
 	@Environment(Router.self) private var router
 	@Environment(\.zoomNamespace) private var zoom
 	@Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -153,7 +154,8 @@ private struct LibraryView: View {
 				onSelect: selecting ? nil : { startSelecting(with: document) }
 			)
 		} preview: {
-			PaperThumbnail(document: document, origin: library.origin).frame(width: 300)
+			// Context menu previews are hosted outside this view's environment.
+			PaperThumbnail(document: document, origin: library.origin).frame(width: 300).environment(session)
 		}
 		.accessibilityElement(children: .combine)
 		.accessibilityLabel(
