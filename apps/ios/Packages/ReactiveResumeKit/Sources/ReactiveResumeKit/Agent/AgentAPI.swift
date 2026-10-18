@@ -4,6 +4,7 @@ extension DocumentAPI {
   /// URLSession bytes: no full-response buffering, no uncertain-message resend. Refresh only on a rejected token.
   public func stream(
     _ method: String, _ path: String, body: JSONValue? = nil, letter: Bool = false,
+    jsonEvents: Bool = false,
     consume: @escaping @Sendable (JSONValue) async -> Void
   ) async throws {
     let data = try body?.data()
@@ -56,7 +57,8 @@ extension DocumentAPI {
         request.setValue("Bearer " + token, forHTTPHeaderField: "Authorization")
         let value = try await open(request)
         return (
-          value, AuthSession.rejectsToken(status: value.1.statusCode, body: value.2 ?? Data())
+          value,
+          AuthSession.rejectsToken(status: value.1.statusCode, body: value.2 ?? Data())
         )
       }
     #if DEBUG
@@ -69,6 +71,28 @@ extension DocumentAPI {
     if let error = answer.2 { throw APIError.response(status: answer.1.statusCode, body: error) }
     guard answer.1.value(forHTTPHeaderField: "Content-Type")?.contains("text/event-stream") == true
     else { throw APIError.invalidResponse }
+    if jsonEvents {
+      var decoder = SSEDecoder()
+      var chunk = Data()
+      for try await byte in answer.0 {
+        try Task.checkCancellation()
+        chunk.append(byte)
+        if byte == 10 || chunk.count >= 4096 {
+          for event in try decoder.feed(chunk) {
+            if event.name == "done" { return }
+            if event.name == "error" {
+              throw APIError.response(
+                status: 500, body: Data(event.data.utf8))
+            }
+            if event.name == "message" {
+              try await consume(JSONValue(data: Data(event.data.utf8)))
+            }
+          }
+          chunk.removeAll(keepingCapacity: true)
+        }
+      }
+      throw AgentStreamError.interrupted
+    }
     var parser = AgentStreamDecoder()
     var chunk = Data()
     for try await byte in answer.0 {

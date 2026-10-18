@@ -9,9 +9,11 @@ struct CheckPanel: View {
 	let draft: DraftSession
 	let preview: PreviewModel
 	let renderer: DocumentRenderer
+	let writingReview: WritingReviewState
 	/// Opens Write on the Basics form.
 	let openBasics: () -> Void
 	@State private var tab = Tab.issues
+	@State private var exportedCheck = false
 	@State private var report: AtsReport?
 	@State private var issues: [CheckIssue] = []
 	@State private var failure: String?
@@ -23,7 +25,11 @@ struct CheckPanel: View {
 			if let report {
 				ScoreSummary(report: report)
 			} else if let failure {
-				Label { Text(verbatim: failure) } icon: { Image(systemName: "exclamationmark.triangle") }
+				Label {
+					Text(verbatim: failure)
+				} icon: {
+					Image(systemName: "exclamationmark.triangle")
+				}
 			} else {
 				ProgressView()
 			}
@@ -36,12 +42,20 @@ struct CheckPanel: View {
 				}
 				.pickerStyle(.segmented)
 			}
+			Section {
+				Button("Also Check the Exported PDF", systemImage: "doc.text.magnifyingglass") {
+					exportedCheck = true
+				}.disabled(preview.pdf == nil)
+			}
 			switch tab {
 			case .issues: if let report { IssuesView(draft: draft, report: report, issues: issues) }
 			case .match: JobMatchView(draft: draft, renderer: renderer)
-			case .writing: WritingReviewSection(draft: draft, renderer: renderer)
+			case .writing: WritingReviewSection(draft: draft, renderer: renderer, state: writingReview)
 			case .parser: ParserView(preview: preview, renderer: renderer, issues: issues)
 			}
+		}
+		.sheet(isPresented: $exportedCheck) {
+			NavigationStack { ATSCheckerView(initialPDF: preview.pdf) }
 		}
 		.task(id: draft.changes) { await lint() }
 		.sensoryFeedback(.selection, trigger: tab)
@@ -66,7 +80,8 @@ private struct ScoreSummary: View {
 	let report: AtsReport
 
 	private var verdict: LocalizedStringKey {
-		report.score >= 80 ? "Reads cleanly" : report.score >= 50 ? "Mostly readable" : "Hard for software to read"
+		report.score >= 80
+			? "Reads cleanly" : report.score >= 50 ? "Mostly readable" : "Hard for software to read"
 	}
 
 	var body: some View {
@@ -82,8 +97,12 @@ private struct ScoreSummary: View {
 				.accessibilityLabel(Text("Readability score: \(report.score) out of 100"))
 				VStack(alignment: .leading, spacing: 4) {
 					Text(verdict).font(.headline)
-					Text("\(report.passedRules) of \(report.totalRules) checks pass.").font(.subheadline).foregroundStyle(.secondary)
-					Label("Live · updates as you edit", systemImage: "bolt.fill").font(.caption).foregroundStyle(.secondary)
+					Text("\(report.passedRules) of \(report.totalRules) checks pass.").font(
+						.subheadline
+					)
+					.foregroundStyle(.secondary)
+					Label("Live · updates as you edit", systemImage: "bolt.fill").font(.caption)
+						.foregroundStyle(.secondary)
 				}
 			}
 		}
@@ -102,22 +121,38 @@ private struct IssuesView: View {
 		let data = draft.content ?? .null
 		Section {
 			if issues.isEmpty {
-				Label("Nothing to fix. Every check passes.", systemImage: "checkmark.circle.fill").foregroundStyle(.tint)
+				Label("Nothing to fix. Every check passes.", systemImage: "checkmark.circle.fill")
+					.foregroundStyle(.tint)
 			}
 			ForEach(issues) { issue in
-				IssueCard(issue: issue, message: CheckMessages.describe(issue, data: data), locked: draft.isLocked) {
+				IssueCard(
+					issue: issue, message: CheckMessages.describe(issue, data: data),
+					locked: draft.isLocked
+				) {
 					apply(issue)
+				} showOnPage: {
+					PageFocus.request(documentID: draft.id, path: issue.finding.pointer)
 				} ignore: {
 					draft.update(newStep: true, CheckIssue.ignore(issue.finding.key))
 				}
 			}
 		} footer: {
 			VStack(alignment: .leading, spacing: 6) {
-				if let notice { Label { Text(verbatim: notice) } icon: { Image(systemName: "info.circle") } }
-				Text("The score counts how reliably software reads your resume. It doesn't predict whether you'll be shortlisted.")
+				if let notice {
+					Label {
+						Text(verbatim: notice)
+					} icon: {
+						Image(systemName: "info.circle")
+					}
+				}
+				Text(
+					"The score counts how reliably software reads your resume. It doesn't predict whether you'll be shortlisted."
+				)
 				if !report.ignored.isEmpty {
-					Button("Show \(report.ignored.count) Ignored Issues Again") { draft.update(newStep: true, CheckIssue.clear("ignored")) }
-						.disabled(draft.isLocked)
+					Button("Show \(report.ignored.count) Ignored Issues Again") {
+						draft.update(newStep: true, CheckIssue.clear("ignored"))
+					}
+					.disabled(draft.isLocked)
 				}
 			}
 		}
@@ -148,6 +183,7 @@ private struct IssueCard: View {
 	let message: CheckMessages.Message
 	let locked: Bool
 	let fix: () -> Void
+	let showOnPage: () -> Void
 	let ignore: () -> Void
 
 	var body: some View {
@@ -161,7 +197,10 @@ private struct IssueCard: View {
 					.foregroundStyle(.black)
 					.accessibilityHidden(true)
 				VStack(alignment: .leading, spacing: 3) {
-					Text(CheckMessages.categoryName(issue.finding.category)).font(.caption).foregroundStyle(.secondary).textCase(.uppercase)
+					Text(CheckMessages.categoryName(issue.finding.category)).font(.caption)
+						.foregroundStyle(
+							.secondary
+						).textCase(.uppercase)
 					Text(verbatim: message.title).font(.subheadline.weight(.semibold))
 					Text(verbatim: message.body).font(.subheadline).foregroundStyle(.secondary)
 				}
@@ -182,7 +221,11 @@ private struct IssueCard: View {
 		} else {
 			Button(message.fixLabel, systemImage: "pencil", action: fix).buttonStyle(.bordered)
 		}
-		Button(issue.keepLabel ? "Keep" : "Ignore", action: ignore).buttonStyle(.borderless).disabled(locked)
+		if issue.target != nil && !issue.finding.pointer.contains("/metadata") {
+			Button("Show on Page", systemImage: "scope", action: showOnPage).buttonStyle(.borderless)
+		}
+		Button(issue.keepLabel ? "Keep" : "Ignore", action: ignore).buttonStyle(.borderless).disabled(
+			locked)
 	}
 }
 
@@ -194,14 +237,24 @@ private struct CategoryRow: View {
 
 	var body: some View {
 		let failing = total - passed
-		DisclosureGroup(isExpanded: Binding { open ?? (failing > 0) } set: { open = $0 }) {
+		DisclosureGroup(
+			isExpanded: Binding {
+				open ?? (failing > 0)
+			} set: {
+				open = $0
+			}
+		) {
 			Text(CheckMessages.categoryDescription(category)).font(.footnote).foregroundStyle(.secondary)
 		} label: {
 			HStack {
-				Label(CheckMessages.categoryName(category), systemImage: failing > 0 ? "exclamationmark.circle" : "checkmark.circle")
-					.foregroundStyle(failing > 0 ? AnyShapeStyle(.orange) : AnyShapeStyle(.tint))
+				Label(
+					CheckMessages.categoryName(category),
+					systemImage: failing > 0 ? "exclamationmark.circle" : "checkmark.circle"
+				)
+				.foregroundStyle(failing > 0 ? AnyShapeStyle(.orange) : AnyShapeStyle(.tint))
 				Spacer()
-				Text(failing > 0 ? "\(failing) to review" : "\(passed) of \(total)").font(.footnote).foregroundStyle(.secondary).monospacedDigit()
+				Text(failing > 0 ? "\(failing) to review" : "\(passed) of \(total)").font(.footnote)
+					.foregroundStyle(.secondary).monospacedDigit()
 			}
 		}
 	}
@@ -214,36 +267,83 @@ private struct CategoryRow: View {
 private struct JobMatchView: View {
 	let draft: DraftSession
 	let renderer: DocumentRenderer
+	@Environment(SessionModel.self) private var session
+	@State private var linking = false
+	@State private var linkError: String?
+	@State private var busy = false
 	@State private var posting = ""
 	/// The linked application's role, company and saved posting, when the resume was made for one.
 	@State private var application: (title: String, posting: String)?
 	@State private var result: Result?
 	@State private var reading = false
 
-	struct Term: Hashable { let term: String; let label: String; let postingCount: Int }
-	struct Result { let found: [Term]; let missing: [Term] }
+	struct Term: Hashable {
+		let term: String
+		let label: String
+		let postingCount: Int
+	}
+	struct Result {
+		let found: [Term]
+		let missing: [Term]
+	}
 
-	private var hidden: [String] { draft.content?[path: ["metadata", "check", "hiddenTerms"]]?.array?.compactMap(\.string) ?? [] }
+	private var hidden: [String] {
+		draft.content?[path: ["metadata", "check", "hiddenTerms"]]?.array?.compactMap(\.string) ?? []
+	}
 
 	var body: some View {
 		Section {
-			if let application, !application.posting.isEmpty {
+			if let application {
 				LabeledContent("Linked Application", value: application.title)
-			} else {
+			}
+			if application?.posting.isEmpty != false {
 				TextField("Paste a job posting…", text: $posting, axis: .vertical)
 					.lineLimit(4...10)
 				if !posting.isEmpty { Button("Clear", role: .destructive) { posting = "" } }
 			}
+
+			Button(application == nil ? "Link Application" : "Change Application") { linking = true }
+				.disabled(draft.isLocked || busy)
+			if application != nil {
+				Button("Unlink Application", role: .destructive) { Task { await link(nil) } }.disabled(
+					draft.isLocked || busy)
+				if !posting.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+					application?.posting.isEmpty == true
+				{
+					Button("Save Posting to Application") { Task { await savePosting() } }.disabled(
+						draft.isLocked || busy)
+				}
+			}
+			if let linkError { Text(verbatim: linkError).foregroundStyle(.red) }
 		} header: {
 			Text("Job Posting")
 		} footer: {
 			if let application, !application.posting.isEmpty {
-				Text("The posting from the application this resume was made for. The match runs on this device.")
+				Text(
+					"The posting from the application this resume was made for. The match runs on this device."
+				)
 			} else {
 				Text("For this visit only. Nothing is uploaded: the match runs on this device.")
 			}
 		}
-		.task { await loadApplication() }
+		.task(id: draft.document?["applicationId"]) { await loadApplication() }
+		.sheet(isPresented: $linking) {
+			NavigationStack {
+				List(session.applications?.applications.filter { $0.stage != .closed } ?? []) { app in
+					Button(app.company + " · " + app.role) {
+						linking = false
+						Task { await link(app.id) }
+					}
+				}
+				.navigationTitle("Link Application")
+				.toolbar {
+					ToolbarItem(placement: .cancellationAction) {
+						Button("Cancel") { linking = false }
+					}
+				}
+				.task { await session.applications?.start() }
+			}
+		}
 		.task(id: MatchInput(posting: activePosting, changes: draft.changes)) { await match() }
 		if reading {
 			Section { Label("Reading the posting…", systemImage: "hourglass") }
@@ -263,13 +363,27 @@ private struct JobMatchView: View {
 					Section("Not in Your Resume · Add Only If True") {
 						ForEach(result.missing, id: \.self) { term in
 							Menu {
-								Text("“\(term.label)” appears \(term.postingCount)× in the posting. If it's part of your experience, add it where it belongs.")
-								Button("Add to Skills", systemImage: "plus") { addToSkills(term.label) }
-								Button("Not True for Me, Hide It", systemImage: "eye.slash") {
-									draft.update(newStep: true, CheckIssue.hideTerm(term.term))
+								Text(
+									"“\(term.label)” appears \(term.postingCount)× in the posting. If it's part of your experience, add it where it belongs."
+								)
+								Button("Add to Skills", systemImage: "plus") {
+									addToSkills(term.label)
+								}
+								Button(
+									"Not True for Me, Hide It",
+									systemImage: "eye.slash"
+								) {
+									draft.update(
+										newStep: true,
+										CheckIssue.hideTerm(term.term))
 								}
 							} label: {
-								Label { Text(verbatim: term.label).foregroundStyle(Color.primary) } icon: { Image(systemName: "plus.circle") }
+								Label {
+									Text(verbatim: term.label).foregroundStyle(
+										Color.primary)
+								} icon: {
+									Image(systemName: "plus.circle")
+								}
 							}
 							.disabled(draft.isLocked)
 						}
@@ -278,7 +392,11 @@ private struct JobMatchView: View {
 				if !result.found.isEmpty {
 					Section("Already Covered") {
 						ForEach(result.found, id: \.self) { term in
-							Label { Text(verbatim: term.label) } icon: { Image(systemName: "checkmark").foregroundStyle(.tint) }
+							Label {
+								Text(verbatim: term.label)
+							} icon: {
+								Image(systemName: "checkmark").foregroundStyle(.tint)
+							}
 						}
 					}
 				}
@@ -286,13 +404,19 @@ private struct JobMatchView: View {
 		}
 		if !hidden.isEmpty {
 			Section {
-				Text("Hidden: \(hidden.joined(separator: ", "))").font(.footnote).foregroundStyle(.secondary)
-				Button("Show Hidden Terms Again") { draft.update(newStep: true, CheckIssue.clear("hiddenTerms")) }.disabled(draft.isLocked)
+				Text("Hidden: \(hidden.joined(separator: ", "))").font(.footnote).foregroundStyle(
+					.secondary)
+				Button("Show Hidden Terms Again") {
+					draft.update(newStep: true, CheckIssue.clear("hiddenTerms"))
+				}.disabled(draft.isLocked)
 			}
 		}
 	}
 
-	struct MatchInput: Hashable { let posting: String; let changes: Int }
+	struct MatchInput: Hashable {
+		let posting: String
+		let changes: Int
+	}
 
 	private var activePosting: String {
 		let linked = application?.posting ?? ""
@@ -300,29 +424,83 @@ private struct JobMatchView: View {
 	}
 
 	private func loadApplication() async {
+		application = nil
 		guard let id = draft.document?["applicationId"]?.string, !id.isEmpty,
-		      let found = try? await renderer.api.json("GET", "/applications/\(id.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? id)") else { return }
-		let title = [found["role"]?.string, found["company"]?.string].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+			let found = try? await renderer.api.json(
+				"GET",
+				"/applications/\(id.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? id)"
+			)
+		else { return }
+		let title = [found["role"]?.string, found["company"]?.string].compactMap { $0 }.filter {
+			!$0.isEmpty
+		}.joined(separator: " · ")
 		application = (title, found["jobDescription"]?.string ?? "")
+	}
+
+	private func link(_ id: String?) async {
+		busy = true
+		defer { busy = false }
+		do throws(APIError) {
+			try await draft.serverWrite { () async throws(APIError) -> JSONValue? in
+				_ = try await renderer.api.json(
+					"POST", "/documents/application",
+					body: .object([
+						"type": .string("resume"), "id": .string(draft.id),
+						"applicationId": id.map(JSONValue.string) ?? .null,
+					]))
+				return nil
+			}
+			await loadApplication()
+			await session.library?.refresh()
+			linkError = nil
+		} catch { linkError = error.message }
+	}
+
+	private func savePosting() async {
+		guard let id = draft.document?["applicationId"]?.string, let store = session.applications else {
+			return
+		}
+		busy = true
+		defer { busy = false }
+		do {
+			_ = try await store.api.update(id: id, value: .object(["jobDescription": .string(posting)]))
+			await loadApplication()
+			await store.refresh()
+			linkError = nil
+		} catch { linkError = APIError(error).message }
 	}
 
 	private func match() async {
 		let posting = activePosting
-		guard !posting.isEmpty else { result = nil; return }
+		guard !posting.isEmpty else {
+			result = nil
+			return
+		}
 		try? await Task.sleep(for: .milliseconds(300))
 		guard !Task.isCancelled, let data = draft.content else { return }
 		if result == nil { reading = true }
 		defer { reading = false }
 		do {
 			let resumeText = try await renderer.markdown(data: data)
-			let report = try await renderer.core("ats.match", .object(["jobDescription": .string(posting), "resumeText": .string(resumeText)]))
+			let report = try await renderer.core(
+				"ats.match",
+				.object(["jobDescription": .string(posting), "resumeText": .string(resumeText)]))
 			let hidden = Set(hidden)
 			var terms: [(Term, Bool)] = []
 			for term in report["terms"]?.array ?? [] {
 				guard let name = term["term"]?.string, !hidden.contains(name) else { continue }
-				let forms = (try? await renderer.core("ats.surfaceForms", .object(["term": .string(name)])))?.array?.compactMap(\.string) ?? []
+				let forms =
+					(try? await renderer.core("ats.surfaceForms", .object(["term": .string(name)])))?
+					.array?
+					.compactMap(\.string) ?? []
 				let label = Self.asWritten(forms, in: posting) ?? name
-				terms.append((Term(term: name, label: label, postingCount: Int(term["jdCount"]?.number ?? 0)), (term["resumeCount"]?.number ?? 0) > 0))
+				terms.append(
+					(
+						Term(
+							term: name, label: label,
+							postingCount: Int(term["jdCount"]?.number ?? 0)),
+						(term["resumeCount"]?.number ?? 0) > 0
+					))
 			}
 			guard !Task.isCancelled else { return }
 			result = Result(found: terms.filter(\.1).map(\.0), missing: terms.filter { !$0.1 }.map(\.0))
@@ -334,7 +512,9 @@ private struct JobMatchView: View {
 	/// The first spelling of a term the posting uses, as it writes it ("Figma", not "figma").
 	static func asWritten(_ forms: [String], in posting: String) -> String? {
 		for form in forms {
-			if let range = posting.range(of: form, options: .caseInsensitive) { return String(posting[range]) }
+			if let range = posting.range(of: form, options: .caseInsensitive) {
+				return String(posting[range])
+			}
 		}
 		return nil
 	}
@@ -342,10 +522,14 @@ private struct JobMatchView: View {
 	private func addToSkills(_ name: String) {
 		draft.update(newStep: true) { data in
 			let skill: JSONValue = .object([
-				"id": .string(UUID().uuidString.lowercased()), "hidden": .bool(false), "icon": .string(""), "iconColor": .string(""),
-				"name": .string(name), "proficiency": .string(""), "level": .number(0), "keywords": .array([]),
+				"id": .string(UUID().uuidString.lowercased()), "hidden": .bool(false),
+				"icon": .string(""),
+				"iconColor": .string(""),
+				"name": .string(name), "proficiency": .string(""), "level": .number(0),
+				"keywords": .array([]),
 			])
-			data[path: ["sections", "skills", "items"]] = .array((data[path: ["sections", "skills", "items"]]?.array ?? []) + [skill])
+			data[path: ["sections", "skills", "items"]] = .array(
+				(data[path: ["sections", "skills", "items"]]?.array ?? []) + [skill])
 		}
 	}
 }
@@ -364,10 +548,16 @@ private struct ParserView: View {
 
 	/// Which live checks each field reflects (the web's `FIELD_CODES`).
 	static let fieldCodes: [String: [String]] = [
-		"name": ["MISSING_NAME"], "email": ["MISSING_EMAIL", "MALFORMED_EMAIL"], "phone": ["MISSING_PHONE"],
+		"name": ["MISSING_NAME"], "email": ["MISSING_EMAIL", "MALFORMED_EMAIL"],
+		"phone": ["MISSING_PHONE"],
 		"location": ["MISSING_LOCATION"], "links": ["MALFORMED_URL"],
-		"sections": ["NON_STANDARD_SECTION_TITLE", "NO_VISIBLE_EXPERIENCE", "SECTION_MISSING_FROM_LAYOUT"],
-		"dates": ["EMPTY_PERIOD", "UNPARSEABLE_PERIOD", "UNPARSEABLE_DATE", "REVERSED_PERIOD", "FUTURE_DATED_PERIOD"],
+		"sections": [
+			"NON_STANDARD_SECTION_TITLE", "NO_VISIBLE_EXPERIENCE", "SECTION_MISSING_FROM_LAYOUT",
+		],
+		"dates": [
+			"EMPTY_PERIOD", "UNPARSEABLE_PERIOD", "UNPARSEABLE_DATE", "REVERSED_PERIOD",
+			"FUTURE_DATED_PERIOD",
+		],
 	]
 
 	var body: some View {
@@ -387,8 +577,21 @@ private struct ParserView: View {
 					field("Phone", "phone", strings(contact["phones"]))
 					field("Location", "location", contact["locationLine"]?.string ?? "")
 					field("Links", "links", strings(contact["links"]))
-					field("Sections", "sections", (parsed["headings"]?.array ?? []).compactMap { $0["text"]?.string }.joined(separator: ", "))
-					field("Dates", "dates", total == 0 ? "" : unreadable > 0 ? String(localized: "\(total) found, \(unreadable) unreadable") : String(localized: "\(total) found"))
+					field(
+						"Sections", "sections",
+						(parsed["headings"]?.array ?? []).compactMap { $0["text"]?.string }
+							.joined(
+								separator: ", "))
+					field(
+						"Dates", "dates",
+						total == 0
+							? ""
+							: unreadable > 0
+								? String(
+									localized:
+										"\(total) found, \(unreadable) unreadable"
+								)
+								: String(localized: "\(total) found"))
 				}
 			} else {
 				Label("Reading the PDF…", systemImage: "doc.text.magnifyingglass")
@@ -397,7 +600,9 @@ private struct ParserView: View {
 			Text("Extracted from the PDF on the page · reading order")
 		} footer: {
 			if let parsed, (parsed["charCount"]?.number ?? 0) > 0 {
-				Text(parsed["columns"]?.number == 2 ? "Text layer ✓ · 2 columns" : "Text layer ✓ · 1 column")
+				Text(
+					parsed["columns"]?.number == 2
+						? "Text layer ✓ · 2 columns" : "Text layer ✓ · 1 column")
 			}
 		}
 		.task(id: preview.revision) { await read() }
@@ -420,14 +625,18 @@ private struct ParserView: View {
 		}
 	}
 
-	private func strings(_ value: JSONValue?) -> String { value?.array?.compactMap(\.string).joined(separator: ", ") ?? "" }
+	private func strings(_ value: JSONValue?) -> String {
+		value?.array?.compactMap(\.string).joined(separator: ", ") ?? ""
+	}
 
 	private func field(_ label: LocalizedStringKey, _ id: String, _ value: String) -> some View {
 		let issue = issues.first { (Self.fieldCodes[id] ?? []).contains($0.finding.code) }
 		return LabeledContent {
 			HStack {
 				Text(verbatim: value.isEmpty ? String(localized: "not found") : value)
-					.foregroundStyle(value.isEmpty ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
+					.foregroundStyle(
+						value.isEmpty ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary)
+					)
 					.multilineTextAlignment(.trailing)
 				if let issue { chip(issue) }
 			}
@@ -437,17 +646,23 @@ private struct ParserView: View {
 	}
 
 	private func chip(_ issue: CheckIssue) -> some View {
-		Text("issue \(issue.number)").font(.caption2.bold()).padding(.horizontal, 6).background(.orange.opacity(0.3), in: .capsule)
+		Text("issue \(issue.number)").font(.caption2.bold()).padding(.horizontal, 6).background(
+			.orange.opacity(0.3), in: .capsule)
 	}
 
 	/// Lines under the headings the parser recognised, in the order it reads them.
 	private func groups(_ parsed: JSONValue) -> [(heading: String?, lines: [String])] {
-		let headings = Dictionary((parsed["headings"]?.array ?? []).compactMap { heading in
-			heading["lineIndex"]?.number.map { (Int($0), heading["text"]?.string ?? "") }
-		}, uniquingKeysWith: { first, _ in first })
+		let headings = Dictionary(
+			(parsed["headings"]?.array ?? []).compactMap { heading in
+				heading["lineIndex"]?.number.map { (Int($0), heading["text"]?.string ?? "") }
+			}, uniquingKeysWith: { first, _ in first })
 		var groups: [(heading: String?, lines: [String])] = [(nil, [])]
 		for (index, line) in (parsed["lines"]?.array ?? []).compactMap(\.string).enumerated() {
-			if let heading = headings[index] { groups.append((heading, [])) } else { groups[groups.count - 1].lines.append(line) }
+			if let heading = headings[index] {
+				groups.append((heading, []))
+			} else {
+				groups[groups.count - 1].lines.append(line)
+			}
 		}
 		return groups.filter { $0.heading != nil || !$0.lines.isEmpty }
 	}
@@ -462,12 +677,17 @@ private struct ParserView: View {
 
 	private func read() async {
 		guard let pdf = preview.pdf else { return }
-		guard let raw = await Task.detached(priority: .userInitiated, operation: { PDFTextExtraction.raw(pdf) }).value else {
+		guard
+			let raw = await Task.detached(
+				priority: .userInitiated, operation: { PDFTextExtraction.raw(pdf) }
+			).value
+		else {
 			failed = true
 			return
 		}
 		do {
-			parsed = try await renderer.core("ats.parse", .object(["raw": raw, "now": .string(Date.now.ISO8601Format())]))
+			parsed = try await renderer.core(
+				"ats.parse", .object(["raw": raw, "now": .string(Date.now.ISO8601Format())]))
 			failed = false
 		} catch {
 			failed = true

@@ -51,11 +51,15 @@ struct BuilderView: View {
 	let kind: DocumentSummary.Kind
 	let id: String
 	let name: String
+	var initialPanel: BuilderPanel = .write
 	@Environment(SessionModel.self) private var session
 
 	var body: some View {
 		if let drafts = session.drafts {
-			BuilderContent(drafts: drafts, library: session.library, kind: kind == .resume ? .resume : .letter, id: id, name: name)
+			BuilderContent(
+				drafts: drafts, library: session.library, kind: kind == .resume ? .resume : .letter,
+				id: id,
+				name: name, initialPanel: initialPanel)
 		} else {
 			ContentUnavailableView("Signed Out", systemImage: "person.crop.circle.badge.xmark")
 		}
@@ -69,15 +73,21 @@ private struct BuilderContent: View {
 	@State private var draft: DraftSession
 	@State private var preview: PreviewModel
 	@State private var panel: BuilderPanel = .write
+	@State private var writingReview = WritingReviewState()
+	@State private var pageFocus: PageFocus.Request?
 	@State private var writeFocus: WriteFocus.Request?
 	@Environment(\.horizontalSizeClass) private var sizeClass
 	@Environment(\.undoManager) private var undoManager
 	@Environment(\.scenePhase) private var scenePhase
 
-	init(drafts: DraftStore, library: DocumentLibrary?, kind: DocumentAPI.Kind, id: String, name: String) {
+	init(
+		drafts: DraftStore, library: DocumentLibrary?, kind: DocumentAPI.Kind, id: String, name: String,
+		initialPanel: BuilderPanel
+	) {
 		self.drafts = drafts
 		self.library = library
 		self.name = name
+		_panel = State(initialValue: initialPanel)
 		_draft = State(initialValue: drafts.session(kind, id: id))
 		_preview = State(initialValue: PreviewModel(renderer: drafts.renderer))
 	}
@@ -92,12 +102,24 @@ private struct BuilderContent: View {
 			.toolbar { toolbar }
 			.toolbar(.hidden, for: .tabBar)
 			.task { await open() }
+			.task { await draft.observeUpdates() }
 			.onChange(of: draft.changes) { requestRender() }
-			.onReceive(NotificationCenter.default.publisher(for: WriteFocus.notification)) { notification in
+			.onReceive(NotificationCenter.default.publisher(for: WriteFocus.notification)) {
+				notification in
 				if notification.userInfo?["documentID"] as? String == draft.id,
-					let path = notification.userInfo?["path"] as? String {
+					let path = notification.userInfo?["path"] as? String
+				{
 					writeFocus = WriteFocus.Request(path: path)
 					panel = .write
+				}
+			}
+			.onReceive(NotificationCenter.default.publisher(for: PageFocus.notification)) {
+				notification in
+				if notification.userInfo?["documentID"] as? String == draft.id,
+					let path = notification.userInfo?["path"] as? String
+				{
+					pageFocus = .init(path: path)
+					panel = .page
 				}
 			}
 			.onChange(of: draft.historyEvent) { _, event in mirror(event) }
@@ -120,7 +142,9 @@ private struct BuilderContent: View {
 	@ViewBuilder private var content: some View {
 		if let error = draft.loadError {
 			ContentUnavailableView {
-				Label("Couldn't Open This Document", systemImage: error == .offline ? "wifi.slash" : "exclamationmark.triangle")
+				Label(
+					"Couldn't Open This Document",
+					systemImage: error == .offline ? "wifi.slash" : "exclamationmark.triangle")
 			} description: {
 				Text(error.message)
 			} actions: {
@@ -134,12 +158,18 @@ private struct BuilderContent: View {
 				panelView(panel == .page ? .write : panel)
 					.frame(minWidth: 360, idealWidth: 420, maxWidth: 480)
 				Divider().ignoresSafeArea()
-				PreviewPane(preview: preview)
+				PreviewPane(preview: preview, draft: draft, focusRequest: pageFocus)
 			}
 		} else if panel == .page || panel == .design {
 			// iPhone: Design is a sheet over the page, so every change shows above it.
-			PreviewPane(preview: preview)
-				.sheet(isPresented: Binding { panel == .design } set: { if !$0 { panel = .page } }) { designSheet }
+			PreviewPane(preview: preview, draft: draft, focusRequest: pageFocus)
+				.sheet(
+					isPresented: Binding {
+						panel == .design
+					} set: {
+						if !$0 { panel = .page }
+					}
+				) { designSheet }
 		} else {
 			panelView(panel)
 		}
@@ -153,20 +183,24 @@ private struct BuilderContent: View {
 			if draft.kind == .resume {
 				BasicsForm(draft: draft, focusRequest: writeFocus)
 			} else {
-				LetterWritePanel(draft: draft, api: drafts.api, renderer: drafts.renderer, library: library) { self.panel = .design }
+				LetterWritePanel(
+					draft: draft, api: drafts.api, renderer: drafts.renderer, library: library
+				) { self.panel = .design }
 			}
 		case .export:
 			ExportPanel(draft: draft, renderer: drafts.renderer)
 		case .design:
 			DesignPanel(draft: draft, origin: drafts.api.origin, renderer: drafts.renderer)
 		case .check:
-			CheckPanel(draft: draft, preview: preview, renderer: drafts.renderer) { self.panel = .write }
+			CheckPanel(
+				draft: draft, preview: preview, renderer: drafts.renderer, writingReview: writingReview
+			) { self.panel = .write }
 		case .share:
 			SharePanel(draft: draft, api: drafts.api, username: library?.username)
 		case .history:
 			HistoryPanel(draft: draft, renderer: drafts.renderer)
 		case .page:
-			PreviewPane(preview: preview)
+			PreviewPane(preview: preview, draft: draft, focusRequest: pageFocus)
 		}
 	}
 
@@ -177,8 +211,12 @@ private struct BuilderContent: View {
 				.navigationBarTitleDisplayMode(.inline)
 				.toolbar {
 					ToolbarItemGroup(placement: .topBarLeading) {
-						Button("Undo", systemImage: "arrow.uturn.backward") { performUndo() }.disabled(!draft.canUndo)
-						Button("Redo", systemImage: "arrow.uturn.forward") { performRedo() }.disabled(!draft.canRedo)
+						Button("Undo", systemImage: "arrow.uturn.backward") { performUndo() }
+							.disabled(
+								!draft.canUndo)
+						Button("Redo", systemImage: "arrow.uturn.forward") { performRedo() }
+							.disabled(
+								!draft.canRedo)
 					}
 					ToolbarItem(placement: .confirmationAction) { Button("Done") { panel = .page } }
 				}
@@ -237,7 +275,8 @@ private struct BuilderContent: View {
 
 	private func requestRender() {
 		guard let document = draft.document else { return }
-		preview.request(draft.kind == .resume ? .resume(data: document["data"] ?? .null) : .letter(document))
+		preview.request(
+			draft.kind == .resume ? .resume(data: document["data"] ?? .null) : .letter(document))
 	}
 
 	// MARK: Undo (mirrored into the scene's UndoManager, so shake to undo and ⌘Z work)
@@ -288,31 +327,55 @@ private struct ConflictSheet: View {
 		NavigationStack {
 			Form {
 				Section {
-					Text("Changes to “\(draft.conflict?["name"]?.string ?? "")” were saved on another device. Your edits are still on this device. Choose which version to keep.")
+					Text(
+						"Changes to “\(draft.conflict?["name"]?.string ?? "")” were saved on another device. Your edits are still on this device. Choose which version to keep."
+					)
 					if draft.conflict?["isLocked"]?.bool == true {
-						Label("This document is locked. Unlock it before keeping your edits here, or save a copy.", systemImage: "lock.fill")
-							.foregroundStyle(.orange)
+						Label(
+							"This document is locked. Unlock it before keeping your edits here, or save a copy.",
+							systemImage: "lock.fill"
+						)
+						.foregroundStyle(.orange)
 					}
 				}
 				Section {
-					choice("Keep Mine", detail: "Save your version over theirs.", systemImage: "iphone", resolution: .keepMine)
-						.disabled(draft.conflict?["isLocked"]?.bool == true)
+					choice(
+						"Keep Mine", detail: "Save your version over theirs.",
+						systemImage: "iphone",
+						resolution: .keepMine
+					)
+					.disabled(draft.conflict?["isLocked"]?.bool == true)
 					Button {
 						confirmTheirs = true
 					} label: {
-						row("Take Theirs", detail: "Discard your edits on this device and load the saved version.", systemImage: "icloud.and.arrow.down")
+						row(
+							"Take Theirs",
+							detail:
+								"Discard your edits on this device and load the saved version.",
+							systemImage: "icloud.and.arrow.down")
 					}
-					choice("Save a Copy", detail: "Save yours as a new document and keep theirs here.", systemImage: "plus.square.on.square", resolution: .saveCopy)
+					choice(
+						"Save a Copy",
+						detail: "Save yours as a new document and keep theirs here.",
+						systemImage: "plus.square.on.square", resolution: .saveCopy)
 				} footer: {
 					if failed {
-						Label("Couldn't reach the server. Your edits are still on this device. Try again.", systemImage: "exclamationmark.triangle")
+						Label(
+							"Couldn't reach the server. Your edits are still on this device. Try again.",
+							systemImage: "exclamationmark.triangle")
 					}
 				}
 			}
 			.disabled(working)
-			.navigationTitle(draft.kind == .resume ? Text("This resume changed elsewhere") : Text("This letter changed elsewhere"))
+			.navigationTitle(
+				draft.kind == .resume
+					? Text("This resume changed elsewhere") : Text("This letter changed elsewhere")
+			)
 			.navigationBarTitleDisplayMode(.inline)
-			.confirmationDialog("Discard your edits on this device?", isPresented: $confirmTheirs, titleVisibility: .visible) {
+			.confirmationDialog(
+				"Discard your edits on this device?", isPresented: $confirmTheirs,
+				titleVisibility: .visible
+			) {
 				Button("Take Theirs", role: .destructive) { resolve(.takeTheirs) }
 			} message: {
 				Text("Your changes on this device will be replaced by the saved version.")
@@ -322,7 +385,10 @@ private struct ConflictSheet: View {
 		.presentationDetents([.medium, .large])
 	}
 
-	private func choice(_ title: LocalizedStringKey, detail: LocalizedStringKey, systemImage: String, resolution: DraftSession.Resolution) -> some View {
+	private func choice(
+		_ title: LocalizedStringKey, detail: LocalizedStringKey, systemImage: String,
+		resolution: DraftSession.Resolution
+	) -> some View {
 		Button {
 			resolve(resolution)
 		} label: {
@@ -330,7 +396,9 @@ private struct ConflictSheet: View {
 		}
 	}
 
-	private func row(_ title: LocalizedStringKey, detail: LocalizedStringKey, systemImage: String) -> some View {
+	private func row(_ title: LocalizedStringKey, detail: LocalizedStringKey, systemImage: String)
+		-> some View
+	{
 		Label {
 			VStack(alignment: .leading, spacing: 2) {
 				Text(title).font(.body.weight(.semibold)).foregroundStyle(Color.primary)

@@ -1,3 +1,4 @@
+import PDFKit
 import ReactiveResumeKit
 import SwiftUI
 
@@ -7,7 +8,9 @@ struct TemplateGallery: View {
   @Environment(\.dismiss) private var dismiss
   var body: some View {
     NavigationStack {
-      TemplateGalleryContent(current: source.value("template")?.string, origin: origin) { id in
+      TemplateGalleryContent(
+        current: source.value("template")?.string, origin: origin, draft: source.draft
+      ) { id in
         source.write("template", discrete: true) { $0["template"] = .string(id) }
         dismiss()
       }
@@ -34,8 +37,11 @@ struct StandaloneTemplateGallery: View {
           data[path: ["metadata", "template"]] = .string(id)
           let resumeID = try await api.importResume(data: data)
           await session.library?.refresh()
-          router.search.append(
-            .document(kind: .resume, id: resumeID, name: String(localized: "Untitled resume")))
+          session.library?.markNew(kind: .resume, id: resumeID)
+          router.push(
+            .document(
+              kind: .resume, id: resumeID,
+              name: String(localized: "Untitled resume")))
         } catch { self.error = APIError(error).message }
       }
     }
@@ -48,6 +54,7 @@ struct StandaloneTemplateGallery: View {
 struct TemplateGalleryContent: View {
   let current: String?
   let origin: String
+  var draft: DraftSession?
   let apply: (String) -> Void
   @State private var filter = Filter.all
   @Namespace private var zoom
@@ -86,24 +93,31 @@ struct TemplateGalleryContent: View {
         ForEach(shown) { template in
           NavigationLink(value: template) {
             VStack(alignment: .leading, spacing: 6) {
-              TemplateThumbnail(id: template.id, origin: origin)
-                .overlay(alignment: .topTrailing) {
-                  if template.id == current {
-                    Image(systemName: "checkmark.circle.fill")
-                      .font(.title3)
-                      .symbolRenderingMode(.multicolor)
-                      .padding(6)
-                  }
+              LiveTemplateThumbnail(
+                templateID: template.id, origin: origin, draft: draft
+              )
+              .overlay(alignment: .topTrailing) {
+                if template.id == current {
+                  Image(systemName: "checkmark.circle.fill")
+                    .font(.title3)
+                    .symbolRenderingMode(.multicolor)
+                    .padding(6)
                 }
-                .overlay(
-                  RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(
-                    .tint, lineWidth: template.id == current ? 3 : 0)
-                )
-                .matchedTransitionSource(id: template.id, in: zoom)
-              Text(verbatim: template.name).font(.subheadline.weight(.medium)).foregroundStyle(
-                Color.primary)
-              Text(TemplateTags(template: template).text).font(.caption).foregroundStyle(
-                Color.secondary)
+              }
+              .overlay(
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                  .stroke(
+                    .tint,
+                    lineWidth: template.id == current
+                      ? 3 : 0)
+              )
+              .matchedTransitionSource(id: template.id, in: zoom)
+              Text(verbatim: template.name).font(.subheadline.weight(.medium))
+                .foregroundStyle(
+                  Color.primary)
+              Text(TemplateTags(template: template).text).font(.caption)
+                .foregroundStyle(
+                  Color.secondary)
             }
           }
           .buttonStyle(.plain)
@@ -124,7 +138,9 @@ struct TemplateGalleryContent: View {
     .navigationSubtitle(Text("\(shown.count) of \(TemplateCatalog.all.count) shown"))
     .navigationBarTitleDisplayMode(.inline)
     .navigationDestination(for: TemplateCatalog.Template.self) { template in
-      TemplatePreview(template: template, origin: origin, isCurrent: template.id == current) {
+      TemplatePreview(
+        template: template, origin: origin, draft: draft, isCurrent: template.id == current
+      ) {
         apply(template.id)
       }
       .navigationTransition(.zoom(sourceID: template.id, in: zoom))
@@ -136,15 +152,42 @@ struct TemplateGalleryContent: View {
 private struct TemplatePreview: View {
   let template: TemplateCatalog.Template
   let origin: String
+  let draft: DraftSession?
+  @Environment(SessionModel.self) private var session
+  @State private var pdf: Data?
+  @State private var failure: String?
   let isCurrent: Bool
   let apply: () -> Void
 
   var body: some View {
-    ScrollView {
-      TemplateThumbnail(id: template.id, origin: origin)
-        .shadow(color: .black.opacity(0.12), radius: 12, y: 4)
-        .padding()
-      Text(TemplateTags(template: template).text).foregroundStyle(.secondary)
+    Group {
+      if let pdf {
+        PublicPDFView(data: pdf)
+      } else if let failure {
+        ContentUnavailableView(
+          "Preview Unavailable", systemImage: "doc", description: Text(verbatim: failure))
+      } else {
+        ProgressView("Rendering Preview…")
+      }
+    }
+    .task(id: draft?.changes ?? 0) {
+      do {
+        if let draft, let renderer = session.drafts?.renderer,
+          let source = templateSource(draft, templateID: template.id)
+        {
+          let result = try await renderer.render(source)
+          guard !Task.isCancelled else { return }
+          pdf = result.pdf
+        } else {
+          let api =
+            session.drafts?.api
+            ?? DocumentAPI(origin: origin, credential: .anonymous)
+          let bytes = try await api.download(
+            URL(string: origin + "/templates/pdf/" + template.id + ".pdf")!)
+          guard !Task.isCancelled else { return }
+          pdf = bytes
+        }
+      } catch { failure = APIError(error).message }
     }
     .navigationTitle(Text(verbatim: template.name))
     .navigationBarTitleDisplayMode(.inline)
@@ -158,5 +201,49 @@ private struct TemplatePreview: View {
       .padding()
     }
     .sensoryFeedback(.success, trigger: isCurrent)
+  }
+}
+
+/// Preview candidates without changing draft, history or save state.
+private func templateSource(_ draft: DraftSession, templateID: String) -> RenderSource? {
+  guard var document = draft.document else { return nil }
+  if draft.kind == .resume {
+    document[path: ["data", "metadata", "template"]] = .string(templateID)
+    return .resume(data: document["data"] ?? .null)
+  }
+  document[path: ["style", "metadata", "template"]] = .string(templateID)
+  return .letter(document)
+}
+
+private struct LiveTemplateThumbnail: View {
+  let templateID: String
+  let origin: String
+  let draft: DraftSession?
+  @Environment(SessionModel.self) private var session
+  @State private var image: UIImage?
+  var body: some View {
+    Group {
+      if let image {
+        Image(uiImage: image).resizable().scaledToFit()
+      } else {
+        TemplateThumbnail(id: templateID, origin: origin)
+      }
+    }
+    .aspectRatio(1 / 1.414, contentMode: .fit)
+    .task(id: draft?.changes ?? 0) {
+      guard let draft, let renderer = session.drafts?.renderer,
+        let source = templateSource(draft, templateID: templateID)
+      else { return }
+      do {
+        let result = try await renderer.render(source)
+        let thumbnail = await Task.detached(priority: .utility) {
+          PDFDocument(data: result.pdf)?.page(at: 0)?.thumbnail(
+            of: CGSize(width: 320, height: 453), for: .mediaBox)
+        }.value
+        guard !Task.isCancelled else { return }
+        image = thumbnail
+      } catch { /* Server sample remains visible until an actual render is available. */  }
+    }
+    .accessibilityHidden(true)
   }
 }

@@ -22,7 +22,9 @@ struct ImproveSheet: View {
               Text(block["text"]?.string ?? "").tag(index)
             }
           }
-          if blocks.indices.contains(selected) { Text(blocks[selected]["text"]?.string ?? "") }
+          if blocks.indices.contains(selected) {
+            Text(blocks[selected]["text"]?.string ?? "")
+          }
         }
         Section {
           Button("Stronger Verb") { run("verb") }
@@ -35,9 +37,11 @@ struct ImproveSheet: View {
           Section("Suggestion") {
             AIResultView(value: result)
             if result["addsFacts"]?.bool == true {
-              Text("Check that every fact is accurate before accepting.").foregroundStyle(.orange)
+              Text("Check that every fact is accurate before accepting.")
+                .foregroundStyle(.orange)
             }
-            Button("Replace Passage") { replace() }.disabled(busy || field.draft.isLocked)
+            Button("Replace Passage") { replace() }.disabled(
+              busy || field.draft.isLocked)
             Button("Keep Mine") { dismiss() }
             AIReportButton(
               source: field.draft.kind == .letter ? "letter" : "writing",
@@ -52,13 +56,17 @@ struct ImproveSheet: View {
       }
       .navigationTitle("Improve")
       .toolbar {
-        ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() }.disabled(busy) }
+        ToolbarItem(placement: .cancellationAction) {
+          Button("Close") { dismiss() }.disabled(busy)
+        }
       }
       .task {
         source = field.value?.string ?? ""
         do {
           blocks =
-            try await renderer.core("proposals.splitBlocks", .object(["html": .string(source)]))
+            try await renderer.core(
+              "proposals.splitBlocks", .object(["html": .string(source)])
+            )
             .array ?? []
         } catch { self.error = AIErrorText.describe(error) }
       }
@@ -75,8 +83,10 @@ struct ImproveSheet: View {
         result = try await renderer.api.json(
           "POST", "/ai/improvements",
           body: .object([
-            "line": blocks[selected]["text"] ?? .string(""), "action": .string(action),
-            "request": .string(request), "where": .string(field.path.joined(separator: ".")),
+            "line": blocks[selected]["text"] ?? .string(""),
+            "action": .string(action),
+            "request": .string(request),
+            "where": .string(field.path.joined(separator: ".")),
             "context": .string(String(source.prefix(10000))),
           ]))
       } catch { self.error = AIErrorText.describe(error) }
@@ -94,7 +104,8 @@ struct ImproveSheet: View {
       defer { busy = false }
       do {
         let after = try await renderer.core(
-          "proposals.replaceBlockText", .object(["block": .string(before), "text": .string(new)]))
+          "proposals.replaceBlockText",
+          .object(["block": .string(before), "text": .string(new)]))
         let response = try await renderer.core(
           "proposals.applyTo",
           .object([
@@ -112,56 +123,67 @@ struct ImproveSheet: View {
 
 }
 
+@Observable final class WritingReviewState {
+  var result: JSONValue?
+  var proposals: [JSONValue] = []
+  var notes: JSONValue = .null
+  var busy = false
+  var error: String?
+}
+
 struct WritingReviewSection: View {
   let draft: DraftSession
   let renderer: DocumentRenderer
-  @State private var result: JSONValue?
-  @State private var proposals: [JSONValue] = []
-  @State private var notes: JSONValue = .null
-  @State private var busy = false
-  @State private var error: String?
+  @Bindable var state: WritingReviewState
   var body: some View {
     Section("Writing Review") {
       Text(
         "AI reviews clarity and phrasing. It is not part of the readability score. Check every suggestion against your experience before accepting."
       )
-      Button("Review Writing", systemImage: "sparkles") { Task { await review() } }.disabled(busy)
-      if busy { ProgressView() }
-      if let result {
+      Button("Review Writing", systemImage: "sparkles") { Task { await review() } }.disabled(
+        state.busy)
+      if state.busy { ProgressView() }
+      if let result = state.result {
         AIResultView(value: result["summary"] ?? .null)
         AIResultView(value: result["strengths"] ?? .null)
-        ForEach(Array(proposals.enumerated()), id: \.offset) { index, proposal in
-          WritingProposalCard(draft: draft, renderer: renderer, proposal: proposal) { accepted in
-            if accepted { accept(index) } else { proposals[index]["status"] = .string("rejected") }
+        ForEach(Array(state.proposals.enumerated()), id: \.offset) { index, proposal in
+          WritingProposalCard(draft: draft, renderer: renderer, proposal: proposal) {
+            accepted in
+            if accepted {
+              accept(index)
+            } else {
+              state.proposals[index]["status"] = .string("rejected")
+            }
           }
         }
-        AIResultView(value: notes)
+        AIResultView(value: state.notes)
         AIReportButton(
           source: "writing",
-          content: String(data: (try? result.data()) ?? Data(), encoding: .utf8) ?? "Writing review"
+          content: String(data: (try? result.data()) ?? Data(), encoding: .utf8)
+            ?? "Writing review"
         )
       }
-      if let error {
+      if let error = state.error {
         Text(error).foregroundStyle(.red)
         AIProviderLink()
       }
     }
   }
   private func accept(_ index: Int) {
-    busy = true
+    state.busy = true
     Task {
-      defer { busy = false }
+      defer { state.busy = false }
       do {
-        try await draft.acceptProposal(proposals[index], renderer: renderer)
-        proposals[index]["status"] = .string("accepted")
-      } catch { self.error = AIErrorText.describe(error) }
+        try await draft.acceptProposal(state.proposals[index], renderer: renderer)
+        state.proposals[index]["status"] = .string("accepted")
+      } catch { self.state.error = AIErrorText.describe(error) }
     }
   }
   private func review() async {
     guard let content = draft.content else { return }
-    busy = true
-    error = nil
-    defer { busy = false }
+    state.busy = true
+    state.error = nil
+    defer { state.busy = false }
     do {
       let passages = Array(
         (try await renderer.core(
@@ -184,18 +206,20 @@ struct WritingReviewSection: View {
       let response = try await renderer.api.json(
         "POST", "/ai/ats-reviews",
         body: .object([
-          "extractedText": .string(String(markdown.prefix(50000))), "findings": .array([]),
+          "extractedText": .string(String(markdown.prefix(50000))),
+          "findings": .array([]),
           "passages": .array(sent),
         ]))
       let mapped = try await renderer.core(
         "proposals.fromReview",
         .object([
-          "passages": .array(passages), "suggestions": response["suggestions"] ?? .array([]),
+          "passages": .array(passages),
+          "suggestions": response["suggestions"] ?? .array([]),
         ]))
-      result = response
-      proposals = mapped["proposals"]?.array ?? []
-      notes = mapped["notes"] ?? .null
-    } catch { self.error = AIErrorText.describe(error) }
+      state.result = response
+      state.proposals = mapped["proposals"]?.array ?? []
+      state.notes = mapped["notes"] ?? .null
+    } catch { self.state.error = AIErrorText.describe(error) }
   }
 }
 
@@ -223,7 +247,8 @@ private struct WritingProposalCard: View {
       if let data = draft.content {
         status =
           (try? await renderer.core(
-            "proposals.state", .object(["data": data, "proposals": .array([proposal])])
+            "proposals.state",
+            .object(["data": data, "proposals": .array([proposal])])
           ).array?.first?.string) ?? "stale"
       }
     }
@@ -258,10 +283,14 @@ struct LetterDraftSection: View {
         Button("Keep Draft") {
           guard draft.content?["content"]?.string == source else {
             error = String(
-              localized: "Your letter changed. Keep your edits or generate a fresh draft.")
+              localized:
+                "Your letter changed. Keep your edits or generate a fresh draft."
+            )
             return
           }
-          draft.update(newStep: true) { $0["content"] = .string(AIHTML.paragraphs(generated)) }
+          draft.update(newStep: true) {
+            $0["content"] = .string(AIHTML.paragraphs(generated))
+          }
           generated = ""
         }.disabled(busy || draft.isLocked)
         Button("Discard", role: .destructive) { generated = "" }.disabled(busy)
@@ -286,7 +315,8 @@ struct LetterDraftSection: View {
         guard !draft.hasUnsavedChanges, draft.conflict == nil else { throw APIError.network }
         try await renderer.api.stream(
           "POST", "/cover-letters/\(DocumentAPI.component(draft.id))/drafts",
-          body: .object(["variant": .string(variant), "previous": .string(previous)]), letter: true
+          body: .object(["variant": .string(variant), "previous": .string(previous)]),
+          letter: true
         ) { part in
           await append(part["delta"]?.string ?? "")
         }

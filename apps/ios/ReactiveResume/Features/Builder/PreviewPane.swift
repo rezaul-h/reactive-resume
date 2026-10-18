@@ -6,31 +6,76 @@ import SwiftUI
 /// characters a font can't draw and renders that failed (the last pages stay up).
 struct PreviewPane: View {
 	let preview: PreviewModel
+	var draft: DraftSession?
+	var focusRequest: PageFocus.Request?
 	@State private var controller = PDFController()
 
 	var body: some View {
 		ZStack {
 			Color(.secondarySystemBackground).ignoresSafeArea()
 			if preview.pdf != nil {
-				PDFKitView(data: preview.pdf, revision: preview.revision, controller: controller)
-					.ignoresSafeArea(edges: .bottom)
+				PDFKitView(
+					data: preview.pdf, revision: preview.revision, controller: controller,
+					nodes: preview.pageMap?.nodes ?? [], onEdit: edit
+				)
+				.ignoresSafeArea(edges: .bottom)
 			} else if let failure = preview.failure {
-				ContentUnavailableView("Couldn't Show the Page", systemImage: "doc.questionmark", description: Text(verbatim: failure))
+				ContentUnavailableView(
+					"Couldn't Show the Page", systemImage: "doc.questionmark",
+					description: Text(verbatim: failure))
 			} else {
 				ProgressView()
 			}
 		}
+		.task(id: "\(preview.revision):\(focusRequest?.id.uuidString ?? "")") { reveal() }
 		.overlay(alignment: .top) { notices.padding() }
 		.overlay(alignment: .bottom) {
 			if preview.pdf != nil { controls.padding(.bottom, 12) }
 		}
 	}
 
+	private func edit(_ node: ResumePageMap.Node) {
+		guard let draft, draft.kind == .resume, let data = draft.content,
+			let path = node.writePath(in: data)
+		else { return }
+		WriteFocus.request(
+			documentID: draft.id,
+			path: "/"
+				+ path.map {
+					$0.replacingOccurrences(of: "~", with: "~0").replacingOccurrences(
+						of: "/", with: "~1")
+				}.joined(separator: "/"))
+	}
+	private func reveal() {
+		guard let request = focusRequest, let draft, let data = draft.content else { return }
+		var path = request.path.split(separator: "/").map {
+			String($0).replacingOccurrences(of: "~1", with: "/").replacingOccurrences(of: "~0", with: "~")
+		}
+		if path.first == "data" { path.removeFirst() }
+		let nodes = preview.pageMap?.nodes ?? []
+		let target = nodes.filter { node in
+			guard let base = node.writePath(in: data) else { return false }
+			if base.first == "basics" { return path.first == "basics" || path.first == "picture" }
+			if let itemID = node.itemId, let index = path.firstIndex(of: "items"), path.count > index + 1 {
+				return ResumeWriteModel.value(data, at: Array(path.prefix(index + 2)))?["id"]?.string
+					== itemID
+			}
+			return node.itemId == nil
+				&& ResumeWriteModel.value(data, at: Array(path.prefix(base.count)))
+					== ResumeWriteModel.value(data, at: base)
+		}.sorted { $0.width * $0.height < $1.width * $1.height }.first
+		if let target { controller.show(target) }
+	}
+
 	@ViewBuilder private var notices: some View {
 		VStack(spacing: 8) {
 			if let failure = preview.failure, preview.pdf != nil {
-				Label { Text(verbatim: failure) } icon: { Image(systemName: "exclamationmark.triangle") }
-					.notice()
+				Label {
+					Text(verbatim: failure)
+				} icon: {
+					Image(systemName: "exclamationmark.triangle")
+				}
+				.notice()
 			}
 			if let lost = preview.lostCharacters {
 				Label(lostCharactersMessage(lost), systemImage: "character.cursor.ibeam").notice()
@@ -43,12 +88,21 @@ struct PreviewPane: View {
 	/// The web's `getLostCharactersMessage`.
 	private func lostCharactersMessage(_ characters: [String]) -> String {
 		if characters.isEmpty {
-			return String(localized: "Your selected font can't display some characters. They show as “?”. In Design, choose a font that has them.")
+			return String(
+				localized:
+					"Your selected font can't display some characters. They show as “?”. In Design, choose a font that has them."
+			)
 		}
 		let list = characters.joined(separator: ", ")
 		return characters.count == 1
-			? String(localized: "Your selected font can't display \(list). It shows as “?”. In Design, choose a font that has it.")
-			: String(localized: "Your selected font can't display \(list). They show as “?”. In Design, choose a font that has them.")
+			? String(
+				localized:
+					"Your selected font can't display \(list). It shows as “?”. In Design, choose a font that has it."
+			)
+			: String(
+				localized:
+					"Your selected font can't display \(list). They show as “?”. In Design, choose a font that has them."
+			)
 	}
 
 	/// Page and zoom controls: the one place besides the page indicator where the design note allows custom glass.
@@ -61,7 +115,8 @@ struct PreviewPane: View {
 					Text("\(controller.page) of \(controller.pageCount)")
 						.font(.footnote.monospacedDigit())
 						.contentTransition(.numericText())
-						.accessibilityLabel(Text("Page \(controller.page) of \(controller.pageCount)"))
+						.accessibilityLabel(
+							Text("Page \(controller.page) of \(controller.pageCount)"))
 					Button("Next Page", systemImage: "chevron.down") { controller.go(by: 1) }
 						.disabled(controller.page >= controller.pageCount)
 				}
@@ -69,9 +124,16 @@ struct PreviewPane: View {
 				.padding(.vertical, 6)
 				.glassEffect(.regular.interactive())
 				HStack(spacing: 4) {
-					Button("Zoom Out", systemImage: "minus.magnifyingglass") { controller.zoom(by: 1 / 1.25) }
-					Button("Fit Page", systemImage: "arrow.up.left.and.down.right.magnifyingglass") { controller.fit() }
-					Button("Zoom In", systemImage: "plus.magnifyingglass") { controller.zoom(by: 1.25) }
+					Button("Zoom Out", systemImage: "minus.magnifyingglass") {
+						controller.zoom(by: 1 / 1.25)
+					}
+					Button("Fit Page", systemImage: "arrow.up.left.and.down.right.magnifyingglass")
+					{
+						controller.fit()
+					}
+					Button("Zoom In", systemImage: "plus.magnifyingglass") {
+						controller.zoom(by: 1.25)
+					}
 				}
 				.padding(.horizontal, 8)
 				.padding(.vertical, 6)
@@ -84,8 +146,8 @@ struct PreviewPane: View {
 	}
 }
 
-private extension View {
-	func notice() -> some View {
+extension View {
+	fileprivate func notice() -> some View {
 		font(.footnote)
 			.padding(.horizontal, 12)
 			.padding(.vertical, 8)
@@ -108,8 +170,29 @@ final class PDFController {
 		if let current = view.currentPage { page = document.index(for: current) + 1 }
 	}
 
+	func show(_ node: ResumePageMap.Node) {
+		guard let view, let page = view.document?.page(at: node.page) else { return }
+		let bounds = page.bounds(for: .mediaBox)
+		let rect = CGRect(
+			x: node.x, y: bounds.height - node.y - node.height, width: node.width, height: node.height)
+		for pageIndex in 0..<(view.document?.pageCount ?? 0) {
+			if let page = view.document?.page(at: pageIndex) {
+				for annotation in page.annotations where annotation.userName == "Reactive Resume focus"
+				{
+					page.removeAnnotation(annotation)
+				}
+			}
+		}
+		let highlight = PDFAnnotation(bounds: rect, forType: .square, withProperties: nil)
+		highlight.userName = "Reactive Resume focus"
+		highlight.color = .tintColor
+		page.addAnnotation(highlight)
+		view.go(to: rect, on: page)
+	}
+
 	func go(by delta: Int) {
-		guard let view, let document = view.document, let target = document.page(at: page - 1 + delta) else { return }
+		guard let view, let document = view.document, let target = document.page(at: page - 1 + delta)
+		else { return }
 		view.go(to: target)
 	}
 
@@ -130,6 +213,8 @@ private struct PDFKitView: UIViewRepresentable {
 	let data: Data?
 	let revision: Int
 	let controller: PDFController
+	let nodes: [ResumePageMap.Node]
+	let onEdit: (ResumePageMap.Node) -> Void
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 
 	func makeCoordinator() -> Coordinator { Coordinator(controller: controller) }
@@ -141,13 +226,22 @@ private struct PDFKitView: UIViewRepresentable {
 		view.autoScales = true
 		view.pageShadowsEnabled = true
 		view.backgroundColor = .secondarySystemBackground
+		let tap = UITapGestureRecognizer(
+			target: context.coordinator, action: #selector(Coordinator.tapped(_:)))
+		tap.cancelsTouchesInView = false
+		view.addGestureRecognizer(tap)
 		controller.view = view
-		NotificationCenter.default.addObserver(context.coordinator, selector: #selector(Coordinator.changed), name: .PDFViewPageChanged, object: view)
+		NotificationCenter.default.addObserver(
+			context.coordinator, selector: #selector(Coordinator.changed), name: .PDFViewPageChanged,
+			object: view)
 		return view
 	}
 
 	func updateUIView(_ view: PDFView, context: Context) {
-		guard context.coordinator.revision != revision, let data, let document = PDFDocument(data: data) else { return }
+		context.coordinator.nodes = nodes
+		context.coordinator.onEdit = onEdit
+		guard context.coordinator.revision != revision, let data, let document = PDFDocument(data: data)
+		else { return }
 		let first = view.document == nil
 		context.coordinator.revision = revision
 		if first {
@@ -166,7 +260,9 @@ private struct PDFKitView: UIViewRepresentable {
 		}
 		view.document = document
 		if zoomed { view.scaleFactor = scale } else { view.scaleFactor = view.scaleFactorForSizeToFit }
-		if let page = document.page(at: min(pageIndex, document.pageCount - 1)), let point = destination?.point {
+		if let page = document.page(at: min(pageIndex, document.pageCount - 1)),
+			let point = destination?.point
+		{
 			view.go(to: PDFDestination(page: page, at: point))
 		}
 		controller.update()
@@ -179,8 +275,27 @@ private struct PDFKitView: UIViewRepresentable {
 
 	@MainActor final class Coordinator: NSObject {
 		var revision = -1
+		var nodes: [ResumePageMap.Node] = []
+		var onEdit: ((ResumePageMap.Node) -> Void)?
 		let controller: PDFController
 		init(controller: PDFController) { self.controller = controller }
 		@objc func changed() { controller.update() }
+		@objc func tapped(_ gesture: UITapGestureRecognizer) {
+			guard let view = controller.view, let document = view.document else { return }
+			let point = gesture.location(in: view)
+			guard let page = view.page(for: point, nearest: false) else { return }
+			let local = view.convert(point, to: page)
+			// PDFKit owns hyperlinks and text selection.
+			if page.annotation(at: local) != nil || view.currentSelection != nil { return }
+			let x = local.x
+			let y = page.bounds(for: .mediaBox).height - local.y
+			let index = document.index(for: page)
+			if let node = nodes.filter({
+				$0.page == index && x >= $0.x && x <= $0.x + $0.width && y >= $0.y
+					&& y <= $0.y + $0.height
+			}).min(by: { $0.width * $0.height < $1.width * $1.height }) {
+				onEdit?(node)
+			}
+		}
 	}
 }

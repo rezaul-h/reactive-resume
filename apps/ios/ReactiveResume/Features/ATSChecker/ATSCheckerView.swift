@@ -3,6 +3,8 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct ATSCheckerView: View {
+  var initialPDF: Data?
+  @State private var loadedInitial = false
   @Environment(SessionModel.self) private var session
   @Environment(Router.self) private var router
   @State private var choosing = false
@@ -36,7 +38,9 @@ struct ATSCheckerView: View {
       } else if result != nil || report != nil {
         VStack(spacing: 0) {
           Picker("Results View", selection: $lens) {
-            ForEach(["Report", "Original", "As Read"], id: \.self) { Text($0).tag($0) }
+            ForEach(["Report", "Original", "As Read"], id: \.self) {
+              Text(LocalizedStringKey($0)).tag($0)
+            }
           }.pickerStyle(.segmented).padding()
           if lens == "Original", let pdf {
             PublicPDFView(data: pdf)
@@ -44,7 +48,10 @@ struct ATSCheckerView: View {
             ScrollView {
               Text(
                 fullText.isEmpty
-                  ? String(localized: "No text could be read from this file.") : fullText
+                  ? String(
+                    localized:
+                      "No text could be read from this file."
+                  ) : fullText
               ).font(.body.monospaced()).textSelection(.enabled).padding()
             }
           } else {
@@ -69,6 +76,13 @@ struct ATSCheckerView: View {
         "Local reading failed. This uploads your PDF and optional posting to the connected server. Files up to 25 MB, at most 30 pages; the server stores nothing. Continue only if you agree."
       )
     }
+    .task {
+      if !loadedInitial, let initialPDF {
+        loadedInitial = true
+        pdf = initialPDF
+        run(server: false)
+      }
+    }
     .onDisappear { task?.cancel() }
   }
   private var input: some View {
@@ -80,7 +94,9 @@ struct ATSCheckerView: View {
         Button("Try a Sample") {
           task = Task {
             do {
-              pdf = try await api.download(URL(string: session.server + "/templates/pdf/onyx.pdf")!)
+              pdf = try await api.download(
+                URL(string: session.server + "/templates/pdf/onyx.pdf")!
+              )
               guard !Task.isCancelled else { return }
               filename = String(localized: "Sample resume.pdf")
               run(server: false)
@@ -102,7 +118,9 @@ struct ATSCheckerView: View {
         Section {
           Button("Use Server Check…") { serverConsent = true }
         } footer: {
-          Text("Your file stays on this device unless you explicitly choose server processing.")
+          Text(
+            "Your file stays on this device unless you explicitly choose server processing."
+          )
         }
       }
     }
@@ -119,7 +137,8 @@ struct ATSCheckerView: View {
           }
           Text(
             score >= 80
-              ? "Reads cleanly" : score >= 50 ? "Mostly readable" : "Hard for software to read"
+              ? "Reads cleanly"
+              : score >= 50 ? "Mostly readable" : "Hard for software to read"
           ).font(.headline)
           Text(
             "\(Int(report["passedChecks"]?.number ?? 0)) of \(Int(report["applicableChecks"]?.number ?? 0)) checks pass."
@@ -136,24 +155,33 @@ struct ATSCheckerView: View {
           )
         }
         let findings = (report["findings"]?.array ?? []) + (report["tips"]?.array ?? [])
-        ForEach(["parseability", "layout", "sections", "contact", "dates", "content"], id: \.self) {
+        ForEach(
+          ["parseability", "layout", "sections", "contact", "dates", "content"],
+          id: \.self
+        ) {
           category in
           let shown = findings.filter { $0["category"]?.string == category }
           if !shown.isEmpty {
             Section(category.capitalized) {
-              ForEach(Array(shown.enumerated()), id: \.offset) { index, finding in
+              ForEach(Array(shown.enumerated()), id: \.offset) {
+                index, finding in
                 let code = finding["code"]?.string ?? ""
                 let message = PDFCheckMessages.all[code]
                 DisclosureGroup {
                   Text(message?.1 ?? code)
-                  if let snippet = finding[path: ["evidence", "snippet"]]?.string {
-                    Text(snippet).font(.footnote).foregroundStyle(.secondary)
+                  if let snippet = finding[path: [
+                    "evidence", "snippet",
+                  ]]?.string {
+                    Text(snippet).font(.footnote)
+                      .foregroundStyle(.secondary)
                   }
                 } label: {
                   Label(
                     "\(index + 1). \(message?.0 ?? code)",
-                    systemImage: finding["severity"]?.string == "tip"
-                      ? "info.circle" : "exclamationmark.circle")
+                    systemImage: finding["severity"]?.string
+                      == "tip"
+                      ? "info.circle"
+                      : "exclamationmark.circle")
                 }
               }
             }
@@ -166,7 +194,8 @@ struct ATSCheckerView: View {
             )
             Text(
               "Not found: "
-                + (jd["missingTerms"]?.array?.compactMap(\.string).joined(separator: ", ") ?? ""))
+                + (jd["missingTerms"]?.array?.compactMap(\.string)
+                  .joined(separator: ", ") ?? ""))
           }
         }
       } else {
@@ -175,8 +204,10 @@ struct ATSCheckerView: View {
             "Local parser results are available. Full scoring requires the shared PDF checker engine update."
           )
           if let parser = result?.parser {
-            LabeledContent("Pages", value: "\(Int(parser["pageCount"]?.number ?? 0))")
-            LabeledContent("Words", value: "\(Int(parser["wordCount"]?.number ?? 0))")
+            LabeledContent(
+              "Pages", value: "\(Int(parser["pageCount"]?.number ?? 0))")
+            LabeledContent(
+              "Words", value: "\(Int(parser["wordCount"]?.number ?? 0))")
           }
         }
       }
@@ -184,7 +215,9 @@ struct ATSCheckerView: View {
         if session.library != nil, let pdf, pdf.count <= 10_000_000 {
           Button("Fix These in the Editor") { importFile(pdf) }
         } else if pdf != nil {
-          Text("Import supports files up to 10 MB. Start a blank resume or choose a smaller PDF.")
+          Text(
+            "Import supports files up to 10 MB. Start a blank resume or choose a smaller PDF."
+          )
         }
         Button("Check Another File") {
           result = nil
@@ -196,9 +229,11 @@ struct ATSCheckerView: View {
         VStack(alignment: .leading) {
           Text(
             usedServer
-              ? "Checked on the server; no file was stored." : "Checked locally. Nothing uploaded.")
+              ? "Checked on the server; no file was stored."
+              : "Checked locally. Nothing uploaded.")
           Text(
-            "Importing into the editor uploads this PDF to your server to create a saved resume.")
+            "Importing into the editor uploads this PDF to your server to create a saved resume."
+          )
         }
       }
       if let error { Section { Text(error).foregroundStyle(.red) } }
@@ -218,7 +253,8 @@ struct ATSCheckerView: View {
         }.value
         guard !Task.isCancelled else { return }
         guard bytes.count <= 25_000_000 else {
-          throw NativeCoreError.failed("That file is too large to check. PDFs up to 25 MB work.")
+          throw NativeCoreError.failed(
+            "That file is too large to check. PDFs up to 25 MB work.")
         }
         guard bytes.starts(with: Data("%PDF-".utf8)) else {
           throw NativeCoreError.failed("That file couldn't be read as a PDF.")
@@ -268,7 +304,8 @@ struct ATSCheckerView: View {
       do {
         let id = try await api.importCheckedPDF(pdf)
         await session.library?.refresh()
-        router.search.append(.document(kind: .resume, id: id, name: filename))
+        session.library?.markNew(kind: .resume, id: id)
+        router.push(.document(kind: .resume, id: id, name: filename, panel: .check))
       } catch { self.error = APIError(error).message }
     }
   }

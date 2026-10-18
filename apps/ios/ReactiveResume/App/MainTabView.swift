@@ -52,20 +52,28 @@ private struct TabStack<Root: View>: View {
 		NavigationStack(path: $path) {
 			root.navigationDestination(for: Route.self) { route in
 				switch route {
-				case let .publicResume(origin, username, slug): PublicResumeView(username: username, slug: slug, origin: origin)
+				case .publicResume(let origin, let username, let slug):
+					PublicResumeView(username: username, slug: slug, origin: origin)
 				case .atsChecker: ATSCheckerView()
 				case .templates: StandaloneTemplateGallery()
-				case let .application(id): if let store = session.applications { ApplicationDetailView(store: store, id: id) }
+				case .application(let id):
+					if let store = session.applications {
+						ApplicationDetailView(store: store, id: id)
+					}
 				case .aiProviders: AIProvidersView(context: SettingsContext())
 				case .apiKeys: APIKeysView(context: SettingsContext())
 				case .accountData: AccountDataView(context: SettingsContext())
 				case .webAccess: WebAccessView(context: SettingsContext())
 				case .connectedApps: DeveloperSettingsView()
-				case let .document(kind, id, name):
-					BuilderView(kind: kind, id: id, name: name)
-						.navigationTransition(.zoom(sourceID: "\(kind.rawValue):\(id)", in: zoom ?? fallbackZoom))
+				case .document(let kind, let id, let name, let panel):
+					BuilderView(kind: kind, id: id, name: name, initialPanel: panel)
+						.onAppear { session.library?.markOpened(kind: kind, id: id) }
+						.navigationTransition(
+							.zoom(
+								sourceID: "\(kind.rawValue):\(id)",
+								in: zoom ?? fallbackZoom))
 				case .trash: TrashView()
-				case let .agentThread(id): AgentThreadDestination(id: id)
+				case .agentThread(let id): AgentThreadDestination(id: id)
 				case .profile: ProfileView()
 				case .preferences: PreferencesView()
 				case .licences: LicencesView()

@@ -5,10 +5,14 @@ import UIKit
 /// W2a can call `request(documentID:path:)` with an ATS JSON pointer or dotted path.
 /// Includes document identity so another open builder cannot receive a misplaced jump.
 enum WriteFocus {
-	struct Request: Equatable { let id = UUID(); let path: String }
+	struct Request: Equatable {
+		let id = UUID()
+		let path: String
+	}
 	static let notification = Notification.Name("me.rxresu.builder.write.focus")
 	static func request(documentID: String, path: String) {
-		NotificationCenter.default.post(name: notification, object: nil, userInfo: ["documentID": documentID, "path": path])
+		NotificationCenter.default.post(
+			name: notification, object: nil, userInfo: ["documentID": documentID, "path": path])
 	}
 }
 
@@ -29,12 +33,18 @@ struct WriteBinding {
 	func child(_ keys: String...) -> WriteBinding { WriteBinding(draft: draft, path: path + keys) }
 	func child(path keys: [String]) -> WriteBinding { WriteBinding(draft: draft, path: path + keys) }
 	func set(_ value: JSONValue, structural: Bool = false) {
-		draft.update(coalesceKey: path.joined(separator: "."), newStep: structural) { ResumeWriteModel.set(&$0, at: path, to: value) }
+		draft.update(coalesceKey: path.joined(separator: "."), newStep: structural) {
+			ResumeWriteModel.set(&$0, at: path, to: value)
+		}
 	}
 	var string: Binding<String> {
-		Binding(get: { value?.string ?? "" }, set: { set(.string($0.replacingOccurrences(of: "\n", with: " "))) })
+		Binding(
+			get: { value?.string ?? "" },
+			set: { set(.string($0.replacingOccurrences(of: "\n", with: " "))) })
 	}
-	var bool: Binding<Bool> { Binding(get: { value?.bool ?? false }, set: { set(.bool($0), structural: true) }) }
+	var bool: Binding<Bool> {
+		Binding(get: { value?.bool ?? false }, set: { set(.bool($0), structural: true) })
+	}
 	func number(default defaultValue: Double = 0) -> Binding<Double> {
 		Binding(get: { value?.number ?? defaultValue }, set: { set(.number($0)) })
 	}
@@ -68,7 +78,9 @@ struct WriteTextField: View {
 					.textInputAutocapitalization(isURL || title == "Email" ? .never : .sentences)
 					.autocorrectionDisabled(isURL || title == "Email")
 			}
-			if touched, let error { Label(error, systemImage: "exclamationmark.circle").font(.caption).foregroundStyle(.red) }
+			if touched, let error {
+				Label(error, systemImage: "exclamationmark.circle").font(.caption).foregroundStyle(.red)
+			}
 		}
 		.onChange(of: focused) { _, value in if !value { touched = true } }
 		.task { if focus { focused = true } }
@@ -79,7 +91,9 @@ struct WriteTextField: View {
 	private var error: String? {
 		let value = field.value?.string?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
 		guard !value.isEmpty else { return nil }
-		if title == "Email", value.range(of: #"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"#, options: .regularExpression) == nil {
+		if title == "Email",
+			value.range(of: #"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"#, options: .regularExpression) == nil
+		{
 			return String(localized: "Add an @ and the domain, like name@example.com")
 		}
 		if isURL {
@@ -98,7 +112,8 @@ struct WriteWebsiteFields: View {
 	var focus: [String] = []
 	var body: some View {
 		WriteTextField(title: "URL", field: field.child("url"), focus: focus == field.path + ["url"])
-		WriteTextField(title: "Link Label", field: field.child("label"), focus: focus == field.path + ["label"])
+		WriteTextField(
+			title: "Link Label", field: field.child("label"), focus: focus == field.path + ["label"])
 		if inline { Toggle("Show link in title", isOn: field.child("inlineLink").bool) }
 	}
 }
@@ -111,7 +126,10 @@ struct WriteIconFields: View {
 		NavigationLink {
 			WriteIconPicker(field: field.child("icon"))
 		} label: {
-			LabeledContent("Icon", value: field.child("icon").value?.string?.isEmpty == false ? field.child("icon").value!.string! : String(localized: "Default"))
+			LabeledContent(
+				"Icon",
+				value: field.child("icon").value?.string?.isEmpty == false
+					? field.child("icon").value!.string! : String(localized: "Default"))
 		}
 		WriteTextField(title: "Icon Name", field: field.child("icon"))
 		if color { WriteColorField(title: "Icon Color", field: field.child("iconColor")) }
@@ -122,21 +140,36 @@ struct WriteColorField: View {
 	let title: String
 	let field: WriteBinding
 	var body: some View {
-		ColorPicker(LocalizedStringKey(title), selection: Binding(get: {
-			let value = field.value?.string ?? ""
-			let numbers = value.replacingOccurrences(of: #"[^0-9.,]"#, with: "", options: .regularExpression).split(separator: ",").compactMap { Double($0) }
-			guard numbers.count >= 3 else { return .primary }
-			return Color(.sRGB, red: numbers[0] / 255, green: numbers[1] / 255, blue: numbers[2] / 255, opacity: numbers.count > 3 ? numbers[3] : 1)
-		}, set: { color in
-			var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
-			guard UIColor(color).getRed(&r, green: &g, blue: &b, alpha: &a) else { return }
-			field.set(.string("rgba(\(Int((r * 255).rounded())), \(Int((g * 255).rounded())), \(Int((b * 255).rounded())), \(a))"))
-		}))
+		ColorPicker(
+			LocalizedStringKey(title),
+			selection: Binding(
+				get: {
+					let value = field.value?.string ?? ""
+					let numbers = value.replacingOccurrences(
+						of: #"[^0-9.,]"#, with: "", options: .regularExpression
+					).split(separator: ",").compactMap { Double($0) }
+					guard numbers.count >= 3 else { return .primary }
+					return Color(
+						.sRGB, red: numbers[0] / 255, green: numbers[1] / 255,
+						blue: numbers[2] / 255,
+						opacity: numbers.count > 3 ? numbers[3] : 1)
+				},
+				set: { color in
+					var r: CGFloat = 0
+					var g: CGFloat = 0
+					var b: CGFloat = 0
+					var a: CGFloat = 0
+					guard UIColor(color).getRed(&r, green: &g, blue: &b, alpha: &a) else { return }
+					field.set(
+						.string(
+							"rgba(\(Int((r * 255).rounded())), \(Int((g * 255).rounded())), \(Int((b * 255).rounded())), \(a))"
+						))
+				}))
 		WriteTextField(title: title + " Value", field: field)
 	}
 }
 
-private struct WriteIconPicker: View {
+struct WriteIconPicker: View {
 	let field: WriteBinding
 	@State private var search = ""
 	@Environment(\.dismiss) private var dismiss
@@ -146,18 +179,42 @@ private struct WriteIconPicker: View {
 	var body: some View {
 		List {
 			Section {
-				Button("Default") { field.set(.string(""), structural: true); dismiss() }
-				Button("None") { field.set(.string("none"), structural: true); dismiss() }
+				Button("Default") {
+					field.set(.string(""), structural: true)
+					dismiss()
+				}
+				Button("None") {
+					field.set(.string("none"), structural: true)
+					dismiss()
+				}
 			}
 			ForEach(names, id: \.self) { name in
 				Button {
-					field.set(.string(name), structural: true); dismiss()
+					field.set(.string(name), structural: true)
+					dismiss()
 				} label: {
-					HStack { Text(name).foregroundStyle(Color.primary); Spacer(); if field.value?.string == name { Image(systemName: "checkmark") } }
+					HStack {
+						Text(name).foregroundStyle(Color.primary)
+						Spacer()
+						if field.value?.string == name { Image(systemName: "checkmark") }
+					}
 				}
 			}
 		}
 		.searchable(text: $search, prompt: "Search for an icon")
 		.navigationTitle("Icon")
+	}
+}
+
+/// Reveal a finding in the physical PDF without changing document content.
+enum PageFocus {
+	struct Request: Equatable {
+		let id = UUID()
+		let path: String
+	}
+	static let notification = Notification.Name("me.rxresu.builder.page.focus")
+	static func request(documentID: String, path: String) {
+		NotificationCenter.default.post(
+			name: notification, object: nil, userInfo: ["documentID": documentID, "path": path])
 	}
 }

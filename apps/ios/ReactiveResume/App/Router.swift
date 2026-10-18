@@ -14,7 +14,7 @@ enum Route: Hashable {
 	case agentThread(id: String)
 	case aiProviders, apiKeys, accountData, webAccess, connectedApps
 	/// The builder for a resume or letter; `name` shows while it loads.
-	case document(kind: DocumentSummary.Kind, id: String, name: String)
+	case document(kind: DocumentSummary.Kind, id: String, name: String, panel: BuilderPanel = .write)
 	case trash
 	case profile
 	case preferences
@@ -43,12 +43,16 @@ final class Router {
 
 	func open(_ url: URL, server: String, signedIn: Bool) {
 		guard let link = DeepLink.parse(url, currentServer: server) else { return }
-		if case let .publicResume(username, slug) = link {
-			let origin = url.scheme == "https" ? (ServerConfig.origin(from: url.absoluteString) ?? server) : server
+		if case .publicResume(let username, let slug) = link {
+			let origin =
+				url.scheme == "https"
+				? (ServerConfig.origin(from: url.absoluteString) ?? server) : server
 			if signedIn {
 				tab = .documents
 				documents.append(.publicResume(origin: origin, username: username, slug: slug))
-			} else { publicPresentation = PublicLink(origin: origin, username: username, slug: slug) }
+			} else {
+				publicPresentation = PublicLink(origin: origin, username: username, slug: slug)
+			}
 			return
 		}
 	}

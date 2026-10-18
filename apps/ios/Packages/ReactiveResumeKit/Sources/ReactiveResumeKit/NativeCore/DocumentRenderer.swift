@@ -8,8 +8,9 @@ public enum RenderSource: Sendable, Hashable {
 	/// Parameters for `pdf.*` / `letter.*`.
 	func payload() async -> JSONValue {
 		switch self {
-		case let .resume(data): .object(["data": data])
-		case let .letter(letter): .object(["letter": letter, "words": await LetterWords.payload(for: letter)])
+		case .resume(let data): .object(["data": data])
+		case .letter(let letter):
+			.object(["letter": letter, "words": await LetterWords.payload(for: letter)])
 		}
 	}
 
@@ -23,6 +24,7 @@ public enum RenderSource: Sendable, Hashable {
 
 public struct RenderedPDF: Sendable {
 	public let pdf: Data
+	public let pageMap: ResumePageMap?
 	/// Characters no font could draw (they print as "?"); nil when everything rendered.
 	public let lostCharacters: [String]?
 }
@@ -42,14 +44,21 @@ public struct DocumentRenderer: Sendable {
 
 	public func render(_ source: RenderSource) async throws -> RenderedPDF {
 		let payload = try await source.payload().data()
-		struct Listed: Decodable { let fonts: [String]; let images: [String] }
-		let listed = try JSONDecoder().decode(Listed.self, from: try await engine.call(source.methods.assets, json: payload).json)
+		struct Listed: Decodable {
+			let fonts: [String]
+			let images: [String]
+		}
+		let listed = try JSONDecoder().decode(
+			Listed.self, from: try await engine.call(source.methods.assets, json: payload).json)
 		let blobs = await load(listed.fonts, listed.images)
 		let result = try await engine.call(source.methods.render, json: payload, blobs: blobs)
 		guard let pdf = result.blobs["pdf"] else { throw NativeCoreError.failed("No PDF") }
-		struct Info: Decodable { let lostCharacters: [String]? }
+		struct Info: Decodable {
+			let lostCharacters: [String]?
+			let pageMap: ResumePageMap?
+		}
 		let info = try? JSONDecoder().decode(Info.self, from: result.json)
-		return RenderedPDF(pdf: pdf, lostCharacters: info?.lostCharacters)
+		return RenderedPDF(pdf: pdf, pageMap: info?.pageMap, lostCharacters: info?.lostCharacters)
 	}
 
 	/// Fonts and pictures by the names the core listed them under. A source that can't be loaded is left out: a
@@ -59,11 +68,23 @@ public struct DocumentRenderer: Sendable {
 		let assets = assets
 		return await withTaskGroup(of: (String, Data?).self) { group in
 			for font in fonts {
-				group.addTask { (font, try? await assets.bytes(for: font) { try await downloadFont(font) }) }
+				group.addTask {
+					(font, try? await assets.bytes(for: font) { try await downloadFont(font) })
+				}
 			}
 			for image in images {
-				guard let url = URL(string: image, relativeTo: URL(string: api.origin))?.absoluteURL else { continue }
-				group.addTask { (image, try? await assets.bytes(for: url.absoluteString) { try await api.download(url) }) }
+				guard let url = URL(string: image, relativeTo: URL(string: api.origin))?.absoluteURL
+				else {
+					continue
+				}
+				group.addTask {
+					(
+						image,
+						try? await assets.bytes(for: url.absoluteString) {
+							try await api.download(url)
+						}
+					)
+				}
 			}
 			var blobs: [String: Data] = [:]
 			for await (name, data) in group {
@@ -75,7 +96,8 @@ public struct DocumentRenderer: Sendable {
 
 	/// `export.docx` / `export.odt` → the file's bytes.
 	public func export(_ format: String, data: JSONValue) async throws -> Data {
-		let result = try await engine.call("export.\(format)", json: try JSONValue.object(["data": data]).data())
+		let result = try await engine.call(
+			"export.\(format)", json: try JSONValue.object(["data": data]).data())
 		guard let file = result.blobs["file"] else { throw NativeCoreError.failed("No file") }
 		return file
 	}
@@ -86,12 +108,16 @@ public struct DocumentRenderer: Sendable {
 	}
 
 	public func markdown(data: JSONValue) async throws -> String {
-		let result = try await engine.call("resume.markdown", json: try JSONValue.object(["data": data]).data())
+		let result = try await engine.call(
+			"resume.markdown", json: try JSONValue.object(["data": data]).data())
 		return try JSONDecoder().decode(String.self, from: result.json)
 	}
 
 	/// A letter as resume data (`letter.compose`), for the DOCX/ODT/Markdown exports.
 	public func composeLetter(_ letter: JSONValue) async throws -> JSONValue {
-		try JSONValue(data: try await engine.call("letter.compose", json: try await RenderSource.letter(letter).payload().data()).json)
+		try JSONValue(
+			data: try await engine.call(
+				"letter.compose", json: try await RenderSource.letter(letter).payload().data()
+			).json)
 	}
 }

@@ -8,6 +8,7 @@ import os
 public final class PreviewModel {
 	/// The latest finished render.
 	public private(set) var pdf: Data?
+	public private(set) var pageMap: ResumePageMap?
 	/// Bumped per finished render, so the viewer knows to swap pages.
 	public private(set) var revision = 0
 	public private(set) var isRendering = false
@@ -66,6 +67,7 @@ public final class PreviewModel {
 				Self.log.notice("render \(duration.milliseconds, privacy: .public) ms")
 				rendered = next
 				pdf = result.pdf
+				pageMap = result.pageMap
 				lostCharacters = result.lostCharacters
 				failure = nil
 				revision += 1
@@ -76,7 +78,7 @@ public final class PreviewModel {
 	}
 
 	private static func message(_ error: any Error) -> String {
-		if case let NativeCoreError.failed(message) = error {
+		if case NativeCoreError.failed(let message) = error {
 			return message.split(separator: "\n").first.map(String.init) ?? message
 		}
 		return String(describing: error)

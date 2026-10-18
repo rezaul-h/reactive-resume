@@ -105,13 +105,20 @@ public final class DraftSession {
 		if kind.version(of: remote) < kind.version(of: record.baseline) { return }
 		if kind.matches(remote, record.document) || restored.map({ kind.matches(remote, $0) }) == true {
 			// The last save may have landed without its answer. Keep anything typed during this read.
-			record.document = kind.merge(saved: remote, submitted: restored ?? record.document, current: record.document)
+			record.document = kind.merge(
+				saved: remote, submitted: restored ?? record.document, current: record.document)
 			record.baseline = remote
 			self.record = record
 			dirty = !kind.matches(remote, record.document)
 			publish(record.document)
 			conflict = nil
-			if dirty { status = .saving; await flush() } else { status = .saved; await cache?.remove(key) }
+			if dirty {
+				status = .saving
+				await flush()
+			} else {
+				status = .saved
+				await cache?.remove(key)
+			}
 		} else if kind.version(of: remote) > kind.version(of: record.baseline) {
 			conflict = remote
 			isLocked = remote["isLocked"]?.bool ?? false
@@ -128,7 +135,9 @@ public final class DraftSession {
 
 	/// Changes the undo-step content (a resume's `data`, a letter's fields). Locked documents and open conflicts
 	/// ignore edits. `coalesceKey` names the field, so typing undoes as a whole.
-	public func update(coalesceKey: String? = nil, newStep: Bool = false, _ change: (inout JSONValue) -> Void) {
+	public func update(
+		coalesceKey: String? = nil, newStep: Bool = false, _ change: (inout JSONValue) -> Void
+	) {
 		guard let record, !isLocked, !resolving, conflict == nil else { return }
 		let before = kind.content(of: record.document)
 		var next = before
@@ -150,8 +159,13 @@ public final class DraftSession {
 	public func undo() { travel(from: \.undoStack, to: \.redoStack) }
 	public func redo() { travel(from: \.redoStack, to: \.undoStack) }
 
-	private func travel(from: ReferenceWritableKeyPath<DraftSession, [JSONValue]>, to: ReferenceWritableKeyPath<DraftSession, [JSONValue]>) {
-		guard let record, !isLocked, !resolving, let next = self[keyPath: from].popLast() else { return }
+	private func travel(
+		from: ReferenceWritableKeyPath<DraftSession, [JSONValue]>,
+		to: ReferenceWritableKeyPath<DraftSession, [JSONValue]>
+	) {
+		guard let record, !isLocked, !resolving, let next = self[keyPath: from].popLast() else {
+			return
+		}
 		self[keyPath: to].append(kind.content(of: record.document))
 		if self[keyPath: to].count > Self.maxHistory { self[keyPath: to].removeFirst() }
 		lastEdit = nil
@@ -179,11 +193,14 @@ public final class DraftSession {
 		isLocked = document["isLocked"]?.bool ?? false
 	}
 
+	@ObservationIgnored private var dateSync: Task<Void, Never>?
+
 	private func queue(_ document: JSONValue) {
 		guard record != nil else { return }
 		record?.document = document
 		dirty = true
 		publish(document)
+		synchronizeDates()
 		status = isOnline() ? .saving : .offline
 		schedulePersist()
 		saveTimer?.cancel()
@@ -192,6 +209,27 @@ public final class DraftSession {
 			try? await Task.sleep(for: delay)
 			guard !Task.isCancelled else { return }
 			await self?.flush()
+		}
+	}
+
+	private func synchronizeDates() {
+		guard kind == .resume, let snapshot = content else { return }
+		dateSync?.cancel()
+		dateSync = Task { [weak self] in
+			do {
+				try await Task.sleep(for: .milliseconds(100))
+				let input = JSONValue.object(["data": snapshot])
+				let synced = try JSONValue(
+					data: await NativeCoreEngine.shared.call("dates.sync", json: input.data()).json)
+				guard !Task.isCancelled, let self, self.content == snapshot, synced != snapshot,
+					let document = self.record?.document, !self.isLocked, self.conflict == nil
+				else { return }
+				let next = self.kind.document(document, withContent: synced)
+				self.record?.document = next
+				self.publish(next)
+				self.schedulePersist()
+			} catch { /* Keep authored structured/raw dates untouched when normalization is unavailable. */
+			}
 		}
 	}
 
@@ -223,6 +261,7 @@ public final class DraftSession {
 	/// Sends pending edits now. Offline it keeps them on this device for the replay.
 	public func flush() async {
 		saveTimer?.cancel()
+		if let dateSync { await dateSync.value }
 		await persist()
 		if let inflight {
 			await inflight.value
@@ -239,7 +278,9 @@ public final class DraftSession {
 		status = .saving
 		while dirty, var active = record, conflict == nil, !isLocked {
 			let submitted = active.document
-			let body = kind.saveBody(document: submitted, baseline: active.baseline, sessionID: active.sessionID, force: force)
+			let body = kind.saveBody(
+				document: submitted, baseline: active.baseline, sessionID: active.sessionID,
+				force: force)
 			do {
 				let saved = try await api.update(kind, id: id, body: body)
 				force = false
@@ -247,20 +288,24 @@ public final class DraftSession {
 				active = current
 				active.baseline = saved
 				dirty = current.document != submitted
-				active.document = kind.merge(saved: saved, submitted: submitted, current: current.document)
+				active.document = kind.merge(
+					saved: saved, submitted: submitted, current: current.document)
 				record = active
 				publish(active.document)
-				if dirty { await persist() } else {
+				if dirty {
+					await persist()
+				} else {
 					await cache?.remove(key)
 					status = .saved
 				}
 			} catch {
 				status = error == .offline ? .offline : .error
 				if error == .offline { wentOffline() }
-				if kind.isConflict(error), let remote = try? await api.read(kind, id: id), record != nil {
+				if kind.isConflict(error), let remote = try? await api.read(kind, id: id), record != nil
+				{
 					conflict = remote
 					isLocked = remote["isLocked"]?.bool ?? false
-				} else if case let .server(failure) = error, failure.code == "RESUME_LOCKED" {
+				} else if case .server(let failure) = error, failure.code == "RESUME_LOCKED" {
 					isLocked = true
 				}
 				await persist()
@@ -312,7 +357,8 @@ public final class DraftSession {
 			await flush()
 		case .takeTheirs, .saveCopy:
 			if choice == .saveCopy {
-				let copy = try await kind.saveCopy(of: active.document, existing: active.copyID, api: api)
+				let copy = try await kind.saveCopy(
+					of: active.document, existing: active.copyID, api: api)
 				active.copyID = copy
 				record = active
 				await persist()
@@ -334,7 +380,9 @@ public final class DraftSession {
 	/// first; if they can't be, nothing is written (as the web: "Couldn't save your changes"). Edits wait while it
 	/// runs (as during a conflict resolution). `write` returns the saved document, or nil to read it again. A restore
 	/// (`resetsHistory`) starts a fresh undo history when the content changed.
-	public func serverWrite(resetsHistory: Bool = false, _ write: () async throws(APIError) -> JSONValue?) async throws(APIError) {
+	public func serverWrite(
+		resetsHistory: Bool = false, _ write: () async throws(APIError) -> JSONValue?
+	) async throws(APIError) {
 		await flush()
 		guard var active = record, !resolving, conflict == nil else { return }
 		if dirty { throw status == .offline ? .offline : .network }
@@ -343,7 +391,9 @@ public final class DraftSession {
 		var saved = try await write()
 		if saved == nil { saved = try await api.read(kind, id: id) }
 		guard let saved, record == active else { return }
-		if resetsHistory, kind.content(of: saved) != kind.content(of: active.document) { resetHistory() }
+		if resetsHistory, kind.content(of: saved) != kind.content(of: active.document) {
+			resetHistory()
+		}
 		active.baseline = saved
 		active.document = saved
 		record = active
@@ -352,6 +402,34 @@ public final class DraftSession {
 	}
 
 	/// Picks up a newer server copy when nothing is pending here (the app came back to the foreground).
+	/// Invalidation only: canonical data still uses guarded refresh. A dirty draft never gets replaced.
+	public func observeUpdates() async {
+		guard kind == .resume else { return }
+		while !Task.isCancelled {
+			do {
+				try await api.stream(
+					"GET", "/resumes/" + DocumentAPI.component(id) + "/updates", jsonEvents: true
+				) { [weak self] event in
+					await self?.receiveUpdate(event)
+				}
+			} catch
+			{ /* A disconnected subscription retries; foreground refresh and save conflicts remain authoritative. */
+			}
+			do { try await Task.sleep(for: .seconds(3)) } catch { return }
+		}
+	}
+
+	private func receiveUpdate(_ event: JSONValue) async {
+		guard event["resumeId"]?.string == id else { return }
+		// Wait for a quiet edit burst; the normal version check then rejects stale/same-version events.
+		do { try await Task.sleep(for: .seconds(1)) } catch { return }
+		while dirty || inflight != nil || resolving {
+			do { try await Task.sleep(for: .seconds(1)) } catch { return }
+		}
+		guard !Task.isCancelled else { return }
+		await refresh()
+	}
+
 	public func refresh() async {
 		guard let active = record, !dirty, inflight == nil, !resolving, isOnline() else { return }
 		guard let remote = try? await api.read(kind, id: id), record == active, !dirty else { return }
