@@ -196,7 +196,8 @@ final class CareerVoiceSession: NSObject, AVAudioPlayerDelegate, AVSpeechSynthes
     player = nil
     speech.stopSpeaking(at: .immediate)
     playing = false
-    if !recording && !starting {
+    // A pending recording still owns the session; deactivating here would block the main thread on it.
+    if !recording && !starting && !pending {
       try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
   }

@@ -242,8 +242,9 @@ struct CareerVoiceControls: View {
   }
   private func stopAll() {
     cancelOperation()
-    voice.discard()
+    // Before discard: a pending recorder's cleanup, not the main thread, releases the audio session.
     voice.stopPlayback()
+    voice.discard()
     working = false
   }
   private func importAudio(_ url: URL) {
