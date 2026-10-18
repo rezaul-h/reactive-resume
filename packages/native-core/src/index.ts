@@ -1,6 +1,7 @@
 // core.js: the JSON-in/JSON-out API the native apps call through the Rust core (see README.md for the method list).
 // Each method is a thin wrapper over the package function the web app runs, so native output matches the web.
 import "./polyfills";
+import type { CheckInput, PdfInput } from "./ats-pdf";
 import type { FormeEngine, RenderResumePdfOptions } from "@reactive-resume/pdf/native";
 import type { RawExtraction } from "@reactive-resume/resume/ats-pdf";
 import type { LetterWords } from "@reactive-resume/resume/cover-letter";
@@ -358,6 +359,11 @@ const methods: Record<string, Method> = {
 			dates: { total: dates.length, unreadable: dates.filter((date) => !date.parsed).length },
 		});
 	},
+	// The web ATS checker on a PDF file (blob `pdf`): pdf.js and its fake worker load on first use.
+	"ats.extractPdf": async (input: PdfInput, blobs) =>
+		json(await (await import("./ats-pdf")).extractPdf(blobs.pdf, input)),
+	"ats.checkPdf": async (input: CheckInput, blobs) =>
+		json(await (await import("./ats-pdf")).checkPdf(blobs.pdf, input)),
 	"stylesheet.compile": (source: Parameters<typeof compileStylesheet>[0]) => {
 		const result = compileStylesheet(source);
 		return json({ ...result, fatal: result.diagnostics.some(isFatalStylesheetDiagnostic) });

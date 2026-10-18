@@ -1,7 +1,7 @@
 //! Renders the parity cases written by `src/parity.test.ts` through the C ABI, and benchmarks the core.
 //!
-//! `parity <cases-dir>`: for each case, `*.assets` then `*.render` on a fresh core; writes assets.json,
-//! native.json and native.pdf next to case.json.
+//! `parity <cases-dir>`: for each case, on a fresh core, `*.assets` then `*.render` (writes assets.json, native.json
+//! and native.pdf next to case.json), or any other method once (writes native.json).
 //! `parity bench <case-dir> [runs]`: core start, then renders with assets cached; prints p50/p95.
 use native_core::{rr_core_call, rr_core_free, rr_core_new, rr_result_free, take_host_nanos, RrBlob, RrCore};
 use std::{ffi::CString, fs, path::Path, time::Instant};
@@ -63,13 +63,16 @@ fn render_cases(root: &Path) {
         let case = load(&dir);
         let core = rr_core_new();
         assert!(!core.is_null(), "core failed to start");
-        let assets = case.method.replace(".render", ".assets");
-        let (json, _) = call(core, &assets, &case.input, &[]);
-        fs::write(dir.join("assets.json"), json).unwrap();
+        if case.method.ends_with(".render") {
+            let assets = case.method.replace(".render", ".assets");
+            let (json, _) = call(core, &assets, &case.input, &[]);
+            fs::write(dir.join("assets.json"), json).unwrap();
+        }
         let (json, out) = call(core, &case.method, &case.input, &blobs(&case));
         fs::write(dir.join("native.json"), json).unwrap();
-        let pdf = out.into_iter().find(|(name, _)| name == "pdf").expect("pdf blob").1;
-        fs::write(dir.join("native.pdf"), pdf).unwrap();
+        if let Some((_, pdf)) = out.into_iter().find(|(name, _)| name == "pdf") {
+            fs::write(dir.join("native.pdf"), pdf).unwrap();
+        }
         unsafe { rr_core_free(core) };
         println!("rendered {}", dir.file_name().unwrap().to_string_lossy());
     }
@@ -93,7 +96,9 @@ fn bench(dir: &Path, runs: usize) {
     percentiles("core start", starts);
     let core = rr_core_new();
     let blobs = blobs(&case);
-    call(core, &case.method, &case.input, &blobs); // First render reads and prepares the fonts.
+    let first = Instant::now();
+    call(core, &case.method, &case.input, &blobs); // Reads and prepares the fonts; loads lazy modules (pdf.js).
+    println!("first call: {:.1} ms", first.elapsed().as_secs_f64() * 1000.0);
     let (mut totals, mut js) = (Vec::new(), Vec::new());
     let mut pages = 0;
     for _ in 0..runs {

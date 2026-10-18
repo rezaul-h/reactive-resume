@@ -13,9 +13,11 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import * as forme from "@formepdf/core";
+import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { fontList } from "@reactive-resume/fonts";
 import { createFontPreparer, createFontSubsetter } from "@reactive-resume/pdf/font-subset";
 import { configureFontReader, renderResumePdf } from "@reactive-resume/pdf/native";
+import { analyzePdfResume, buildExtractedDocument, harvestPdfDocument } from "@reactive-resume/resume/ats-pdf";
 import {
 	composeCoverLetter,
 	copyCoverLetterStyle,
@@ -27,6 +29,8 @@ import { templateSchema } from "@reactive-resume/schema/templates";
 const packageRoot = fileURLToPath(new URL("../", import.meta.url));
 const repoRoot = join(packageRoot, "../../");
 const casesDir = join(packageRoot, "rust/target/parity");
+const atsCasesDir = join(packageRoot, "rust/target/parity-ats");
+const runner = join(packageRoot, "rust/target/release/examples/parity");
 const publicDir = join(repoRoot, "apps/web/public");
 
 // Fonts on disk (no network): the repo's own copies, by family and weight. A face the repo doesn't ship gets the
@@ -192,7 +196,6 @@ describe("native core PDF parity", () => {
 			);
 		}
 
-		const runner = join(packageRoot, "rust/target/release/examples/parity");
 		console.log(execFileSync(runner, [casesDir], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
 
 		const mismatched: string[] = [];
@@ -214,6 +217,63 @@ describe("native core PDF parity", () => {
 				mismatched.push(`${testCase.name} (assets)`);
 		}
 		console.log(`Parity: ${cases.length - mismatched.length}/${cases.length} identical`);
+		expect(mismatched).toEqual([]);
+	});
+});
+
+// The web ATS checker (`runAtsCheck`) on Node's pdf.js, with the server adapter's options, against `ats.checkPdf`.
+async function checkNode(bytes: Uint8Array, name: string, jobDescription: string | undefined, now: Date) {
+	const task = getDocument({ data: bytes.slice(), fontExtraProperties: true, useSystemFonts: false });
+	try {
+		const raw = await harvestPdfDocument(await task.promise, {
+			file: { name, sizeBytes: bytes.byteLength, magicBytesOk: true },
+		});
+		const report = analyzePdfResume(raw, { now, ...(jobDescription ? { jobDescription } : {}) });
+		return { report, fullText: buildExtractedDocument(raw).fullText };
+	} finally {
+		await task.destroy();
+	}
+}
+
+describe("native core ATS parity", () => {
+	it("checks Forme and hand-made PDFs exactly as the web's pdf.js pipeline", { timeout: 300_000 }, async () => {
+		const now = "2026-10-18T12:00:00.000Z";
+		const jobDescription = "Senior game developer: C++, Unreal Engine, real-time rendering, team leadership.";
+		const fixtures = join(repoRoot, "packages/pdf/fixtures/ats");
+		const atsCases: { name: string; pdf: Uint8Array; jobDescription?: string }[] = [
+			{
+				name: "sample-azurill",
+				pdf: (await renderNode(cases.find((c) => c.name === "sample-azurill") as Case)).pdf,
+				jobDescription,
+			},
+			{ name: "german-onyx", pdf: (await renderNode(cases.find((c) => c.name === "german-onyx") as Case)).pdf },
+			{
+				name: "two-page",
+				pdf: (await renderNode(cases.find((c) => c.name === "two-page") as Case)).pdf,
+				jobDescription,
+			},
+			...["type3-font", "outlined-text", "image-only-scan"].map((name) => ({
+				name,
+				pdf: new Uint8Array(readFileSync(join(fixtures, `${name}.pdf`))),
+			})),
+		];
+		rmSync(atsCasesDir, { recursive: true, force: true });
+		for (const { name, pdf, jobDescription } of atsCases) {
+			const dir = join(atsCasesDir, name);
+			mkdirSync(join(dir, "blobs"), { recursive: true });
+			writeFileSync(join(dir, "blobs", "0"), pdf);
+			const input = { name: `${name}.pdf`, now, ...(jobDescription ? { jobDescription } : {}) };
+			writeFileSync(join(dir, "case.json"), JSON.stringify({ method: "ats.checkPdf", input, blobs: ["pdf"] }));
+		}
+		console.log(execFileSync(runner, [atsCasesDir], { encoding: "utf8" }));
+
+		const mismatched: string[] = [];
+		for (const { name, pdf, jobDescription } of atsCases) {
+			const reference = await checkNode(pdf, `${name}.pdf`, jobDescription, new Date(now));
+			const native = readFileSync(join(atsCasesDir, name, "native.json"), "utf8");
+			if (native !== JSON.stringify(reference)) mismatched.push(name);
+		}
+		console.log(`ATS parity: ${atsCases.length - mismatched.length}/${atsCases.length} identical`);
 		expect(mismatched).toEqual([]);
 	});
 });

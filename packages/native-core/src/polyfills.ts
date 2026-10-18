@@ -198,6 +198,74 @@ class Blob {
 	}
 }
 
+const ERROR_NAMES = new Set([
+	"Error",
+	"EvalError",
+	"RangeError",
+	"ReferenceError",
+	"SyntaxError",
+	"TypeError",
+	"URIError",
+]);
+
+/**
+ * The structured clone algorithm for what the packages and pdf.js's message port send: plain objects and arrays,
+ * typed arrays and buffers (a transferred buffer is handed over as is), Map, Set, Date, RegExp and errors.
+ * Like the browser's, it keeps own enumerable properties only, drops prototypes and keeps shared references.
+ */
+function structuredClone<T>(value: T, options?: { transfer?: unknown[] } | null): T {
+	const transfer = new Set(options?.transfer ?? []);
+	const seen = new Map<object, unknown>();
+	const copy = (input: unknown): unknown => {
+		if (typeof input === "function" || typeof input === "symbol")
+			throw new DOMException(`${String(input)} could not be cloned.`, "DataCloneError");
+		if (typeof input !== "object" || input === null) return input;
+		const known = seen.get(input);
+		if (known !== undefined) return known;
+		const keep = <V>(output: V) => {
+			seen.set(input, output);
+			return output;
+		};
+		if (input instanceof ArrayBuffer) return keep(transfer.has(input) ? input : input.slice(0));
+		if (ArrayBuffer.isView(input)) {
+			const buffer = copy(input.buffer) as ArrayBuffer;
+			if (input instanceof DataView) return keep(new DataView(buffer, input.byteOffset, input.byteLength));
+			const View = input.constructor as new (buffer: ArrayBuffer, offset: number, length: number) => unknown;
+			return keep(new View(buffer, input.byteOffset, (input as unknown as ArrayLike<unknown>).length));
+		}
+		if (input instanceof Date) return keep(new Date(input.getTime()));
+		if (input instanceof RegExp) return keep(new RegExp(input.source, input.flags));
+		if (input instanceof Map) {
+			const output = keep(new Map());
+			for (const [key, entry] of input) output.set(copy(key), copy(entry));
+			return output;
+		}
+		if (input instanceof Set) {
+			const output = keep(new Set());
+			for (const entry of input) output.add(copy(entry));
+			return output;
+		}
+		if (Object.prototype.toString.call(input) === "[object Error]") {
+			const error = input as Error;
+			const output = keep(new Error(error.message));
+			output.name = ERROR_NAMES.has(error.name) ? error.name : "Error";
+			if (error.stack !== undefined) output.stack = error.stack;
+			return output;
+		}
+		const output = keep(Array.isArray(input) ? new Array(input.length) : {}) as Record<string, unknown>;
+		for (const key of Object.keys(input)) output[key] = copy((input as Record<string, unknown>)[key]);
+		return output;
+	};
+	return copy(value) as T;
+}
+
+class DOMException extends Error {
+	constructor(message = "", name = "Error") {
+		super(message);
+		this.name = name;
+	}
+}
+
 const install = (name: string, value: unknown) => {
 	if (globals[name] === undefined) globals[name] = value;
 };
@@ -205,8 +273,8 @@ install("setTimeout", setTimeout);
 install("clearTimeout", clearTimeout);
 install("TextEncoder", TextEncoder);
 install("TextDecoder", TextDecoder);
-// ponytail: JSON round trip; the packages clone plain resume JSON only. Use a real algorithm if Maps or Dates appear.
-install("structuredClone", (value: unknown) => (value === undefined ? undefined : JSON.parse(JSON.stringify(value))));
+install("structuredClone", structuredClone);
 install("Intl", { DateTimeFormat });
 install("URL", URL);
 install("Blob", Blob);
+install("DOMException", DOMException);
