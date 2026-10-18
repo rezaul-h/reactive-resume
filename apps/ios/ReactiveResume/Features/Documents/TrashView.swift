@@ -80,10 +80,7 @@ private struct TrashList: View {
 				.tint(.accentColor)
 		}
 		.contextMenu { DocumentMenu(document: document, actions: actions) }
+		// Swipe actions already appear as VoiceOver actions.
 		.task(id: document.updatedAt) { await library.loadTemplate(for: document) }
-		.accessibilityActions {
-			Button("Restore") { Task { await actions.restore(document) } }
-			Button("Delete Now") { actions.purging = document }
-		}
 	}
 }
