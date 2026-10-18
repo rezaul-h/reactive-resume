@@ -359,8 +359,10 @@ public final class DraftSession {
 			await flush()
 		case .takeTheirs, .saveCopy:
 			if choice == .saveCopy {
-				let copy = try await kind.saveCopy(
-					of: active.document, existing: active.copyID, api: api)
+				let copy = try await kind.saveCopy(of: active.document, existing: active.copyID, api: api) { id in
+					record?.copyID = id
+					await persist()
+				}
 				active.copyID = copy
 				lastSavedCopyID = copy
 				record = active

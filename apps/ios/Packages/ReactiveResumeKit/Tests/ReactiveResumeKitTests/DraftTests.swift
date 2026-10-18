@@ -129,6 +129,41 @@ extension APITests {
 		#expect(await store.unsentCount() == 1)
 	}
 
+	@Test func retryingSaveACopyAfterAFailedRenameMakesOneCopy() async throws {
+		let api = DocumentAPI(origin: origin, credential: .apiKey("key"), session: StubProtocol.session)
+		let conflict = Data(#"{"defined":true,"code":"RESUME_VERSION_CONFLICT","status":409,"message":"Changed"}"#.utf8)
+		let counts = Mutex((reads: 0, imports: 0, renames: 0))
+		StubProtocol.handler.withLock {
+			$0 = { request in
+				let path = request.url?.path() ?? ""
+				switch (request.httpMethod ?? "", path) {
+				case ("POST", let p) where p.hasSuffix("/resumes/import"):
+					counts.withLock { $0.imports += 1 }
+					return (200, Data(#""copy1""#.utf8))
+				case ("PUT", let p) where p.hasSuffix("/resumes/copy1"):
+					let first = counts.withLock { count in count.renames += 1; return count.renames == 1 }
+					return first ? (500, Data(#"{"code":"INTERNAL_SERVER_ERROR","status":500}"#.utf8))
+						: (200, try Self.resume(updatedAt: "2026-10-18T12:00:00.000Z", name: "CV (mine)").data())
+				case ("PUT", _):
+					return (409, conflict)
+				default:
+					let first = counts.withLock { count in count.reads += 1; return count.reads == 1 }
+					let updatedAt = first ? "2026-10-18T10:00:00.000Z" : "2026-10-18T11:00:00.000Z"
+					return (200, try Self.resume(updatedAt: updatedAt, name: first ? "Sam" : "Theirs").data())
+				}
+			}
+		}
+		let draft = await DraftSession(kind: .resume, id: "r1", api: api, cache: nil, isOnline: { true }, wentOffline: {})
+		await draft.open()
+		await MainActor.run { draft.update { $0[path: ["basics", "name"]] = .string("Mine") } }
+		await draft.flush()
+		#expect(await draft.conflict != nil)
+		await #expect(throws: APIError.self) { try await draft.resolve(.saveCopy) }
+		try await draft.resolve(.saveCopy)
+		#expect(counts.withLock { $0.imports } == 1)
+		#expect(await draft.lastSavedCopyID == "copy1")
+	}
+
 	@Test func conflictCodesAndSaveBodiesFollowEachKind() {
 		let failure = { (code: String, status: Int) in
 			APIError.server(.init(status: status, code: code, message: "", defined: true, body: Data()))

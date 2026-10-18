@@ -103,13 +103,21 @@ extension DocumentAPI.Kind {
 		}
 	}
 
-	/// "Save a copy": the local version as a new document named "<name> (mine)". Returns its ID.
-	func saveCopy(of document: JSONValue, existing: String?, api: DocumentAPI) async throws(APIError) -> String {
+	/// "Save a copy": the local version as a new document named "<name> (mine)". Returns its ID. `remember` gets the ID
+	/// as soon as the copy exists, so a retry after a failed rename never creates a second copy.
+	func saveCopy(
+		of document: JSONValue, existing: String?, api: DocumentAPI, remember: @MainActor (String) async -> Void
+	) async throws(APIError) -> String {
 		let name = JSONValue.string("\(document["name"]?.string ?? "") (mine)".prefixUTF16(100))
 		switch self {
 		case .resume:
 			let id: String
-			if let existing { id = existing } else { id = try await api.importResume(data: document["data"] ?? .null) }
+			if let existing {
+				id = existing
+			} else {
+				id = try await api.importResume(data: document["data"] ?? .null)
+				await remember(id)
+			}
 			_ = try await api.update(.resume, id: id, body: .object(["name": name, "tags": document["tags"] ?? .array([])]))
 			return id
 		case .letter:
