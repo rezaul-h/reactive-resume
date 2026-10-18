@@ -49,6 +49,13 @@ public struct DocumentAPI: Sendable {
 		return id
 	}
 
+	/// Any other JSON route under `/api/openapi` (share settings, statistics, versions), answered as JSON. An empty
+	/// answer reads as `null`.
+	public func json(_ method: String, _ path: String, body: JSONValue? = nil) async throws(APIError) -> JSONValue {
+		let data = try await send(HTTPRequest.Method(method) ?? .get, path, body: body)
+		return data.isEmpty ? .null : try JSONValue.decoding(data)
+	}
+
 	/// The bytes at `url`. The credential goes only to this server's own addresses; other hosts get a plain request.
 	public func download(_ url: URL) async throws(APIError) -> Data {
 		guard let base = URL(string: origin), url.host() == base.host(), url.port == base.port, url.scheme == base.scheme else {

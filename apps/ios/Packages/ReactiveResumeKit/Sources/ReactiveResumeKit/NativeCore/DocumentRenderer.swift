@@ -98,6 +98,11 @@ public struct DocumentRenderer: Sendable {
 		return file
 	}
 
+	/// Any JSON-only core method (`ats.lint`, `ats.match`, `ats.surfaceForms`, `stylesheet.compile`…).
+	public func core(_ method: String, _ input: JSONValue) async throws -> JSONValue {
+		try JSONValue(data: try await engine.call(method, json: try input.data()).json)
+	}
+
 	public func markdown(data: JSONValue) async throws -> String {
 		let result = try await engine.call("resume.markdown", json: try JSONValue.object(["data": data]).data())
 		return try JSONDecoder().decode(String.self, from: result.json)

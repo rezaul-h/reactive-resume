@@ -33,7 +33,15 @@ enum BuilderPanel: String, CaseIterable, Identifiable {
 		}
 	}
 
-	static let modes: [BuilderPanel] = [.write, .page, .design, .check]
+	/// The segmented modes; letters have no Check (as on the web).
+	static func modes(_ kind: DocumentAPI.Kind) -> [BuilderPanel] {
+		kind == .resume ? [.write, .page, .design, .check] : [.write, .page, .design]
+	}
+
+	/// The "More Panels" menu; letters have no public link.
+	static func more(_ kind: DocumentAPI.Kind) -> [BuilderPanel] {
+		kind == .resume ? [.share, .history, .export] : [.history, .export]
+	}
 }
 
 /// A resume or letter open for editing: draft, save status, undo/redo, the panels and the live page.
@@ -126,8 +134,10 @@ private struct BuilderContent: View {
 				Divider().ignoresSafeArea()
 				PreviewPane(preview: preview)
 			}
-		} else if panel == .page {
+		} else if panel == .page || panel == .design {
+			// iPhone: Design is a sheet over the page, so every change shows above it.
 			PreviewPane(preview: preview)
+				.sheet(isPresented: Binding { panel == .design } set: { if !$0 { panel = .page } }) { designSheet }
 		} else {
 			panelView(panel)
 		}
@@ -139,13 +149,34 @@ private struct BuilderContent: View {
 			if draft.kind == .resume { BasicsForm(draft: draft, focusRequest: writeFocus) } else { LetterBodyEditor(draft: draft) }
 		case .export:
 			ExportPanel(draft: draft, renderer: drafts.renderer)
-		case .page, .design, .check, .share, .history:
-			ContentUnavailableView {
-				Label(panel.title, systemImage: panel.systemImage)
-			} description: {
-				Text("Coming next. Until then, use the web app for this.")
-			}
+		case .design:
+			DesignPanel(draft: draft, origin: drafts.api.origin, renderer: drafts.renderer)
+		case .check:
+			CheckPanel(draft: draft, preview: preview, renderer: drafts.renderer) { self.panel = .write }
+		case .share:
+			SharePanel(draft: draft, api: drafts.api, username: library?.username)
+		case .history:
+			HistoryPanel(draft: draft, renderer: drafts.renderer)
+		case .page:
+			PreviewPane(preview: preview)
 		}
+	}
+
+	private var designSheet: some View {
+		NavigationStack {
+			DesignPanel(draft: draft, origin: drafts.api.origin, renderer: drafts.renderer)
+				.navigationTitle("Design")
+				.navigationBarTitleDisplayMode(.inline)
+				.toolbar {
+					ToolbarItemGroup(placement: .topBarLeading) {
+						Button("Undo", systemImage: "arrow.uturn.backward") { performUndo() }.disabled(!draft.canUndo)
+						Button("Redo", systemImage: "arrow.uturn.forward") { performRedo() }.disabled(!draft.canRedo)
+					}
+					ToolbarItem(placement: .confirmationAction) { Button("Done") { panel = .page } }
+				}
+		}
+		.presentationDetents([.medium, .large])
+		.presentationBackgroundInteraction(.enabled(upThrough: .medium))
 	}
 
 	@ToolbarContentBuilder private var toolbar: some ToolbarContent {
@@ -162,7 +193,7 @@ private struct BuilderContent: View {
 		}
 		ToolbarItem(placement: .bottomBar) {
 			Picker("Panel", selection: $panel) {
-				ForEach(BuilderPanel.modes.filter { !isWide || $0 != .page }) { panel in
+				ForEach(BuilderPanel.modes(draft.kind).filter { !isWide || $0 != .page }) { panel in
 					Text(panel.title).tag(panel)
 				}
 			}
@@ -172,7 +203,7 @@ private struct BuilderContent: View {
 		ToolbarItem(placement: .bottomBar) {
 			Menu("More Panels", systemImage: "ellipsis") {
 				Picker("Panel", selection: $panel) {
-					ForEach([BuilderPanel.share, .history, .export]) { panel in
+					ForEach(BuilderPanel.more(draft.kind)) { panel in
 						Label(panel.title, systemImage: panel.systemImage).tag(panel)
 					}
 				}

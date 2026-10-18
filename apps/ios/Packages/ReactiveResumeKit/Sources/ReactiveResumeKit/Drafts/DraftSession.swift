@@ -324,6 +324,30 @@ public final class DraftSession {
 		}
 	}
 
+	// MARK: Writes outside the draft
+
+	/// Runs a write the draft doesn't make itself (share settings, password, a version restore) between saves, then
+	/// takes the server copy as the new base, so the next save doesn't read as a conflict. Pending edits are sent
+	/// first; if they can't be, nothing is written (as the web: "Couldn't save your changes"). Edits wait while it
+	/// runs (as during a conflict resolution). `write` returns the saved document, or nil to read it again. A restore
+	/// (`resetsHistory`) starts a fresh undo history when the content changed.
+	public func serverWrite(resetsHistory: Bool = false, _ write: () async throws(APIError) -> JSONValue?) async throws(APIError) {
+		await flush()
+		guard var active = record, !resolving, conflict == nil else { return }
+		if dirty { throw status == .offline ? .offline : .network }
+		resolving = true
+		defer { resolving = false }
+		var saved = try await write()
+		if saved == nil { saved = try await api.read(kind, id: id) }
+		guard let saved, record == active else { return }
+		if resetsHistory, kind.content(of: saved) != kind.content(of: active.document) { resetHistory() }
+		active.baseline = saved
+		active.document = saved
+		record = active
+		publish(saved)
+		status = .saved
+	}
+
 	/// Picks up a newer server copy when nothing is pending here (the app came back to the foreground).
 	public func refresh() async {
 		guard let active = record, !dirty, inflight == nil, !resolving, isOnline() else { return }
