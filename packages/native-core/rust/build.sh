@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Builds the native core for the apps: dist/ios/NativeCore.xcframework (device arm64 + simulator arm64, static, with
+# Builds the native core for the apps: dist/ios/NativeCore.xcframework (device arm64 + simulator arm64 + x86_64, static, with
 # a module map for `import NativeCore`) and dist/android/<abi>/libnative_core.so (arm64-v8a, armeabi-v7a, x86_64;
 # API 29; 16 KB pages). Needs dist/core.js first: `pnpm --filter @reactive-resume/native-core build`.
+# `build.sh ios` builds only the xcframework (no Android NDK needed).
 # `build.sh android` builds only the Android libraries (the Android app's Gradle build uses it; no Xcode needed).
 set -euo pipefail
 PLATFORM="${1:-all}"
@@ -19,8 +20,10 @@ JOBS="${CARGO_BUILD_JOBS:-4}"
 OUT=../dist
 
 if [[ "$PLATFORM" != android ]]; then
-headers="$(mktemp -d)"
-trap 'rm -rf "$headers"' EXIT
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+headers="$work/headers"
+mkdir -p "$headers"
 cbindgen --config cbindgen.toml --crate native-core --output "$headers/native_core.h"
 cat > "$headers/module.modulemap" <<'MAP'
 module NativeCore {
@@ -30,17 +33,24 @@ module NativeCore {
 }
 MAP
 
-for target in aarch64-apple-ios aarch64-apple-ios-sim; do
+for target in aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios; do
   cargo build --locked --release --target "$target" -j "$JOBS"
   xcrun strip -S -x "target/$target/release/libnative_core.a"
 done
+# XCFramework slices must combine architectures for the same platform/variant.
+xcrun lipo -create \
+  target/aarch64-apple-ios-sim/release/libnative_core.a \
+  target/x86_64-apple-ios/release/libnative_core.a \
+  -output "$work/libnative_core.a"
 rm -rf "$OUT/ios/NativeCore.xcframework"
 mkdir -p "$OUT/ios"
 xcodebuild -create-xcframework \
   -library target/aarch64-apple-ios/release/libnative_core.a -headers "$headers" \
-  -library target/aarch64-apple-ios-sim/release/libnative_core.a -headers "$headers" \
+  -library "$work/libnative_core.a" -headers "$headers" \
   -output "$OUT/ios/NativeCore.xcframework"
 fi
+
+[[ "$PLATFORM" != ios ]] || exit 0
 
 # 16 KB page alignment for Android 15+ devices (NDK 28 defaults to it; stated so a toolchain change can't drop it).
 # Static libc++ (plus its ABI library), so the app needn't package libc++_shared.so; --no-undefined fails the

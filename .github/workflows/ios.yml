@@ -7,7 +7,20 @@ on:
       - "apps/server/openapi/app.json"
       # The native core and the packages its core.js bundles.
       - "packages/native-core/**"
-      - "packages/{pdf,resume,schema,fonts,docx,odt,utils}/**"
+      - "packages/pdf/**"
+      - "packages/resume/**"
+      - "packages/schema/**"
+      - "packages/fonts/**"
+      - "packages/docx/**"
+      - "packages/odt/**"
+      - "packages/utils/**"
+      - "packages/config/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".npmrc"
+      - ".nvmrc"
+      - "patches/**"
       - ".github/workflows/ios.yml"
   push:
     branches: ["main", "native/rebuild"]
@@ -16,7 +29,20 @@ on:
       - "apps/server/openapi/app.json"
       # The native core and the packages its core.js bundles.
       - "packages/native-core/**"
-      - "packages/{pdf,resume,schema,fonts,docx,odt,utils}/**"
+      - "packages/pdf/**"
+      - "packages/resume/**"
+      - "packages/schema/**"
+      - "packages/fonts/**"
+      - "packages/docx/**"
+      - "packages/odt/**"
+      - "packages/utils/**"
+      - "packages/config/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".npmrc"
+      - ".nvmrc"
+      - "patches/**"
       - ".github/workflows/ios.yml"
 
 permissions:
@@ -28,6 +54,7 @@ concurrency:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  CARGO_BUILD_JOBS: "4"
 
 jobs:
   ios:
@@ -64,7 +91,9 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             packages/native-core/rust/target
-          key: ${{ runner.os }}-native-core-ios-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-native-core-ios-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-native-core-ios-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}-
       - run: pnpm install --frozen-lockfile
       - name: Build NativeCore.xcframework
         run: pnpm --filter @reactive-resume/native-core build:ios
@@ -73,14 +102,14 @@ jobs:
         working-directory: apps/ios/Packages/ReactiveResumeKit
         run: swift test
 
-      - name: Build and Test App
+      # Build both simulator architectures without booting a device.
+      - name: Build App and Test Bundle
         working-directory: apps/ios
         run: |
-          device="$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9]+( Pro)? \(' | sed 's/ ($//')"
-          xcodebuild build test \
+          xcodebuild build build-for-testing \
             -project ReactiveResume.xcodeproj \
             -scheme ReactiveResume \
-            -destination "platform=iOS Simulator,name=$device" \
+            -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build \
             -skipPackagePluginValidation \
             CODE_SIGNING_ALLOWED=NO

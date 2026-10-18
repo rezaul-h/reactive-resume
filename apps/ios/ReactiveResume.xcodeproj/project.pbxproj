@@ -178,7 +178,6 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 			};
 			name = Debug;
 		};
@@ -203,7 +202,6 @@
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;

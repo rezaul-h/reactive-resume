@@ -10,13 +10,15 @@ Design: plan 017 §2.3.
 pnpm --filter @reactive-resume/native-core build          # dist/core.js (esbuild, QuickJS target)
 bash packages/native-core/rust/build.sh                   # dist/ios + dist/android (needs dist/core.js)
 pnpm --filter @reactive-resume/native-core build:native   # both
+pnpm --filter @reactive-resume/native-core build:ios      # core.js + xcframework (no Android NDK)
 ```
 
 - `scripts/build.mjs` bundles `src/index.ts` with esbuild and freezes Node's ICU month names for the `Intl.DateTimeFormat` shim (checked against ICU for every resume locale, 1900–2100).
 - `rust/build.rs` compiles `dist/core.js` to QuickJS bytecode (little-endian, source stripped) and embeds it in the library. It also builds HarfBuzz's subsetter, which `harfbuzz-sys` leaves out.
 - `rust/build.sh` writes (both gitignored):
-  - `dist/ios/NativeCore.xcframework`: static library for device arm64 and simulator arm64, with `native_core.h` and a `module.modulemap`, so Swift can `import NativeCore` (add it as an SPM `binaryTarget`; it links `libc++`).
+  - `dist/ios/NativeCore.xcframework`: static library for device arm64 and a universal simulator library (arm64 + x86_64, combined with `lipo`), with `native_core.h` and a `module.modulemap`, so Swift can `import NativeCore` (add it as an SPM `binaryTarget`; it links `libc++`).
   - `dist/android/{arm64-v8a,armeabi-v7a,x86_64}/libnative_core.so`: API 29, 16 KB page aligned, stripped. Load with `System.loadLibrary("native_core")`.
+- Generic simulator builds need no `ARCHS` or `EXCLUDED_ARCHS` overrides. `build-ios.sh` delegates to `build.sh ios`, keeping both entry points on the same slice-building path.
 - Toolchain: `rust/rust-toolchain.toml` pins Rust and the targets. Android needs the NDK (28.2) and `cargo-ndk`; the header needs `cbindgen` 0.29.4. The mobile targets generate QuickJS bindings with `bindgen` (libclang from Xcode).
 - `node packages/native-core/scripts/notices.mjs` regenerates `THIRD_PARTY_NOTICES.md` after Cargo changes.
 

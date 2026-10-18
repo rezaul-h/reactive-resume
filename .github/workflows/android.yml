@@ -15,6 +15,13 @@ on:
         "packages/docx/**",
         "packages/odt/**",
         "packages/utils/**",
+        "packages/config/**",
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        ".npmrc",
+        ".nvmrc",
+        "patches/**",
         ".github/workflows/android.yml",
       ]
   push:
@@ -32,6 +39,13 @@ on:
         "packages/docx/**",
         "packages/odt/**",
         "packages/utils/**",
+        "packages/config/**",
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        ".npmrc",
+        ".nvmrc",
+        "patches/**",
         ".github/workflows/android.yml",
       ]
 
@@ -78,10 +92,16 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             packages/native-core/rust/target
-          key: ${{ runner.os }}-native-core-android-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-native-core-android-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-native-core-android-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}-
       - name: Install workspace
         working-directory: .
         run: pnpm install --frozen-lockfile
+      - name: Build native-core
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+          ./gradlew :core:buildNativeCore
       - name: Build, test and lint
         run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"

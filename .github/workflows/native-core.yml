@@ -8,6 +8,20 @@ on:
       - "packages/schema/**"
       - "packages/resume/**"
       - "packages/fonts/**"
+      - "packages/docx/**"
+      - "packages/odt/**"
+      - "packages/utils/**"
+      - "packages/config/**"
+      - "apps/web/public/fonts/**"
+      - "apps/web/public/photos/sample-picture.jpg"
+      - "vitest.shared.mts"
+      - "vitest.setup.ts"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".npmrc"
+      - ".nvmrc"
+      - "patches/**"
       - ".github/workflows/native-core.yml"
   push:
     branches: ["main", "native/rebuild"]
@@ -17,6 +31,20 @@ on:
       - "packages/schema/**"
       - "packages/resume/**"
       - "packages/fonts/**"
+      - "packages/docx/**"
+      - "packages/odt/**"
+      - "packages/utils/**"
+      - "packages/config/**"
+      - "apps/web/public/fonts/**"
+      - "apps/web/public/photos/sample-picture.jpg"
+      - "vitest.shared.mts"
+      - "vitest.setup.ts"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".npmrc"
+      - ".nvmrc"
+      - "patches/**"
       - ".github/workflows/native-core.yml"
   workflow_dispatch:
 
@@ -51,7 +79,9 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             packages/native-core/rust/target
-          key: ${{ runner.os }}-native-core-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-native-core-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-native-core-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}-
       - run: pnpm install --frozen-lockfile
       - name: Build core.js
         run: pnpm --filter @reactive-resume/native-core build
@@ -67,7 +97,7 @@ jobs:
 
   # The app binaries: NativeCore.xcframework and the Android .so files.
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -93,7 +123,9 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             packages/native-core/rust/target
-          key: ${{ runner.os }}-native-core-build-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-native-core-build-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-native-core-build-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}-
       - run: pnpm install --frozen-lockfile
       - name: Build both platforms
         run: |
