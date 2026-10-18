@@ -93,6 +93,13 @@ jobs:
           unset ANDROID_KEYSTORE_BASE64 PLAY_SERVICE_ACCOUNT_JSON
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
           ./gradlew --no-daemon --no-configuration-cache :app:publishReleaseBundle -PRR_BUILD_NUMBER="$((100 + GITHUB_RUN_NUMBER))"
+      - name: Upload release bundle artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: android-release-bundle
+          path: apps/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 7
       - name: Remove signing and Play credentials
         working-directory: .
         if: always()
