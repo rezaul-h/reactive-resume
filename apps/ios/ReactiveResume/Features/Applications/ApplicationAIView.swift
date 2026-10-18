@@ -76,27 +76,43 @@ struct ApplicationAIView: View {
       case "Apply": applyFields
       case "Prepare":
         Section {
-          NavigationLink("Practise a Spoken Answer") {
-            ApplicationAIView(
-              application: application, tab: "Practise", initialInterview: interview,
-              initiallySpoken: true)
-          }
           interviewPicker
+          if interviews.isEmpty { Text("Schedule an interview from the Interviews tab to prepare for it.") }
           generateButton(
             "Generate Briefing",
             task: .object(["task": .string("briefing"), "interviewId": .string(interview)])
           ).disabled(interview.isEmpty)
+          if let selected = interviews.first(where: { $0.id == interview }) {
+            ApplicationParticipants(interview: selected)
+          }
         }
         Section("Questions to Ask") {
           TextField("Question", text: $question, axis: .vertical)
+          Text("Up to 20 questions, 400 characters each.").font(.caption).foregroundStyle(.secondary)
           Button("Save Question") {
             Task {
               var rows = workspace["questions"]?.array ?? []
-              rows.append(.object(["text": .string(question), "origin": .string("manual")]))
+              rows.append(.object([
+                "text": .string(question.trimmingCharacters(in: .whitespacesAndNewlines)),
+                "origin": .string("manual"),
+              ]))
               if await save(["questions": .array(rows)]) { question = "" }
             }
-          }.disabled(question.isEmpty)
-          AIResultView(value: workspace["questions"] ?? .array([]))
+          }.disabled(question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+            question.utf16.count > 400 || (workspace["questions"]?.array?.count ?? 0) >= 20)
+          ForEach(Array((workspace["questions"]?.array ?? []).enumerated()), id: \.offset) { index, row in
+            VStack(alignment: .leading) {
+              Text(row["text"]?.string ?? "")
+              ShareLink("Copy or Share Question", item: row["text"]?.string ?? "")
+              Button("Remove Question", role: .destructive) {
+                Task {
+                  var rows = workspace["questions"]?.array ?? []
+                  rows.remove(at: index)
+                  await save(["questions": .array(rows)])
+                }
+              }
+            }
+          }
         }
       case "Practise", "Debrief": practiceFields
       case "Messages":
@@ -192,7 +208,8 @@ struct ApplicationAIView: View {
 
   private func workActions(_ item: JSONValue) -> some View {
     ApplicationAIWorkActions(
-      data: item["data"] ?? .null, itemID: item["id"]?.string ?? "", workspace: workspace,
+      data: item["data"] ?? .null, itemID: item["id"]?.string ?? "",
+      application: application, interviewID: item["interviewId"]?.string ?? "", stories: stories, workspace: workspace,
       facts: facts, save: save, rememberEvidence: rememberEvidence
     ) { text in
       await perform {
@@ -442,6 +459,9 @@ struct ApplicationAIView: View {
         interview = initialInterview
         spoken = initiallySpoken
       }
+      if tab == "Prepare", interview.isEmpty {
+        interview = interviews.filter { $0.end >= .now }.sorted { $0.at < $1.at }.first?.id ?? ""
+      }
       workspace = try await api.json("GET", root)
       saved =
         try await api.json(
@@ -496,6 +516,9 @@ struct ApplicationAIView: View {
 private struct ApplicationAIWorkActions: View {
   let data: JSONValue
   let itemID: String
+  let application: ApplicationRecord
+  let interviewID: String
+  let stories: [JSONValue]
   let workspace: JSONValue
   let facts: [JSONValue]
   let save: ([String: JSONValue]) async -> Bool
@@ -508,24 +531,9 @@ private struct ApplicationAIWorkActions: View {
       ApplicationFitActions(
         data: data, workspace: workspace, facts: facts, save: save, remember: rememberEvidence)
     case "briefing":
-      ForEach(Array((data["plan"]?.array ?? []).enumerated()), id: \.offset) { index, row in
-        let key = "plan:" + itemID
-        Toggle(
-          (row["title"]?.string ?? "Preparation") + " · " + String(Int(row["minutes"]?.number ?? 0))
-            + " min",
-          isOn: Binding(
-            get: { workspace["ticks"]?[key]?.array?.contains(.string(String(index))) == true },
-            set: { on in
-              Task {
-                var ticks = workspace["ticks"] ?? .object([:])
-                var values = ticks[key]?.array ?? []
-                values.removeAll { $0 == .string(String(index)) }
-                if on { values.append(.string(String(index))) }
-                ticks[key] = .array(values)
-                _ = await save(["ticks": ticks])
-              }
-            }))
-      }
+      ApplicationPreparationActions(
+        application: application, interviewID: interviewID, data: data, itemID: itemID,
+        stories: stories, workspace: workspace, save: save)
     case "debrief":
       if let text = data["remember"]?.string {
         Button(remembered ? "Saved to Career Knowledge" : "Remember for This Application") {
