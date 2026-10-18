@@ -56,7 +56,6 @@ private struct TabStack<Root: View>: View {
 				case .atsChecker: ATSCheckerView()
 				case .templates: StandaloneTemplateGallery()
 				case let .application(id): if let store = session.applications { ApplicationDetailView(store: store, id: id) }
-				case let .agentThread(id): SearchThreadDestination(id: id)
 				case .aiProviders: AIProvidersView(context: SettingsContext())
 				case .apiKeys: APIKeysView(context: SettingsContext())
 				case .accountData: AccountDataView(context: SettingsContext())

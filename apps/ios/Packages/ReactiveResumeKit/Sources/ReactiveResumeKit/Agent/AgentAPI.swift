@@ -47,6 +47,9 @@ extension DocumentAPI {
     }
     let answer: (URLSession.AsyncBytes, HTTPURLResponse, Data?)
     switch credential {
+    case .anonymous:
+      // Assistant threads belong to an account; a signed-out reader has none.
+      throw APIError.sessionExpired
     case .session(let auth):
       answer = try await auth.authorized { token in
         var request = baseRequest
