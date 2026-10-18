@@ -878,7 +878,10 @@ private class VoiceSettings(
 @Composable
 private fun rememberVoiceSettings(workspace: AiWorkspace): VoiceSettings {
     val context = LocalContext.current
-    val prefs = remember { context.getSharedPreferences("career-voice", Context.MODE_PRIVATE) }
+    // Provider ids belong to an account: keep the choices per server + account (hashed key), as iOS.
+    val scope = workspace.repo.owner.storageKey
+    val prefs =
+        remember(scope) { context.getSharedPreferences("career-voice.$scope", Context.MODE_PRIVATE) }
     var providers by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
     var version by remember { mutableIntStateOf(0) }
     LaunchedEffect(workspace.repo) {
@@ -890,7 +893,7 @@ private fun rememberVoiceSettings(workspace: AiWorkspace): VoiceSettings {
                 }
     }
     val device = stringResource(R.string.ai_voice_device)
-    return remember(providers, version, device) {
+    return remember(prefs, providers, version, device) {
         val transcribers = providers.filter {
             VoiceModels.transcription(it.text("provider")).isNotEmpty()
         }
