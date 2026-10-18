@@ -15,7 +15,8 @@
 		"**/.wrangler/**",
 		"**/coverage/**",
 		"**/reports/**",
-		"**/routeTree.gen.ts"
+		"**/routeTree.gen.ts",
+		"packages/native-core/rust/harfbuzz/**"
 	],
 	"rules": {
 		"typescript/no-explicit-any": "error",
