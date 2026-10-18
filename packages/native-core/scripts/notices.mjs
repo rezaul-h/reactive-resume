@@ -51,17 +51,40 @@ for (const crate of crates) {
 	}
 	await collect();
 	if (crate.license_file) files.add(crate.license_file);
+	let filesDirectory = directory;
 	if (files.size === 0) {
 		// cms 0.2.3 omits licence files from its crate; preserve its published licence statement.
-		const readme = await readFile(join(directory, "README.md"), "utf8");
+		const readme = await readFile(join(directory, "README.md"), "utf8").catch(() => "");
 		const section = readme.match(/^## Licen[cs]e\s*\n([\s\S]*?)(?=^#{1,3} |$(?![\s\S]))/m);
-		if (!section) throw new Error(`No bundled licence text or README licence section: ${crate.name}`);
-		parts.push(
-			"The published crate contains no separate licence files. Upstream README declaration:",
-			`\`\`\`text\n${section[1].trim()}\n\`\`\``,
-		);
+		// Some workspace crates (jni-rs, rquickjs) omit theirs; the licence files of a crate from the same repository
+		// with the same licence apply.
+		const licenceFiles = (dir) =>
+			readdir(dir).then((entries) => entries.filter((entry) => /^(licen[cs]e|copying)([._-]|$)/i.test(entry)));
+		let sibling;
+		for (const other of crates)
+			if (other !== crate && other.repository === crate.repository && other.license === crate.license)
+				if ((await licenceFiles(dirname(other.manifest_path))).length > 0) {
+					sibling = other;
+					break;
+				}
+		if (section)
+			parts.push(
+				"The published crate contains no separate licence files. Upstream README declaration:",
+				`\`\`\`text\n${section[1].trim()}\n\`\`\``,
+			);
+		else if (sibling) {
+			parts.push(
+				`The published crate contains no licence files; these are from ${sibling.name} ${sibling.version}, same repository.`,
+			);
+			filesDirectory = dirname(sibling.manifest_path);
+			for (const entry of await licenceFiles(filesDirectory)) files.add(entry);
+		} else throw new Error(`No bundled licence text or README licence section: ${crate.name}`);
 	}
-	for (const file of [...files].sort()) await appendFile(directory, file);
+	for (const file of [...files].sort()) await appendFile(filesDirectory, file);
+	if (crate.name === "rquickjs-sys") {
+		parts.push("## QuickJS-ng (bundled by rquickjs-sys)", "Licence: MIT.");
+		await appendFile(directory, "quickjs/LICENSE");
+	}
 	if (crate.name === "harfbuzz-sys") {
 		const versionHeader = await readFile(join(directory, "harfbuzz/src/hb-version.h"), "utf8");
 		const version = versionHeader.match(/#define HB_VERSION_STRING "([^"]+)"/)?.[1];

@@ -6,6 +6,7 @@
 	"exports": {
 		"./browser": "./src/browser.tsx",
 		"./document": "./src/document.tsx",
+		"./font-subset": "./src/forme/font-subset.ts",
 		"./native": "./src/native.tsx",
 		"./page-map": "./src/page-map.ts",
 		"./semantic": "./src/semantic/index.ts",

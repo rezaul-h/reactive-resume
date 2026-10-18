@@ -1,0 +1,69 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+// Bundles src/index.ts into dist/core.js for QuickJS (no Node or DOM globals); `rust/build.rs` turns it into bytecode.
+// Also freezes Node's ICU month names per resume locale for the Intl shim (src/intl.ts), checked against ICU here.
+import { build } from "esbuild";
+import { localeSchema } from "@reactive-resume/utils/locale";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+
+const styles = ["short", "long"];
+const utc = { timeZone: "UTC" };
+const months = {};
+for (const locale of ["en-US", ...localeSchema.options.filter((tag) => tag !== "en-US")]) {
+	const digits = Array.from({ length: 10 }, (_, digit) =>
+		new Intl.NumberFormat(locale, { useGrouping: false }).format(digit),
+	).join("");
+	const latin = (text) => text.replace(/./gu, (character) => String(digits.indexOf(character)));
+	const entry = { digits };
+	for (const style of styles) {
+		const formatter = new Intl.DateTimeFormat(locale, { ...utc, year: "numeric", month: style });
+		entry[style] = Array.from({ length: 12 }, (_, month) => {
+			// From format(), not formatToParts(): V8's format() prints U+202F as a plain space.
+			const date = Date.UTC(2000, month, 1);
+			const year = formatter.formatToParts(date).find((part) => part.type === "year")?.value ?? "";
+			return [formatter.format(date).replace(year, "{y}"), Number(latin(year)) - 2000];
+		});
+		const names = new Intl.DateTimeFormat(locale, { ...utc, month: style });
+		entry[`month${style === "short" ? "Short" : "Long"}`] = Array.from({ length: 12 }, (_, month) =>
+			names.format(Date.UTC(2000, month, 1)),
+		);
+	}
+	months[locale] = entry;
+}
+
+// The shim must print what ICU prints, for every locale, style and month over two centuries.
+globalThis.__MONTHS__ = months;
+const { DateTimeFormat } = await import("../src/intl.ts");
+for (const locale of Object.keys(months))
+	for (const style of styles) {
+		const icu = new Intl.DateTimeFormat(locale, { ...utc, year: "numeric", month: style });
+		const shim = new DateTimeFormat(locale, { ...utc, year: "numeric", month: style });
+		for (let year = 1900; year <= 2100; year++)
+			for (let month = 0; month < 12; month++) {
+				const date = Date.UTC(year, month, 1);
+				if (icu.format(date) !== shim.format(date))
+					throw new Error(`Intl shim differs for ${locale} ${style} ${year}-${month + 1}: ${shim.format(date)}`);
+			}
+	}
+
+await mkdir(`${root}dist`, { recursive: true });
+const result = await build({
+	entryPoints: [`${root}src/index.ts`],
+	outfile: `${root}dist/core.js`,
+	bundle: true,
+	format: "esm",
+	platform: "neutral",
+	target: "es2023",
+	mainFields: ["module", "main"],
+	conditions: ["import", "default"],
+	minify: true,
+	legalComments: "none",
+	metafile: true,
+	logLevel: "warning",
+	// css-tree's ESM entry loads its data through node:module; its prebuilt bundle inlines it.
+	alias: { "css-tree": createRequire(`${root}../resume/package.json`).resolve("css-tree/dist/csstree.esm") },
+	define: { "process.env.NODE_ENV": '"production"', __MONTHS__: JSON.stringify(months) },
+});
+await writeFile(`${root}dist/meta.json`, JSON.stringify(result.metafile));

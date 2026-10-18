@@ -1,15 +1,129 @@
 # Native core
 
-Shared engine for the native iOS (SwiftUI) and Android (Compose) apps. One Rust crate embeds a JavaScript engine, the Forme PDF renderer (`forme-pdf = "=0.28.0"`) and HarfBuzz font subsetting, and exposes a small C ABI. The TypeScript entry in `src/` is bundled into `core.js`, so resume rendering and the domain helpers run the same code as the web app, offline.
+Shared engine for the native iOS (SwiftUI) and Android (Compose) apps. One Rust crate (`rust/`, library `native_core`) embeds QuickJS-ng (through `rquickjs`), the Forme PDF renderer (`forme-pdf = "=0.28.0"`) and HarfBuzz font subsetting. It runs `core.js`, a bundle of `src/index.ts`, so the apps render resumes and run domain helpers with the same TypeScript as the web app, offline. The PDFs are byte-identical to the web's (see [Parity](#parity)).
 
-Design and status: see plan 017 (§2.3). This package is being rebuilt from the earlier Expo module; the Rust sources in `rust/` are the starting point.
+Design: plan 017 §2.3.
 
-## Layout
+## Build
 
-- `rust/`: the crate, its cbindgen config and `build.sh` (iOS xcframework, Android `.so` per ABI through cargo-ndk).
-- `src/`: the JS entry bundled into `core.js`. Host functions installed by Rust are declared there.
-- `scripts/notices.mjs`: regenerates `THIRD_PARTY_NOTICES.md` from `cargo metadata --locked`. Run it after changing Cargo dependencies.
+```sh
+pnpm --filter @reactive-resume/native-core build          # dist/core.js (esbuild, QuickJS target)
+bash packages/native-core/rust/build.sh                   # dist/ios + dist/android (needs dist/core.js)
+pnpm --filter @reactive-resume/native-core build:native   # both
+```
 
-## Toolchain
+- `scripts/build.mjs` bundles `src/index.ts` with esbuild and freezes Node's ICU month names for the `Intl.DateTimeFormat` shim (checked against ICU for every resume locale, 1900–2100).
+- `rust/build.rs` compiles `dist/core.js` to QuickJS bytecode (little-endian, source stripped) and embeds it in the library. It also builds HarfBuzz's subsetter, which `harfbuzz-sys` leaves out.
+- `rust/build.sh` writes (both gitignored):
+  - `dist/ios/NativeCore.xcframework`: static library for device arm64 and simulator arm64, with `native_core.h` and a `module.modulemap`, so Swift can `import NativeCore` (add it as an SPM `binaryTarget`; it links `libc++`).
+  - `dist/android/{arm64-v8a,armeabi-v7a,x86_64}/libnative_core.so`: API 29, 16 KB page aligned, stripped. Load with `System.loadLibrary("native_core")`.
+- Toolchain: `rust/rust-toolchain.toml` pins Rust and the targets. Android needs the NDK (28.2) and `cargo-ndk`; the header needs `cbindgen` 0.29.4. The mobile targets generate QuickJS bindings with `bindgen` (libclang from Xcode).
+- `node packages/native-core/scripts/notices.mjs` regenerates `THIRD_PARTY_NOTICES.md` after Cargo changes.
 
-`rust/rust-toolchain.toml` pins Rust and the iOS/Android targets. Android builds need the NDK and `cargo-ndk`; header generation needs `cbindgen` at the version `build.sh` checks.
+## C ABI (`native_core.h`)
+
+```c
+typedef struct rr_blob { const char *name; const uint8_t *data; size_t len; } rr_blob;
+typedef struct rr_call_result {
+  const uint8_t *json; size_t json_len;     // UTF-8 JSON on success
+  const rr_blob *blobs; size_t blob_count;  // named output buffers (e.g. "pdf")
+  const char *error;                        // NUL-terminated message on failure, else NULL
+} rr_call_result;  // not rr_result: Darwin's netinet/icmp6.h already defines that struct
+
+rr_core   *rr_core_new(void);                       // starts QuickJS, loads the bytecode; NULL on failure
+rr_call_result *rr_core_call(rr_core *, const char *method,
+                        const uint8_t *json, size_t json_len,
+                        const rr_blob *blobs, size_t blob_count);  // never NULL
+void       rr_result_free(rr_call_result *);
+void       rr_core_free(rr_core *);
+```
+
+Inputs are borrowed for the call only. Copy what you need from a result, then free it once. Errors carry the JavaScript message and stack.
+
+## Android (JNI)
+
+The library exports JNI entry points for this Kotlin class; add it to the app exactly as written (package and names must match):
+
+```kotlin
+package me.rxresu.core.nativecore
+
+class NativeCore {
+    companion object {
+        init { System.loadLibrary("native_core") }
+
+        /** 0 when the engine fails to start. */
+        @JvmStatic external fun nativeNew(): Long
+
+        /** Returns [json: ByteArray?, error: String?, name0: String, data0: ByteArray, name1, data1, …]. */
+        @JvmStatic external fun nativeCall(
+            handle: Long,
+            method: String,
+            json: ByteArray,
+            blobNames: Array<String>,
+            blobData: Array<ByteArray>,
+        ): Array<Any?>
+
+        @JvmStatic external fun nativeFree(handle: Long)
+    }
+}
+```
+
+## Threading
+
+- One core instance per worker thread, created once at app start, off the main thread (start takes tens of milliseconds). Never call it on the main thread.
+- Calls on one instance must never overlap. A serial queue (iOS) or single-thread dispatcher (Android) is enough: the core updates QuickJS's stack bounds on each call, so the thread may change between calls.
+- Give that thread a large stack (8 MB or more; iOS secondary threads default to 512 KB). Template rendering and Forme layout recurse deeply.
+- Fonts read by `pdf.render` stay in the core's memory for its life, so later renders need no font blobs. Free and recreate the core to release them.
+
+## Methods (`core.js`)
+
+Every method takes a JSON object and returns JSON. Each is a thin wrapper over the package function the web app runs.
+
+| Method                            | Input                                              | Output                                                                                                                 |
+| --------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `pdf.assets`                      | `{ data, template?, renderOptions? }`              | `{ fonts: string[], images: string[] }`: font URLs this core hasn't read yet, and picture sources other than data URIs |
+| `pdf.render`                      | same, plus blobs                                   | JSON `{ pageMap, lostCharacters }`, blob `pdf`                                                                         |
+| `letter.compose`                  | `{ letter, words }`                                | the letter as resume data (sender header, recipient, greeting, body, sign-off)                                         |
+| `letter.assets` / `letter.render` | `{ letter, words }` (+ blobs)                      | as `pdf.*`, printed with the letter header                                                                             |
+| `resume.parse`                    | `{ data }`                                         | validated, upgraded resume data (`parseResumeData`)                                                                    |
+| `resume.defaults`                 | `{}`                                               | `defaultResumeData`                                                                                                    |
+| `resume.exportData`               | `{ data, target: "resume" \| "cover-letter" }`     | `getResumeExportData`                                                                                                  |
+| `resume.sectionTitle`             | `{ data, sectionId }`                              | the title as the PDF prints it                                                                                         |
+| `resume.sortByPeriod`             | `{ items, locale }`                                | `sortSectionItemsByPeriod`                                                                                             |
+| `resume.semanticTree`             | `{ data, template, page, pageNumber, showHeader }` | `{ tree, showHeader }` (public reflow)                                                                                 |
+| `resume.markdown`                 | `{ data }`                                         | Markdown string                                                                                                        |
+| `export.docx` / `export.odt`      | `{ data }`                                         | blob `file`                                                                                                            |
+| `dates.format`                    | `{ dates, options }`                               | `formatResumeDates`                                                                                                    |
+| `dates.formatYearMonth`           | `{ value, options }`                               | `formatYearMonth`                                                                                                      |
+| `dates.presentLabel`              | `{ locale }`                                       | "Present" in the locale                                                                                                |
+| `dates.read`                      | `{ value, locale? }`                               | `readSingleDate`                                                                                                       |
+| `dates.sync`                      | `{ data }`                                         | data with entry date text rewritten (`syncResumeDates`)                                                                |
+| `proposals.state`                 | `{ data, proposals }`                              | state per proposal                                                                                                     |
+| `proposals.apply`                 | `{ data, proposal }`                               | `{ applied, data }`                                                                                                    |
+| `proposals.splitBlocks`           | `{ html }`                                         | `splitBlocks`                                                                                                          |
+| `ats.lint`                        | `{ data, now? }`                                   | `lintResumeForAts` report                                                                                              |
+| `ats.match`                       | `{ jobDescription, resumeText, … }`                | `matchJobDescription` report                                                                                           |
+| `ats.surfaceForms`                | `{ term }`                                         | `surfaceFormsOf`                                                                                                       |
+| `stylesheet.compile`              | `{ languageVersion, text }`                        | compile result plus `fatal`                                                                                            |
+
+`letter.words` is `{ greeting: "Dear {name},", teamGreeting, hiringTeam, signOff, date? }`, in the letter's language; `date` is the letter date as it prints, formatted by the app.
+
+Simple mappings (labels, enums, colours, template lists, locale lists) stay native; do not route them through the engine.
+
+### Blob names
+
+- Fonts: the font URL exactly as `pdf.assets` lists it (a Google Fonts or mirror URL). Pass the file's bytes (TTF, OTF or WOFF).
+- Pictures: the source exactly as listed (often a server-relative path such as `/uploads/…/pictures/….jpg`); the app resolves it against the server and passes the bytes. A missing picture is left out with a warning, as on the web.
+- Outputs: `pdf` from the render methods, `file` from the exports.
+
+Rendering in two steps, with no callbacks into Swift or Kotlin: call `pdf.assets`, load what it lists (disk cache or network), then call `pdf.render` with those bytes. When `pdf.assets` lists nothing, render directly.
+
+## Runtime notes
+
+QuickJS-ng lacks some web APIs the packages use. `src/polyfills.ts` adds `setTimeout` (virtual time: the host runs due timers whenever no promise job is pending), `TextEncoder`/`TextDecoder`, `structuredClone` (JSON round trip), `Blob`, `URL` (parsed by the Rust `url` crate, WHATWG-conformant; read-only, no `searchParams`) and `Intl.DateTimeFormat` for month names (`src/intl.ts`). There is no `Intl` beyond that: `localeCompare` compares code points, and `toLocaleUpperCase` ignores the locale.
+
+## Parity
+
+`pnpm --filter @reactive-resume/native-core test:parity` renders 3 sample resumes × every template, a two-page resume and a cover letter through Node (the web's engine: `@formepdf/core` with the browser's harfbuzzjs font preparer) and through the C ABI (`rust/examples/parity.rs`), with the same font and picture files, and requires byte-identical PDFs, identical page maps, and `pdf.assets` listing exactly what the render read. Fonts come from `apps/web/public/fonts` (faces the repo doesn't ship get a stand-in, the same on both sides); no network.
+
+Benchmark: `rust/target/release/examples/parity bench rust/target/parity/two-page` prints core start and render times (p50/p95).

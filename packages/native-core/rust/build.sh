@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Builds the native core for the apps: dist/ios/NativeCore.xcframework (device arm64 + simulator arm64, static, with
+# a module map for `import NativeCore`) and dist/android/<abi>/libnative_core.so (arm64-v8a, armeabi-v7a, x86_64;
+# API 29; 16 KB pages). Needs dist/core.js first: `pnpm --filter @reactive-resume/native-core build`.
 set -euo pipefail
 cd "$(dirname "$0")"
 CBINDGEN_VERSION=0.29.4
@@ -6,22 +9,45 @@ if [[ "$(cbindgen --version 2>/dev/null || true)" != "cbindgen $CBINDGEN_VERSION
   echo "Install cbindgen $CBINDGEN_VERSION: cargo install cbindgen --version $CBINDGEN_VERSION --locked" >&2
   exit 1
 fi
-export IPHONEOS_DEPLOYMENT_TARGET=17.4
-export ANDROID_NDK_HOME="${ANDROID_NDK_HOME:-$HOME/Library/Android/sdk/ndk/28.2.13676358}"
+[[ -f ../dist/core.js ]] || { echo "Missing dist/core.js: run pnpm --filter @reactive-resume/native-core build" >&2; exit 1; }
+export IPHONEOS_DEPLOYMENT_TARGET=26.0
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
-mkdir -p ../ios/include
-cbindgen --config cbindgen.toml --crate forme-native --output ../ios/include/forme_native.h
-# The module is the sole owner of allocations; callers always copy then free.
+export ANDROID_NDK_HOME="${ANDROID_NDK_HOME:-$ANDROID_HOME/ndk/28.2.13676358}"
+JOBS="${CARGO_BUILD_JOBS:-4}"
+OUT=../dist
+
+headers="$(mktemp -d)"
+trap 'rm -rf "$headers"' EXIT
+cbindgen --config cbindgen.toml --crate native-core --output "$headers/native_core.h"
+cat > "$headers/module.modulemap" <<'MAP'
+module NativeCore {
+  header "native_core.h"
+  link "c++"
+  export *
+}
+MAP
+
 for target in aarch64-apple-ios aarch64-apple-ios-sim; do
-  cargo build --locked --release --target "$target" -j "${CARGO_BUILD_JOBS:-4}"
-  xcrun strip -S -x "target/$target/release/libforme_native.a"
+  cargo build --locked --release --target "$target" -j "$JOBS"
+  xcrun strip -S -x "target/$target/release/libnative_core.a"
 done
-rm -rf ../ios/FormeNative.xcframework
+rm -rf "$OUT/ios/NativeCore.xcframework"
+mkdir -p "$OUT/ios"
 xcodebuild -create-xcframework \
-  -library target/aarch64-apple-ios/release/libforme_native.a -headers ../ios/include \
-  -library target/aarch64-apple-ios-sim/release/libforme_native.a -headers ../ios/include \
-  -output ../ios/FormeNative.xcframework
-cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 --platform 24 -o ../android/src/main/jniLibs build --locked --release -j "${CARGO_BUILD_JOBS:-4}"
-for library in ../android/src/main/jniLibs/*/libforme_native.so; do
+  -library target/aarch64-apple-ios/release/libnative_core.a -headers "$headers" \
+  -library target/aarch64-apple-ios-sim/release/libnative_core.a -headers "$headers" \
+  -output "$OUT/ios/NativeCore.xcframework"
+
+# 16 KB page alignment for Android 15+ devices (NDK 28 defaults to it; stated so a toolchain change can't drop it).
+# Static libc++ (plus its ABI library), so the app needn't package libc++_shared.so; --no-undefined fails the
+# link instead of the app's System.loadLibrary when a symbol is missing.
+export CXXSTDLIB=c++_static
+for triple in AARCH64_LINUX_ANDROID ARMV7_LINUX_ANDROIDEABI X86_64_LINUX_ANDROID; do
+  export "CARGO_TARGET_${triple}_RUSTFLAGS=-C link-arg=-Wl,-z,max-page-size=16384 -C link-arg=-lc++abi -C link-arg=-Wl,--no-undefined"
+done
+rm -rf "$OUT/android"
+cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 --platform 29 -o "$OUT/android" build --locked --release -j "$JOBS"
+rm -f "$OUT"/android/*/libforme-*.so # forme-pdf's own cdylib, not ours
+for library in "$OUT"/android/*/libnative_core.so; do
   "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-strip" --strip-unneeded "$library"
 done

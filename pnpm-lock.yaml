@@ -1380,6 +1380,28 @@ importers:
         version: 5.0.5(@types/node@26.6.5)(@vitest/coverage-v8@5.0.5)(happy-dom@21.0.3)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
 
   packages/native-core:
+    dependencies:
+      '@reactive-resume/docx':
+        specifier: workspace:*
+        version: link:../docx
+      '@reactive-resume/fonts':
+        specifier: workspace:*
+        version: link:../fonts
+      '@reactive-resume/odt':
+        specifier: workspace:*
+        version: link:../odt
+      '@reactive-resume/pdf':
+        specifier: workspace:*
+        version: link:../pdf
+      '@reactive-resume/resume':
+        specifier: workspace:*
+        version: link:../resume
+      '@reactive-resume/schema':
+        specifier: workspace:*
+        version: link:../schema
+      '@reactive-resume/utils':
+        specifier: workspace:*
+        version: link:../utils
     devDependencies:
       '@formepdf/core':
         specifier: 0.28.0
@@ -1390,6 +1412,9 @@ importers:
       '@typescript/native-preview':
         specifier: 'catalog:'
         version: 7.0.0-dev.20260707.2
+      esbuild:
+        specifier: 'catalog:'
+        version: 0.28.2
 
   packages/odt:
     dependencies:

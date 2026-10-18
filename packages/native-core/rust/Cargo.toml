@@ -1,19 +1,31 @@
 [package]
-name = "forme-native"
+name = "native-core"
 version = "0.1.0"
 edition = "2021"
 publish = false
 
 [lib]
+name = "native_core"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [dependencies]
 forme-pdf = "=0.28.0"
 serde_json = "1"
+base64 = "0.22"
 harfbuzz-sys = { version = "=0.8.0", default-features = false, features = ["bundled"] }
+rquickjs = { version = "=0.14.0", features = ["array-buffer"] }
+url = "2"
+
+[target.'cfg(any(target_os = "ios", target_os = "android"))'.dependencies]
+# rquickjs ships prebuilt bindings for desktop targets only.
+rquickjs = { version = "=0.14.0", features = ["bindgen"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = { version = "=0.22.4", default-features = false }
 
 [build-dependencies]
 cc = "1"
+rquickjs = { version = "=0.14.0" }
 
 [profile.release]
 opt-level = "s"

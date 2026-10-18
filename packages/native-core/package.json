@@ -13,12 +13,24 @@
 		"rust"
 	],
 	"scripts": {
+		"build": "node scripts/build.mjs",
+		"build:native": "node scripts/build.mjs && bash rust/build.sh",
 		"typecheck": "tsgo --noEmit",
-		"build:native": "bash rust/build.sh"
+		"test:parity": "node scripts/build.mjs && cargo build --manifest-path rust/Cargo.toml --release --example parity && vitest run src/parity.test.ts"
+	},
+	"dependencies": {
+		"@reactive-resume/docx": "workspace:*",
+		"@reactive-resume/fonts": "workspace:*",
+		"@reactive-resume/odt": "workspace:*",
+		"@reactive-resume/pdf": "workspace:*",
+		"@reactive-resume/resume": "workspace:*",
+		"@reactive-resume/schema": "workspace:*",
+		"@reactive-resume/utils": "workspace:*"
 	},
 	"devDependencies": {
 		"@formepdf/core": "0.28.0",
 		"@reactive-resume/config": "workspace:*",
-		"@typescript/native-preview": "catalog:"
+		"@typescript/native-preview": "catalog:",
+		"esbuild": "catalog:"
 	}
 }

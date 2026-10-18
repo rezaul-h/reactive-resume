@@ -1,0 +1,107 @@
+name: Native Core
+
+on:
+  pull_request:
+    paths:
+      - "packages/native-core/**"
+      - "packages/pdf/**"
+      - "packages/schema/**"
+      - "packages/resume/**"
+      - "packages/fonts/**"
+      - ".github/workflows/native-core.yml"
+  push:
+    branches: ["main", "native/rebuild"]
+    paths:
+      - "packages/native-core/**"
+      - "packages/pdf/**"
+      - "packages/schema/**"
+      - "packages/resume/**"
+      - "packages/fonts/**"
+      - ".github/workflows/native-core.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  CARGO_BUILD_JOBS: "4"
+
+jobs:
+  # cargo test on the host, then the PDF parity test: Node (the web's engine) and the native core's C ABI must
+  # produce byte-identical PDFs for every template.
+  test:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+      - name: Install Rust
+        working-directory: packages/native-core/rust
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            packages/native-core/rust/target
+          key: ${{ runner.os }}-native-core-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}
+      - run: pnpm install --frozen-lockfile
+      - name: Build core.js
+        run: pnpm --filter @reactive-resume/native-core build
+      - name: cargo test
+        working-directory: packages/native-core/rust
+        run: cargo test --locked
+      - name: PDF parity
+        run: pnpm --filter @reactive-resume/native-core test:parity
+      - name: Third-party notices are current
+        run: |
+          node packages/native-core/scripts/notices.mjs
+          git diff --exit-code -- packages/native-core/THIRD_PARTY_NOTICES.md
+
+  # The app binaries: NativeCore.xcframework and the Android .so files.
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: ndk;28.2.13676358
+      - name: Install Rust tools
+        working-directory: packages/native-core/rust
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          cargo install cbindgen --version 0.29.4 --locked
+          cargo install cargo-ndk --version 4.1.2 --locked
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            packages/native-core/rust/target
+          key: ${{ runner.os }}-native-core-build-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}
+      - run: pnpm install --frozen-lockfile
+      - name: Build both platforms
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+          pnpm --filter @reactive-resume/native-core build:native
+      - uses: actions/upload-artifact@v7
+        with:
+          name: native-core-${{ github.sha }}
+          path: packages/native-core/dist/
+          if-no-files-found: error
+          retention-days: 14
