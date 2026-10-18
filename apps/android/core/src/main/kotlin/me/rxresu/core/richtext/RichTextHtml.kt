@@ -1,6 +1,11 @@
 package me.rxresu.core.richtext
 
+import androidx.compose.ui.text.SpanStyle
+import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
 import com.mohamedrejeb.richeditor.model.RichTextState
+import com.mohamedrejeb.richeditor.model.RichSpanStyle
+import com.mohamedrejeb.richeditor.model.RichTextConfig
+import com.mohamedrejeb.richeditor.model.richSpanStyleDescriptor
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 import org.jsoup.nodes.Entities
@@ -29,6 +34,7 @@ sealed interface RichTextImport {
  * Import on Dispatchers.Default before publishing state to Compose. Export a stable state
  * off-main; do not mutate a mounted RichTextState concurrently from a worker.
  */
+@OptIn(ExperimentalRichTextApi::class)
 object RichTextHtml {
     private val tags = setOf(
         "p", "h1", "h2", "h3", "h4", "h5", "h6", "strong", "b", "em", "i", "u", "s", "strike",
@@ -57,11 +63,6 @@ object RichTextHtml {
                 }
                 if (!allowed) reasons += "Unsupported ${attribute.key} on <$tag>"
             }
-            val hasLiteralNewline = element.getAllElements().flatMap { it.textNodes() }
-                .any { it.wholeText.contains('\n') }
-            if (tag in textBlocks && (literalWhitespace(element.wholeText()) || hasLiteralNewline)) {
-                reasons += "Literal whitespace on <$tag>"
-            }
             if (tag == "a" && !safeLink(element.attr("href"))) reasons += "Unsupported link address"
             if (element.attr("style").split(';').any { it.isNotBlank() && ':' !in it }) {
                 reasons += "Unsupported CSS declaration on <$tag>"
@@ -72,8 +73,11 @@ object RichTextHtml {
         }
         if (reasons.isNotEmpty()) return RichTextImport.ReadOnly(html, reasons.toList())
         val expected = normalize(html)
-        val state = RichTextState().setHtml(expected)
-        val actual = normalize(state.toHtml())
+        val state = RichTextState()
+        state.spanStyleRegistry.register(richSpanStyleDescriptor<LiteralLF>("resume:lf", encode = { emptyMap() }, decode = { LiteralLF }))
+        state.spanStyleRegistry.register(richSpanStyleDescriptor<LiteralCR>("resume:cr", encode = { emptyMap() }, decode = { LiteralCR }))
+        state.setHtml(encodeLiteralWhitespace(expected))
+        val actual = normalize(decodeLiteralWhitespace(state.toHtml()))
         if (expected != actual) {
             // Library releases can regress a supported feature. No inferred success or silent loss.
             fun constructs(value: String): List<String> = Jsoup.parseBodyFragment(value).body().getAllElements()
@@ -88,11 +92,11 @@ object RichTextHtml {
     }
 
     internal fun export(html: String): String {
-        val body = Jsoup.parseBodyFragment(html).body()
+        val decoded = decodeLiteralWhitespace(html)
+        val body = Jsoup.parseBodyFragment(decoded).body()
         require(body.select("a").all { safeLink(it.attr("href")) }) { "Unsupported link address" }
         require(body.getAllElements().all { it === body || it.normalName() in tags }) { "Unsupported editor construct" }
-        require(body.select("li").none { literalWhitespace(it.wholeText()) }) { "Literal whitespace in list item" }
-        return normalize(html)
+        return normalize(decoded)
     }
 
     /** Canonical web-compatible serialization, not a sanitizer for rendering foreign HTML. */
@@ -101,7 +105,7 @@ object RichTextHtml {
         body.ownerDocument()!!.outputSettings().prettyPrint(false).escapeMode(Entities.EscapeMode.base)
         body.getAllElements().filter { it !== body }.toList().forEach { element ->
             if (element.attr("data-resume-whitespace") == "preserve") element.removeAttr("data-resume-whitespace")
-            if (element.normalName() in textBlocks && literalWhitespace(element.wholeText())) {
+            if (element.normalName() in textBlocks && literalWhitespace(literalText(element))) {
                 element.attr("data-resume-whitespace", "preserve")
             }
             when (element.normalName()) {
@@ -131,6 +135,15 @@ object RichTextHtml {
         body.select("li").forEach { item ->
             val paragraphs = item.children().filter { it.normalName() == "p" }
             if (paragraphs.size == 1 && paragraphs[0].attributes().isEmpty) paragraphs[0].unwrap()
+            // A list item is a paragraph in the library model. Keep the web marker on
+            // a real <p>, not on <li>, and exclude nested list text from this decision.
+            val inlineNodes = item.childNodes().takeWhile { it !is Element || it.normalName() !in setOf("ul", "ol") }
+            val inlineText = inlineNodes.joinToString("") { if (it is org.jsoup.nodes.TextNode) it.wholeText else if (it is Element) literalText(it) else "" }
+            if (paragraphs.isEmpty() && literalWhitespace(inlineText)) {
+                val paragraph = Element("p").attr("data-resume-whitespace", "preserve")
+                item.prependChild(paragraph)
+                inlineNodes.forEach { paragraph.appendChild(it) }
+            }
         }
         // Sort attributes independently of parser/library output order.
         body.getAllElements().forEach { element ->
@@ -152,6 +165,63 @@ object RichTextHtml {
         return body.html().let { if (it == "<p></p>") "" else it }
     }
 
+    private data object LiteralLF : RichSpanStyle {
+        override fun getSpanStyle(config: RichTextConfig) = SpanStyle()
+        override val acceptsNewTextAtEdges = false
+    }
+
+    private data object LiteralCR : RichSpanStyle {
+        override fun getSpanStyle(config: RichTextConfig) = SpanStyle()
+        override val acceptsNewTextAtEdges = false
+    }
+
+    private fun literalText(node: org.jsoup.nodes.Node): String = when (node) {
+        is org.jsoup.nodes.TextNode -> node.wholeText
+        is Element -> if (node.normalName() == "br") "\u2028" else node.childNodes().joinToString("") { literalText(it) }
+        else -> ""
+    }
+
+    private fun decodeLiteralWhitespace(html: String): String {
+        val body = Jsoup.parseBodyFragment(html).body()
+        body.ownerDocument()!!.outputSettings().prettyPrint(false)
+        body.select("span[data-richeditor-kind]").forEach { span ->
+            val literal = when (span.attr("data-richeditor-kind")) { "resume:lf" -> "\n"; "resume:cr" -> "\r"; else -> return@forEach }
+            fun restore(node: org.jsoup.nodes.Node) {
+                if (node is org.jsoup.nodes.TextNode) node.text(node.wholeText.replace("\u2028", literal))
+                node.childNodes().forEach { restore(it) }
+            }
+            restore(span)
+            span.removeAttr("data-richeditor-kind").removeAttr("data-richeditor-attrs")
+            if (span.attributes().isEmpty) span.unwrap()
+        }
+        return body.html()
+    }
+
+    private fun encodeLiteralWhitespace(html: String): String {
+        val body = Jsoup.parseBodyFragment(html).body()
+        body.ownerDocument()!!.outputSettings().prettyPrint(false)
+        body.select("[data-resume-whitespace]").forEach { it.removeAttr("data-resume-whitespace") }
+        body.select("li").forEach { item ->
+            val paragraphs = item.children().filter { it.normalName() == "p" }
+            if (paragraphs.size == 1 && paragraphs[0].attributes().isEmpty) paragraphs[0].unwrap()
+        }
+        fun encode(node: org.jsoup.nodes.Node): String = when (node) {
+            is org.jsoup.nodes.TextNode -> Entities.escape(node.wholeText)
+                .replace(" ", "&#32;").replace("\t", "&#9;")
+                .replace("\r", "<span data-richeditor-kind=\"resume:cr\">&#8232;</span>")
+                .replace("\n", "<span data-richeditor-kind=\"resume:lf\">&#8232;</span>")
+            is Element -> {
+                val children = node.childNodes().joinToString("") { encode(it) }
+                if (node === body) children else {
+                    val opening = "<${node.normalName()}${node.attributes().html()}>"
+                    if (node.normalName() == "br") opening else opening + children + "</${node.normalName()}>"
+                }
+            }
+            else -> node.outerHtml()
+        }
+        return encode(body)
+    }
+
     private fun styles(element: Element): Map<String, String> = element.attr("style").split(';').mapNotNull {
         val parts = it.split(':', limit = 2)
         if (parts.size == 2) parts[0].trim().lowercase() to parts[1].trim() else null
@@ -164,7 +234,7 @@ object RichTextHtml {
     }
 
     private fun literalWhitespace(text: String): Boolean =
-        text.contains('\t') || text.contains('\r') || text.contains("  ") || text.startsWith(' ') || text.endsWith(' ') ||
+        text.contains('\n') || text.contains('\t') || text.contains('\r') || text.contains("  ") || text.startsWith(' ') || text.endsWith(' ') ||
             text.contains("\n ") || text.contains(" \n")
 
     private fun normalizeColor(value: String): String {

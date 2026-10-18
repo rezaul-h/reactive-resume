@@ -136,21 +136,21 @@
 		"name": "list",
 		"html": "<ul><li><p>One</p></li><li><p>Two</p></li></ul>",
 		"normalized": "<ul><li>One</li><li>Two</li></ul>",
-		"iosReason": "<ul>",
+		"iosReason": null,
 		"androidReason": null
 	},
 	{
 		"name": "nested-list",
 		"html": "<ul><li><p>One</p><ol><li><p>Nested</p></li></ol></li></ul>",
 		"normalized": "<ul><li>One<ol><li>Nested</li></ol></li></ul>",
-		"iosReason": "<ul>",
+		"iosReason": null,
 		"androidReason": null
 	},
 	{
 		"name": "ordered-start",
 		"html": "<ol start=\"3\"><li><p>Third</p></li></ol>",
 		"normalized": "<ol start=\"3\"><li>Third</li></ol>",
-		"iosReason": "<ol>",
+		"iosReason": null,
 		"androidReason": null
 	},
 	{
@@ -171,21 +171,21 @@
 		"name": "color",
 		"html": "<p><span style=\"color: rgb(220, 38, 38);\">Red</span></p>",
 		"normalized": "<p><span style=\"color: #dc2626\">Red</span></p>",
-		"iosReason": "<span>",
+		"iosReason": null,
 		"androidReason": null
 	},
 	{
 		"name": "highlight",
 		"html": "<p><mark>Yellow</mark></p>",
 		"normalized": "<p><span style=\"background-color: #ffff00\">Yellow</span></p>",
-		"iosReason": "<mark>",
+		"iosReason": null,
 		"androidReason": null
 	},
 	{
 		"name": "alignment",
 		"html": "<p style=\"text-align: center;\">Centered</p>",
 		"normalized": "<p style=\"text-align: center\">Centered</p>",
-		"iosReason": "style",
+		"iosReason": null,
 		"androidReason": null
 	},
 	{
@@ -199,8 +199,8 @@
 		"name": "literal-whitespace",
 		"html": "<p data-resume-whitespace=\"preserve\">  A\t B\n C</p>",
 		"normalized": "<p data-resume-whitespace=\"preserve\">  A\t B\n C</p>",
-		"iosReason": "Literal whitespace",
-		"androidReason": "Literal whitespace"
+		"iosReason": null,
+		"androidReason": null
 	},
 	{
 		"name": "table",
@@ -234,15 +234,15 @@
 		"name": "web-authored-list",
 		"html": "<ul><li><p data-resume-whitespace=\"preserve\">Typed item</p></li></ul>",
 		"normalized": "<ul><li>Typed item</li></ul>",
-		"iosReason": "<ul>",
+		"iosReason": null,
 		"androidReason": null
 	},
 	{
 		"name": "literal-spaces",
 		"html": "<p data-resume-whitespace=\"preserve\">A  B</p>",
-		"normalized": "",
-		"iosReason": "Literal whitespace",
-		"androidReason": "Literal whitespace"
+		"normalized": "<p data-resume-whitespace=\"preserve\">A  B</p>",
+		"iosReason": null,
+		"androidReason": null
 	},
 	{
 		"name": "link-title",
@@ -271,5 +271,173 @@
 		"normalized": "",
 		"iosReason": "<div>",
 		"androidReason": "<div>"
+	},
+	{
+		"name": "tabs",
+		"html": "<p data-resume-whitespace=\"preserve\">A\tB</p>",
+		"normalized": "<p data-resume-whitespace=\"preserve\">A\tB</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "raw-newline",
+		"html": "<p data-resume-whitespace=\"preserve\">A\nB</p>",
+		"normalized": "<p data-resume-whitespace=\"preserve\">A\nB</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "raw-cr",
+		"html": "<p data-resume-whitespace=\"preserve\">A\rB</p>",
+		"normalized": "<p data-resume-whitespace=\"preserve\">A\rB</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "raw-crlf",
+		"html": "<p data-resume-whitespace=\"preserve\">A\r\nB</p>",
+		"normalized": "<p data-resume-whitespace=\"preserve\">A\r\nB</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "boundary-spaces",
+		"html": "<p data-resume-whitespace=\"preserve\"> A </p>",
+		"normalized": "<p data-resume-whitespace=\"preserve\"> A </p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "only-spaces",
+		"html": "<p data-resume-whitespace=\"preserve\">  </p>",
+		"normalized": "<p data-resume-whitespace=\"preserve\">  </p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "only-tab",
+		"html": "<p data-resume-whitespace=\"preserve\">\t</p>",
+		"normalized": "<p data-resume-whitespace=\"preserve\">\t</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "only-newline",
+		"html": "<p data-resume-whitespace=\"preserve\">\n</p>",
+		"normalized": "<p data-resume-whitespace=\"preserve\">\n</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "list-whitespace",
+		"html": "<ul><li><p data-resume-whitespace=\"preserve\"> A\t B\nC  </p></li><li><p>Next</p></li></ul>",
+		"normalized": "<ul><li><p data-resume-whitespace=\"preserve\"> A\t B\nC  </p></li><li>Next</li></ul>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "nested-list-whitespace",
+		"html": "<ol start=\"4\"><li><p>Parent</p><ul><li><p data-resume-whitespace=\"preserve\"> A  B </p></li></ul></li><li><p>Next</p></li></ol>",
+		"normalized": "<ol start=\"4\"><li>Parent<ul><li><p data-resume-whitespace=\"preserve\"> A  B </p></li></ul></li><li>Next</li></ol>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "marked-whitespace",
+		"html": "<p data-resume-whitespace=\"preserve\"><strong> A\tB\nC </strong></p>",
+		"normalized": "<p data-resume-whitespace=\"preserve\"><strong> A\tB\nC </strong></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "literal-line-separator",
+		"html": "<p>A B</p>",
+		"normalized": "<p>A B</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "color-ea580c",
+		"html": "<p><span style=\"color: #ea580c\">Colour</span></p>",
+		"normalized": "<p><span style=\"color: #ea580c\">Colour</span></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "color-16a34a",
+		"html": "<p><span style=\"color: #16a34a\">Colour</span></p>",
+		"normalized": "<p><span style=\"color: #16a34a\">Colour</span></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "color-2563eb",
+		"html": "<p><span style=\"color: #2563eb\">Colour</span></p>",
+		"normalized": "<p><span style=\"color: #2563eb\">Colour</span></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "color-7c3aed",
+		"html": "<p><span style=\"color: #7c3aed\">Colour</span></p>",
+		"normalized": "<p><span style=\"color: #7c3aed\">Colour</span></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "color-6b7280",
+		"html": "<p><span style=\"color: #6b7280\">Colour</span></p>",
+		"normalized": "<p><span style=\"color: #6b7280\">Colour</span></p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "alignment-left",
+		"html": "<h2 style=\"text-align: left\">Heading</h2>",
+		"normalized": "<h2 style=\"text-align: left\">Heading</h2>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "alignment-right",
+		"html": "<h2 style=\"text-align: right\">Heading</h2>",
+		"normalized": "<h2 style=\"text-align: right\">Heading</h2>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "alignment-justify",
+		"html": "<h2 style=\"text-align: justify\">Heading</h2>",
+		"normalized": "<h2 style=\"text-align: justify\">Heading</h2>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "adjacent-lists",
+		"html": "<ul><li>One</li></ul><ol start=\"7\"><li>Seven</li><li>Eight</li></ol><p>After</p>",
+		"normalized": "<ul><li>One</li></ul><ol start=\"7\"><li>Seven</li><li>Eight</li></ol><p>After</p>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "empty-list-item",
+		"html": "<ul><li></li><li>Next</li></ul>",
+		"normalized": "<ul><li></li><li>Next</li></ul>",
+		"iosReason": null,
+		"androidReason": null
+	},
+	{
+		"name": "list-multiple-paragraphs",
+		"html": "<ul><li><p>One</p><p>Two</p></li></ul>",
+		"normalized": "",
+		"iosReason": "Multiple",
+		"androidReason": "round-trip"
+	},
+	{
+		"name": "custom-colour-guard",
+		"html": "<p><span style=\"color: rebeccapurple\">Custom</span></p>",
+		"normalized": "<p><span style=\"color: #663399\">Custom</span></p>",
+		"iosReason": "style",
+		"androidReason": "round-trip"
 	}
 ]

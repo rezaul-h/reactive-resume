@@ -46,6 +46,17 @@ class RichTextHtmlTest {
         assertEquals("<p data-resume-whitespace=\"preserve\"><strong>A  B</strong></p>", field.htmlForSave())
     }
 
+    @Test fun literalWhitespaceSurvivesRealEditAndReload() {
+        val html = "<ol start=\"3\"><li><p data-resume-whitespace=\"preserve\"> A\tB\nC  </p></li><li>Next</li></ol>"
+        val field = RichTextHtml.fromHtml(html) as RichTextImport.Editable
+        val index = field.state.annotatedString.text.indexOf("Next")
+        assertTrue(index >= 0)
+        field.state.addSpanStyle(SpanStyle(fontWeight = FontWeight.Bold), TextRange(index, index + 4))
+        val saved = field.htmlForSave()
+        assertEquals("<ol start=\"3\"><li><p data-resume-whitespace=\"preserve\"> A\tB\nC  </p></li><li><strong>Next</strong></li></ol>", saved)
+        assertTrue(RichTextHtml.fromHtml(saved) is RichTextImport.Editable)
+    }
+
     @Test fun guardStaysLocalToField() {
         val html = "<p data-indent=\"2\">Preserve exactly</p>"
         val unsupported = RichTextHtml.fromHtml(html) as RichTextImport.ReadOnly

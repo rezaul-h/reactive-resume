@@ -27,7 +27,8 @@ private struct Fixture: Decodable {
 				#expect(field.reasons.contains(where: { $0.contains(reason) }), "\(fixture.name): \(field.reasons)")
 			} else {
 				#expect(field.isEditable, "\(fixture.name): \(field.reasons)")
-				#expect(try RichTextHTML.toHTML(field.text, fontContext: context) == fixture.normalized, "\(fixture.name)")
+				let actual = try RichTextHTML.toHTML(field.text, fontContext: context)
+				#expect(actual == fixture.normalized, "\(fixture.name): \(actual.debugDescription)")
 			}
 			#expect(try field.htmlForSave(fontContext: context) == fixture.html, "Untouched \(fixture.name)")
 		}
@@ -47,6 +48,16 @@ private struct Fixture: Decodable {
 		// Editor's font is authoritative: stale presentation intent must not restore removed bold.
 		field.text.inlinePresentationIntent = .stronglyEmphasized
 		#expect(try field.htmlForSave(fontContext: context) == "<p><em>After</em></p>")
+	}
+
+	@Test func literalWhitespaceSurvivesRealEditAndReload() throws {
+		let html = "<ol start=\"3\"><li><p data-resume-whitespace=\"preserve\"> A\tB\nC  </p></li><li>Next</li></ol>"
+		var field = try RichTextHTML.load(html)
+		#expect(field.isEditable)
+		field.text[field.text.range(of: "Next")!].foregroundColor = Color(.sRGB, red: 220.0 / 255, green: 38.0 / 255, blue: 38.0 / 255)
+		let saved = try field.htmlForSave(fontContext: EnvironmentValues().fontResolutionContext)
+		#expect(saved == "<ol start=\"3\"><li><p data-resume-whitespace=\"preserve\"> A\tB\nC  </p></li><li><span style=\"color: #dc2626\">Next</span></li></ol>")
+		#expect(try RichTextHTML.load(saved).isEditable)
 	}
 
 	@Test func unsupportedFieldCannotOverwriteOriginal() throws {

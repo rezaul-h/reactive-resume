@@ -30,6 +30,32 @@ public enum RichTextBlockAttribute: AttributedStringKey {
 	public static let name = "me.rxresu.richtext.block"
 }
 
+/// One list container per nesting level. Identity distinguishes adjacent lists.
+public struct RichTextList: Codable, Hashable, Sendable {
+	public var id: String
+	public var ordered: Bool
+	public var start: Int
+	public init(id: String = UUID().uuidString, ordered: Bool, start: Int = 1) {
+		self.id = id; self.ordered = ordered; self.start = start
+	}
+}
+
+public enum RichTextAlignmentAttribute: AttributedStringKey {
+	public typealias Value = String
+	public static let name = "me.rxresu.richtext.alignment"
+}
+
+public enum RichTextListsAttribute: AttributedStringKey {
+	public typealias Value = [RichTextList]
+	public static let name = "me.rxresu.richtext.lists"
+}
+
+/// Literal HTML newlines display as soft line breaks, distinct from paragraph separators.
+public enum RichTextLiteralAttribute: AttributedStringKey {
+	public typealias Value = String
+	public static let name = "me.rxresu.richtext.literal"
+}
+
 public enum RichTextHTMLError: Error, Equatable {
 	case unsupported(String)
 }
@@ -39,7 +65,8 @@ public enum RichTextHTMLError: Error, Equatable {
 /// to export so system TextEditor's font changes (including removing bold) are honored.
 public enum RichTextHTML {
 	private static let blocks: Set<String> = ["p", "h1", "h2", "h3", "h4", "h5", "h6"]
-	private static let inline: Set<String> = ["strong", "b", "em", "i", "u", "s", "strike", "code", "a", "br"]
+	private static let inline: Set<String> = ["strong", "b", "em", "i", "u", "s", "strike", "code", "a", "br", "span", "mark"]
+	private static let containers: Set<String> = ["ul", "ol", "li"]
 	private static let schemes: Set<String> = ["http", "https", "ftp", "ftps", "mailto", "tel", "callto", "sms", "cid", "xmpp"]
 
 	public static func load(_ html: String) throws -> RichTextField {
@@ -51,49 +78,107 @@ public enum RichTextHTML {
 		}
 		validateNodes(body)
 		let rootNodes = body.getChildNodes()
-		if rootNodes.contains(where: { ($0 as? Element).map { blocks.contains($0.tagName()) } ?? false }) {
+		let hasRootBlocks = rootNodes.contains(where: { ($0 as? Element).map { (blocks.contains($0.tagName()) || containers.contains($0.tagName())) } ?? false })
+		if hasRootBlocks {
 			for node in rootNodes {
-				if let element = node as? Element, !blocks.contains(element.tagName()) { reasons.insert("Inline content between blocks") }
+				if let element = node as? Element, !blocks.contains(element.tagName()) && !containers.contains(element.tagName()) { reasons.insert("Inline content between blocks") }
 				if let text = node as? TextNode, !text.getWholeText().trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { reasons.insert("Text between blocks") }
 			}
 		}
 		for element in try body.getAllElements().array() where element !== body {
 			let tag = element.tagName()
-			if !blocks.contains(tag) && !inline.contains(tag) { reasons.insert("Unsupported <\(tag)> formatting") }
+			if !blocks.contains(tag) && !inline.contains(tag) && !containers.contains(tag) { reasons.insert("Unsupported <\(tag)> formatting") }
 			for attribute in element.getAttributes()!.asList() {
 				let key = attribute.getKey()
 				let value = attribute.getValue()
-				let allowed = (blocks.contains(tag) && key == "data-resume-whitespace" && value == "preserve")
+				let allowed = (key == "style" && (try? supportedStyles(element)) != nil)
+					|| (tag == "ol" && key == "start" && Int(value).map { $0 > 0 && String($0) == value } == true)
+					|| (blocks.contains(tag) && key == "data-resume-whitespace" && value == "preserve")
 					|| tag == "a" && (key == "href"
 					|| (key == "target" && value == "_blank")
 					|| (key == "rel" && Set(value.split(separator: " ").map(String.init)) == ["noopener", "noreferrer", "nofollow"])
 					|| (key == "class" && value.isEmpty))
 				if !allowed { reasons.insert("Unsupported \(key) on <\(tag)>") }
 			}
-			if blocks.contains(tag), literalWhitespace(plainText(element)) { reasons.insert("Literal whitespace on <\(tag)>") }
 			if tag == "a", !safeLink(try element.attr("href")) { reasons.insert("Unsupported link address") }
-			if blocks.contains(tag), element.parent() !== body { reasons.insert("Nested <\(tag)> block") }
+			if blocks.contains(tag), element.parent() !== body && element.parent()?.tagName() != "li" { reasons.insert("Nested <\(tag)> block") }
+			if tag == "li" {
+				if !(try element.attr("style")).isEmpty { reasons.insert("List item alignment metadata") }
+				let paragraphs = element.children().array().filter { blocks.contains($0.tagName()) }
+				if paragraphs.count > 1 || paragraphs.contains(where: { $0.tagName() != "p" }) { reasons.insert("Multiple or heading blocks in list item") }
+				let children = element.getChildNodes()
+				var seenList = false
+				for child in children {
+					if let e = child as? Element, ["ul", "ol"].contains(e.tagName()) { seenList = true }
+					else if seenList && (!(child is TextNode) || !(child as! TextNode).getWholeText().trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) { reasons.insert("Content after nested list") }
+				}
+			}
+			if tag == "li", !["ul", "ol"].contains(element.parent()?.tagName() ?? "") { reasons.insert("Orphan list item") }
+			if ["ul", "ol"].contains(tag) {
+				if element.children().isEmpty() || element.children().array().contains(where: { $0.tagName() != "li" }) { reasons.insert("Invalid list child") }
+				if element.getChildNodes().contains(where: { ($0 as? TextNode).map { !$0.getWholeText().trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } ?? false }) { reasons.insert("Text outside list item") }
+			}
+			if blocks.contains(tag), element.children().array().contains(where: { !inline.contains($0.tagName()) }) { reasons.insert("Block inside text paragraph") }
+			if tag == "li", element.children().array().contains(where: { $0.tagName() == "p" }) {
+				for node in element.getChildNodes() {
+					if let e = node as? Element, e.tagName() == "p" || ["ul", "ol"].contains(e.tagName()) { continue }
+					if let t = node as? TextNode, t.getWholeText().trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { continue }
+					reasons.insert("Mixed paragraph and inline list content")
+				}
+			}
 		}
 		if !reasons.isEmpty { return RichTextField(originalHTML: html, reasons: reasons.sorted(), text: AttributedString()) }
 		var output = AttributedString()
-		for node in body.getChildNodes() {
-			if let block = node as? Element, blocks.contains(block.tagName()) {
-				var part = try attributed(block, attributes: AttributeContainer())
-				part.append(AttributedString("\n"))
-				part[RichTextBlockAttribute.self] = block.tagName()
-				output.append(part)
-			} else if let text = node as? TextNode, text.getWholeText().trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-				continue
-			} else {
-				// Plain text fragments are valid input; inline fragments form a paragraph.
-				output.append(try attributed(node, attributes: AttributeContainer()))
+		func appendBlock(_ node: Element, lists: [RichTextList], item: Element? = nil) throws {
+			var attributes = AttributeContainer()
+			attributes[RichTextBlockAttribute.self] = node.tagName() == "li" ? "p" : node.tagName()
+			attributes[RichTextListsAttribute.self] = lists
+			if let alignment = try supportedStyles(item ?? node)["text-align"] { attributes[RichTextAlignmentAttribute.self] = alignment }
+			var part = try attributed(node, attributes: attributes)
+			part.append(AttributedString("\n", attributes: part.runs.last?.attributes ?? attributes))
+			output.append(part)
+		}
+		func appendList(_ list: Element, path: [RichTextList]) throws {
+			let current = RichTextList(ordered: list.tagName() == "ol", start: Int(try list.attr("start")) ?? 1)
+			let path = path + [current]
+			for item in list.children().array() {
+				try appendBlock(item.children().array().first(where: { $0.tagName() == "p" }) ?? item, lists: path, item: item)
+				for child in item.children().array() where ["ul", "ol"].contains(child.tagName()) { try appendList(child, path: path) }
 			}
+		}
+		for node in body.getChildNodes() {
+			if let element = node as? Element, ["ul", "ol"].contains(element.tagName()) { try appendList(element, path: []) }
+			else if let element = node as? Element, blocks.contains(element.tagName()) { try appendBlock(element, lists: []) }
+			else if hasRootBlocks, let text = node as? TextNode, text.getWholeText().trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { continue }
+			else { output.append(try attributed(node, attributes: AttributeContainer())) }
 		}
 		return RichTextField(originalHTML: html, reasons: [], text: output)
 	}
 
 	public static func toHTML(_ text: AttributedString, fontContext: Font.Context) throws -> String {
 		var result = "", content = "", plain = "", block = "p", started = false
+		var path: [RichTextList] = [], stack: [RichTextList] = []
+		var alignment: String?
+		var lastOpening = "", lastClosing = ""
+		func flush() {
+			var common = 0
+			while common < min(stack.count, path.count), stack[common] == path[common] { common += 1 }
+			while stack.count > common { result += "</li></\(stack.removeLast().ordered ? "ol" : "ul")>" }
+			if common == path.count && common > 0 { result += "</li>" }
+			for list in path.dropFirst(common) {
+				let tag = list.ordered ? "ol" : "ul"
+				result += "<\(tag)\(list.ordered && list.start != 1 ? " start=\"\(list.start)\"" : "")>"
+				stack.append(list)
+				// A nested list's enclosing <li> remains open.
+				if list != path.last { result += "<li>" }
+			}
+			if !path.isEmpty { result += "<li>" }
+			let preserve = literalWhitespace(plain) ? " data-resume-whitespace=\"preserve\"" : ""
+			let style = alignment.map { " style=\"text-align: \($0)\"" } ?? ""
+			if path.isEmpty || !preserve.isEmpty || !style.isEmpty || block != "p" { result += "<\(block)\(preserve)\(style)>\(content)</\(block)>" }
+			else { result += content }
+			content = ""; plain = ""; started = false; alignment = nil; lastOpening = ""; lastClosing = ""
+		}
 		for run in text.runs {
 			let candidate = run[RichTextBlockAttribute.self] ?? "p"
 			guard blocks.contains(candidate) else { throw RichTextHTMLError.unsupported("Block \(candidate)") }
@@ -106,42 +191,59 @@ public enum RichTextHTML {
 			if run.inlinePresentationIntent?.contains(.code) == true { marks.append("code") }
 			var opening = marks.map { "<\($0)>" }.joined()
 			var closing = marks.reversed().map { "</\($0)>" }.joined()
+			var styles: [String] = []
+			if let background = run.backgroundColor { styles.append("background-color: " + colorHTML(background)) }
+			if let foreground = run.foregroundColor { styles.append("color: " + colorHTML(foreground)) }
+			if !styles.isEmpty { opening = "<span style=\"\(styles.joined(separator: "; "))\">" + opening; closing += "</span>" }
 			if let link = run.link {
 				guard safeLink(link.absoluteString) else { throw RichTextHTMLError.unsupported("Link address") }
 				opening = "<a href=\"\(escape(link.absoluteString))\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">" + opening
 				closing += "</a>"
 			}
-			// Never silently serialize formatting added outside this converter's contract.
-			if run.foregroundColor != nil || run.backgroundColor != nil || run.alignment != nil {
-				throw RichTextHTMLError.unsupported("Color, highlight or alignment")
-			}
-			let pieces = String(text[run.range].characters).components(separatedBy: "\n")
+			let source = String(text[run.range].characters)
+			let pieces = source.components(separatedBy: "\n")
 			for (index, piece) in pieces.enumerated() {
-				if !started { block = candidate; started = true }
+				if piece.isEmpty && index == pieces.count - 1 { continue }
+				if !started { block = candidate; path = run[RichTextListsAttribute.self] ?? []; alignment = run[RichTextAlignmentAttribute.self] ?? alignmentHTML(run.alignment); started = true }
 				if !piece.isEmpty {
-					plain += piece
-					content += opening + escape(piece).replacingOccurrences(of: "\u{2028}", with: "<br>") + closing
+					let literal = run[RichTextLiteralAttribute.self]
+					let value = literal == nil ? piece : piece.replacingOccurrences(of: "\u{2028}", with: literal!)
+					plain += value
+					let escaped = literal == nil ? escape(value).replacingOccurrences(of: "\u{2028}", with: "<br>") : escape(value)
+					if opening == lastOpening && closing == lastClosing && !closing.isEmpty && content.hasSuffix(closing) {
+						content.removeLast(closing.count); content += escaped + closing
+					} else { content += opening + escaped + closing }
+					lastOpening = opening; lastClosing = closing
 				}
-				if index < pieces.count - 1 {
-					let preserve = literalWhitespace(plain) ? " data-resume-whitespace=\"preserve\"" : ""
-					result += "<\(block)\(preserve)>\(content)</\(block)>"
-					content = ""; plain = ""; started = false
-				}
+				if index < pieces.count - 1 { flush() }
 			}
 		}
-		if !content.isEmpty {
-			let preserve = literalWhitespace(plain) ? " data-resume-whitespace=\"preserve\"" : ""
-			result += "<\(block)\(preserve)>\(content)</\(block)>"
-		}
+		if started && !content.isEmpty { flush() }
+		while !stack.isEmpty { result += "</li></\(stack.removeLast().ordered ? "ol" : "ul")>" }
 		return result == "<p></p>" ? "" : result
 	}
 
 	private static func attributed(_ node: Node, attributes: AttributeContainer) throws -> AttributedString {
-		if let text = node as? TextNode { return AttributedString(text.getWholeText(), attributes: attributes) }
+		if let text = node as? TextNode {
+			var result = AttributedString()
+			for scalar in text.getWholeText().unicodeScalars {
+				var next = attributes
+				let value = String(scalar)
+				if value == "\n" || value == "\r" || value == "\u{2028}" { next[RichTextLiteralAttribute.self] = value }
+				result.append(AttributedString(value == "\n" || value == "\r" ? "\u{2028}" : value, attributes: next))
+			}
+			return result
+		}
 		guard let element = node as? Element else { return AttributedString() }
 		let tag = element.tagName()
+		if ["ul", "ol"].contains(tag) { return AttributedString() }
 		if tag == "br" { return AttributedString("\u{2028}", attributes: attributes) }
 		var next = attributes
+		let css = try supportedStyles(element)
+		if let value = css["color"] { next.foregroundColor = parseColor(value) }
+		if let value = css["background-color"] { next.backgroundColor = parseColor(value) }
+		if tag == "mark" { next.backgroundColor = css["background-color"].flatMap(parseColor) ?? parseColor("#ffff00") }
+		if let value = css["text-align"] { next[RichTextAlignmentAttribute.self] = value }
 		var intent = next.inlinePresentationIntent ?? []
 		if ["strong", "b"].contains(tag) { intent.insert(.stronglyEmphasized) }
 		if ["em", "i"].contains(tag) { intent.insert(.emphasized) }
@@ -170,14 +272,42 @@ public enum RichTextHTML {
 		return result
 	}
 
-	private static func plainText(_ node: Node) -> String {
-		if let text = node as? TextNode { return text.getWholeText() }
-		if let element = node as? Element, element.tagName() == "br" { return "\u{2028}" }
-		return node.getChildNodes().map(plainText).joined()
+	private static let palette = ["#dc2626", "#ea580c", "#16a34a", "#2563eb", "#7c3aed", "#6b7280", "#ffff00"]
+
+	private static func supportedStyles(_ element: Element) throws -> [String: String] {
+		var result: [String: String] = [:]
+		for declaration in try element.attr("style").split(separator: ";") {
+			let parts = declaration.split(separator: ":", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces).lowercased() }
+			guard parts.count == 2, result[parts[0]] == nil else { throw RichTextHTMLError.unsupported("CSS declaration") }
+			let property = parts[0], value = parts[1]
+			if property == "text-align", blocks.contains(element.tagName()) || element.tagName() == "li", ["left", "center", "right", "justify"].contains(value) { result[property] = value }
+			else if ["span", "mark"].contains(element.tagName()), ["color", "background-color"].contains(property), let color = parseColor(value) { result[property] = colorHTML(color) }
+			else { throw RichTextHTMLError.unsupported("CSS \(property)") }
+		}
+		return result
+	}
+
+	private static func parseColor(_ value: String) -> Color? {
+		var hex = value.lowercased()
+		if hex.hasPrefix("rgb(") && hex.hasSuffix(")") {
+			let values = hex.dropFirst(4).dropLast().split(separator: ",").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) }
+			if values.count == 3, values.allSatisfy({ (0...255).contains($0) }) { hex = "#" + values.map { String(format: "%02x", $0) }.joined() }
+		}
+		guard palette.contains(hex), let rgb = UInt32(hex.dropFirst(), radix: 16) else { return nil }
+		return Color(.sRGB, red: Double((rgb >> 16) & 255) / 255, green: Double((rgb >> 8) & 255) / 255, blue: Double(rgb & 255) / 255, opacity: 1)
+	}
+
+	private static func colorHTML(_ color: Color) -> String {
+		let value = color.resolve(in: EnvironmentValues())
+		return String(format: "#%02x%02x%02x", Int((value.red * 255).rounded()), Int((value.green * 255).rounded()), Int((value.blue * 255).rounded()))
+	}
+
+	private static func alignmentHTML(_ value: AttributedString.TextAlignment?) -> String? {
+		switch value { case .center: "center"; case .right: "right"; case .left: "left"; default: nil }
 	}
 
 	private static func literalWhitespace(_ text: String) -> Bool {
-		text.contains("\t") || text.contains("\r") || text.contains("\n") || text.contains("  ")
+		text.unicodeScalars.contains(where: { [9, 10, 13].contains($0.value) }) || text.contains("  ")
 			|| text.hasPrefix(" ") || text.hasSuffix(" ") || text.contains("\u{2028} ") || text.contains(" \u{2028}")
 	}
 
