@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="write_04d2414cdd" formatted="false">Pick</string>
+    <string name="write_06fb1a259b" formatted="false">Upload original</string>
+    <string name="write_0a024e54cb" formatted="false">Upload picture</string>
+    <string name="write_18f3427625" formatted="false">A stronger story, coming next</string>
+    <string name="write_1b8593617e" formatted="false">More formatting</string>
+    <string name="write_2211f8f0e6" formatted="false">Mar 2022, 03/2022, 2022-03 or 2022</string>
+    <string name="write_260ff8ae71" formatted="false">Move down</string>
+    <string name="write_2cedac205b" formatted="false">Delete custom field</string>
+    <string name="write_2d73af982f" formatted="false">Photo, crop, shape and border</string>
+    <string name="write_2ebb22b3bc" formatted="false">Remove picture</string>
+    <string name="write_404c66f0e4" formatted="false">Edit section</string>
+    <string name="write_4055aab01e" formatted="false">You can restore it with Undo.</string>
+    <string name="write_41c79292db" formatted="false">Remove this photo?</string>
+    <string name="write_5301648dcf" formatted="false">Edit</string>
+    <string name="write_538b47ced8" formatted="false">Add link</string>
+    <string name="write_5fcebeefad" formatted="false">Basics</string>
+    <string name="write_61852524b8" formatted="false">Picture</string>
+    <string name="write_61cc55aa04" formatted="false">Add</string>
+    <string name="write_64c72b0650" formatted="false">Add custom field</string>
+    <string name="write_76eb2efe35" formatted="false">Create section</string>
+    <string name="write_77dfd2135f" formatted="false">Cancel</string>
+    <string name="write_832a800d51" formatted="false">Keep writing</string>
+    <string name="write_884a4afe4e" formatted="false">This section was removed.</string>
+    <string name="write_8ae95d8612" formatted="false">Drag to reposition. Pinch to zoom before uploading.</string>
+    <string name="write_8c6a8ea298" formatted="false">Add entry</string>
+    <string name="write_8d48d1f9e7" formatted="false">Remove link</string>
+    <string name="write_972d57379d" formatted="false">Duplicate</string>
+    <string name="write_a911f9eac3" formatted="false">Improve with AI</string>
+    <string name="write_b0047cec1d" formatted="false">Choose icon</string>
+    <string name="write_b4383fdac3" formatted="false">Add keyword</string>
+    <string name="write_b4f57cd0cd" formatted="false">Move up</string>
+    <string name="write_bae451f8fe" formatted="false">Clear text formatting</string>
+    <string name="write_d0517071aa" formatted="false">Link</string>
+    <string name="write_d0a00499af" formatted="false">Use month</string>
+    <string name="write_d4dc2f5d89" formatted="false">No entries yet. Add one to start writing.</string>
+    <string name="write_d8d5d55c4c" formatted="false">Add role</string>
+    <string name="write_e1da9275bc" formatted="false">Highlight</string>
+    <string name="write_e963907dac" formatted="false">Remove</string>
+    <string name="write_f2cd7c777e" formatted="false">Add section</string>
+    <string name="write_f42ba6ce79" formatted="false">Delete this content?</string>
+    <string name="write_f6fdbe48dc" formatted="false">Delete</string>
+    <string name="write_f9310bf74c" formatted="false">Delete custom section</string>
+    <string name="write_f9b58557fc" formatted="false">Crop and upload</string>
+    <string name="write_fbf0667eaa" formatted="false">Delete role</string>
+    <string name="write_label_area" formatted="false">Area of study</string>
+    <string name="write_label_awarder" formatted="false">Awarder</string>
+    <string name="write_label_awards" formatted="false">Awards</string>
+    <string name="write_label_certifications" formatted="false">Certifications</string>
+    <string name="write_label_company" formatted="false">Company</string>
+    <string name="write_label_contain" formatted="false">Contain</string>
+    <string name="write_label_content" formatted="false">Content</string>
+    <string name="write_label_cover" formatted="false">Cover</string>
+    <string name="write_label_customfields" formatted="false">Custom fields</string>
+    <string name="write_label_default" formatted="false">Default</string>
+    <string name="write_label_degree" formatted="false">Degree</string>
+    <string name="write_label_description" formatted="false">Description</string>
+    <string name="write_label_education" formatted="false">Education</string>
+    <string name="write_label_email" formatted="false">Email</string>
+    <string name="write_label_end" formatted="false">End</string>
+    <string name="write_label_experience" formatted="false">Experience</string>
+    <string name="write_label_fluency" formatted="false">Fluency</string>
+    <string name="write_label_grade" formatted="false">Grade</string>
+    <string name="write_label_headline" formatted="false">Headline</string>
+    <string name="write_label_iconcolor" formatted="false">Icon color</string>
+    <string name="write_label_inline" formatted="false">Inline</string>
+    <string name="write_label_interests" formatted="false">Interests</string>
+    <string name="write_label_issuer" formatted="false">Issuer</string>
+    <string name="write_label_keeptogether" formatted="false">Keep together</string>
+    <string name="write_label_language" formatted="false">Language</string>
+    <string name="write_label_languages" formatted="false">Languages</string>
+    <string name="write_label_list" formatted="false">List</string>
+    <string name="write_label_location" formatted="false">Location</string>
+    <string name="write_label_main" formatted="false">Main</string>
+    <string name="write_label_name" formatted="false">Name</string>
+    <string name="write_label_network" formatted="false">Network</string>
+    <string name="write_label_organization" formatted="false">Organization</string>
+    <string name="write_label_phone" formatted="false">Phone</string>
+    <string name="write_label_position" formatted="false">Position</string>
+    <string name="write_label_proficiency" formatted="false">Proficiency</string>
+    <string name="write_label_profiles" formatted="false">Profiles</string>
+    <string name="write_label_projects" formatted="false">Projects</string>
+    <string name="write_label_publications" formatted="false">Publications</string>
+    <string name="write_label_publisher" formatted="false">Publisher</string>
+    <string name="write_label_recipient" formatted="false">Recipient</string>
+    <string name="write_label_references" formatted="false">References</string>
+    <string name="write_label_school" formatted="false">School</string>
+    <string name="write_label_showheading" formatted="false">Show heading</string>
+    <string name="write_label_sidebar" formatted="false">Sidebar</string>
+    <string name="write_label_skills" formatted="false">Skills</string>
+    <string name="write_label_start" formatted="false">Start</string>
+    <string name="write_label_startonnewpage" formatted="false">Start on new page</string>
+    <string name="write_label_summary" formatted="false">Summary</string>
+    <string name="write_label_title" formatted="false">Title</string>
+    <string name="write_label_username" formatted="false">Username</string>
+    <string name="write_label_volunteer" formatted="false">Volunteer</string>
+</resources>

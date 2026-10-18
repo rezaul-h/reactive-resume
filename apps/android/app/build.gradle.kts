@@ -61,6 +61,8 @@ kotlin { jvmToolchain(17) }
 
 dependencies {
     implementation(project(":core"))
+    implementation(libs.image.cropper)
+    implementation(libs.reorderable)
     implementation(platform(libs.compose.bom))
     implementation(libs.androidx.core)
     implementation(libs.activity.compose)
@@ -77,7 +79,6 @@ dependencies {
     implementation(libs.coil.network)
     implementation(libs.serialization)
     implementation(libs.work)
-    implementation(libs.reorderable)
     implementation(libs.zxing)
     debugImplementation(libs.compose.tooling)
 }

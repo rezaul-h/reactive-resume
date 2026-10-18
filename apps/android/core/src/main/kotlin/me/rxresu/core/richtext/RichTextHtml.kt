@@ -24,6 +24,9 @@ sealed interface RichTextImport {
         /** Call on a worker with a stable snapshot; UI owns state while mounted. */
         fun toHtml(): String = RichTextHtml.export(state.toHtml())
 
+        /** Copy on the UI thread; serialize this detached model on a worker. */
+        fun snapshotForSave(): Editable = Editable(originalHtml, state.copy().also(RichTextHtml::registerLiteralSpans), baseline)
+
         /** Loading/focus alone must never rewrite stored HTML. */
         fun htmlForSave(): String = toHtml().let { if (it == baseline) originalHtml else it }
     }
@@ -74,8 +77,7 @@ object RichTextHtml {
         if (reasons.isNotEmpty()) return RichTextImport.ReadOnly(html, reasons.toList())
         val expected = normalize(html)
         val state = RichTextState()
-        state.spanStyleRegistry.register(richSpanStyleDescriptor<LiteralLF>("resume:lf", encode = { emptyMap() }, decode = { LiteralLF }))
-        state.spanStyleRegistry.register(richSpanStyleDescriptor<LiteralCR>("resume:cr", encode = { emptyMap() }, decode = { LiteralCR }))
+        registerLiteralSpans(state)
         state.setHtml(encodeLiteralWhitespace(expected))
         val actual = normalize(decodeLiteralWhitespace(state.toHtml()))
         if (expected != actual) {
@@ -89,6 +91,11 @@ object RichTextHtml {
             return RichTextImport.ReadOnly(html, listOf("HTML round-trip mismatch: $constructs"))
         }
         return RichTextImport.Editable(html, state, actual)
+    }
+
+    internal fun registerLiteralSpans(state: RichTextState) {
+        state.spanStyleRegistry.register(richSpanStyleDescriptor<LiteralLF>("resume:lf", encode = { emptyMap() }, decode = { LiteralLF }))
+        state.spanStyleRegistry.register(richSpanStyleDescriptor<LiteralCR>("resume:cr", encode = { emptyMap() }, decode = { LiteralCR }))
     }
 
     internal fun export(html: String): String {

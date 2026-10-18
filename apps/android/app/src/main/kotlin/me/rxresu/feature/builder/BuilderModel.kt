@@ -15,6 +15,8 @@ import java.time.format.FormatStyle
 import java.util.Locale
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.*
 import me.rxresu.App
 import me.rxresu.R
@@ -53,6 +55,135 @@ class BuilderModel(
     private val resources: Resources,
     private val pageWidthPx: Int,
 ) {
+    val writeFocus = MutableStateFlow<String?>(null)
+
+    /** Schema path, e.g. sections.experience.items.<id>.company (indices also accepted). */
+    fun focusWriteField(path: String) {
+        writeFocus.value = path
+    }
+
+    val writeServices =
+        WriteServices(app.renderer.engine, session.origin, apiHttpClient(app.auth, session))
+    private val richTextJobs = mutableMapOf<List<String>, Job>()
+    private val dateJobs = mutableMapOf<List<String>, Job>()
+    private val dateLock = Mutex()
+    private val writeTasks = mutableSetOf<Job>()
+
+    private suspend fun awaitWriteEdits() {
+        richTextJobs.values.toList().joinAll()
+        dateJobs.values.toList().joinAll()
+        writeTasks.toList().joinAll()
+    }
+
+    fun undo() {
+        scope.launch {
+            awaitWriteEdits()
+            store.undo()
+        }
+    }
+
+    fun redo() {
+        scope.launch {
+            awaitWriteEdits()
+            store.redo()
+        }
+    }
+
+    fun launchWriteTask(block: suspend CoroutineScope.() -> Unit): Job =
+        scope.launch(block = block).also { job ->
+            writeTasks += job
+            job.invokeOnCompletion { writeTasks -= job }
+        }
+
+    fun saveDate(
+        path: List<String>,
+        part: String,
+        value: JsonElement,
+        options: JsonObject,
+        single: Boolean,
+        result: (Result<JsonObject>) -> Unit,
+    ) {
+        val key = path + part
+        dateJobs.remove(key)?.cancel()
+        dateJobs[key] = scope.launch {
+            try {
+                val parsed =
+                    if (part == "start" || part == "end")
+                        writeServices
+                            .readDate(value.jsonPrimitive.content, options.writeText("locale"))
+                            ?.let(::JsonPrimitive) ?: JsonNull
+                    else value
+                dateLock.withLock {
+                    val data = store.state.value.document?.get("data") ?: return@withLock
+                    val before =
+                        WriteData.get(data, path + "dates") as? JsonObject ?: WriteData.dates()
+                    val updated =
+                        if (part == "structured") JsonObject(before.filterKeys { it != "raw" })
+                        else if (part == "raw") JsonObject(before + ("raw" to value))
+                        else
+                            JsonObject(
+                                before.filterKeys { it != "raw" } +
+                                    (part to parsed) +
+                                    if (part == "present" && parsed.jsonPrimitive.boolean)
+                                        mapOf("end" to JsonNull)
+                                    else emptyMap()
+                            )
+                    val formatted = writeServices.formatDates(updated, options)
+                    store.update((path + "dates").joinToString(".")) { current ->
+                        if (
+                            WriteData.get(current, path + "dates") !=
+                                WriteData.get(data, path + "dates")
+                        )
+                            current
+                        else
+                            WriteData.edit(current, path) {
+                                JsonObject(
+                                    it.jsonObject +
+                                        ("dates" to updated) +
+                                        ((if (single) "date" else "period") to
+                                            JsonPrimitive(formatted))
+                                )
+                            }
+                    }
+                    result(Result.success(updated))
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                result(Result.failure(error))
+            }
+        }
+    }
+
+    /** Work survives closing a Write sheet; final pending edit is included before draft flush. */
+    fun saveRichText(
+        path: List<String>,
+        snapshot: me.rxresu.core.richtext.RichTextImport.Editable,
+        result: (Result<String>) -> Unit,
+    ) {
+        // Read the store synchronously. Compose's incoming HTML can lag our previous save by
+        // one frame; using that prop would discard the final keystroke during fast typing.
+        val data = store.state.value.document?.get("data") ?: return
+        val baseline = (WriteData.get(data, path) as? JsonPrimitive)?.content ?: return
+        richTextJobs.remove(path)?.cancel()
+        richTextJobs[path] = scope.launch {
+            try {
+                val html = withContext(Dispatchers.Default) { snapshot.htmlForSave() }
+                val current = store.state.value.document?.get("data") ?: return@launch
+                if ((WriteData.get(current, path) as? JsonPrimitive)?.content != baseline)
+                    return@launch
+                result(Result.success(html))
+                store.update(path.joinToString(".")) {
+                    WriteData.set(it, path, JsonPrimitive(html))
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                result(Result.failure(error))
+            }
+        }
+    }
+
     val origin = session.origin
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val drafts = Drafts(app.auth, session, app.documentCache)
@@ -367,6 +498,7 @@ class BuilderModel(
         }
         app.scope.launch(Dispatchers.Main.immediate) {
             try {
+                awaitWriteEdits()
                 store.flush()
                 if (store.pending) app.scheduleReplay()
             } finally {
@@ -377,6 +509,7 @@ class BuilderModel(
 
     fun flushInBackground() {
         scope.launch {
+            awaitWriteEdits()
             store.flush()
             if (store.pending) app.scheduleReplay()
         }

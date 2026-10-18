@@ -99,8 +99,8 @@ fun BuilderScreen(
             !(twoPane && it == Panel.Page) &&
                 !(model.kind == "letter" && (it == Panel.Check || it == Panel.Share))
         }
-    var focusField by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(panel) { if (panel != Panel.Write) focusField = null }
+    val writeFocus by model.writeFocus.collectAsStateWithLifecycle()
+    LaunchedEffect(writeFocus) { if (writeFocus != null) panel = Panel.Write }
     val versionPreview by model.versionPreview.collectAsStateWithLifecycle()
     // The page shows a version only while History (or, on phones, the page it opened) is open.
     LaunchedEffect(panel) {
@@ -150,7 +150,7 @@ fun BuilderScreen(
                     },
                     actions = {
                         IconButton(
-                            onClick = model.store::undo,
+                            onClick = model::undo,
                             enabled = state.canUndo && !state.locked,
                         ) {
                             Icon(
@@ -159,7 +159,7 @@ fun BuilderScreen(
                             )
                         }
                         IconButton(
-                            onClick = model.store::redo,
+                            onClick = model::redo,
                             enabled = state.canRedo && !state.locked,
                         ) {
                             Icon(
@@ -201,10 +201,9 @@ fun BuilderScreen(
                             state.document,
                             state.locked,
                             page,
-                            focusField,
+                            // Check's fixes open Write on the field to edit (schema path).
                             openWrite = { field ->
-                                focusField = field
-                                panel = Panel.Write
+                                model.focusWriteField(field?.let { "basics.$it" } ?: "basics")
                             },
                             openPage = if (twoPane) null else ({ panel = Panel.Page }),
                         )
@@ -363,7 +362,6 @@ private fun PanelContent(
     document: JsonObject?,
     locked: Boolean,
     page: @Composable () -> Unit,
-    focusField: String?,
     openWrite: (String?) -> Unit,
     openPage: (() -> Unit)?,
 ) {
@@ -374,7 +372,7 @@ private fun PanelContent(
     when (panel) {
         Panel.Page -> page()
         Panel.Write ->
-            if (model.kind == "resume") BasicsEditor(model, document!!, locked, focusField)
+            if (model.kind == "resume") WritePanel(model, document!!, locked)
             else LetterEditor(model, document!!, locked)
         Panel.Design -> DesignPanel(model, document!!, locked)
         Panel.Check -> CheckPanel(model, document!!, locked, openWrite)
@@ -387,79 +385,6 @@ private fun PanelContent(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun LoadingIndicatorBox() = LoadingIndicator()
-
-private val BASICS =
-    listOf(
-        Triple("name", R.string.builder_name, KeyboardType.Text),
-        Triple("headline", R.string.builder_headline, KeyboardType.Text),
-        Triple("email", R.string.builder_email, KeyboardType.Email),
-        Triple("phone", R.string.builder_phone, KeyboardType.Phone),
-        Triple("location", R.string.builder_location, KeyboardType.Text),
-    )
-
-private fun JsonElement.withBasics(field: String, value: JsonElement): JsonElement {
-    val data = jsonObject
-    val basics = data["basics"]?.jsonObject ?: JsonObject(emptyMap())
-    return JsonObject(data + ("basics" to JsonObject(basics + (field to value))))
-}
-
-@Composable
-private fun BasicsEditor(
-    model: BuilderModel,
-    document: JsonObject,
-    locked: Boolean,
-    focusField: String?,
-) {
-    val focus = remember {
-        BASICS.map { it.first }.plus("website").associateWith { FocusRequester() }
-    }
-    // Check's "Add your name" and similar open Write on the field to fix.
-    LaunchedEffect(focusField) { focusField?.let { focus[it]?.requestFocus() } }
-    val basics = document["data"]?.jsonObject?.get("basics")?.jsonObject
-    fun text(field: String) = (basics?.get(field) as? JsonPrimitive)?.contentOrNull.orEmpty()
-    val website = basics?.get("website")?.jsonObject
-    Column(
-        Modifier.fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .imePadding()
-            .padding(16.dp)
-            .padding(bottom = 96.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text(stringResource(R.string.builder_basics), style = MaterialTheme.typography.titleLarge)
-        BASICS.forEach { (field, label, keyboard) ->
-            OutlinedTextField(
-                value = text(field),
-                onValueChange = { value ->
-                    model.store.update("basics.$field") {
-                        it.withBasics(field, JsonPrimitive(value))
-                    }
-                },
-                label = { Text(stringResource(label)) },
-                readOnly = locked,
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = keyboard),
-                modifier = Modifier.fillMaxWidth().focusRequester(focus.getValue(field)),
-            )
-        }
-        OutlinedTextField(
-            value = (website?.get("url") as? JsonPrimitive)?.contentOrNull.orEmpty(),
-            onValueChange = { value ->
-                model.store.update("basics.website") {
-                    val current =
-                        it.jsonObject["basics"]?.jsonObject?.get("website")?.jsonObject
-                            ?: buildJsonObject { put("label", "") }
-                    it.withBasics("website", JsonObject(current + ("url" to JsonPrimitive(value))))
-                }
-            },
-            label = { Text(stringResource(R.string.builder_website)) },
-            readOnly = locked,
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-            modifier = Modifier.fillMaxWidth().focusRequester(focus.getValue("website")),
-        )
-    }
-}
 
 @Composable
 private fun LetterEditor(model: BuilderModel, document: JsonObject, locked: Boolean) {

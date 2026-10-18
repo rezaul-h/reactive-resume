@@ -52,7 +52,11 @@ class RichTextHtmlTest {
         val index = field.state.annotatedString.text.indexOf("Next")
         assertTrue(index >= 0)
         field.state.addSpanStyle(SpanStyle(fontWeight = FontWeight.Bold), TextRange(index, index + 4))
-        val saved = field.htmlForSave()
+        val snapshot = field.snapshotForSave()
+        // UI can continue editing after snapshot; worker output must retain the captured value
+        // and the registered literal LF/CR spans rather than sharing mutable editor state.
+        field.state.setText("Later edit")
+        val saved = snapshot.htmlForSave()
         assertEquals("<ol start=\"3\"><li><p data-resume-whitespace=\"preserve\"> A\tB\nC  </p></li><li><strong>Next</strong></li></ol>", saved)
         assertTrue(RichTextHtml.fromHtml(saved) is RichTextImport.Editable)
     }
