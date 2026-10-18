@@ -89,14 +89,36 @@ Protected Apple deployment values are local at `/Users/amruth/.config/rxresu/app
 
 ## Releasing a new version
 
-1. Deploy the backend first. Keep the API backward compatible: older binaries remain in use.
-2. Bump versions. iOS: `MARKETING_VERSION` and a higher `CURRENT_PROJECT_VERSION` in the Xcode project. Android: `versionName` and a higher `versionCode` in `apps/android/app/build.gradle.kts`. iOS needs a new version string after a version is released; Play needs only a higher `versionCode`.
-3. Build and upload:
-   - iOS: `xcodebuild archive` for the `ReactiveResume` scheme, export with App Store distribution, then upload with the App Store Connect API key the owner registers.
-   - Android: `./gradlew :app:bundleRelease` signed with the upload key, then upload the AAB to the Play internal track.
-4. **App Store Connect:** wait for processing, test through TestFlight, create the new app version, attach the build, write "What's New" and submit for review.
-5. **Play Console:** roll the internal-track draft out to testers, then promote it to production with release notes. Use a staged rollout for risky changes.
-6. Run the [signed-device test matrix](#signed-device-test-matrix) on the store-installed builds before promoting to production.
+1. Deploy the matching backend first. Do not raise either server minimum build until the required binaries are live and downloadable in their respective stores.
+2. Set marketing versions in their single sources: iOS `apps/ios/Version.xcconfig` (`MARKETING_VERSION`), Android `apps/android/app/build.gradle.kts` (`versionName`). Debug and Release share these values. Local builds default to build 10, above the superseded iOS 4 / Android 5 uploads. iOS needs a new marketing version after a version is released.
+3. Create GitHub environments `ios-release` and `android-release`. Restrict allowed branches to the reviewed release branch and configure required reviewers. Add these environment secrets; never put their values in source, workflow inputs or logs:
+
+   | Environment       | Secret                      | Value/purpose                                                    |
+   | ----------------- | --------------------------- | ---------------------------------------------------------------- |
+   | `ios-release`     | `ASC_KEY_ID`                | App Store Connect **team API key** ID                            |
+   | `ios-release`     | `ASC_ISSUER_ID`             | Team API issuer UUID                                             |
+   | `ios-release`     | `ASC_PRIVATE_KEY`           | Complete PEM `.p8` contents, with real newlines                  |
+   | `android-release` | `ANDROID_KEYSTORE_BASE64`   | Base64 of existing Play **upload** keystore, not app-signing key |
+   | `android-release` | `ANDROID_STORE_PASSWORD`    | Upload keystore password                                         |
+   | `android-release` | `ANDROID_KEY_ALIAS`         | Upload key alias                                                 |
+   | `android-release` | `ANDROID_KEY_PASSWORD`      | Upload key password                                              |
+   | `android-release` | `PLAY_SERVICE_ACCOUNT_JSON` | Complete service-account JSON authorized for this Play app       |
+
+   Apple: enable App Store Connect API access; grant the key App Manager access to app `6823975835`, and cloud-managed certificate/provisioning access for Team `654ASRW868`. Keep the existing App ID/capabilities. This key is separate from the web Sign in with Apple key. Google: enable Android Publisher API and grant the service account access to `me.rxresu` with testing-track release permissions. The app/store record and initial console setup must already exist. Confirm the upload certificate matches Play Console.
+
+4. In Actions, select **iOS Release** (`ios-release.yml`) or **Android Release** (`android-release.yml`), choose the reviewed branch/ref, then **Run workflow**. These workflows run only through manual dispatch, never PRs. They fail before building when a required secret is absent. Both build native-core from source.
+   - iOS: archives Release for generic iOS, then `xcodebuild -exportArchive` uses `apps/ios/ExportOptions.plist` (`app-store-connect`, destination `upload`) with API-key automatic signing and cloud-managed certificates. This uploads to App Store Connect/TestFlight; no fastlane or local signing credentials required.
+   - Android: builds signed `:app:bundleRelease` using existing `RR_STORE_*` / `RR_KEY_*` Gradle inputs, supplied as `ORG_GRADLE_PROJECT_*` environment properties. The pinned upload action creates an **internal-track draft**, without sending changes for review. Open Play Console to review and roll it out to internal testers.
+   - Signing files exist only in runner temporary storage and are deleted on exit and in an `always()` cleanup step. No store binaries are attached to GitHub Releases or uploaded as Actions artifacts.
+5. Each platform workflow sets its build number to **100 + `github.run_number`**, overriding iOS `CURRENT_PROJECT_VERSION` or Android `-PRR_BUILD_NUMBER`. Xcode automatic version management is disabled during export so the uploaded number stays identical to the archive. Workflow concurrency serializes uploads per platform. **Use a new dispatch after any successful upload, not “Re-run jobs”** (a rerun keeps the same number). Never rename/recreate the workflows or upload manually with a competing number without first increasing the offset above every uploaded number. Run numbers are independent between platforms; they need not match.
+6. **App Store Connect:** wait for processing, inspect validation/privacy warnings, distribute through TestFlight, create the app version, attach the build and write “What's New”. **Play Console:** inspect the internal draft and roll out to testers. Upload success is not installation or production approval.
+7. Run the [signed-device test matrix](#signed-device-test-matrix) on store-installed builds. Only after acceptance submit for App Review / promote Play to production, with a staged rollout where appropriate. Raise the server minimum only after each required build is available to its users; see [Raising the native minimum build](#raising-the-native-minimum-build).
+
+### Privacy archive check
+
+`apps/ios/ReactiveResume/PrivacyInfo.xcprivacy` joins the app target through its synchronized folder group. It declares no tracking, account-linked account information and user-submitted content for app functionality. No analytics/crash diagnostic collection is enabled in the app. UserDefaults uses `CA92.1` for app-private preferences; file timestamps use `C617.1` for the app-private asset-cache eviction order. Native-core uses Rust `Instant` (Darwin monotonic clock) to measure local Forme/HarfBuzz execution intervals, covered by system boot time reason `35F9.1`; these intervals are not uploaded as diagnostics. The source audit found no disk-space API use; do not add speculative reasons. Re-audit when native code or SDKs change.
+
+Inspect the final archive's privacy report and dependency resources before submission. The pinned SPM checkouts currently contain no upstream privacy manifests; the runtime Swift-source audit found no required-reason API calls there. NativeCore timing is covered by the app manifest above. Recheck this inventory on dependency updates: third-party manifests, where supplied, must appear in their resource bundles, and the app manifest does not replace SDK obligations. Store privacy labels/Data safety answers remain separate owner declarations and must match actual deployed server/provider behavior.
 
 The app has no native Sign in with Apple entitlement: Apple sign-in runs through the web flow with Services ID `me.rxresu.web`, which uses App ID `me.rxresu` as its primary app. Manage capabilities manually in the Apple developer console and never turn Sign in with Apple off for `me.rxresu`.
 

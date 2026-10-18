@@ -11,7 +11,8 @@ android {
         applicationId = "me.rxresu"
         minSdk = 29
         targetSdk = 37
-        versionCode = 10
+        versionCode = providers.gradleProperty("RR_BUILD_NUMBER").map(String::toInt).getOrElse(10)
+        require(versionCode!! >= 10) { "RR_BUILD_NUMBER must be at least 10" }
         versionName = "1.1.0"
     }
     buildFeatures {

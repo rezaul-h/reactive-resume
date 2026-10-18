@@ -1,0 +1,95 @@
+name: iOS Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-store-release
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  CARGO_BUILD_JOBS: "4"
+
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 90
+    environment: ios-release
+    steps:
+      - name: Require App Store Connect secrets
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          for name in ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Missing required secret: $name"
+              exit 1
+            fi
+          done
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # The newest installed Xcode; the app needs the iOS 26 SDK or later.
+      - name: Select Xcode
+        run: |
+          xcode="$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+
+      # NativeCore.xcframework (gitignored) is built from packages/native-core before anything links it.
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+      - name: Install Rust tools
+        working-directory: packages/native-core/rust
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          cargo install cbindgen --version 0.29.4 --locked
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            packages/native-core/rust/target
+          key: ${{ runner.os }}-${{ runner.arch }}-native-core-ios-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-native-core-ios-${{ hashFiles('packages/native-core/rust/Cargo.lock', 'packages/native-core/rust/rust-toolchain.toml') }}-
+      - run: pnpm install --frozen-lockfile
+      - name: Build NativeCore.xcframework
+        run: pnpm --filter @reactive-resume/native-core build:ios
+
+      - name: Archive and upload to TestFlight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          umask 077
+          key_path="$RUNNER_TEMP/rel1-asc.p8"
+          trap 'rm -f "$key_path"' EXIT
+          printf '%s' "$ASC_PRIVATE_KEY" > "$key_path"
+          unset ASC_PRIVATE_KEY
+          # A fresh dispatch gets a new number. Never re-run an already uploaded run.
+          build_number=$((100 + GITHUB_RUN_NUMBER))
+          auth=(-allowProvisioningUpdates -authenticationKeyPath "$key_path"
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild archive -project apps/ios/ReactiveResume.xcodeproj \
+            -scheme ReactiveResume -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/ReactiveResume.xcarchive" \
+            -skipPackagePluginValidation "${auth[@]}" CURRENT_PROJECT_VERSION="$build_number"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/ReactiveResume.xcarchive" \
+            -exportOptionsPlist apps/ios/ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/ios-export" "${auth[@]}"
+      - name: Remove signing material
+        if: always()
+        run: rm -f "$RUNNER_TEMP/rel1-asc.p8"
