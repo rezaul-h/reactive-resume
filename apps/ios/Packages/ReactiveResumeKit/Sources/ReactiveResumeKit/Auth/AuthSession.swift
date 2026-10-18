@@ -314,7 +314,7 @@ public actor AuthSession {
 
 	/// Sends `request` with the bearer token. A 401 refreshes once and retries; a second 401 ends the session.
 	public func send(_ request: URLRequest) async throws -> HTTPResponse {
-		try await authorized { token in
+		try await authorized(origin: request.url?.absoluteString ?? "") { token in
 			let response = try await self.transport(Self.authorized(request, token))
 			return (response, Self.rejectsToken(status: response.status, body: response.data))
 		}
@@ -322,10 +322,17 @@ public actor AuthSession {
 
 	/// Runs `perform` with a bearer token. When it reports the token rejected, refreshes once (shared with other
 	/// callers) and runs it again; a second rejection ends the session. Returns the last result either way.
+	///
+	/// `origin` is where the request goes and `scope` the account its caller belongs to: a client left over from an
+	/// earlier account must never send the current account's token, least of all to another server.
 	public func authorized<Result: Sendable>(
+		origin: String,
+		scope: String? = nil,
 		_ perform: @Sendable (_ token: String) async throws -> (Result, rejected: Bool)
 	) async throws -> Result {
-		guard let token = await accessToken() else { throw AuthError.signedOut }
+		guard let token = await accessToken(), case let .signedIn(current) = state,
+			ServerConfig.origin(from: origin) == current.server, scope == nil || scope == current.scope
+		else { throw AuthError.signedOut }
 		let account = generation
 		let first = try await perform(token)
 		guard first.rejected, account == generation else { return first.0 }

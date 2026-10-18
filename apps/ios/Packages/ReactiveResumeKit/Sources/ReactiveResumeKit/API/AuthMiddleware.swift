@@ -73,7 +73,7 @@ struct AuthMiddleware: ClientMiddleware {
 		case .anonymous:
 			attempt = try await send(request)
 		case let .session(auth):
-			attempt = try await auth.authorized { token in
+			attempt = try await auth.authorized(origin: baseURL.absoluteString, scope: accountScope) { token in
 				var authorized = request
 				authorized.headerFields[.authorization] = "Bearer \(token)"
 				let attempt = try await send(authorized)

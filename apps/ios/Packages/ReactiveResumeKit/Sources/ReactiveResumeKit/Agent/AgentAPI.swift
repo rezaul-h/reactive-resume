@@ -52,7 +52,7 @@ extension DocumentAPI {
       // Assistant threads belong to an account; a signed-out reader has none.
       throw APIError.sessionExpired
     case .session(let auth):
-      answer = try await auth.authorized { token in
+      answer = try await auth.authorized(origin: origin, scope: accountScope) { token in
         var request = baseRequest
         request.setValue("Bearer " + token, forHTTPHeaderField: "Authorization")
         let value = try await open(request)

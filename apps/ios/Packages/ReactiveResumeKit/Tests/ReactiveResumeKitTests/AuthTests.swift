@@ -163,6 +163,30 @@ final class FakeServer: Sendable {
 	}
 }
 
+@Suite struct TokenScopeTests {
+	@Test func neverSendsTheTokenToAnotherServerOrAccount() async throws {
+		let server = FakeServer(expiresIn: 3600)
+		let session = AuthSession(store: MemoryStore(), transport: server.transport)
+		await session.restore()
+		try await session.signIn(origin: origin, present: server.browser)
+		guard case let .signedIn(account) = await session.state else { Issue.record("not signed in"); return }
+
+		let sent = Mutex(0)
+		let perform: @Sendable (String) async throws -> (Void, rejected: Bool) = { _ in
+			sent.withLock { $0 += 1 }
+			return ((), false)
+		}
+		// A client still holding the previous server or account.
+		await #expect(throws: AuthError.signedOut) { try await session.authorized(origin: "https://old.example", perform) }
+		await #expect(throws: AuthError.signedOut) {
+			try await session.authorized(origin: origin, scope: "\(origin)|someone-else", perform)
+		}
+		#expect(sent.withLock { $0 } == 0)
+		try await session.authorized(origin: origin + "/api/openapi", scope: account.scope, perform)
+		#expect(sent.withLock { $0 } == 1)
+	}
+}
+
 @Suite struct LinkTests {
 	@Test func parsesPublicResumesAndCallback() {
 		let parse = { DeepLink.parse(URL(string: $0)!, currentServer: ServerConfig.defaultOrigin) }
