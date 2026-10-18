@@ -83,7 +83,7 @@ extension Client {
 			serverURL: url,
 			configuration: Configuration(dateTranscoder: .iso8601WithFractionalSeconds),
 			transport: URLSessionTransport(configuration: .init(session: session)),
-			middlewares: [AuthMiddleware(credential: credential)]
+			middlewares: [ExplicitNullMiddleware(), AuthMiddleware(credential: credential)]
 		)
 	}
 }

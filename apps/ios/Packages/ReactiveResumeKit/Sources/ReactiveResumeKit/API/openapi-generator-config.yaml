@@ -31,3 +31,17 @@ filter:
     - listAiProviders
     - listApplications
     - getProfile
+    - updateProfile
+    - createAiProvider
+    - updateAiProvider
+    - deleteAiProvider
+    - setDefaultAiProvider
+    - createAiProviderTest
+    - listApiKeys
+    - deleteApiKey
+    - exportAccountData
+    - getWebAccessStatus
+    - saveWebAccessKey
+    - deleteWebAccessKey
+    - createWebAccessTest
+    - createFile

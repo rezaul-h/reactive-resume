@@ -6,20 +6,29 @@ struct SettingsView: View {
 	@Environment(SessionModel.self) private var session
 	@Environment(\.webAuthenticationSession) private var browser
 	@State private var confirmSignOut = false
+	@State private var context = SettingsContext()
 
 	var body: some View {
 		Form {
 			Section {
-				AccountHeader(user: session.user, server: session.server)
+				AccountHeader(user: displayedUser, server: session.server)
 			}
 
 			Section {
-				NavigationLink(value: Route.profile) { Label("Profile", systemImage: "person.text.rectangle") }
-				NavigationLink(value: Route.preferences) { Label("Preferences", systemImage: "slider.horizontal.3") }
+				NavigationLink { ProfileView(context: context) } label: { Label("Profile", systemImage: "person.text.rectangle") }
+				NavigationLink { PreferencesView(context: context) } label: { Label("Preferences", systemImage: "slider.horizontal.3") }
+			}
+
+			Section("Your Data & Tools") {
+				NavigationLink { AccountDataView(context: context) } label: { Label("Account Data", systemImage: "archivebox") }
+				NavigationLink { AIProvidersView(context: context) } label: { Label("AI Providers", systemImage: "sparkles") }
+				NavigationLink { APIKeysView(context: context) } label: { Label("API Keys", systemImage: "key.horizontal") }
+				NavigationLink { WebAccessView(context: context) } label: { Label("Web Access", systemImage: "globe") }
+				NavigationLink { DeveloperSettingsView() } label: { Label("Connected Apps & MCP", systemImage: "link") }
 			}
 
 			Section {
-				ForEach(SecurityPage.allCases) { page in
+				ForEach(SecurityPage.allCases.filter { $0 != .apiKeys }) { page in
 					WebRow(title: page.title, systemImage: page.systemImage, role: page.role) {
 						await browser.browse(page.url(server: session.server))
 					}
@@ -44,6 +53,12 @@ struct SettingsView: View {
 			}
 		}
 		.navigationTitle("Settings")
+		.environment(context)
+	}
+
+	private var displayedUser: UserInfo? {
+		guard let profile = context.profile else { return session.user }
+		return UserInfo(sub: profile.id, name: profile.name, email: profile.email, picture: profile.image.flatMap(URL.init(string:)))
 	}
 }
 

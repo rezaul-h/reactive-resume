@@ -12,6 +12,7 @@ struct ReactiveResumeApp: App {
 				.environment(session)
 				.environment(router)
 				.tint(.accent)
+				.task { SettingsAppearance.apply(await SettingsAppearance.load()) }
 		}
 		.commands { AppCommands(router: router, signedIn: session.state.isSignedIn) }
 	}
