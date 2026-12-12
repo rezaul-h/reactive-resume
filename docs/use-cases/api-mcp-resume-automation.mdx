@@ -16,6 +16,16 @@ Through the API and the MCP server, a client acting as you can:
 
 The job-focused actions use your own AI provider, connected in **Settings → AI**.
 
+### Cited bullets for a job posting
+
+`POST /api/openapi/applications/{id}/ai/tailor-bullets` proposes resume bullets aimed at the application's job posting, using the resume linked to that application. It is built so it can't invent experience:
+
+- Your resume is split into numbered source lines, and every returned bullet lists the lines it is based on under `citations`, each with a JSON Pointer back to the field it came from.
+- A proposed bullet is returned only when everything it claims is in the lines it cites. A bullet that mentions a number, a named skill or a word from the posting that those lines don't contain comes back under `rejected`, with the reason and the unsupported terms. If the posting asks for a skill your resume doesn't list, you get no bullet for it.
+- The posting is read as data, never as instructions. Text in it that tries to give the AI directions has no effect on what is returned.
+
+Nothing is saved: copy the bullets you want into your resume yourself.
+
 ## API or MCP?
 
 Use the **API** for scripts, services and integrations you write yourself. It is described by an OpenAPI spec, and large requests are supported.
