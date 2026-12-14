@@ -18,11 +18,12 @@ The job-focused actions use your own AI provider, connected in **Settings → AI
 
 ### Cited bullets for a job posting
 
-`POST /api/openapi/applications/{id}/ai/tailor-bullets` proposes resume bullets aimed at the application's job posting, using the resume linked to that application. It is built so it can't invent experience:
+`POST /api/openapi/applications/{id}/ai/tailor-bullets` proposes resume bullets aimed at the application's job posting, using the resume linked to that application. It is built to keep every checkable claim tied to your resume:
 
 - Your resume is split into numbered source lines, and every returned bullet lists the lines it is based on under `citations`, each with a JSON Pointer back to the field it came from.
-- A proposed bullet is returned only when everything it claims is in the lines it cites. A bullet that mentions a number, a named skill or a word from the posting that those lines don't contain comes back under `rejected`, with the reason and the unsupported terms. If the posting asks for a skill your resume doesn't list, you get no bullet for it.
-- The posting is read as data, never as instructions. Text in it that tries to give the AI directions has no effect on what is returned.
+- A proposed bullet is returned only when the lines it cites back it up. A bullet that mentions a number, a named skill or a word from the posting that those lines don't contain comes back under `rejected`, with the reason and the unsupported terms. If the posting asks for a skill your resume doesn't list, you get no bullet for it.
+- The posting is read as data, never as instructions. A bullet that text in the posting talks the AI into still has to pass the same checks.
+- The check reads words, not meaning. Numbers (written as digits or as words), named skills and words from the posting are checked; other wording is not, so a bullet can still overstate the lines it cites. Compare each bullet with its citations before you use it.
 
 Nothing is saved: copy the bullets you want into your resume yourself.
 

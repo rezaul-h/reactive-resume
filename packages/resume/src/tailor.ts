@@ -7,13 +7,17 @@ import { JD_STOPWORDS } from "./ats-pdf/jd/stopwords";
 import { splitIntoRuns, tokenize } from "./ats-pdf/jd/tokenize";
 
 /**
- * Job-description tailoring that cannot invent experience.
+ * Job-description tailoring that keeps every checkable claim tied to the user's own resume.
  *
  * The resume is cut into numbered source lines. A model may only propose bullets that cite those
  * lines, and every proposal passes through `verifyTailoredBullets` before anyone sees it. A bullet
  * survives only when each citation resolves and every claim it makes (a number, a named skill, or
  * a word lifted from the posting) is present in the lines it cites. Everything else is returned as
  * rejected, with the reason, so nothing is dropped silently.
+ *
+ * The check is lexical, not a proof. Ordinary words that are neither a number, a known skill nor
+ * posting vocabulary ("veteran", "team") are not checked, so a reworded bullet can still overstate
+ * what a line says. The citations are there so a person can compare the two before using it.
  *
  * Pure: no model, network or database. The posting is only ever read as vocabulary here.
  */
@@ -161,9 +165,20 @@ function tokensOf(text: string): string[][] {
 	return splitIntoRuns(normalizeForMatching(text)).map(tokenize);
 }
 
+/** A skill written with a stray hyphen or underscore ("Kuber-netes", "machine_learning") is still that skill. */
+function respelledSkills(tokens: readonly string[], skills: Set<string>) {
+	for (const token of tokens) {
+		if (!/[-_]/.test(token)) continue;
+		for (const variant of [token.replace(/[-_]+/g, ""), token.replace(/[-_]+/g, " ")]) {
+			if (isKnownSkillForm(variant)) skills.add(canonicalize(variant));
+		}
+	}
+}
+
 function skillsIn(runs: readonly string[][]): Set<string> {
 	const skills = new Set<string>();
 	for (const tokens of runs) {
+		respelledSkills(tokens, skills);
 		for (let size = 1; size <= MAX_NGRAM_LENGTH; size += 1) {
 			for (let start = 0; start + size <= tokens.length; start += 1) {
 				const phrase = tokens.slice(start, start + size).join(" ");
@@ -181,12 +196,73 @@ function vocabularyOf(text: string): Vocabulary {
 }
 
 const isNumeric = (token: string) => /\d/.test(token);
+
+/**
+ * Spelled-out quantities, so "five engineers" is checked like "5 engineers". "One" is left out:
+ * it is far more often a pronoun ("one of the first") than a claim.
+ */
+const NUMBER_WORDS: Record<string, number> = {
+	two: 2,
+	three: 3,
+	four: 4,
+	five: 5,
+	six: 6,
+	seven: 7,
+	eight: 8,
+	nine: 9,
+	ten: 10,
+	eleven: 11,
+	twelve: 12,
+	thirteen: 13,
+	fourteen: 14,
+	fifteen: 15,
+	sixteen: 16,
+	seventeen: 17,
+	eighteen: 18,
+	nineteen: 19,
+	twenty: 20,
+	thirty: 30,
+	forty: 40,
+	fifty: 50,
+	sixty: 60,
+	seventy: 70,
+	eighty: 80,
+	ninety: 90,
+	hundred: 100,
+	thousand: 1000,
+	million: 1_000_000,
+	billion: 1_000_000_000,
+	dozen: 12,
+	dozens: 12,
+	hundreds: 100,
+	thousands: 1000,
+	millions: 1_000_000,
+	billions: 1_000_000_000,
+};
+
+/** The value of a spelled-out number ("five", "twenty-five"), or undefined for any other token. */
+function spelledNumber(token: string): number | undefined {
+	const parts = token.split("-");
+	if (parts.length > 2 || !parts.every((part) => part in NUMBER_WORDS)) return undefined;
+	return parts.reduce((sum, part) => sum + (NUMBER_WORDS[part] ?? 0), 0);
+}
+
+/** Every quantity a text states, as digits: "5+", "five" and "5" all give "5". */
+function quantitiesIn(tokens: Iterable<string>): Set<string> {
+	const quantities = new Set<string>();
+	for (const token of tokens) {
+		const spelled = spelledNumber(token);
+		if (spelled !== undefined) quantities.add(String(spelled));
+		else if (isNumeric(token)) for (const digits of token.match(/\d+(?:[.,]\d+)*/g) ?? []) quantities.add(digits);
+	}
+	return quantities;
+}
 const isContentWord = (token: string) => token.length >= 2 && !JD_STOPWORDS.has(token) && !isNumeric(token);
 
 /**
  * The claims in `bullet` that the cited text does not support:
- * - any token with a digit (a metric, a year, a team size);
- * - any curated skill name, including its aliases ("K8s" is "Kubernetes");
+ * - any token with a digit (a metric, a year, a team size), and any spelled-out number ("five");
+ * - any curated skill name, including its aliases ("K8s" is "Kubernetes") and hyphenated respellings;
  * - any content word the bullet shares with the job description.
  *
  * The third rule is the one that stops tailoring from becoming fabrication: words copied from the
@@ -200,6 +276,13 @@ export function unsupportedClaims(bullet: string, cited: string, jobDescription:
 
 	for (const token of claim.tokens) {
 		if (isNumeric(token) && !evidence.tokens.has(token)) missing.add(token);
+	}
+
+	const statedQuantities = quantitiesIn(evidence.tokens);
+	for (const token of claim.tokens) {
+		const spelled = spelledNumber(token);
+		if (spelled !== undefined && !evidence.tokens.has(token) && !statedQuantities.has(String(spelled)))
+			missing.add(token);
 	}
 
 	for (const skill of claim.skills) {

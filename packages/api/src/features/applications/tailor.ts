@@ -40,12 +40,19 @@ export const tailorBulletsOutput = z.object({
 	),
 });
 
+// An angle bracket in any form a model might read as one: ASCII, HTML-escaped, and look-alikes
+// such as fullwidth "＜", small "﹤", guillemets and mathematical angle brackets.
+const OPENING = String.raw`(?:<|&lt;|&#0*60;|&#x0*3c;|[‹«˂ᐸ〈⟨❬❮＜﹤])`;
+const CLOSING = String.raw`(?:>|&gt;|&#0*62;|&#x0*3e;|[›»˃ᐳ〉⟩❭❯＞﹥])`;
+const OPENING_RUN = new RegExp(`${OPENING}{3,}`, "giu");
+const CLOSING_RUN = new RegExp(`${CLOSING}{3,}`, "giu");
+
 /**
- * Untrusted text can't close or open a prompt block: a run of three or more angle brackets, the
- * shape of every marker, is collapsed to one.
+ * Untrusted text can't close or open a prompt block, or pass for a marker: a run of three or more
+ * angle brackets, in any of the forms above, is collapsed to one.
  */
 export function neutralizeMarkers(text: string): string {
-	return text.replace(/<{3,}/g, "<").replace(/>{3,}/g, ">");
+	return text.replace(OPENING_RUN, "<").replace(CLOSING_RUN, ">");
 }
 
 export function buildTailorPrompt(input: {

@@ -144,6 +144,38 @@ describe("verifyTailoredBullets", () => {
 		expect(result.rejected[2]?.details).toEqual(["5+"]);
 	});
 
+	it("checks spelled-out numbers and respelled skills like any other claim", () => {
+		const result = verify([
+			// "two million" is what S3 says as "2 million", so it stands.
+			{ text: "Built Go services that process card payments for two million customers", sources: ["S3"] },
+			{ text: "Built Go services for twenty-five million customers", sources: ["S3"] },
+			{ text: "Led five engineers building Go services", sources: ["S3"] },
+			// A hyphen doesn't hide a skill the cited line doesn't name.
+			{ text: "Deployed services on Kuber-netes with Docker on AWS", sources: ["S5"] },
+		]);
+
+		expect(result.accepted.map((bullet) => bullet.text)).toEqual([
+			"Built Go services that process card payments for two million customers",
+		]);
+		expect(result.rejected.map((bullet) => bullet.reason)).toEqual([
+			"unsupported-claim",
+			"unsupported-claim",
+			"unsupported-claim",
+		]);
+		expect(result.rejected[0]?.details).toEqual(["twenty-five"]);
+		expect(result.rejected[1]?.details).toContain("five");
+		expect(result.rejected[2]?.details).toEqual(["kubernetes"]);
+	});
+
+	it("does not check ordinary words that are no number, skill or posting term (known limit)", () => {
+		// "Veteran" overstates S1, but it is not a quantity, a known skill or a word from the posting,
+		// so the lexical check lets it through. The citation is what lets a person catch it.
+		const result = verify([{ text: "Veteran engineer who ships reliable payment systems", sources: ["S1"] }]);
+
+		expect(result.rejected).toEqual([]);
+		expect(result.accepted[0]?.citations.map((line) => line.id)).toEqual(["S1"]);
+	});
+
 	it("never accepts a citation to a hidden item and drops duplicates", () => {
 		const result = verify([
 			{ text: "Packaged services with Docker and deployed them on AWS", sources: ["S5"] },
