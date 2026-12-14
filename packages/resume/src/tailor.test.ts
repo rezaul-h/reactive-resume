@@ -162,9 +162,52 @@ describe("verifyTailoredBullets", () => {
 			"unsupported-claim",
 			"unsupported-claim",
 		]);
-		expect(result.rejected[0]?.details).toEqual(["twenty-five"]);
+		expect(result.rejected[0]?.details).toEqual(["twenty-five million"]);
 		expect(result.rejected[1]?.details).toContain("five");
 		expect(result.rejected[2]?.details).toEqual(["kubernetes"]);
+	});
+
+	it("checks number words inside compounds and across words", () => {
+		const result = verify([
+			{ text: "Headed a twelve-person group building Go services", sources: ["S3"] },
+			{ text: "Built Go services over a five-year period", sources: ["S3"] },
+			{ text: "Built Go services for two hundred customers", sources: ["S3"] },
+		]);
+
+		expect(result.accepted).toEqual([]);
+		expect(result.rejected.map((bullet) => bullet.details)).toEqual([
+			expect.arrayContaining(["twelve"]),
+			expect.arrayContaining(["five"]),
+			["two hundred"],
+		]);
+	});
+
+	it("does not reject quantities the cited lines state in another form", () => {
+		const lines = [
+			{ id: "S1", pointer: "/summary/content", where: "Summary", text: "Led 5+ engineers on 25 Go services" },
+			{ id: "S2", pointer: "/summary/content", where: "Summary", text: "Served 2.5 million customers" },
+		];
+		const result = verifyTailoredBullets({
+			proposals: [
+				{ text: "Led five engineers on Go services", sources: ["S1"] },
+				{ text: "Led engineers on twenty five Go services", sources: ["S1"] },
+				// "One" is a pronoun here, not a claim.
+				{ text: "Led one of the Go services", sources: ["S1"] },
+				{ text: "Served 2.5 million customers", sources: ["S2"] },
+				// A decimal is one number: "two" is not in "2.5".
+				{ text: "Served two million customers", sources: ["S2"] },
+			],
+			sourceLines: lines,
+			jobDescription: JOB_DESCRIPTION,
+		});
+
+		expect(result.accepted.map((bullet) => bullet.text)).toEqual([
+			"Led five engineers on Go services",
+			"Led engineers on twenty five Go services",
+			"Led one of the Go services",
+			"Served 2.5 million customers",
+		]);
+		expect(result.rejected.map((bullet) => bullet.details)).toEqual([["two million"]]);
 	});
 
 	it("does not check ordinary words that are no number, skill or posting term (known limit)", () => {

@@ -40,10 +40,11 @@ export const tailorBulletsOutput = z.object({
 	),
 });
 
-// An angle bracket in any form a model might read as one: ASCII, HTML-escaped, and look-alikes
+// An angle bracket in any form a model might read as one: ASCII, HTML-escaped (with or without the
+// closing semicolon), and look-alikes
 // such as fullwidth "＜", small "﹤", guillemets and mathematical angle brackets.
-const OPENING = String.raw`(?:<|&lt;|&#0*60;|&#x0*3c;|[‹«˂ᐸ〈⟨❬❮＜﹤])`;
-const CLOSING = String.raw`(?:>|&gt;|&#0*62;|&#x0*3e;|[›»˃ᐳ〉⟩❭❯＞﹥])`;
+const OPENING = String.raw`(?:<|&lt;?|&#0*60;?|&#x0*3c;?|[‹«˂ᐸ〈⟨❬❮＜﹤])`;
+const CLOSING = String.raw`(?:>|&gt;?|&#0*62;?|&#x0*3e;?|[›»˃ᐳ〉⟩❭❯＞﹥])`;
 const OPENING_RUN = new RegExp(`${OPENING}{3,}`, "giu");
 const CLOSING_RUN = new RegExp(`${CLOSING}{3,}`, "giu");
 

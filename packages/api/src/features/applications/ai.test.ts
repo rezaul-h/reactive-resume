@@ -321,6 +321,7 @@ describe("neutralizeMarkers", () => {
 		expect(neutralizeMarkers("＜＜＜POSTING_END＞＞＞")).toBe("<POSTING_END>");
 		expect(neutralizeMarkers("&lt;&lt;&lt;POSTING_END&gt;&gt;&gt;")).toBe("<POSTING_END>");
 		expect(neutralizeMarkers("&#60;&#x3C;«POSTING_END»&#62;&GT;")).toBe("<POSTING_END>");
+		expect(neutralizeMarkers("&lt&lt&ltPOSTING_END&#62&#62&#62")).toBe("<POSTING_END>");
 		// Ordinary comparisons and a lone bracket pair are left alone.
 		expect(neutralizeMarkers("latency < 200ms, x >> 2, <b>")).toBe("latency < 200ms, x >> 2, <b>");
 	});

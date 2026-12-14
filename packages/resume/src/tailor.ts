@@ -159,7 +159,7 @@ export function collectResumeSourceLines(data: ResumeData): ResumeSourceLine[] {
 
 // --- Grounding ---------------------------------------------------------------------------------
 
-type Vocabulary = { tokens: Set<string>; stems: Set<string>; skills: Set<string> };
+type Vocabulary = { runs: string[][]; tokens: Set<string>; stems: Set<string>; skills: Set<string> };
 
 function tokensOf(text: string): string[][] {
 	return splitIntoRuns(normalizeForMatching(text)).map(tokenize);
@@ -192,7 +192,7 @@ function skillsIn(runs: readonly string[][]): Set<string> {
 function vocabularyOf(text: string): Vocabulary {
 	const runs = tokensOf(text);
 	const flat = runs.flat();
-	return { tokens: new Set(flat), stems: new Set(flat.map(stemFreeText)), skills: skillsIn(runs) };
+	return { runs, tokens: new Set(flat), stems: new Set(flat.map(stemFreeText)), skills: skillsIn(runs) };
 }
 
 const isNumeric = (token: string) => /\d/.test(token);
@@ -240,20 +240,92 @@ const NUMBER_WORDS: Record<string, number> = {
 	billions: 1_000_000_000,
 };
 
-/** The value of a spelled-out number ("five", "twenty-five"), or undefined for any other token. */
-function spelledNumber(token: string): number | undefined {
-	const parts = token.split("-");
-	if (parts.length > 2 || !parts.every((part) => part in NUMBER_WORDS)) return undefined;
-	return parts.reduce((sum, part) => sum + (NUMBER_WORDS[part] ?? 0), 0);
+const MULTIPLIERS = new Set([
+	"hundred",
+	"thousand",
+	"million",
+	"billion",
+	"hundreds",
+	"thousands",
+	"millions",
+	"billions",
+]);
+
+/** The value of consecutive number words: "twenty five" is 25, "two hundred" is 200. */
+function valueOf(words: readonly string[]): number {
+	let total = 0;
+	let current = 0;
+	for (const word of words) {
+		const value = NUMBER_WORDS[word] ?? 0;
+		if (MULTIPLIERS.has(word)) {
+			current = (current || 1) * value;
+			if (value >= 1000) {
+				total += current;
+				current = 0;
+			}
+		} else current += value;
+	}
+	return total + current;
+}
+
+type SpelledQuantity = { surface: string; value: number };
+
+/**
+ * Every spelled-out quantity in a text, wherever its words sit: alone ("five"), hyphenated
+ * ("twenty-five"), inside a compound ("twelve-person", "five-year") or across words ("two hundred").
+ */
+function spelledQuantities(runs: readonly string[][]): SpelledQuantity[] {
+	const found: SpelledQuantity[] = [];
+	for (const tokens of runs) {
+		let words: string[] = [];
+		let surfaces: string[] = [];
+		const flush = () => {
+			if (words.length > 0) found.push({ surface: surfaces.join(" "), value: valueOf(words) });
+			words = [];
+			surfaces = [];
+		};
+		for (const token of tokens) {
+			const parts = token.split("-");
+			const numberParts = parts.filter((part) => part in NUMBER_WORDS);
+			if (numberParts.length === 0) {
+				flush();
+				continue;
+			}
+			if (numberParts.length === parts.length) {
+				// The whole token is a number ("five", "twenty-five"): it may continue a phrase.
+				words.push(...parts);
+				surfaces.push(token);
+				continue;
+			}
+			// A compound such as "twelve-person": its number words are a quantity of their own.
+			flush();
+			for (const part of parts) {
+				if (part in NUMBER_WORDS) {
+					words.push(part);
+					surfaces.push(part);
+				} else flush();
+			}
+			flush();
+		}
+		flush();
+	}
+	return found;
 }
 
 /** Every quantity a text states, as digits: "5+", "five" and "5" all give "5". */
-function quantitiesIn(tokens: Iterable<string>): Set<string> {
+function quantitiesIn(vocabulary: Vocabulary): Set<string> {
 	const quantities = new Set<string>();
-	for (const token of tokens) {
-		const spelled = spelledNumber(token);
-		if (spelled !== undefined) quantities.add(String(spelled));
-		else if (isNumeric(token)) for (const digits of token.match(/\d+(?:[.,]\d+)*/g) ?? []) quantities.add(digits);
+	for (const token of vocabulary.tokens) {
+		if (isNumeric(token)) for (const digits of token.match(/\d+(?:[.,]\d+)*/g) ?? []) quantities.add(digits);
+	}
+	for (const { value } of spelledQuantities(vocabulary.runs)) quantities.add(String(value));
+	// "2 million" states 2000000 as well as 2, so a bullet may write it "two million".
+	for (const tokens of vocabulary.runs) {
+		tokens.forEach((token, index) => {
+			const next = tokens[index + 1];
+			if (next && MULTIPLIERS.has(next) && /^\d+(?:\.\d+)?$/.test(token))
+				quantities.add(String(Number(token) * (NUMBER_WORDS[next] ?? 1)));
+		});
 	}
 	return quantities;
 }
@@ -278,11 +350,9 @@ export function unsupportedClaims(bullet: string, cited: string, jobDescription:
 		if (isNumeric(token) && !evidence.tokens.has(token)) missing.add(token);
 	}
 
-	const statedQuantities = quantitiesIn(evidence.tokens);
-	for (const token of claim.tokens) {
-		const spelled = spelledNumber(token);
-		if (spelled !== undefined && !evidence.tokens.has(token) && !statedQuantities.has(String(spelled)))
-			missing.add(token);
+	const statedQuantities = quantitiesIn(evidence);
+	for (const { surface, value } of spelledQuantities(claim.runs)) {
+		if (!statedQuantities.has(String(value)) && !evidence.tokens.has(surface)) missing.add(surface);
 	}
 
 	for (const skill of claim.skills) {
