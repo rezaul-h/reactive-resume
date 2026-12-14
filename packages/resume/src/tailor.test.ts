@@ -186,6 +186,10 @@ describe("verifyTailoredBullets", () => {
 		const lines = [
 			{ id: "S1", pointer: "/summary/content", where: "Summary", text: "Led 5+ engineers on 25 Go services" },
 			{ id: "S2", pointer: "/summary/content", where: "Summary", text: "Served 2.5 million customers" },
+			{ id: "S3", pointer: "/summary/content", where: "Summary", text: "Served 1.1 million customers" },
+			{ id: "S4", pointer: "/summary/content", where: "Summary", text: "Led 24 engineers" },
+			{ id: "S5", pointer: "/summary/content", where: "Summary", text: "Led 14 engineers" },
+			{ id: "S6", pointer: "/summary/content", where: "Summary", text: "Led 250 engineers" },
 		];
 		const result = verifyTailoredBullets({
 			proposals: [
@@ -196,6 +200,10 @@ describe("verifyTailoredBullets", () => {
 				{ text: "Served 2.5 million customers", sources: ["S2"] },
 				// A decimal is one number: "two" is not in "2.5".
 				{ text: "Served two million customers", sources: ["S2"] },
+				{ text: "Served eleven hundred thousand customers", sources: ["S3"] },
+				{ text: "Led two dozen engineers", sources: ["S4"] },
+				{ text: "Led two dozen engineers", sources: ["S5"] },
+				{ text: "Led two hundred and fifty engineers", sources: ["S6"] },
 			],
 			sourceLines: lines,
 			jobDescription: JOB_DESCRIPTION,
@@ -206,8 +214,15 @@ describe("verifyTailoredBullets", () => {
 			"Led engineers on twenty five Go services",
 			"Led one of the Go services",
 			"Served 2.5 million customers",
+			"Served eleven hundred thousand customers",
+			"Led two dozen engineers",
+			"Led two hundred and fifty engineers",
 		]);
-		expect(result.rejected.map((bullet) => bullet.details)).toEqual([["two million"]]);
+		// "Two dozen" is 24, so it overstates a line that says 14.
+		expect(result.rejected.map((bullet) => [bullet.sources, bullet.details])).toEqual([
+			[["S2"], ["two million"]],
+			[["S5"], ["two dozen"]],
+		]);
 	});
 
 	it("does not check ordinary words that are no number, skill or posting term (known limit)", () => {

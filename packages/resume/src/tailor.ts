@@ -249,9 +249,14 @@ const MULTIPLIERS = new Set([
 	"thousands",
 	"millions",
 	"billions",
+	"dozen",
+	"dozens",
 ]);
 
-/** The value of consecutive number words: "twenty five" is 25, "two hundred" is 200. */
+const isWholeNumberWord = (token: string | undefined) =>
+	token !== undefined && token.split("-").every((part) => part in NUMBER_WORDS);
+
+/** The value of consecutive number words: "twenty five" is 25, "two hundred" is 200, "two dozen" is 24. */
 function valueOf(words: readonly string[]): number {
 	let total = 0;
 	let current = 0;
@@ -284,7 +289,13 @@ function spelledQuantities(runs: readonly string[][]): SpelledQuantity[] {
 			words = [];
 			surfaces = [];
 		};
-		for (const token of tokens) {
+		for (const [index, token] of tokens.entries()) {
+			// "two hundred and fifty" is one number: "and" after a multiplier joins the words around it.
+			const previous = words.at(-1);
+			if (token === "and" && previous && MULTIPLIERS.has(previous) && isWholeNumberWord(tokens[index + 1])) {
+				surfaces.push(token);
+				continue;
+			}
 			const parts = token.split("-");
 			const numberParts = parts.filter((part) => part in NUMBER_WORDS);
 			if (numberParts.length === 0) {
@@ -324,7 +335,7 @@ function quantitiesIn(vocabulary: Vocabulary): Set<string> {
 		tokens.forEach((token, index) => {
 			const next = tokens[index + 1];
 			if (next && MULTIPLIERS.has(next) && /^\d+(?:\.\d+)?$/.test(token))
-				quantities.add(String(Number(token) * (NUMBER_WORDS[next] ?? 1)));
+				quantities.add(String(Math.round(Number(token) * (NUMBER_WORDS[next] ?? 1))));
 		});
 	}
 	return quantities;
