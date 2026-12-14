@@ -3,6 +3,7 @@ import { APICallError, generateText, RetryError } from "ai";
 import z from "zod";
 import { safetySystemPrompt } from "@reactive-resume/ai/prompts";
 import { coverLetterTextToHtml } from "@reactive-resume/resume/cover-letter";
+import { collectResumeSourceLines, verifyTailoredBullets } from "@reactive-resume/resume/tailor";
 import { postingSourceSchema } from "@reactive-resume/schema/applications/data";
 import { generateId, slugify } from "@reactive-resume/utils/string";
 import { protectedProcedure } from "../../context";
@@ -22,6 +23,7 @@ import {
 	searchJobPostings,
 } from "./posting";
 import { applicationService } from "./service";
+import { buildTailorPrompt, tailorBulletsOutput, tailorProposalsOutput } from "./tailor";
 
 const reserved = { tags: ["Applications", "AI"] } as const;
 const MAX_PASTED_JOB_DESCRIPTION_CHARS = 20_000;
@@ -449,5 +451,58 @@ export const aiRouter = {
 			});
 
 			return { resumeId: newResumeId, name };
+		}),
+
+	// Propose bullets for the application's posting, each citing the resume lines it rephrases. Nothing is written:
+	// every proposal is checked against the cited lines, and the ones that claim more than those lines say come back
+	// under `rejected` with the reason.
+	tailorBullets: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/applications/{id}/ai/tailor-bullets",
+			operationId: "aiTailorBulletsForApplication",
+			summary: "Propose cited bullets for a job posting",
+			description:
+				"Proposes resume bullets aimed at the application's job posting. Every returned bullet cites the lines of the linked resume it is based on, and any bullet that states a number, skill or posting term its cited lines don't contain is rejected rather than returned. The posting is treated as data, never as instructions. Nothing is saved. Requires authentication.",
+			...reserved,
+		})
+		.input(z.object({ id: z.string() }))
+		.use(aiRequestRateLimit)
+		.output(tailorBulletsOutput)
+		.errors(aiErrors)
+		.handler(async ({ context, input, signal }) => {
+			const application = await applicationService.getById({ id: input.id, userId: context.user.id });
+			if (!application.resumeId)
+				throw new ORPCError("BAD_REQUEST", { message: "Link a resume to this application first." });
+			if (!application.jobDescription) {
+				throw new ORPCError("BAD_REQUEST", { message: "Paste the job description into this application first." });
+			}
+
+			const [model, resume] = await Promise.all([
+				resolveModel(context.user.id),
+				resumeService.getById({ id: application.resumeId, userId: context.user.id }),
+			]);
+
+			const sourceLines = collectResumeSourceLines(resume.data);
+			if (sourceLines.length === 0) return { bullets: [], rejected: [] };
+
+			const jobDescription = application.jobDescription.slice(0, MAX_POSTING_CHARS);
+			const proposals = await generateJson(
+				model,
+				buildTailorPrompt({
+					sourceLines,
+					jobDescription,
+					role: [application.role, application.company].filter(Boolean).join(" at "),
+				}),
+				tailorProposalsOutput,
+				signal,
+			);
+
+			const { accepted, rejected } = verifyTailoredBullets({
+				proposals: proposals.bullets,
+				sourceLines,
+				jobDescription,
+			});
+			return { bullets: accepted, rejected };
 		}),
 };
